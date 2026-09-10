@@ -1,0 +1,1003 @@
+# NORM-over-DTN and FHIR-over-NORM: Library Planning Document
+
+Status: draft v0.2, 2026-09-10. Prepared for execution by Claude Code.
+Companion to the Aerospace Medicine Implementation Guide (this repository).
+
+This document is the brief for building a transport library that carries FHIR
+content between crew vehicles, habitats, surface assets and one or more ground
+and in-space medical endpoints, using NRL's NACK-Oriented Reliable Multicast
+(NORM, RFC 5740) running over a Delay/Disruption-Tolerant Network (DTN, Bundle
+Protocol version 7, RFC 9171). It records the research done, the design decisions
+taken, the decisions still open, and a phased build plan with acceptance criteria.
+
+Sections 1 to 3 are background. Section 4 onward is the plan. A Claude Code
+session implementing this should read section 0, then jump to sections 4 to 9.
+
+---
+
+## 0. Quick brief for the implementing session
+
+Goal. Two composable packages plus a test bed:
+
+| Package | Role | One-line description |
+|---|---|---|
+| `normdtn` | NORM-over-DTN | Carries NORM protocol messages inside BPv7 bundles instead of raw UDP/IP, so unmodified NORM senders and receivers work across a store-and-forward space network. |
+| `fhirnorm` | FHIR-over-NORM | Frames FHIR Bundles, NDJSON sets and resource streams as NORM transport objects with metadata, deduplication, priority, receipts and provenance. |
+| `testbed/` | Emulation | Docker Compose rig with three DTN nodes, latency/loss/contact-window emulation, golden FHIR data from this IG, and a metrics harness. |
+
+Non-goals for v1: a new bundle protocol implementation, a new FHIR server, flight
+software qualification, and any handling of real patient data (all test data is
+synthetic, as everywhere in this IG).
+
+Hard facts that shape the design (details and sources in sections 2 and 3):
+
+1. NORM's wire format quantizes the advertised group round-trip time (GRTT) into
+   one byte. The NRL library clamps it to `NORM_RTT_MAX = 1000.0` s
+   (`include/normMessage.h`), and its default maximum advertised GRTT is 10 s
+   (`DEFAULT_GRTT_MAX`, raised with `NormSetGrttMax`). Lunar round trips (about
+   2.6 s) fit. Mars round trips (6 to 45 min) do not. The Mars regime therefore
+   runs NORM as a one-way, FEC-protected broadcast with silent receivers, and
+   reliability beyond FEC comes from BP (LTP retransmission hop by hop, persistent
+   storage) plus application-level receipts in `fhirnorm`.
+2. NORM's receivers abandon a sender after `rxRobustFactor x 2 x GRTT x
+   txRobustFactor` of silence (default 20 x 2 x 0.25 s x 20 = 200 s). Any regime
+   with outages longer than that must set both robust factors to -1 (repeat until
+   complete) and use `NORM_SYNC_ALL` so that a reconnecting receiver recovers
+   everything still in the sender's cache.
+3. The public NORM C API has no pluggable transport; NORM sends through Protolib
+   UDP sockets. Version 1 therefore tunnels NORM datagrams through a loopback UDP
+   adapter into bundles. A native "bundle socket" is possible at the C++ level
+   (the simulation agents in `src/sim` already retarget `NormSession::SendMessage`)
+   and is a later phase.
+4. NORM ships in-tree bindings for Python (`pynorm`, ctypes, now with Python 3
+   type hints), Java (JNI), .NET, and Rust (`src/rust`: `norm-sys` and `norm`
+   crates, workspace version 1.5.10). License is NRL's BSD-style authorization with
+   an attribution clause; not public domain.
+5. µD3TN, the easiest BP node to script, is dual-licensed AGPLv3 or commercial.
+   Its Python client libraries are BSD-3 or Apache-2.0. The library must talk to
+   µD3TN only over its socket protocol (AAP 2.0) and never link its code, and the
+   test bed must document this.
+6. HDTN, NASA's operational high-rate BP node, accepts application data over UDP
+   through `BpSendPacket` and emits it through `BpSink`-style apps. That is a
+   near-perfect ingress for a UDP-tunnelled NORM flow and makes HDTN a cheap
+   second backend.
+7. Direct outbound access to GitHub, IETF, HL7 and NRL web pages was blocked in
+   the research environment; `git clone` worked. Facts below marked "(verify)"
+   came from search snippets only and are re-checked in Phase 0.
+
+Recommended language: Python 3.11+ for both packages in v1, with the NORM Rust
+binding kept in view for a performance port. Rationale in section 5.
+
+Recommended home: a new repository (proposed `awatson1978/fhir-norm-dtn`). This
+IG gains one page and a small set of transport-context artifacts in Phase 6.
+Section 9 lists the questions to settle before Phase 1.
+
+---
+
+## 1. Why this library
+
+The IG already models the clinical side of disconnected operations: the
+`TelemedicineEncounter`, `TelemedicineConsultRequest`, `TelemedicineCommunication`
+and `TelemedicineDevice` profiles (`input/fsh/SpaceTelemedicine.fsh`), the
+`CommunicationLatency` and `CommunicationDelay` extensions, the
+`AutonomousMedicalEncounter` profile for Mars, and the NDJSON bulk downloads
+(`input/images/*.ndjson`, generated by `scripts/`). The Mars Direct page states the
+operating assumption plainly: every diagnosis, procedure, medication and vital
+sign is logged locally and downlinked when bandwidth permits, and flight surgeons
+reconstruct events days later. NASA's own exploration EHR project (xEHR, NTRS
+20230003216) lists "medical store-and-forward communications" and interoperability
+across vehicle, rover and habitat as requirements, and a Mars clinical decision
+support concept (arXiv 2010.07029) recommends FHIR for the onboard exchange.
+
+What the IG does not yet say is how those resources move. The network reality:
+
+- NASA declared DTN an operational service in both the Near Space Network and the
+  Deep Space Network when its multi-center DTN project completed in January 2026.
+  HDTN (NASA Glenn) demonstrated more than 900 Mbit/s over an optical link from
+  the ISS in June 2024 with BPv7 and BPSec integrity and confidentiality running
+  in space. ION runs on the ISS today and DTNME at the Huntsville ground system.
+- The LunaNet Interoperability Specification (LNIS v5, February 2025) names the
+  Bundle Protocol as the only LunaNet method that guarantees end-to-end delivery,
+  expects BPv7, carries bundles over LTP or directly in CCSDS encapsulation
+  packets, and requires BPSec between BP nodes.
+- Earth to Mars one-way light time ranges from about 3 to 22 min. Solar
+  conjunction blacks out the link for roughly 13 to 21 days per synodic period.
+  Relay passes through Mars orbiters last 15 to 30 min several times a day; rover
+  to orbiter links reach about 2 Mbit/s while direct-to-Earth from the surface is
+  a few kbit/s at most.
+- ISS-to-ground contacts through a single ground station last 5 to 10 min with
+  45 to 90 min gaps (relevant to analog and commercial LEO missions without TDRS).
+
+Medical data flows are one-to-many: a crew medical officer's ultrasound clip and
+consult request go to the flight surgeon console, a backup medical center and the
+longitudinal archive; a protocol update from the ground goes to every vehicle and
+habitat; vital-sign telemetry fans out to several consoles. NORM provides exactly
+that: reliable delivery of bulk objects and streams to a group, with forward
+error correction (FEC) so that lossy links do not cost a round trip per lost
+packet, NACK suppression so that a large receiver group does not implode the
+return link, and a silent-receiver mode for one-way links. BP provides what NORM
+cannot: storage across outages, scheduled routing across relays, and standard
+security. Putting NORM's group-reliability semantics on top of BP's
+store-and-forward fabric is the combination this library builds.
+
+### 1.1 The layering question
+
+The conventional pairing is the reverse of what this document builds: NORM as a
+convergence layer underneath BP. DTN2 shipped a NORM convergence layer written by
+MITRE in 2008 (Apache-2.0, `servlib/conv_layers/NORMConvergenceLayer.cc`, with
+sender, receiver and session-manager classes and a `doc/norm_conv_layer.txt`),
+the same files exist in NASA's DTNME fork, and NASA Glenn's 2013 study
+"A Performance Evaluation of NACK-Oriented Protocols as the Foundation of Reliable
+Delay-Tolerant Networking Convergence Layers" compared NORM, LTP, CFDP and
+Saratoga in exactly that role. That option is kept as a stretch goal (Phase 7),
+because the encapsulation and backend code built here can be reused in either
+direction, and because the NORM research agent's honest verdict is that NORM's
+native design fits the hop-by-hop role better than the end-to-end one.
+
+The requested layering, NORM over DTN, is justified when the DTN is the mission's
+given network (it is, per LNIS and the NASA DTN service) and the application needs
+group semantics that BP does not provide well: BP multicast (the `imc:` scheme)
+is ION-specific, CCSDS multi-destination work is still experimental, custodial
+multicast was deliberately left out of the Bundle Protocol, BPv7 removed custody
+transfer altogether and its replacement draft (BIBE) expired in September 2025,
+and BP has no FEC, no object-level repair and no receiver-group NACK suppression.
+NORM over BP gives one application-layer answer across all three latency regimes,
+with BP doing the heavy lifting on outages. The cost is that NORM's timers were
+never designed for store-and-forward delays, which is why the regime profiles in
+section 4.4 matter and why the Mars regime is explicitly a broadcast profile.
+
+---
+
+## 2. Research summary
+
+Facts marked (verify) were obtained only from search snippets or secondary
+sources and must be checked against the primary document in Phase 0. Facts
+attributed to source files were read from the NRL NORM repository at commit
+f197344 (2026-08-28) and the DTN2 repository.
+
+### 2.1 NORM: protocol and NRL library
+
+Protocol lineage: RFC 3940/3941 (Experimental, 2004) obsoleted by RFC 5740 (NORM
+transport protocol) and RFC 5401 (multicast NACK building blocks). NORM descends
+from NRL's Multicast Dissemination Protocol; the library still carries the legacy
+MDP codec.
+
+GRTT and timers (values from `src/common/normSession.cpp` and `normMessage.h`):
+
+- `DEFAULT_GRTT_ESTIMATE = 0.25` s (the developer guide says 0.5 s; code wins),
+  `DEFAULT_GRTT_MAX = 10.0` s, `NORM_RTT_MIN = 1.0e-06`, `NORM_RTT_MAX = 1000.0`
+  (the quantizer clamps to this range; it is the on-the-wire ceiling).
+- GRTT probes (`NORM_CMD(CC)`) run at an interval that starts at 1 s and doubles
+  to 30 s (`DEFAULT_GRTT_INTERVAL_MIN/MAX`); decreases are applied only after 3
+  rounds; increases are smoothed as `0.25 x old + 0.75 x new`.
+- Probing modes `NORM_PROBE_NONE`, `NORM_PROBE_PASSIVE` (probes sent, not
+  answered), `NORM_PROBE_ACTIVE` (default; forced when congestion control is on).
+  `NormSetGrttEstimate` seeds the estimate; `NormSetGrttProbingInterval` bounds
+  the probe cadence.
+- `DEFAULT_BACKOFF_FACTOR = 4.0`. NACK back-off is applied only when the session
+  address is multicast; unicast sessions NACK immediately. Group size estimate
+  default 1000 also scales the back-off.
+- `DEFAULT_ROBUST_FACTOR = 20`. `NormSetTxRobustFactor` sets how many times the
+  sender repeats `NORM_CMD(FLUSH)` and ACK-collection rounds (-1 = until complete);
+  `NormSetDefaultRxRobustFactor` sets how many times a receiver self-initiates
+  NACKing after the sender goes quiet. Receiver sender-inactivity timeout is
+  `2 x GRTT x txRobustFactor`; abandonment after `rxRobustFactor` of those. The
+  robust factor is not carried in the protocol; all nodes must agree on it.
+- Flow control: `NormSetFlowControl(factor)`, default 2.0, purge delay
+  `factor x GRTT x (backoff + 1)`; 0 disables.
+- NORM 1.5.9 fixed a Protolib timer issue with long timeout intervals.
+
+FEC and transmission:
+
+- Systematic Reed-Solomon only. `NormStartSender(session, instanceId, bufferSpace,
+  segmentSize, numData, numParity, fecId)` selects RS over GF(2^8) (FEC id 5) when
+  block size is at most 255 and RS over GF(2^16) (FEC id 2) otherwise; RS8 needs
+  `numData + numParity <= 255`. Defaults `numData = 64`, `numParity = 8`, transmit
+  rate 64 kbit/s. LDPC is an open item in `TODO.TXT`, not implemented.
+- Parity is reactive by default; `NormSetAutoParity(n)` sends n parity segments
+  proactively per block, which the developer guide recommends for predictable loss
+  and large round-trip times.
+- Congestion control: `NormSetCongestionControl(enable, adjustRate)` (TFMCC-style
+  NORM-CC), `NormSetTxRateBounds`, and NRL's ECN and loss-tolerant extensions
+  (`NormSetEcnSupport`), described in Weston, Macker and Adamson, MILCOM 2014.
+
+Receivers and objects:
+
+- `NormSetSilentReceiver(session, silent, maxDelay)`: no receiver feedback at all;
+  `maxDelay` bounds how long partial stream blocks are held. Per-object nacking
+  mode `NORM_NACK_NONE | NORM_NACK_INFO_ONLY | NORM_NACK_NORMAL`.
+- Object types `NORM_OBJECT_DATA` (`NormDataEnqueue`), `NORM_OBJECT_FILE`
+  (`NormFileEnqueue`), `NORM_OBJECT_STREAM` (`NormStreamOpen/Write/Read/MarkEom/
+  Flush`, push and auto-flush options). Every object may carry `NORM_INFO`
+  (`infoPtr`/`infoLen`, read with `NormObjectGetInfo`); its size is bounded by the
+  segment size (1400 bytes is the DTN2 CL default; keep FTO headers under 1 KB).
+- Sender cache `NormSetTxCacheBounds(sizeMax, countMin, countMax)` defaults 20 MiB,
+  8, 256; receiver cache `NormSetRxCacheLimit` default 256, hard cap 32767.
+  `NormRequeueObject` re-sends an object still in the cache.
+- Positive acknowledgment: `NormSetWatermark(session, object, overrideFlush)`,
+  `NormAddAckingNode`, `NormRemoveAckingNode`, `NormSetAutoAckingNodes`,
+  `NormGetAckingStatus` (`NORM_ACK_SUCCESS | PENDING | FAILURE`), completion event
+  `NORM_TX_WATERMARK_COMPLETED`.
+- Sync policy `NormSetDefaultSyncPolicy`: `NORM_SYNC_CURRENT` (default: only new
+  objects), `NORM_SYNC_STREAM`, `NORM_SYNC_ALL` (recover everything in the sender's
+  cache). Repair boundary block or object.
+- Unicast: `NormSetDefaultUnicastNack`, `NormSetTxOnly`, `NormSetRxPortReuse`,
+  `NormChangeDestination`, `NormSetSSM`; see `NormSocketBindingNotes.txt`.
+- Sender identity is the 32-bit `source_id` in the 8-byte common header (version,
+  type, header length, sequence, source id), not the IP address. The adapter can
+  read it from the first bytes of every message.
+
+Library facts: C++ core over Protolib (git submodule) with a C API in
+`include/normApi.h`; builds with waf and CMake (since 1.5.9); a Dockerfile is in
+the repository; Debian and Ubuntu ship `libnorm-dev` 1.5.9. Tags v1.5r6 (2015)
+through v1.5.9; master is 1.5.10 in progress (NormSocket improvements, repair-flag
+fix), last commit 2026-08-28. Bindings in tree: `pynorm` (ctypes; README says
+Python 2.5 to 2.7 but the code carries Python 3 type hints), Java JNI (2018),
+.NET (`Mil.Navy.Nrl.Norm`, .NET 6+), Rust (`src/rust`, `norm-sys` and `norm`,
+built with `./waf configure --build-rust`, declares BSD-3-Clause in Cargo.toml,
+not on crates.io). Third-party: a Go wrapper, a separate safe Rust binding
+(2025), and ZeroMQ's `norm://` transport engine (which has a 2038-byte message
+limit). Example apps: `normMsgr` (DATA, with Python and Java ports),
+`normStreamer` (STREAM), `normCast` (FILE), `normClient`/`normServer`
+(NormSocket, connection-oriented, "work in progress"), NORP (NACK-oriented SOCKS
+proxy). The developer guide is labelled 1.5b5 and still cites RFC 3940; the code
+is ahead of the docs. License: NRL "authorization to use and distribute", BSD
+style, requiring the notice "This product includes software written and
+developed by Code 5520 of the Naval Research Laboratory (NRL)"; not public domain.
+
+Prior art:
+
+- DTN2 NORM convergence layer (bundles over NORM), MITRE 2008, Apache-2.0,
+  experimental, tested with NORM 1.4b4. Bundles sent as `NORM_OBJECT_DATA`; link
+  defaults `cc=false`, `rate=64000`, `segment_size=1400`, `block_size=64`,
+  `num_parity=16`, `auto_parity=0`, robust factors 20, back-off 0.0 unicast / 4.0
+  multicast, tx cache 20 MiB, keepalive 5 s (link dead after 3 misses); modes
+  `RECEIVE_ONLY`, `NEGATIVE_ACKING`, `POSITIVE_ACKING` (watermark plus acking
+  list, re-issued on failure); `NORM_PROBE_NONE` on contact close. Ports 4557
+  unicast, 4558 multicast. These defaults are the starting point for our regime
+  profiles.
+- "Mitigating naval network instabilities with disruption tolerant networking",
+  MILCOM 2008: NORM under DTN gave a 35 percent throughput gain over TCP on one RF
+  hop (verify authors).
+- NASA Glenn 2013 (NTRS 20130012049): NORM, LTP, CFDP, Saratoga as reliable
+  convergence-layer foundations under terrestrial-to-cislunar delay, rate and
+  error. Results not retrieved; first reading in Phase 0.
+- NASA MSFC/HOSC 2018 (NTRS 20180005140): NORM for ISS telemetry distribution on
+  ground networks at 600 Mbit/s, 1 percent loss, 80 ms RTT (verify figures).
+- MDP, NORM's predecessor, was used by GSFC's OMNI project for reliable file
+  transfer over space links (NTRS 20020081036).
+- Tactical evaluations (Anglova/EMANE, MILCOM 2018 and 2021) found NORM strong
+  in lossy conditions but "very degraded" under jamming.
+- No experiment running NORM at round trips beyond a few hundred milliseconds
+  was found, and nothing runs NORM over a bundle service. The closest analogues
+  are the IETF individual drafts that encapsulate whole application protocols in
+  bundle payloads (email over BP: batch SMTP files, explicitly to avoid multi
+  round-trip conversations; HTTP over BP: request/response pairs prefixed with a
+  client-generated connection id and sequence number). They establish the pattern
+  followed here: self-describing application data units, no chatty handshakes,
+  correlation ids for replies.
+
+### 2.2 DTN: Bundle Protocol version 7 and implementations
+
+Standards (section numbers to be checked in Phase 0):
+
+- RFC 9171 BPv7: CBOR bundles with a primary block, extension blocks (Previous
+  Node 6, Bundle Age 7, Hop Count 10) and a payload block; CRC none, CRC-16 or
+  CRC-32C. Endpoint ids use `dtn:` (with `dtn:none` as the null endpoint) or
+  `ipn:`; RFC 9758 (May 2025) adds the three-element `ipn` form (allocator, node,
+  service), which NASA already uses on ISS as fully qualified node numbers. Bundle
+  id is source node plus creation timestamp (DTN time, sequence number) plus
+  fragment info. Nodes without accurate clocks set creation time to zero, never
+  reset the sequence counter, and carry a Bundle Age block. Lifetime expiry,
+  fragmentation and reassembly, and status reports (received, forwarded,
+  delivered, deleted, with reason codes) are in the base spec; RFC 9713 fixed the
+  administrative record registry. Custody transfer was removed; the
+  bundle-in-bundle encapsulation replacement (`draft-ietf-dtn-bibect-05`) expired
+  in September 2025 and CCSDS is publishing its own experimental BPv7 custody
+  process. Do not depend on custody; use application receipts.
+- Priority: BPv7 has no priority field. ECOS (extended class of service) adds an
+  ordinal, a "critical" flag and flow label; ION exposes bulk, standard and
+  expedited classes plus ECOS through ancillary data. Whether the CCSDS BPv7
+  profile carries a QoS block is unknown (verify).
+- Multicast: `imc:` scheme (`draft-burleigh-dtnrg-imc-00`), implemented in ION
+  (`imc:group.service`, simplified BPv7 multicast since ION 4.0.1). ESA has
+  proposed an anycast scheme (`draft-cavallini-dtn-iac-00`, September 2025).
+  Reliable multicast over BP is not standardized.
+- RFC 9172 BPSec (BIB type 11, BCB type 12); RFC 9173 default contexts
+  BIB-HMAC-SHA2 (id 1) and BCB-AES-GCM (id 2); `draft-ietf-dtn-bpsec-cose`
+  reached WG consensus in January 2026 (versions 14 to 16), no RFC number yet.
+- Convergence layers: RFC 9174 TCPCLv4 (segments and acks, TLS integral);
+  RFC 7122 UDP/DCCP (experimental, BPv6); `draft-ietf-dtn-udpcl-03` (December
+  2025) for BPv7 with multicast addressing discussion; RFC 5326 LTP with red
+  (reliable) and green (best-effort) parts, profiled by CCSDS 734.1-B-1 and carried
+  in CCSDS encapsulation packets over AOS/USLP on space links; BIBE as a CL in
+  ION, DTNME 1.2.0 and µD3TN. `draft-sipos-dtn-bpv7-cla-services-00` harmonizes
+  the CLA service interface.
+- CCSDS: 734.2-B-1 (2015) profiles BPv6 with ECOS and CBHE; the BPv7 profile is
+  the Pink Book 734.2-P-1.1 (February 2025); 734.3-B-1 (2019) is Schedule-Aware
+  Bundle Routing, the standardized contact graph routing; DTN network management
+  (DTNMA, AMP, ADM YANG, ARI drafts) is joint IETF and CCSDS work.
+- Application reliability over BP: ION's DTPC (Delay-Tolerant Payload
+  Conditioning) is the reference pattern: connectionless, sequenced, aggregating,
+  with end-to-end positive and negative acknowledgments whose retransmission
+  timeouts derive from data lifetime rather than round-trip estimates. `fhirnorm`
+  receipts follow the same principle.
+- Streaming: ION's Bundle Streaming Service and BSSP (one best-effort channel,
+  one reliable channel; real-time playback with later gap fill), flight-tested on
+  KPLO from lunar orbit; HDTN's `BpSendStream` for RTP. Comparators for
+  `fhirnorm` stream channels.
+- Maximum bundle size: unbounded by RFC 9171; ION fragments above 64 KB on its
+  UDP CL and recommends modest bundles aggregated by LTP into 128 KB blocks;
+  goodput drops sharply below 50 KB payloads; HDTN's file sender splits files into
+  a configured maximum bundle size.
+
+Implementations:
+
+| Implementation | Language, license | Application interface | Notes |
+|---|---|---|---|
+| ION-DTN 4.1.3s / 4.1.4 (NASA JPL, now on GitHub `nasa-jpl/ION-DTN`) | C, BSD-style | `bp_attach`, `bp_open(eid)`, `bp_send(sap, dest, reportTo, lifespan, classOfService, custody, srrFlags, ackRequested, ancillary, adu)`, `bp_receive`; endpoints declared with `bpadmin`, routes with `ipnadmin`; `bpsource`/`bpsink`, `bpsendfile`; Python `pyion` (Apache-2.0, `nasa-jpl/pyion`, R2024a for 4.1.3s) | 4.1.3s is the last BPv6+BPv7 release; 4.1.4 is BPv7 only; BPSec still an experimental prototype outside the release; CGR, LTP, CFDP, BSS, DTPC, `imc:` multicast; runs on ISS. |
+| HDTN v2.0.0 (NASA Glenn) | C++ (Boost, ZeroMQ), license (verify) | Apps by convergence layer: `BpSendPacket` (UDP or STCP payload in, bundle out), `BpSink`, `BpSendFile`/`BpReceiveFile` (any-order reassembly), `BpSendStream`; Docker instructions in README | NPR 7150.2D Class B; BPSec on by default with OpenSSL FIPS; TCPCLv3/v4 with TLS, STCP, UDP, LTP; > 900 Mbit/s on ISS. |
+| DTNME 1.2.0 beta (NASA Marshall) | C++, NOSA | DTN2-lineage API (`dtn_open`, `dtn_register`, `dtnsend`/`dtnrecv`) | BPv6 and BPv7, BIBE, TCPCLv4; at HOSC since 2019 at up to 400 Mbit/s; carries the DTN2 NORM CL sources (active use unverified). |
+| µD3TN (D3TN GmbH) | C, AGPLv3 or commercial | AAP (register, send, receive, ping) over Unix or TCP socket; AAP 2.0 protobuf RPC; Python `ud3tn-utils` (September 2025) and `pyD3TN` 0.14.3 (BSD-3 or Apache-2.0) | POSIX and microcontrollers, space-tested, BPv6 and BPv7, TCPCLv3, MTCP, SPP, BIBE; interoperates with ION; BPSec support conflicting (verify). |
+| dtn7-rs 0.21 / bp7 0.10.7 | Rust, MIT or Apache-2.0 (verify) | REST on port 3000 and WebSocket agent API | Research grade, no BPSec; `py-dtn7` wrapper is AGPL-3.0. |
+| DTN2 | C++, Apache-2.0 | applib IPC | RFC 5050 only; historical; NORM CL source. |
+| Emulation | arXiv 2605.21624 (2026), DTN-COMET | Python | ISS pass schedules, fragmentation, priority queues; reference for the test bed. |
+
+Operations context: ISS DTN gateway since April 2016 (ION onboard, DTNME on the
+ground; STCP payload-to-gateway, LTP to ground, TCPCL to users; TReK bundles ION
+and CFDP over BP for payload developers); BPv7 first flew on ISS in the 2024
+HDTN tests. Gateway incorporates BP. NASA's crewed-Mars communications study
+(NTRS 20220013418) gives 0 to 22 min delay, 13 to 21 day conjunction blackouts,
+and disruptions "from several days up to several months". No published use of
+BP for medical data was found.
+
+### 2.3 FHIR over non-HTTP transports
+
+FHIR R4 (this IG targets 4.0.1) is transport-agnostic at the Bundle level. The
+mechanisms this library relies on, with the spec statements that license them:
+
+- Messaging: "The exact mechanism of transfer may include file transfer, HTTP
+  based transfer, MLLP, MQ series messaging or anything else. The only
+  requirement for the transfer layer is that requests are sent to a known
+  location and responses are returned to the source of the request" (R4
+  messaging page). A message Bundle contains only the `MessageHeader` and the
+  resources it references. Reliable messaging: a receiver "SHALL check the
+  incoming Bundle.id and MessageHeader.id against a cache of previously received
+  messages"; the cache period is declared in `CapabilityStatement.messaging.
+  reliableCache`; responses quote the request id in
+  `MessageHeader.response.identifier` with codes `ok`, `transient-error`,
+  `fatal-error`. In R4 `MessageHeader.source.endpoint` is a required `url`, and a
+  `dtn:` or `ipn:` URI is a valid value; R5 relaxes it to an optional url or
+  `Endpoint` reference because a required URL "was problematic if there was an
+  intermediary doing routing". `$process-message` is the REST entry on the
+  receiving side, with an `async=true` form that returns 200 with no body.
+- Bundle: `Bundle.identifier` is "a persistent identifier for the bundle that
+  won't change as a bundle is copied from server to server"; `Bundle.signature`
+  (XML-DSig or JWS) exists "particularly where the bundle may travel through
+  multiple hops or via other mechanisms where HTTPS non-repudiation is
+  insufficient". `history` bundles "can be treated as either a transaction or
+  batch ... this makes it possible to replicate data from one server to another
+  easily using a pub/sub model": that is the spec's own replication primitive
+  and the natural payload for a crew node's `_history` delta.
+- Transactions and idempotency: `Bundle.entry.request.ifNoneExist` (conditional
+  create: 0 matches create, 1 match no-op, more than 1 a 412), conditional update,
+  `If-Match` on `meta.versionId`. HAPI has a known race that can create
+  duplicates when identical conditional creates arrive concurrently, so the
+  receiver must serialize ingestion of the same FTO id. FHIRPath Patch
+  (`Parameters`) can travel inside a Bundle; JSON Patch cannot.
+- Documents: immutable `Composition`-led bundles, signed through contained
+  `Provenance` resources; the International Patient Summary is the compact,
+  specialty-agnostic document for hand-over. IHE DSG (JAdES) profiles document
+  signatures.
+- Bulk Data: `application/fhir+ndjson`, one resource per line; `$import` is
+  still draft. NDJSON suits NORM because each line is independently parseable.
+- Subscriptions: R5 defines `rest-hook`, `websocket`, `email` and `message`
+  channels; the R4 backport IG's `backport-channel-type` extension exists "for
+  additional channel types", so a `norm-dtn` channel is permitted by design
+  (Phase 7).
+- Serialization: JSON, XML and Turtle are official; "other representations are
+  allowed" if declared in the CapabilityStatement. Google's FhirProto
+  (Apache-2.0) is about 60 percent smaller than JSON before compression on one
+  benchmark; no FHIR CBOR work exists. Generic JSON compression figures: gzip-6
+  about 68 percent, zstd-3 about 72 percent, zstd-19 and brotli-11 about 78 to 85
+  percent reduction; FHIR's repetitive keys should sit at the upper end (measure
+  in Phase 2). `_summary` and `_elements` trim payloads at the source.
+- Prior art in disconnected settings: Android FHIR SDK (Apache-2.0; SQLite
+  store, `FhirSyncWorker`, upload strategies, `ConflictResolver` accept-local or
+  accept-remote), OpenSRP 2 peer-to-peer sync, IHE XDM (zip on media or email)
+  as the asynchronous document paradigm, HL7 v2 over MLLP as the historical
+  clinical transport, DoD JOMIS/BATDOK operating "in a disconnected,
+  intermittent, and low-bandwidth environment" with HL7 and FHIR (wire protocol
+  not public), and DTN-for-rural-health papers (email, lab results, EHR backup,
+  teleconsultation). No paper combines FHIR with BPv7 or reliable multicast.
+
+---
+
+## 3. Constraints and their design consequences
+
+| Constraint | Source | Consequence |
+|---|---|---|
+| GRTT wire ceiling 1000 s; default advertised max 10 s | `normMessage.h`, `normSession.cpp` | Three latency regimes with distinct NORM profiles (4.4). Mars: silent receivers, proactive FEC, `NORM_PROBE_NONE`, application receipts. |
+| Receiver abandons sender after `rx x 2 x GRTT x tx` robust rounds (200 s at defaults) | `normNode.cpp` | Regimes B to D set both robust factors to -1 and `NORM_SYNC_ALL`; the sender keeps objects in the tx cache until receipted. |
+| No transport hook in the public C API | `normSession.cpp` `SendMessage` uses `sendto` | v1 tunnel adapter on loopback UDP; native mode later via the `src/sim` retargeting pattern or a NORM-lite. |
+| Sender identity is the 32-bit `source_id` in every message | RFC 5740 header | Adapter learns `source_id` to EID from received bundles and routes unicast NACKs and ACKs without NORM changes. |
+| Per-bundle overhead; ION goodput drops below 50 KB payloads; ION UDP CL fragments above 64 KB | ION docs | Adapter coalesces segments into records of 32 KB to 1 MB per regime; control messages may be flushed alone. |
+| BP holds bundles for hours to weeks; BPv7 has no custody; BIBE expired | RFC 9171, IETF status | NORM must never give up on objects; `fhirnorm` manifests and receipts provide end-to-end assurance in the DTPC style, with timeouts derived from lifetime, not RTT. |
+| µD3TN is AGPLv3; `py-dtn7` is AGPL-3.0 | project licenses | Talk to µD3TN only through its socket protocol using the BSD/Apache Python clients; never vendor µD3TN or `py-dtn7` code; document in LICENSE. |
+| NRL notice required in binaries | NORM LICENSE | Reproduce in LICENSE and in the binding package; CI checks presence. |
+| BPSec covers blocks between BP nodes; PHI remains in payloads | RFC 9172/9173, IG security page | `fhirnorm` offers end-to-end COSE encryption and signing independent of BPSec. |
+| Clocks vary; BPv7 tolerates zero creation time | RFC 9171 | `fhirnorm` orders by per-sender sequence numbers that never reset; timestamps are advisory. |
+| Duplicate conditional creates can race in servers | HAPI issue | Receiver serializes ingestion per FTO id and per subject; dedupe before the server sees the bundle. |
+| No prior art for NORM over BP | literature search | Keep the wire format tiny and versioned; write it as a short internal spec (4.3) that could become an Internet-Draft. |
+
+---
+
+## 4. Architecture
+
+### 4.1 Stack
+
+```
++---------------------------------------------------------------+
+| FHIR application: IG profiles, Bundles, NDJSON, streams        |
++---------------------------------------------------------------+
+| fhirnorm: FHIR Transport Objects (FTO)                         |
+|   NORM_INFO header (CBOR) + compressed payload                 |
+|   manifests, receipts, requests, dedupe, priority queues       |
+|   optional COSE encrypt/sign, Provenance emission              |
++---------------------------------------------------------------+
+| NORM (libnorm via pynorm): objects, FEC, NACK/ACK, GRTT        |
++---------------------------------------------------------------+
+| normdtn: NORM datagram <-> BPv7 bundle adapter                 |
+|   loopback UDP <-> app-agent API; coalescing; EID map;         |
+|   regime profiles; sender-id learning                          |
++---------------------------------------------------------------+
+| BPv7 node: µD3TN | ION | HDTN | dtn7 (+ BPSec, CGR/SABR)       |
++---------------------------------------------------------------+
+| Convergence layer: LTP | TCPCL | UDPCL over the physical link  |
++---------------------------------------------------------------+
+```
+
+### 4.2 `normdtn`: NORM-over-DTN adapter
+
+Process model (v1, "tunnel" mode). Each host runs one `normdtn` daemon next to
+its BP node. NORM applications are configured with a session address on the
+loopback interface (for example `127.0.0.1:6003`) and are otherwise unmodified.
+For unicast-style sessions the NORM side uses `NormSetTxOnly` or
+`NormSetRxPortReuse` with connect semantics exactly as `NormSocketBindingNotes.txt`
+describes; for group sessions the loopback address stands in for the multicast
+group and the adapter performs the fan-out.
+
+Send path:
+
+1. The daemon binds the loopback UDP port(s) that NORM applications transmit to.
+2. Each datagram is a complete NORM message. The daemon parses the 8-byte common
+   header for message type and `source_id`.
+3. Datagrams are appended to a per-destination coalescing buffer. A buffer is
+   flushed into one bundle when it reaches the regime's size limit (32 KB to 1 MB)
+   or age (50 ms to 5 s), or immediately for control messages (`NORM_CMD`, NACK,
+   ACK) when the profile says so.
+4. The bundle payload is the encapsulation record (4.3). Destination EIDs come
+   from the session map: a NORM session address maps to a list of unicast EIDs
+   (fan-out, one bundle per EID) or a single group EID (`imc:` on ION; a
+   non-singleton `dtn:` group elsewhere when supported). Lifetime, class of
+   service and BPSec policy come from the regime profile.
+5. The bundle is submitted through the backend driver: `Ud3tnAap2Backend`
+   (Phase 1), `IonBackend` via `pyion` with a `bpsource`/`bpsink` subprocess
+   fallback (Phase 4), `HdtnBackend` that simply targets `BpSendPacket`'s UDP
+   ingress and reads from a `BpSink` egress (Phase 4 or 7), `LoopbackBackend`
+   (in-process, for unit tests).
+
+Receive path:
+
+1. The daemon registers its application endpoint (for example
+   `dtn://habitat-1/normdtn/6003` or `ipn:41.6003`) and receives bundles.
+2. It validates the record, records `(source_id -> source EID)` in its
+   learned-peer table, and re-emits each NORM datagram to the local NORM
+   application's UDP port from the loopback address the local NORM instance
+   expects. NORM does not care because it keys on `source_id`.
+3. NACKs and ACKs generated by a local receiver are matched by their target
+   `source_id` against the learned-peer table so that unicast feedback goes to
+   the right EID; group feedback (NACK suppression) goes to the group EID or is
+   fanned out.
+
+Regime profiles (4.4) are YAML files that set, per session: coalescing size and
+age, bundle lifetime, class of service, whether control messages are flushed
+alone, whether NACK traffic is allowed at all, and the NORM parameters that
+`fhirnorm` applies when it opens a session.
+
+Later modes:
+
+- Native mode: either a C++ patch that gives `NormSession` a pluggable
+  `ProtoSocket`-like sink (the `src/sim` agents already do this for ns-2 and
+  ns-3), exposed through a small C API extension and the Rust or Python binding;
+  or a NORM-lite reimplementation of the subset actually used (DATA and FILE
+  objects, RS8/RS16 FEC, NACK repair, watermark ACKs, no congestion control) with
+  a `Transport` interface served by the same backend drivers and with timers that
+  are allowed to exceed 1000 s. Decided in Phase 5 from Phase 4 measurements.
+- Reverse mode: reuse the backend drivers and encapsulation to offer NORM as a
+  convergence layer to µD3TN or dtn7 (BP over NORM), updating the DTN2 design to
+  BPv7, for links where NORM's multicast FEC is the right hop-level tool.
+
+### 4.3 Encapsulation record (NORM-in-bundle)
+
+One bundle payload carries one record. CBOR, deterministic encoding, versioned.
+
+```
+record = {
+  0: 1,                       ; version
+  1: session_id,              ; uint, derived from the NORM session address/port
+  2: source_eid_hint,         ; tstr, optional; sender's own EID
+  3: [ bstr, bstr, ... ],     ; NORM datagrams, in original order
+  4: flags,                   ; uint bitfield: bit0 control-only, bit1 last-of-flush
+  5: sent_at                  ; uint, seconds since DTN epoch; 0 if clock untrusted
+}
+```
+
+Rules: datagrams are never split across records; a record never exceeds the
+regime's maximum bundle payload; the receiver processes datagrams in order but
+tolerates record loss, reordering and duplication (NORM already does). Records
+are the unit BPSec protects; `fhirnorm` protects the FTO payload end to end.
+
+### 4.4 Latency regimes and NORM profiles
+
+Starting values, derived from the library defaults, the DTN2 CL defaults and the
+timer relationships in 2.1. Phase 4 measures and revises them.
+
+| Regime | One-way delay | RTT budget | NORM profile | BP profile |
+|---|---|---|---|---|
+| A. Local and LEO | < 0.5 s | < 1 s | Library defaults: `NORM_PROBE_ACTIVE`, NACK repair, NORM-CC or fixed rate, `numData 64 / numParity 16`, autoParity 0 to 2, robust factors 20, `NORM_SYNC_CURRENT`. Watermark ACKs on demand. | Lifetime hours; coalesce 50 ms / 64 KB; control messages flushed alone. |
+| B. Cislunar | 1.3 s plus queuing | 3 to 60 s | `NormSetGrttEstimate 5`, `NormSetGrttMax 60`, `NORM_PROBE_PASSIVE` with probe interval 30 to 300 s, fixed rate, autoParity 4 to 8 of 16, unicast NACKs on, robust factors -1, `NORM_SYNC_ALL`, watermark ACK from the named ground receiver for priority 0 and 1 objects, flow control factor raised so purge delay covers the delay budget. | Lifetime days; coalesce 1 s / 256 KB; class of service from FTO priority. |
+| C. Mars and beyond | 3 to 22 min | 6 to 45 min, beyond NORM's range | `NormSetSilentReceiver` on every receiver, `NORM_PROBE_NONE`, `NormSetGrttEstimate 900` (near the ceiling so that any residual timers are slow), fixed rate, autoParity high (16 of 32 for priority 2 to 3; full-block parity for priority 0 to 1), robust factors -1, tx cache sized for the mission backlog. No NORM feedback at all. | Lifetime weeks (conjunction-safe); coalesce 5 s / 1 MB; LTP red-part reliability hop by hop; BIBE where available. End-to-end assurance from `fhirnorm` receipts and re-requests (4.5). |
+| D. Disrupted (any regime with contact windows) | as base regime | as base regime plus outage | As the base regime, plus: objects stay in the sender cache until receipted; `NormRequeueObject` on manifest gap reports; `NORM_SYNC_ALL` so a reconnecting receiver recovers the cache. | BP stores and forwards; contact plans (SABR/CGR) in the test bed. |
+
+Phase 4 records, per regime and loss rate, delivery ratio, time to complete,
+bytes on the wire per payload byte, bundle count, and NORM feedback message
+count, and updates this table in `docs/regimes.md`.
+
+### 4.5 `fhirnorm`: FHIR Transport Objects
+
+Every unit of FHIR content becomes one NORM object (DATA for small, FILE for
+large) or one message on a NORM stream. The `NORM_INFO` blob carries a CBOR
+header that lets receivers triage, deduplicate and route before the payload is
+complete.
+
+Header (kept under 1 KB so that it fits one segment):
+
+```
+fto = {
+  "v": 1,
+  "id": <16-byte UUIDv7>,            ; FTO id
+  "seq": <uint>,                     ; per-sender monotonic, never reset
+  "kind": "bundle" | "ndjson" | "stream-msg" | "manifest" | "receipt" | "request" | "binary",
+  "ct": "application/fhir+json" | "application/fhir+ndjson" | "application/dicom" | ...,
+  "enc": "zstd" | "gzip" | "none",
+  "len": <uint>,                     ; uncompressed payload length
+  "sha256": <32 bytes>,              ; hash of the compressed payload
+  "prio": 0 | 1 | 2 | 3,             ; emergency, urgent, routine, bulk
+  "created": <tstr ISO 8601 or 0>,
+  "fhir": {                          ; no PHI here by design
+     "bundleType": "message" | "transaction" | "batch" | "history" | "collection" | "document",
+     "bundleId": <tstr>,
+     "messageId": <tstr>,            ; MessageHeader.id for message bundles
+     "event": <tstr>,                ; MessageHeader.eventCoding code
+     "resourceCount": <uint>
+  },
+  "inReplyTo": <UUID>,               ; for receipt and request kinds
+  "sec": { "alg": ..., "kid": ... }  ; present when the payload is COSE-wrapped
+}
+```
+
+Object kinds:
+
+- `bundle`: one FHIR Bundle. Message bundles carry consult requests, results and
+  responses (`MessageHeader.source.endpoint` is the sender's DTN EID as a URI;
+  `MessageHeader.response` quotes the request id and uses `ok`, `transient-error`
+  or `fatal-error`). Transaction and batch bundles carry record synchronization
+  and must be idempotent under replay: the sender library rewrites POSTs to
+  conditional creates keyed on business identifiers and uses `If-Match` only
+  when it holds a known version. `history` bundles carry a crew node's
+  `_history` delta since the last receipted point and are applied as
+  transactions, per the spec's replication note.
+- `ndjson`: one or more resources, one per line, matching this IG's download
+  format; used for periodic bulk dumps (daily observations, device logs).
+- `stream-msg`: a single resource sent on a NORM stream opened per channel (for
+  example `vitals`), with `NormStreamMarkEom` after each message; used for
+  continuous telemetry where the latest data matters more than completeness.
+  Silent receivers set `maxDelay` on the stream so stale partial blocks are
+  released.
+- `manifest`: sent by every sender at a regime-dependent cadence; lists
+  outstanding FTO ids with seq, prio and sha256 so that any receiver can detect
+  gaps, including late joiners and receivers that were disconnected.
+- `receipt`: sent by receivers (cumulative: highest contiguous seq plus a list of
+  received ids beyond it, and a list of ids known missing); in regime C this is
+  the only feedback path and travels as its own NORM object from the receiver's
+  own sender role, or as a bare bundle through `normdtn` when the receiver runs
+  no NORM sender. Receipt timing follows the DTPC principle: driven by lifetime
+  and contact schedule, not by RTT.
+- `request`: a receiver asking for specific FTO ids to be re-enqueued; the sender
+  answers from its object store (not from the NORM tx cache, which may have aged
+  them out) or via `NormRequeueObject` when still cached.
+- `binary`: opaque attachments (DICOM, images, ECG waveforms) referenced from a
+  Bundle by `Binary` id or `Attachment.url` of the form `fto:<uuid>`.
+
+Receiver behaviour: verify sha256; decompress; check the dedupe store (sha256,
+FTO id, `MessageHeader.id`, `Bundle.id`, `Bundle.identifier`); validate that the
+payload is a FHIR resource of the declared type (`fhir.resources` schema
+validation; profile validation optional via an external validator); serialize
+ingestion per FTO id and subject; hand the content to a pluggable sink
+(`FhirServerSink` using `$process-message` or transaction POSTs over HTTP to a
+local server, `DirectorySink` writing NDJSON, `CallbackSink`); write a
+`Provenance` describing the transport path (4.7); emit receipts on the profile's
+cadence.
+
+Sender behaviour: accept content from a source (`FhirServerSource` polling
+`_history` or `_lastUpdated` on a local server, `DirectorySource`,
+`CallbackSource`); assign seq and id; compress; optionally COSE-encrypt and sign;
+choose DATA vs FILE by size; enqueue on the session with the regime's parity
+setting for the object's priority; persist every FTO to a local object store
+(SQLite plus files) until receipted by all required receivers or expired; emit
+manifests; answer requests.
+
+### 4.6 Addressing
+
+- NORM session ids and node ids are assigned per mission from a registry file
+  (`missions/<mission>.yaml`) that also lists EIDs (`ipn:` with allocator per
+  RFC 9758, or `dtn:`), roles (crew, relay, ground, archive), required receivers
+  per priority class, and key ids.
+- FTO ids are UUIDv7 (time-ordered) so that manifests compress well and
+  receivers can sort without trusting clocks.
+- Attachments are referenced by `fto:` URLs inside FHIR content and resolved by
+  the receiver's sink to local `Binary` resources.
+
+### 4.7 Security and provenance
+
+- Transport security: BPSec BIB and BCB between BP nodes is the mission's
+  responsibility; `normdtn` exposes the backend's security options but does not
+  implement BPSec.
+- End-to-end payload security in `fhirnorm`: COSE_Encrypt0 (AES-256-GCM) with a
+  per-mission content-encryption key wrapped for each recipient group, and
+  COSE_Sign1 (Ed25519 or ES256) over header plus payload hash. Keys and ids come
+  from a pluggable `KeyProvider` (file-based in v1; mission key management
+  later). FHIR `Bundle.signature` (JWS) is supported for document bundles that
+  must remain verifiable after leaving the transport.
+- Provenance: the receiver creates a `Provenance` for each delivered FTO with
+  `agent` (sending device or organization), `entity` (the FTO id as an
+  identifier, role `source`), `recorded`, and a transport-context extension
+  (proposed for this IG in Phase 6) holding: protocol stack
+  ("fhirnorm/1, norm/rfc5740, bp/7"), NORM session and sender ids, source EID,
+  bundle creation timestamp, regime, number of coding blocks repaired, and
+  receipt time. This makes delay and repair history visible to clinicians
+  reviewing late-arriving data, in the same spirit as the IG's existing
+  `CommunicationLatency` extension.
+- No PHI in any header, manifest, receipt or log line. Logs redact payloads.
+
+### 4.8 Package layout (proposed repository `fhir-norm-dtn`)
+
+```
+fhir-norm-dtn/
+  README.md
+  LICENSE                   # Apache-2.0 for our code; NRL notice reproduced
+  THIRD_PARTY.md            # NORM (NRL), µD3TN (AGPL, socket-only), ION, HDTN
+  pyproject.toml            # uv or hatch workspace with three packages
+  packages/
+    normdtn/
+      normdtn/
+        __init__.py
+        header.py           # NORM common-header parser (8 bytes)
+        encap.py            # CBOR encapsulation record
+        coalesce.py         # size/age buffers per destination
+        peers.py            # source_id -> EID learning table
+        sessionmap.py       # session address -> EIDs / group EID
+        profiles.py         # regime profiles (YAML loader)
+        backends/
+          base.py           # Backend protocol: register(eid), send(dest, payload, opts), receive()
+          loopback.py       # in-process, for tests
+          ud3tn_aap2.py     # ud3tn-utils / pyD3TN client, socket only
+          ion.py            # pyion, with bpsource/bpsink subprocess fallback
+          hdtn.py           # UDP into BpSendPacket, out of BpSink
+        daemon.py           # asyncio main loop: UDP <-> backend
+        cli.py              # `normdtn run --profile cislunar --mission missions/artemis.yaml`
+      tests/
+    fhirnorm/
+      fhirnorm/
+        __init__.py
+        norm_binding/       # modernized pynorm subset (ctypes, Python 3.11+), with NRL notice
+        fto.py              # header model, CBOR codec, validation
+        codec.py            # zstd/gzip, sha256
+        store.py            # SQLite object store, dedupe index
+        sender.py           # sources -> FTO -> NORM enqueue; manifests; requests
+        receiver.py         # NORM events -> FTO -> sinks; receipts; provenance
+        sinks.py, sources.py
+        security.py         # COSE encrypt/sign, KeyProvider
+        provenance.py       # Provenance builder with transport-context extension
+        profiles.py         # applies regime NORM parameters to a session
+        cli.py              # `fhirnorm send`, `fhirnorm recv`, `fhirnorm manifest`
+      tests/
+    testbed/
+      docker-compose.yml    # crew, relay, ground nodes (µD3TN), netem sidecars, libnorm image
+      contact_plans/        # LEO pass schedule, cislunar continuous, Mars conjunction
+      golden/               # FHIR bundles and NDJSON derived from this IG's outputs
+      scenarios/            # pytest scenarios driving the rig; metrics to CSV
+      report.py             # summarizes metrics per regime
+  docs/
+    research.md             # Phase 0 verification log
+    spec-normdtn-encap.md   # the wire format in 4.3, Internet-Draft style
+    spec-fto.md             # the FTO header and object kinds
+    regimes.md              # regime table with measured results
+  .github/workflows/ci.yml
+```
+
+---
+
+## 5. Technology choices and rationale
+
+Language: Python 3.11+ for v1.
+
+- NORM's C++ core does the packet-level work; Python overhead is confined to
+  control, framing and I/O. The in-tree `pynorm` is ctypes and already carries
+  Python 3 annotations, so modernizing it is bounded work.
+- µD3TN (`ud3tn-utils`, `pyD3TN`), ION (`pyion`) and dtn7 (REST) all have Python
+  or HTTP entry points.
+- FHIR tooling (`fhir.resources` for pydantic models and validation) is mature in
+  Python, and this repository's own tooling is Python standard library, so the IG
+  maintainers can read and run the code.
+- Rust is the natural second step: NORM ships `norm-sys`/`norm` crates, `bp7` is a
+  solid BPv7 codec crate, and the wire formats here are language-neutral. Phase 5
+  or 7 can port the codecs and the adapter daemon to Rust without changing the
+  test bed. Starting in Rust would delay the first end-to-end result because the
+  NORM Rust binding is unpublished and untested at scale.
+
+Key dependencies (pin exact versions in Phase 1): `cbor2`, `zstandard`, `pycose`
+or `cryptography`, `fhir.resources`, `pyyaml`, `ud3tn-utils` or `pyD3TN`,
+`pyion` (optional extra), `pytest`, `hypothesis`, `aiosqlite`. `libnorm` is built
+from the NRL source (CMake) in the Docker image and in CI; Debian's `libnorm-dev`
+1.5.9 is an acceptable fallback for developer machines.
+
+Backend priority: µD3TN first (simplest to script, AAP 2.0, small daemon,
+interoperates with ION; AGPL confined to the daemon process), ION second (flight
+heritage, `imc:` multicast, CGR, DTPC and BSS comparators, `pyion`), HDTN third
+(operational high-rate node; `BpSendPacket` ingress makes it cheap once the
+adapter exists, but Boost/ZeroMQ builds are heavier and its license needs
+confirming).
+
+Alternatives considered and deferred:
+
+- CFDP over BP (CCSDS file delivery; ION's CFDP and TReK use class 1 over BP
+  because BP and LTP already provide reliability): the standard space answer
+  for file delivery, but point-to-point and without group semantics or
+  object-level FEC. Keep as a test-bed comparator and as a fallback for `binary`
+  FTOs on ION-based missions.
+- ION DTPC alone: gives sequenced, acknowledged, aggregated delivery over BP but
+  is ION-only and unicast. Its timeout philosophy is adopted in `fhirnorm`.
+- BP native multicast (`imc:`) alone: no FEC, no repair, ION-only today.
+- HTTP-over-BP style REST tunnelling of FHIR: preserves FHIR's REST API but one
+  request-response per bundle pair is the wrong shape for one-to-many bulk
+  delivery; useful later for interactive ground-to-crew queries.
+
+---
+
+## 6. Test strategy
+
+Unit (no NORM, no BP): header parser, encapsulation codec (round-trip and fuzz
+with Hypothesis), coalescer timing, peer table, FTO codec, dedupe store,
+idempotent rewrite of transaction bundles, `history`-to-transaction conversion,
+COSE round-trips, Provenance builder (validated against this IG's profiles once
+Phase 6 lands).
+
+Integration (Docker): `normCast` and `normMsgr` across two `normdtn` daemons over
+µD3TN on one host; `fhirnorm send` to two receivers; kill and restart the BP link
+mid-transfer; verify 100 percent delivery and dedupe. Wireshark's NORM dissector
+on the loopback side confirms NORM messages are unchanged by the tunnel.
+
+Emulation matrix (Phase 4): regimes A, B, C, D crossed with packet loss 0, 1, 5,
+10 percent and object sizes 10 KB, 1 MB, 50 MB (ultrasound clip), with ISS-style
+contact windows (5 to 10 min every 45 to 90 min), Mars relay passes (15 to 30 min
+several times per sol) and a simulated conjunction (all links down for a scaled
+interval). Delay is applied with `tc netem`; large delays are scaled (for example
+1/60) with NORM and BP timers scaled identically, plus a subset of runs at true
+cislunar delay.
+
+Golden data: this IG's `input/images/*.ndjson`, plus message, transaction and
+history bundles assembled from `fsh-generated/resources/` examples (telemedicine
+encounter, POCUS consult request, appendicitis Sol 189 encounter). All synthetic.
+
+Interoperability: exchange bundles between µD3TN and ION nodes in the rig; run
+the HDTN backend against HDTN's Docker build when Phase 7 reaches it.
+
+CI: GitHub Actions job that builds libnorm, runs unit tests on every push, runs
+the Docker integration suite on a schedule and on release branches, and checks
+that the NRL notice is present in the binding package.
+
+---
+
+## 7. Phased plan
+
+Each phase ends with a short written report in `docs/` and a tagged release.
+Sizes are rough for a series of Claude Code sessions.
+
+Phase 0. Verification and spikes (small).
+- Clone NORM and DTN2 (git works through the proxy even when web fetches do not)
+  and confirm every value in 2.1 against the current source and developer guide;
+  record in `docs/research.md`. Check remaining "(verify)" items: HDTN license
+  and `BpSendPacket` interface, µD3TN BPSec status, dtn7-rs license, CCSDS BPv7
+  QoS block, NASA 2018 figures, MILCOM 2008 authors.
+- Read NTRS 20130012049 (NASA Glenn 2013) and 20180005140 (2018) and summarize
+  what they imply for NORM timer settings at cislunar delay.
+- Spike 1: build libnorm with CMake in Docker; run `normCast` sender and receiver
+  over loopback; import `pynorm` under Python 3.11 and list what breaks.
+- Spike 2: run two µD3TN nodes in Docker Compose and pass a bundle with
+  `ud3tn-utils`.
+- Spike 3: hand-craft a minimal UDP-to-bundle relay and confirm `normCast` works
+  across it with library-default timers (regime A).
+- Spike 4: with `NormSetGrttMax 60`, `NORM_PROBE_PASSIVE`, robust factors -1 and
+  `NORM_SYNC_ALL`, run the same relay with 3 s netem delay and a 5 min link cut;
+  confirm the receiver does not abandon the sender and completes after the cut.
+- Exit criteria: spikes pass; research file updated; section 9 answered or
+  explicitly deferred.
+
+Phase 1. `normdtn` tunnel mode over µD3TN (medium).
+- Header parser, encapsulation record, coalescer, session map, peer table,
+  µD3TN backend, loopback backend, daemon, CLI, regime profile loader.
+- Modernize `pynorm` to Python 3.11+ as a typed subset: instance and session
+  lifecycle, sender and receiver start/stop, DATA and FILE enqueue, stream open/
+  write/mark EOM/flush, event loop integration via NORM's descriptor, and setters
+  for GRTT estimate/max/probing, auto parity, robust factors, tx cache bounds,
+  flow control, silent receiver, nacking mode, sync policy, watermark and acking
+  nodes, requeue.
+- Exit criteria: `normCast` file transfer between two hosts in the rig with 5
+  percent loss and the regime A profile, 100 percent delivery; codec unit
+  coverage at 90 percent or better; encapsulation spec written.
+
+Phase 2. `fhirnorm` over plain NORM (medium).
+- FTO header and codec, object store, sender and receiver, sinks and sources,
+  manifests, receipts, requests, dedupe, idempotent transaction rewrite,
+  `history` delta support.
+- Measure compression ratios on the IG's NDJSON files; set the default encoder.
+- Exit criteria: send the IG's eight `SpaceHealth.*.ndjson` files and a set of
+  message and history bundles from one sender to two receivers over UDP
+  multicast on one host; receivers reconstruct identical files; duplicate
+  injection is dropped; receipts and manifests round-trip.
+
+Phase 3. Integration (small).
+- `fhirnorm` sessions opened through `normdtn`; regime profiles applied to NORM
+  parameters; Provenance emission; CLI end to end.
+- Exit criteria: the Phase 2 scenario runs across the three-node BP rig in
+  regime A with link interruptions.
+
+Phase 4. Regimes and emulation (large).
+- Contact plans, netem scaling, scenario runner, metrics, ION backend, ION `imc:`
+  multicast trial, CFDP and DTPC comparators, HDTN backend if its Docker build is
+  straightforward.
+- Exit criteria: full matrix results in `docs/regimes.md`; regime C delivers all
+  priority 0 objects with zero NORM feedback traffic; regime D survives a
+  simulated conjunction with no data loss and correct receipt reconciliation.
+
+Phase 5. Security and hardening (medium).
+- COSE encrypt and sign, key provider, log redaction, fuzzing of both codecs,
+  resource limits (store size, cache bounds), graceful restart with persisted
+  state. Decide native-mode NORM (C++ sink patch vs NORM-lite, Python vs Rust)
+  from Phase 4 data; implement only if regime C or D results demand it.
+- Exit criteria: threat-model document; fuzz runs clean; restart-during-transfer
+  test passes.
+
+Phase 6. IG integration (small, in this repository).
+- Add a page `input/pagecontent/dtn-transport.md` describing the transport, the
+  regimes, and how `Provenance` records delay and repair history; link it from
+  the telemedicine and Mars Direct pages.
+- Add FSH: `transport-context` extension, `transport-protocol-cs` code system and
+  value set, a `TransportProvenance` profile, a `MessageHeader` example for a
+  store-and-forward consult whose `source.endpoint` is a `dtn:` or `ipn:` URI and
+  whose `response` uses the standard codes, and examples linking to the existing
+  telemedicine instances. Follow `scripts/CLAUDE.md` (kebab-case ids, `^count`
+  and `^status` on code systems, `meta.source` on examples), run
+  `python3 scripts/qc_check.py`, update NDJSON downloads with the
+  `/update-ndjson-downloads` skill, and add a CHANGELOG entry.
+
+Phase 7. Stretch.
+- Reverse mode: NORM as a convergence layer for µD3TN or dtn7 (BP over NORM),
+  updating DTN2's design to BPv7; compare with LTP in the rig.
+- Rust port of the codecs and adapter daemon using the in-tree NORM Rust binding
+  and the `bp7` crate; FHIR Subscription backport channel type for NORM/DTN
+  delivery; Internet-Draft for the encapsulation record; HDTN backend if not
+  done in Phase 4.
+
+---
+
+## 8. Risks
+
+| Risk | Likelihood | Mitigation |
+|---|---|---|
+| NORM timers misbehave when bundles are held for long periods (flush cycles or receiver state expire before feedback can arrive) | High in regimes C and D | Robust factors -1, `NORM_SYNC_ALL`, silent-receiver profile; application receipts; sender object store independent of the NORM tx cache; measured in Phase 4; native mode as fallback. |
+| Modernizing `pynorm` uncovers ABI or event-loop issues | Medium | Keep the binding thin; use NORM's descriptor-based event API with asyncio; drive `normCast`/`normMsgr` via subprocess for early phases if needed. |
+| Backend API churn (µD3TN AAP 2.0, ION 4.1.4, HDTN 2.x) | Medium | Backend protocol with contract tests; pinned versions; Docker images per version. |
+| License mistakes (AGPL µD3TN, AGPL `py-dtn7`, NRL notice) | Low with discipline | Socket-only integration with µD3TN; never depend on `py-dtn7`; notice check in CI; `THIRD_PARTY.md`. |
+| Bundle size vs fragmentation policies differ across implementations | Medium | Regime profile sets maximum record size; test with ION fragmentation on. |
+| PHI leakage through headers, logs or manifests | Low with discipline | Header schema forbids clinical fields; log redaction tests; review in Phase 5. |
+| Research facts from snippets are wrong | Medium | Phase 0 verification gates Phase 1. |
+| NORM's multicast NACK suppression assumes receivers hear each other's NACKs | Medium in fan-out mode | In fan-out mode the adapter can forward NACKs to the group EID list so suppression still works, at the cost of extra bundles; measure in Phase 4 and choose per regime. |
+
+---
+
+## 9. Open questions for the user
+
+1. Repository: new repo (recommended) or a `library/` directory in this IG repo?
+2. Language: Python as recommended, or start in Rust using the in-tree NORM Rust
+   binding and `bp7` (slower start, better performance path)?
+3. Backend order: µD3TN first (recommended for speed; AGPL confined to the
+   daemon), or ION first for flight heritage?
+4. Mars regime expectation: is "NORM as FEC broadcast plus application receipts"
+   acceptable, or is end-to-end NORM NACK repair at Mars delay a requirement
+   (which forces native mode with extended timers in Phase 5)?
+5. Reverse mode (BP over NORM) priority: stretch as planned, or promote to
+   Phase 4 given the NORM research verdict that NORM fits the hop-by-hop role
+   better?
+6. Security baseline for v1: rely on BPSec only, or require end-to-end COSE from
+   the first release?
+7. Naming: `normdtn` and `fhirnorm` are placeholders; confirm or rename.
+
+---
+
+## 10. References
+
+Primary standards
+- RFC 5740, NACK-Oriented Reliable Multicast (NORM) Transport Protocol. https://www.rfc-editor.org/rfc/rfc5740.html
+- RFC 5401, Multicast Negative-Acknowledgment (NACK) Building Blocks. https://datatracker.ietf.org/doc/rfc5401/
+- RFC 5510, Reed-Solomon FEC Schemes. https://www.rfc-editor.org/rfc/rfc5510
+- RFC 9171, Bundle Protocol Version 7. https://datatracker.ietf.org/doc/rfc9171/
+- RFC 9172, Bundle Protocol Security; RFC 9173, Default Security Contexts. https://datatracker.ietf.org/doc/rfc9173/
+- RFC 9174, TCP Convergence-Layer Protocol Version 4. https://www.rfc-editor.org/rfc/rfc9174.html
+- RFC 9758, Updates to the ipn URI Scheme. https://datatracker.ietf.org/doc/rfc9758/
+- RFC 9713, BPv7 administrative record registry. https://datatracker.ietf.org/doc/rfc9713/
+- RFC 5326, Licklider Transmission Protocol; RFC 7122, Datagram Convergence Layers. https://datatracker.ietf.org/doc/html/rfc5326 , https://www.rfc-editor.org/rfc/rfc7122
+- draft-ietf-dtn-bpsec-cose. https://datatracker.ietf.org/doc/draft-ietf-dtn-bpsec-cose/
+- draft-ietf-dtn-udpcl-03. https://datatracker.ietf.org/doc/html/draft-ietf-dtn-udpcl-03
+- draft-ietf-dtn-bibect-05 (expired). https://datatracker.ietf.org/doc/draft-ietf-dtn-bibect/
+- draft-ietf-dtn-eid-pattern-07. https://datatracker.ietf.org/doc/html/draft-ietf-dtn-eid-pattern-07
+- draft-burleigh-dtnrg-imc-00. https://datatracker.ietf.org/doc/html/draft-burleigh-dtnrg-imc-00
+- draft-cavallini-dtn-iac-00. https://datatracker.ietf.org/doc/html/draft-cavallini-dtn-iac-00
+- draft-sipos-dtn-bpv7-cla-services-00. https://datatracker.ietf.org/doc/draft-sipos-dtn-bpv7-cla-services/
+- draft-blanchet-dtn-email-over-bp; draft-blanchet-dtn-http-over-bp; draft-blanchet-dtnrg-bp-application-framework. https://datatracker.ietf.org/doc/draft-blanchet-dtn-email-over-bp/ , https://datatracker.ietf.org/doc/draft-blanchet-dtn-http-over-bp/02/ , https://datatracker.ietf.org/doc/id/draft-blanchet-dtnrg-bp-application-framework-00.html
+- ECOS: draft-irtf-dtnrg-ecos-05. https://tools.ietf.org/html/draft-irtf-dtnrg-ecos-05
+- CCSDS 734.2-B-1 (BPv6 profile). https://ccsds.org/Pubs/734x2b1.pdf ; CCSDS 734.2-P-1.1 (BPv7 Pink Book). https://ccsds.org/wp-content/uploads/gravity_forms/9-6f599803174a64f5da08b9814720b5c4/2025/02/734x2p11e1.pdf ; CCSDS 734.1-B-1 (LTP). https://ccsds.org/Pubs/734x1b1.pdf ; CCSDS 734.3-B-1 (SABR). https://ccsds.org/Pubs/734x3b1.pdf ; CCSDS BP R&D overview 2025. https://ccsds.org/wp-content/uploads/gravity_forms/5-448e85c647331d9cbaf66c096458bdd5/2025/06/734x20o1.pdf
+
+NORM
+- NRL NORM project page. https://www.nrl.navy.mil/Our-Work/Areas-of-Research/Information-Technology/NCS/NORM/
+- NRL NORM source, developer guide, PyNORM readme, Rust binding. https://github.com/USNavalResearchLaboratory/norm ; Protolib. https://github.com/USNavalResearchLaboratory/protolib
+- NORM Developer's Guide (1.5b5 text, Debian mirror). https://sources.debian.org/data/main/n/norm/1.5.8%2Bdfsg2-1/doc/NormDeveloperGuide.pdf
+- Debian libnorm-dev. https://packages.debian.org/sid/libnorm-dev
+- NORM message boundaries discussion. https://github.com/USNavalResearchLaboratory/norm/discussions/51
+- Weston, Macker, Adamson, Adapting NORM Unicast Transport for Loss Tolerant and ECN Environments, MILCOM 2014. https://ieeexplore.ieee.org/document/6956885/
+- Mitigating naval network instabilities with DTN, MILCOM 2008. https://ieeexplore.ieee.org/document/4753355/
+- NASA Glenn 2013, NACK-oriented protocols as reliable DTN convergence layers. https://ntrs.nasa.gov/api/citations/20130012049/downloads/20130012049.pdf
+- NASA 2018, NORM for spacecraft telemetry in ground networks. https://ntrs.nasa.gov/citations/20180005140
+- DTN2 (NORM convergence layer). https://github.com/delay-tolerant-networking/DTN2
+- ZeroMQ NORM engine message limit. https://github.com/zeromq/libzmq/issues/3501
+
+DTN implementations and operations
+- ION-DTN documentation and bp(3). https://ion-dtn.readthedocs.io/ , https://ion-dtn.readthedocs.io/en/ion-open-source-4.1.3s/man/bpv7/bp/ ; ION license. https://github.com/nasa-jpl/ION-DTN/blob/current/license.txt ; pyion. https://pyion.readthedocs.io/en/latest/ ; ION known issues (UDP fragmentation). https://ion-dtn.readthedocs.io/en/ion-open-source-4.1.4-a.2/Known-Issues/ ; DTPC. https://manpages.ubuntu.com/manpages//focal/man3/dtpc.3.html ; BSS/BSSP. https://manpages.ubuntu.com/manpages/bionic/man3/bss.3.html
+- NASA HDTN. https://github.com/nasa/HDTN , releases. https://github.com/nasa/HDTN/releases ; HDTN on ISS 2024. https://ntrs.nasa.gov/api/citations/20240007078/downloads/HDTN_ISS_Testing_2024.pdf ; HDTN operations release. https://software.nasa.gov/software/LEW-19897-2
+- NASA DTNME. https://github.com/nasa/DTNME/releases ; NASA DTN operational status. https://www.nasa.gov/communicating-with-missions/delay-disruption-tolerant-networking/ ; NASA DTNs operational and evolving (2023). https://ntrs.nasa.gov/api/citations/20230001324/downloads/Paper%20-%20NASA%20Delay%20Tolerant%20Networks%20Operational%20Eveolving%20and%20ready%20for%20expansion%20-%20FINAL-Final.pdf ; ISS DTN gateway 2016. https://ntrs.nasa.gov/api/citations/20160014037/downloads/20160014037.pdf ; TReK DTN tutorial. https://trek.msfc.nasa.gov/trek_5_3_1/pdf/tutorials/trek_dtn_tutorial.pdf
+- µD3TN. https://gitlab.com/d3tn/ud3tn , architecture paper. https://arxiv.org/html/2407.17166v1 , ud3tn-utils. https://pypi.org/project/ud3tn-utils/ , pyD3TN. https://pypi.org/project/pyD3TN/ ; ION and µD3TN interoperability. https://www.spatiam.com/blogs/blog_011.html
+- dtn7-rs. https://github.com/dtn7/dtn7-rs ; bp7-rs. https://github.com/dtn7/bp7-rs ; py-dtn7. https://pypi.org/project/py-dtn7/ ; DTN7 paper. https://arxiv.org/pdf/1908.10237
+- ISS DTN emulation framework (2026). https://arxiv.org/abs/2605.21624 ; DTN-COMET. https://arxiv.org/pdf/2501.10006 ; REDMARS2 (BIBE). https://arxiv.org/pdf/2510.27325
+- LunaNet Interoperability Specification. https://www.nasa.gov/directorates/somd/space-communications-navigation-program/lunanet-interoperability-specification/ , v5 baseline. https://www.nasa.gov/wp-content/uploads/2025/02/lunanet-interoperability-specification-v5-baseline.pdf ; Gateway communications. https://ntrs.nasa.gov/api/citations/20210018935/downloads/GW_Comm_ICSSC_Paper.pdf ; KPLO DTN. https://www.mdpi.com/2079-9292/13/15/3088
+- Mars relay network and light time. https://science.nasa.gov/mars/mars-relay-network/ ; crewed Mars communication delays and blackouts. https://ntrs.nasa.gov/api/citations/20220013418/downloads/ASCEND-Communication%20Delays,%20Disruptions,%20and%20Blackouts%20for%20Crewed%20Mars%20Missions.pdf ; solar conjunction. https://www.jpl.nasa.gov/news/whats-mars-solar-conjunction-and-why-does-it-matter/
+- Reliable multicast in DTN survey. https://mdpi.com/2079-9292/8/2/162/htm ; custodial multicast. https://apps.dtic.mil/sti/tr/pdf/ADA463904.pdf
+- CFDP over ION. https://en.wikipedia.org/wiki/CCSDS_File_Delivery_Protocol
+
+FHIR and health context
+- FHIR R4 Messaging. https://www.hl7.org/fhir/R4/messaging.html ; R5 Messaging. https://www.hl7.org/fhir/messaging.html
+- FHIR R4 Bundle. https://hl7.org/fhir/R4/bundle.html ; R5 Bundle. https://www.hl7.org/fhir/bundle.html
+- FHIR R4 HTTP (conditional operations). https://hl7.org/fhir/R4/http.html
+- FHIR Signatures. https://hl7.org/fhir/R4/signatures.html ; Provenance. http://hl7.org/fhir/R4/provenance.html
+- FHIR Documents. https://www.hl7.org/fhir/documents.html ; IPS. https://hl7.org/fhir/uv/ips/STU1.1/
+- Bulk Data Access. https://hl7.org/fhir/uv/bulkdata/STU2/export.html ; bulk import draft. https://github.com/smart-on-fhir/bulk-import/blob/master/import-pnp.md
+- Subscriptions R5. https://hl7.org/FHIR/R5/subscriptions.html ; backport channel type. https://build.fhir.org/ig/HL7/fhir-subscription-backport-ig/StructureDefinition-backport-channel-type.html
+- FHIR formats. https://hl7.org/fhir/R4/formats.html ; FhirProto. https://github.com/google/fhir
+- Android FHIR SDK. https://github.com/google/android-fhir ; OpenSRP sync. https://docs.opensrp.io/engineering/app/configuring/config-types/sync
+- IHE XDM. https://profiles.ihe.net/ITI/TF/Volume1/ch-16.html ; IHE DSG. https://profiles.ihe.net/ITI/TF/Volume1/ch-37.html
+- HAPI conditional-create race. https://github.com/hapifhir/hapi-fhir/issues/3141
+- NASA xEHR. https://ntrs.nasa.gov/citations/20230003216 ; Mars CDSS with FHIR. https://arxiv.org/pdf/2010.07029 ; NASA telemedicine advances (TM-2015-218562). https://humanresearchroadmap.nasa.gov/gaps/closureDocumentation/1-Karina-S_TM-2015-218562.pdf
+- JOMIS fact sheet. https://www.health.mil/Reference-Center/Fact-Sheets/2026/03/24/Joint-Operational-Medicine-Information-Systems-Fact-Sheet ; BATDOK. https://afresearchlab.com/batdok/
+- DTN for rural health (Syed-Abdul 2012). https://pubmed.ncbi.nlm.nih.gov/22178071/
+- This IG. https://awatson1978.github.io/aerospace-medicine-ig
