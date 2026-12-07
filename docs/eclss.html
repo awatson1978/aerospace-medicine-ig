@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Life Support Systems (ECLSS) Telemetry - Aerospace Medicine Implementation Guide v0.7.0</title>
+    <title>Life Support Systems (ECLSS) Telemetry - Aerospace Medicine Implementation Guide v0.7.2</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.0 - ci-build
+            <span style="display:inline-block;">0.7.2 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Life Support Systems (ECLSS) Telemetry</h2>
   
 
@@ -289,7 +289,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li>
     <p><strong>co2_ppm</strong> (float, parts-per-million) – Carbon Dioxide concentration in cabin air. Nominally a few hundred to a few thousand ppm; controlled via scrubbers to stay below strict limits (the ISS operational limit is a 24-hour average of 3 mmHg, about 4,000 ppm; see the threshold table below). High CO₂ can cause headaches, drowsiness, and impaired cognition, progressing to more serious symptoms if levels rise (e.g. ≥~8000 ppm causes distress). Relevance: CO₂ is the primary metabolic waste gas and must be removed to prevent hypercapnia. ECLSS continuously scrubs CO₂ (e.g. LiOH canisters in Crew Dragon and Soyuz, regenerative scrubbers on ISS) and monitors cabin CO₂ to trigger alerts if thresholds are exceeded. Real-time ppCO₂ is typically displayed to crew/ground because if CO₂ removal fails, crew can become symptomatic within hours.</p>
 
-    <p><em>Spacecraft notes:</em> ISS and Shuttle aimed for ~0.3–0.5% CO₂ (≈2300–3800 ppm) steady-state. NASA’s guidelines (the JSC 20584 SMACs and NASA-STD-3001) limit exposure (e.g. the 3 mmHg / 0.4 kPa 24-hour operational limit). Soyuz and Apollo (short-term missions) allowed CO₂ to climb a bit higher before canister changes, but all include this field. Use of ppm aligns with common reporting and SMAC values.</p>
+    <p><em>Spacecraft notes:</em> ISS and Shuttle aimed for ~0.3–0.5% CO₂ (3,000–5,000 ppm) steady-state. NASA’s guidelines (the JSC 20584 SMACs and NASA-STD-3001) limit exposure (e.g. the 3 mmHg / 0.4 kPa / ~4,000 ppm 24-hour operational limit). Soyuz and Apollo (short-term missions) allowed CO₂ to climb a bit higher before canister changes, but all include this field. Use of ppm aligns with common reporting and SMAC values.</p>
   </li>
   <li>
     <p><strong>n2_percent</strong> (float, %) – Nitrogen concentration in cabin air. Normally ~78% in an Earth-like atmosphere. N₂ is an inert buffer gas that maintains total pressure and prevents excess oxygen. Relevance: While N₂ itself isn’t metabolically active, the total pressure and partial pressures of O₂/ N₂ are managed together. Too little N₂ results in low total pressure (risk of decompression sickness); too much N₂ at high pressure could raise risk of nitrogen narcosis, though spacecraft do not approach those levels. N₂ is typically not toxic, but its percentage drops if O₂ is increased for pressure adjustments.</p>
@@ -449,7 +449,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li>
     <p><strong>radiation_shield_efficiency</strong> (float, %) – Effective shielding percentage – an estimate of how much radiation is being blocked compared to an unshielded environment. Relevance: This gives context to dose readings. For example, in low-Earth orbit, Earth’s magnetic field already cuts a lot of radiation; inside a spacecraft, structure shields further. This percentage could be derived from instruments (inside vs outside readings). It’s a more advanced field and somewhat experimental.</p>
 
-    <p><em>Spacecraft notes:</em> Likely used in design/testing phases – e.g., “our storm shelter gives 50% dose reduction”. In real-time ops, it might always report a nominal value (like 95% shielded) until in a storm where it might drop (because spectrum of radiation changed). This field is optional in telemetry but included for completeness since the prompt asks for “shielding status if reported.”</p>
+    <p><em>Spacecraft notes:</em> Primarily used in design and testing phases (for example, characterizing storm-shelter dose reduction). In real-time operations, it is an optional telemetry field used when comparative inside/outside dosimetry or configurable shielding status is reported.</p>
   </li>
 </ul>
 
@@ -555,7 +555,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td><code class="language-plaintext highlighter-rouge">co2_ppm</code></td>
       <td>float</td>
       <td>ppm</td>
-      <td>Carbon dioxide level. Kept low (~thousands ppm) to prevent symptoms; alerts if above NASA limit (~4000 ppm/hr).</td>
+      <td>Carbon dioxide level. Kept low (~thousands ppm) to prevent symptoms; alerts if above NASA limit (~4,000 ppm 24-hr average).</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">n2_percent</code></td>
@@ -757,7 +757,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Sep 2, 2026 13:24-0500">2026-09-02</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 12:58-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

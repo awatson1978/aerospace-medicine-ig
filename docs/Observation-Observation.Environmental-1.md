@@ -1,4 +1,4 @@
-# Observation - Environmental - Aerospace Medicine Implementation Guide v0.7.0
+# Observation - Environmental - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -14,7 +14,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 **status**: Final
 
-**code**: Environmental Status
+**code**: Environmental
 
 
 
@@ -41,9 +41,9 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
   "code" : {
     "coding" : [
       {
-        "system" : "http://loinc.org",
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/aerospace-observation-category-cs",
         "code" : "environmental",
-        "display" : "Environmental Status"
+        "display" : "Environmental"
       }
     ]
   }

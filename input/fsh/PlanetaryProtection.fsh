@@ -97,6 +97,10 @@ Description: "COSPAR planetary protection category applicable to the procedure, 
 * ^context[1].expression = "Device"
 * ^context[2].type = #element
 * ^context[2].expression = "Observation"
+* ^context[3].type = #element
+* ^context[3].expression = "Condition"
+* ^context[4].type = #element
+* ^context[4].expression = "RiskAssessment"
 * value[x] only CodeableConcept
 * valueCodeableConcept from PlanetaryProtectionCategoryVS (extensible)
 
@@ -120,7 +124,7 @@ Description: "Diagnosis of microbial contamination on spacecraft surfaces or equ
 * code ^short = "Type of microbial contamination"
 
 * subject 1..1 MS
-* subject ^short = "Spacecraft, habitat, or equipment (may reference Device or generic)"
+* subject ^short = "Group representing spacecraft, habitat, or equipment (FHIR R4 restricts Condition.subject to Patient or Group)"
 
 * onset[x] 0..1 MS
 * onset[x] only dateTime
@@ -143,7 +147,7 @@ Description: "Forward contamination risk prediction for planetary protection com
 * status MS
 
 * subject 1..1 MS
-* subject ^short = "Mission, spacecraft, or landing site"
+* subject ^short = "Group representing mission, spacecraft, or landing site (FHIR R4 restricts RiskAssessment.subject to Patient or Group)"
 
 * code 0..1 MS
 * code ^short = "Risk assessment type"
@@ -181,7 +185,7 @@ Description: "Sterilization procedure for planetary protection bioburden reducti
 * code ^short = "Sterilization method used"
 
 * subject 1..1 MS
-* subject ^short = "Equipment or surface being sterilized"
+* subject ^short = "Group representing equipment or surface being sterilized (FHIR R4 restricts Procedure.subject to Patient or Group)"
 
 * performed[x] 0..1 MS
 * performed[x] only dateTime or Period
@@ -253,8 +257,8 @@ Description: "Microbial viability assay measuring colony-forming units or most p
 
 Instance: Sterilization-DHMR-001
 InstanceOf: SterilizationProcedure
-Title: "DHMR Sterilization at 125C/50hr"
-Description: "Dry heat microbial reduction sterilization of Mars lander component at 125°C for 50 hours"
+Title: "DHMR Sterilization at 112C/30hr"
+Description: "Dry heat microbial reduction sterilization of Mars lander component at 112°C for 30 hours"
 Usage: #example
 * insert SyntheticExample
 
@@ -262,22 +266,22 @@ Usage: #example
 * code = SterilizationMethodCS#dhmr "Dry Heat Microbial Reduction (DHMR)"
 * subject.display = "Mars Sample Return Lander - Canister Assembly"
 * performedPeriod.start = "2028-01-10T08:00:00Z"
-* performedPeriod.end = "2028-01-12T10:00:00Z"
+* performedPeriod.end = "2028-01-11T14:00:00Z"
 * outcome = $sct#385669000 "Successful"
-* note.text = "DHMR at 125°C for 50 hours. Pre-treatment bioburden: 3.2×10⁴ spores. Post-treatment: <10 spores. 3.5-log reduction achieved."
+* note.text = "DHMR at 112°C for 30 hours (Viking-class terminal cycle). Pre-treatment bioburden: 3.2×10⁴ spores. Post-treatment: <3 spores. >4-log reduction achieved."
 * extension[planetaryProtectionCategory].valueCodeableConcept = PlanetaryProtectionCategoryCS#category-iv "Category IV"
 
 Instance: MicrobialAssay-SurfaceSwab-001
 InstanceOf: MicrobialViabilityAssay
 Title: "Surface Swab CFU Assay"
-Description: "Surface swab colony-forming unit assay of Mars lander deck panel"
+Description: "Post-sterilization surface swab colony-forming unit assay of Mars lander deck panel"
 Usage: #example
 * insert SyntheticExample
 
 * status = #final
 * code = $loinc#630-4 "Bacteria identified in specimen by Culture"
 * subject.display = "Mars Lander - Deck Panel B-7"
-* effectiveDateTime = "2028-01-09T14:00:00Z"
+* effectiveDateTime = "2028-01-11T16:00:00Z"
 * component[cfuCount].code = $loinc#18901-0 "Bacteria [#/area] by Colony count"
 * component[cfuCount].valueQuantity.value = 32
 * component[cfuCount].valueQuantity.unit = "CFU/25cm2"

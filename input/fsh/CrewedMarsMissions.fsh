@@ -106,7 +106,7 @@ Description: "Proposed or conceptual human mission architectures to Mars (Mars D
   * ^property[+].code = #crewSize
   * ^property[=].valueInteger = 12
   * ^property[+].code = #surfaceStayDays
-  * ^property[=].valueInteger = 180
+  * ^property[=].valueInteger = 500
 
 * #marsOne "Mars One (2012-2019)"
   * ^definition = "Private one-way colonization concept, planned 2023 launch, project defunct 2019"

@@ -59,7 +59,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number and Title"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MEDB 6.1 EVA Medical Requirements"
 
 * item[0].item[1].linkId = "overview.sponsor"
@@ -309,7 +310,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number and Title"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MR087S EVA Prebreathe Protocol"
 
 * item[0].item[1].linkId = "overview.purpose"

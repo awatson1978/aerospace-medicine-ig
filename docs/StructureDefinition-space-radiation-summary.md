@@ -1,4 +1,4 @@
-# Space Radiation Exposure Summary - Aerospace Medicine Implementation Guide v0.7.0
+# Space Radiation Exposure Summary - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-radiation-summary | *Version*:0.7.0 |
-| Active as of 2026-09-02 | *Computable Name*:SpaceRadiationSummary |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-radiation-summary | *Version*:0.7.2 |
+| Active as of 2026-12-07 | *Computable Name*:SpaceRadiationSummary |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-space-radiation-summ
   "resourceType" : "StructureDefinition",
   "id" : "space-radiation-summary",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-radiation-summary",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "SpaceRadiationSummary",
   "title" : "Space Radiation Exposure Summary",
   "status" : "active",
-  "date" : "2026-09-02T13:24:45-05:00",
+  "date" : "2026-12-07T12:58:35-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

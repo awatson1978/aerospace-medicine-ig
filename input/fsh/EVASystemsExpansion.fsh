@@ -242,9 +242,9 @@ Usage: #example
 * type = $sct#419891008 "Medical equipment"
 * suppliedItem.quantity.value = 2
 * suppliedItem.quantity.unit = "suits"
-* suppliedItem.itemReference = Reference(DeviceDefinition/xEVAS-LunarSuit-Def-001)
+* suppliedItem.itemReference = Reference(Device/xEVASSpacesuit)
 * occurrenceDateTime = "2028-09-15"
-* destination.display = "Artemis III HLS - Starship Lunar Lander"
+* destination.display = "Artemis IV HLS - Starship Lunar Lander"
 
 Instance: SuitRedundancy-Assessment-001
 InstanceOf: SuitRedundancyAssessment

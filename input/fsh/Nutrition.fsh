@@ -210,7 +210,7 @@ Description: "Units for measuring water volume"
 * ^status = #active
 * include $ucum#mL
 * include $ucum#L
-* include $ucum#[oz_av]
+* include $ucum#[foz_us]
 * include $ucum#[cup_us]
 
 // =====================================================
@@ -261,7 +261,7 @@ Description: "Documentation of actual daily intake and hydration events for spac
 * component[calories].valueQuantity.system = $ucum
 * component[calories].valueQuantity.code = #kcal
 
-* component[protein].code = $loinc#2692-2 "Protein [Mass/volume] in Serum or Plasma"
+* component[protein].code = MacronutrientMetricsCS#protein-grams
 * component[protein].value[x] only Quantity
 * component[protein].valueQuantity.system = $ucum
 * component[protein].valueQuantity.code = #g

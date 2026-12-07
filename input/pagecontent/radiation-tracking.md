@@ -149,7 +149,7 @@ The radiation exposure tracking profiles extend the base FHIR resources to accom
 
 #### Example Radiation Exposure Measurement
 
-The instance below is a trimmed JSON rendering of the [daily exposure example](Observation-space-radiation-exposure-example.html): one day of galactic cosmic ray dose measured by the crew personal dosimeter, with a bone-marrow organ dose component and the dose rate at the time of measurement. Note that the organ dose is lower than the total dose, as it must be.
+The instance below is a trimmed JSON rendering of the [daily exposure example](Observation-space-radiation-exposure-example.html): one day of galactic cosmic ray dose measured by the crew personal dosimeter, with a bone-marrow organ dose component and the dose rate at the time of measurement. (Note that effective dose is a tissue-weighted average across organs, so an individual organ's equivalent dose—such as the skin dose component in the full FSH example—can exceed the whole-body effective dose.)
 
 ```json
 {
@@ -345,7 +345,7 @@ Research and risk assessment through integration with NASA's research programs:
 
 #### Overview
 
-The NASA Human Research Program (HRP) HERA (High-Energy Radiation Analyzer) is a fully autonomous radiation monitoring instrument designed for NASA exploration missions. It flew for the first time inside a crewed spacecraft on Polaris Dawn and again on Fram2, providing the first high-altitude and polar-orbit radiation measurements inside a Dragon-class vehicle. These data fill critical gaps in our understanding of radiation exposure beyond low Earth orbit (LEO) and in polar trajectories.
+The NASA Human Research Program (HRP) HERA (Hybrid Electronic Radiation Assessor) is a fully autonomous radiation monitoring instrument designed for NASA exploration missions. It flew for the first time inside a crewed spacecraft on Polaris Dawn and again on Fram2, providing the first high-altitude and polar-orbit radiation measurements inside a Dragon-class vehicle. These data fill critical gaps in our understanding of radiation exposure beyond low Earth orbit (LEO) and in polar trajectories.
 
 This section documents the HERA hardware, mission results, space weather context, and FHIR modeling guidance for incorporating these measurements into the Aerospace Medicine IG.
 
@@ -561,5 +561,5 @@ The radiation module uses four small code systems and a set of value sets that b
 - [Durante, M., & Cucinotta, F.A. (2008). Heavy Ion Carcinogenesis and Human Space Exploration](https://doi.org/10.1038/nrc2391)
 - Cucinotta FA, Kim MY, Chappell LJ. Space Radiation Cancer Risk Projections and Uncertainties - 2012. NASA/TP-2013-217375, 2013.
 - [Space radiation measurements during Artemis I (Nature, 2024)](https://www.nature.com/articles/s41586-024-07927-7)
-- NASA Human Research Program. HERA (High-Energy Radiation Analyzer) results from Polaris Dawn and Fram2. Post-flight presentation materials, 2025 (no public primary document located).
+- NASA Human Research Program. HERA (Hybrid Electronic Radiation Assessor) results from Polaris Dawn and Fram2. Post-flight presentation materials, 2025 (no public primary document located).
 - [INTO THE DEEP: As humans return to the Moon, researchers are trying to understand—and thwart—the biological toll of deep-space radiation](https://www.science.org/content/article/humans-return-moon-scientists-confront-dangers-deep-space-radiation)

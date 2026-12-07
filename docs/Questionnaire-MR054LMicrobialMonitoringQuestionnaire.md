@@ -1,4 +1,4 @@
-# MR054L Microbial Monitoring - Aerospace Medicine Implementation Guide v0.7.0
+# MR054L Microbial Monitoring - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr054l-microbial-monitoring | *Version*:0.7.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr054l-microbial-monitoring | *Version*:0.7.2 |
 | Active as of 2017-06-05 | *Computable Name*:MR054LMicrobialMonitoring |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To monitor microbial populations in air, water, and on surfaces aboard ISS to pr
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr054l-microbial-monitoring",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "MR054LMicrobialMonitoring",
   "title" : "MR054L Microbial Monitoring",
   "status" : "active",
@@ -81,7 +81,8 @@ To monitor microbial populations in air, water, and on surfaces aboard ISS to pr
         {
           "linkId" : "overview.mrid-number",
           "text" : "MRID Number and Title",
-          "type" : "display",
+          "type" : "string",
+          "readOnly" : true,
           "initial" : [
             {
               "valueString" : "MR054L Microbial Monitoring"

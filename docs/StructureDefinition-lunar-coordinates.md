@@ -1,4 +1,4 @@
-# Lunar Coordinates - Aerospace Medicine Implementation Guide v0.7.0
+# Lunar Coordinates - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/lunar-coordinates | *Version*:0.7.0 |
-| Active as of 2026-09-02 | *Computable Name*:LunarCoordinates |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/lunar-coordinates | *Version*:0.7.2 |
+| Active as of 2026-12-07 | *Computable Name*:LunarCoordinates |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
 Selenographic latitude and longitude for lunar surface locations
@@ -44,11 +44,11 @@ Other representations of profile: [CSV](StructureDefinition-lunar-coordinates.cs
   "resourceType" : "StructureDefinition",
   "id" : "lunar-coordinates",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/lunar-coordinates",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "LunarCoordinates",
   "title" : "Lunar Coordinates",
   "status" : "active",
-  "date" : "2026-09-02T13:24:45-05:00",
+  "date" : "2026-12-07T12:58:35-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

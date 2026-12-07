@@ -1,4 +1,4 @@
-# Medical Intervention - Aerospace Medicine Implementation Guide v0.7.0
+# Medical Intervention - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/medical-intervention | *Version*:0.7.0 |
-| Draft as of 2026-09-02 | *Computable Name*:MedicalIntervention |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/medical-intervention | *Version*:0.7.2 |
+| Draft as of 2026-12-07 | *Computable Name*:MedicalIntervention |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
 Medical interventions provided during emergency response
@@ -43,11 +43,11 @@ Other representations of profile: [CSV](StructureDefinition-medical-intervention
   "resourceType" : "StructureDefinition",
   "id" : "medical-intervention",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/medical-intervention",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "MedicalIntervention",
   "title" : "Medical Intervention",
   "status" : "draft",
-  "date" : "2026-09-02T13:24:45-05:00",
+  "date" : "2026-12-07T12:58:35-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

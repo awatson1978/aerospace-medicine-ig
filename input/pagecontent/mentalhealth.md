@@ -315,7 +315,7 @@ The two JSON blocks below show the same two shapes inline.
 
 #### Example 2: Cumulative Stress Burden - Mission Day 90
 
-The burden value is a composite index defined by this guide — a weighted roll-up of the mood, cognitive-readiness and social-connectedness component scores over the mission to date — not the output of a validated instrument. Because it is unit-less, it is carried with the UCUM annotation code `{score}` and the display text "stress units" the profile fixes; the component scores use the same annotation.
+The burden value is a composite index defined by this guide — a weighted roll-up of the mood, cognitive-readiness and social-connectedness component scores over the mission to date — not the output of a validated instrument. Because it is unit-less, it is carried with the UCUM annotation code `{score}` and the unit `"score"` fixed by the profile; the component scores use the same annotation.
 
 ```json
 {
@@ -341,7 +341,7 @@ The burden value is a composite index defined by this guide — a weighted roll-
   "effectiveDateTime": "2025-06-01T00:00:00Z",
   "valueQuantity": {
     "value": 245,
-    "unit": "stress units",
+    "unit": "score",
     "system": "http://unitsofmeasure.org",
     "code": "{score}"
   },
@@ -435,8 +435,8 @@ The burden value is a composite index defined by this guide — a weighted roll-
 
 - [Sleep loss effects on physiology & cognition](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2022.1046166/full)
 - [Task impairment during spaceflight missions](https://www.sciencedirect.com/science/article/abs/pii/S2468896722001434)
-- [Identifying cognitive capabilities required for optimal surface extravehicular activity performance](https://www.nature.com/articles/s41526-025-00545-1?error=cookies_not_supported&code=b7a7d84a-1aed-44ed-8ff3-874edb58c05a)
-- [Characterizing cognitive workload during simulated surface extravehicular activity with integrated virtual reality](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1713354/full?utm_source=F-NTF&utm_medium=EMLX&utm_campaign=PRD_FEOPS_20170000_ARTICLE)
+- [Identifying cognitive capabilities required for optimal surface extravehicular activity performance](https://www.nature.com/articles/s41526-025-00545-1)
+- [Characterizing cognitive workload during simulated surface extravehicular activity with integrated virtual reality](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1713354/full)
 
 #### Clinical Instruments and Analog Evidence
 

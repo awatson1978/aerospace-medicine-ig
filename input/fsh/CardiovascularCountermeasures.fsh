@@ -491,7 +491,7 @@ Usage: #example
 * bodySite = $sct#244403000 "Internal jugular vein structure"
 * bodySite.text = "Right Internal Jugular Vein"
 * component[fdiRatio].code = VenousFlowMetricCS#fdi-ratio "Flow Directionality Index"
-* component[fdiRatio].valueQuantity.value = 0.85
+* component[fdiRatio].valueQuantity.value = 0.702
 * component[fdiRatio].valueQuantity.unit = "ratio"
 * component[fdiRatio].valueQuantity.system = $ucum
 * component[fdiRatio].valueQuantity.code = #{ratio}
@@ -514,7 +514,7 @@ Usage: #example
 * code.text = "Flow Directionality Index"
 * subject = Reference(Patient/ExampleAstronaut)
 * effectiveDateTime = "2025-09-05T10:33:00Z"
-* valueQuantity.value = 0.85
+* valueQuantity.value = 0.702
 * valueQuantity.unit = "ratio"
 * valueQuantity.system = $ucum
 * valueQuantity.code = #{ratio}
@@ -539,7 +539,7 @@ Usage: #example
 * component[totalSampleTime].valueQuantity.system = $ucum
 * component[totalSampleTime].valueQuantity.code = #s
 * component[fdiRatio].code = VenousFlowMetricCS#fdi-ratio "FDI Ratio"
-* component[fdiRatio].valueQuantity.value = 0.85
+* component[fdiRatio].valueQuantity.value = 0.702
 * component[fdiRatio].valueQuantity.unit = "ratio"
 * component[fdiRatio].valueQuantity.system = $ucum
 * component[fdiRatio].valueQuantity.code = #{ratio}

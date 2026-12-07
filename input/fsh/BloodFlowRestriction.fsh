@@ -316,7 +316,7 @@ Usage: #example
 Instance: BFRT-LowerBody-Session-001
 InstanceOf: BFRTProcedure
 Title: "Lower Body BFRT Session"
-Description: "Lower-body BFRT session at 30% 1RM with 80 mmHg occlusion pressure"
+Description: "Lower-body BFRT session at 30% 1RM with 150 mmHg thigh occlusion pressure (~70% LOP)"
 Usage: #example
 * insert SyntheticExample
 
@@ -326,8 +326,8 @@ Usage: #example
 * performedDateTime = "2028-04-15T08:30:00Z"
 * usedReference = Reference(Device/BFRT-Pneumatic-Cuff-001)
 * bodySite = $sct#68367000 "Thigh structure"
-* note.text = "3 sets x 15 reps at 30% 1RM, 80 mmHg occlusion, 1-min rest between sets"
-* extension[occlusionPressure].valueQuantity.value = 80
+* note.text = "3 sets x 15 reps at 30% 1RM, 150 mmHg thigh occlusion (~70% limb occlusion pressure), 1-min rest between sets"
+* extension[occlusionPressure].valueQuantity.value = 150
 * extension[occlusionPressure].valueQuantity.unit = "mmHg"
 * extension[occlusionPressure].valueQuantity.system = $ucum
 * extension[occlusionPressure].valueQuantity.code = #mm[Hg]

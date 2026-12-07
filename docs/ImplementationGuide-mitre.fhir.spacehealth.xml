@@ -7,12 +7,12 @@
 </div></div>
   </text>
   <url value="https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth"/>
-  <version value="0.7.0"/>
+  <version value="0.7.2"/>
   <name value="AerospaceMedicineIG"/>
   <title value="Aerospace Medicine Implementation Guide"/>
   <status value="draft"/>
   <experimental value="true"/>
-  <date value="2026-09-02T13:24:45-05:00"/>
+  <date value="2026-12-07T12:58:35-07:00"/>
   <publisher value="MITRE"/>
   <contact>
     <name value="MITRE"/>
@@ -32,7 +32,7 @@
     </extension>
     <uri value="http://terminology.hl7.org/ImplementationGuide/hl7.terminology"/>
     <packageId value="hl7.terminology.r4"/>
-    <version value="7.3.0"/>
+    <version value="7.5.0"/>
   </dependsOn>
   <dependsOn id="hl7ext">
     <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-dependency-comment">
@@ -40,7 +40,7 @@
     </extension>
     <uri value="http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions"/>
     <packageId value="hl7.fhir.uv.extensions.r4"/>
-    <version value="5.3.0"/>
+    <version value="5.4.1"/>
   </dependsOn>
   <dependsOn id="hl7_fhir_us_core">
     <uri value="http://hl7.org/fhir/us/core/ImplementationGuide/hl7.fhir.us.core"/>
@@ -2582,8 +2582,8 @@
       <reference>
         <reference value="Procedure/Sterilization-DHMR-001"/>
       </reference>
-      <name value="DHMR Sterilization at 125C/50hr"/>
-      <description value="Dry heat microbial reduction sterilization of Mars lander component at 125°C for 50 hours"/>
+      <name value="DHMR Sterilization at 112C/30hr"/>
+      <description value="Dry heat microbial reduction sterilization of Mars lander component at 112°C for 30 hours"/>
       <exampleCanonical value="https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/sterilization-procedure"/>
     </resource>
     <resource>
@@ -3188,7 +3188,7 @@
         <reference value="StructureDefinition/gimbal-screening"/>
       </reference>
       <name value="Gimbal Screening"/>
-      <description value="Screening protocol for Multi Axis Gimbal training device."/>
+      <description value="Screening bundle for Multi-Axis Gimbal training device."/>
       <exampleBoolean value="false"/>
     </resource>
     <resource>
@@ -4529,7 +4529,7 @@
         <reference value="Procedure/BFRT-LowerBody-Session-001"/>
       </reference>
       <name value="Lower Body BFRT Session"/>
-      <description value="Lower-body BFRT session at 30% 1RM with 80 mmHg occlusion pressure"/>
+      <description value="Lower-body BFRT session at 30% 1RM with 150 mmHg thigh occlusion pressure (~70% LOP)"/>
       <exampleCanonical value="https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/bfrt-procedure"/>
     </resource>
     <resource>
@@ -8115,7 +8115,7 @@
         <reference value="Observation/MicrobialAssay-SurfaceSwab-001"/>
       </reference>
       <name value="Surface Swab CFU Assay"/>
-      <description value="Surface swab colony-forming unit assay of Mars lander deck panel"/>
+      <description value="Post-sterilization surface swab colony-forming unit assay of Mars lander deck panel"/>
       <exampleCanonical value="https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/microbial-viability-assay"/>
     </resource>
     <resource>

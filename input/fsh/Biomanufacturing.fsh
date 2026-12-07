@@ -120,7 +120,7 @@ Description: "Biomanufacturing process execution for ISRU or life support produc
 * code ^short = "Biomanufacturing process type"
 
 * subject 1..1 MS
-* subject ^short = "Habitat or mission where process is performed"
+* subject ^short = "Group representing habitat or mission where process is performed (FHIR R4 restricts Procedure.subject to Patient or Group)"
 
 * performed[x] 0..1 MS
 * performed[x] only dateTime or Period
@@ -178,8 +178,8 @@ Description: "Observation of bioregenerative life support system resource output
 * component[energyInput].code = BiomanufacturingMetricCS#energy-input "Energy Input"
 * component[energyInput].value[x] only Quantity
 * component[energyInput].valueQuantity.system = $ucum
-* component[energyInput].valueQuantity.code = #kW
-* component[energyInput].valueQuantity ^short = "Energy input in kilowatts"
+* component[energyInput].valueQuantity.code = #kW.h
+* component[energyInput].valueQuantity ^short = "Energy input in kilowatt-hours"
 
 * extension contains
     MissionContext named missionContext 0..1 MS and
@@ -249,20 +249,20 @@ Usage: #example
 * subject = Reference(Device/Bioreactor-Algae-001)
 * effectiveDateTime = "2028-05-15T18:00:00Z"
 * component[outputQuantity].code = BiomanufacturingMetricCS#output-quantity "Output Quantity"
-* component[outputQuantity].valueQuantity.value = 0.85
+* component[outputQuantity].valueQuantity.value = 0.04
 * component[outputQuantity].valueQuantity.unit = "kg"
 * component[outputQuantity].valueQuantity.system = $ucum
 * component[outputQuantity].valueQuantity.code = #kg
 * component[outputRate].code = BiomanufacturingMetricCS#output-rate "Output Rate"
-* component[outputRate].valueQuantity.value = 0.85
+* component[outputRate].valueQuantity.value = 0.04
 * component[outputRate].valueQuantity.unit = "kg/d"
 * component[outputRate].valueQuantity.system = $ucum
 * component[outputRate].valueQuantity.code = #kg/d
 * component[energyInput].code = BiomanufacturingMetricCS#energy-input "Energy Input"
-* component[energyInput].valueQuantity.value = 1.2
-* component[energyInput].valueQuantity.unit = "kW"
+* component[energyInput].valueQuantity.value = 1.8
+* component[energyInput].valueQuantity.unit = "kWh"
 * component[energyInput].valueQuantity.system = $ucum
-* component[energyInput].valueQuantity.code = #kW
+* component[energyInput].valueQuantity.code = #kW.h
 * extension[gravityContext].valueCodeableConcept = GravityContextCS#microgravity "Microgravity"
 
 Instance: Biomanufacturing-AlgaeCultivation-001

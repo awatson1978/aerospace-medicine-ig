@@ -1,4 +1,4 @@
-# Sun-Earth L1 Observatory - Aerospace Medicine Implementation Guide v0.7.0
+# Sun-Earth L1 Observatory - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

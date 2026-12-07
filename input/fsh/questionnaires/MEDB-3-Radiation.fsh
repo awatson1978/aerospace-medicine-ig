@@ -56,7 +56,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number and Title"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MEDB 3.1 Radiation Monitoring/Crew Personal Dosimetry"
 
 * item[0].item[1].linkId = "overview.sponsor"
@@ -214,7 +215,8 @@ Usage: #definition
 
 * item[2].item[0].linkId = "preflight-activities.description"
 * item[2].item[0].text = "Activity Description"
-* item[2].item[0].type = #display
+* item[2].item[0].type = #string
+* item[2].item[0].readOnly = true
 * item[2].item[0].initial.valueString = "No crew activities"
 
 * item[2].item[1].linkId = "preflight-activities.constraints"
@@ -527,7 +529,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number and Title"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MR092L Solar Particle Event Protocol"
 
 * item[0].item[1].linkId = "overview.sponsor"
@@ -735,7 +738,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number and Title"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MR093L Radiation Contingency"
 
 * item[0].item[1].linkId = "overview.sponsor"

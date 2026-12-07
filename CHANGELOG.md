@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.7.2 (2026-12-07) — Wave 1 quality-control & integrity fixes
+
+First remediation wave following the full 31-page / 737-artifact diagnostic audit (see `.neon/diagnostic_audit_report.md`). Focuses on FHIR R4 validity defects, clinical/physics/math errors, NDJSON bulk-import hygiene, prompt-leakage removal, and broken links.
+
+### Fixed
+
+- **FHIR R4 structural, coding, and terminology bugs**:
+  - `FAA8500Questionnaire` (`Questionnaire.fsh`): fixed `ecg` coded as SNOMED `54550000` (Electroencephalogram) → `29303009` (Electrocardiographic procedure); replaced mismatched LOINC-OID/SNOMED `application-type` answer options with `valueString`; removed `required = true` and duplicate `text` on `#display` item `ame-declaration`.
+  - `AstronautFlightReadinessQuestionnaire` (`Questionnaire.fsh`): removed HERA copy-paste US citizenship and 28–55 age restrictions (preserved in `HERAAnalogMissionApplication`); added `answerOption` choices to `certStatus`.
+  - `GimbalScreening` (`GimbalScreening.fsh`, `screening-gimbal.md`): changed Bundle `type` from `#document` → `#collection`, relaxed contraindication slices from `1..*` → `0..*`, removed `Body height (observable entity)` from `GimbalContraindicatedConditions`, added hypertension and cardiac arrhythmia SNOMED codes, and removed SUSHI boilerplate/commented draft profiles.
+  - NASA MRID questionnaires (`input/fsh/questionnaires/*.fsh`): fixed 32 R4-invalid `#display` items carrying `initial.valueString` (converted to `type = #string` with `readOnly = true`).
+  - `Nutrition.fsh` & `nutrition.md`: replaced serum protein LOINC `2692-2` with `MacronutrientMetricsCS#protein-grams` for dietary protein intake; replaced mass unit `[oz_av]` with fluid volume `[foz_us]` in `WaterVolumeUnitsVS`.
+  - `CardiovascularCountermeasures.fsh`: reconciled `FDI-Components-001` (and paired `IJV-Flow-During-LBNP-001`) FDI ratio from `0.85` → `0.702` to match raw flow timings (`4.2, 0.3, 0.5, 5.0 s`).
+  - `BloodFlowRestriction.fsh` & `blood-flow-restriction.md`: updated `BFRT-LowerBody-Session-001` thigh occlusion pressure (`80 mmHg` → `150 mmHg`, ~70% LOP) and added vascular/DVT screening guidance.
+  - `TransfusionMedicine.fsh`: removed fixed `productCategory = #cells` on `SpaceBloodProduct` so `#freeze-dried-plasma` can use `#fluid`.
+  - `SpaceTelemedicine.fsh`: corrected ISS-to-ground latency (`1.3 s` → `0.4 s`).
+  - `mentalhealth.md`: fixed inline Example 2 (`CumulativeStressBurden`) `"stress units"` → `"score"` to match `Observation.fsh`.
+  - `PlanetaryProtection.fsh` & `planetary-protection.md`: added `Condition` and `RiskAssessment` to `PlanetaryProtectionCategory` `^context`, clarified R4 `Group` subject guidance, corrected DHMR parameters (`112°C / 30 hr`, `>4-log`) and post-sterilization swab date (`2028-01-11`), and fixed NASA directive citation (`NPR 8020.12D` / `NPD 8020.7` / `NASA-STD-8719.27`).
+  - `Biomanufacturing.fsh`: fixed `energyInput` UCUM code (`#kW` → `#kW.h`) and reconciled the 50 L algae photobioreactor O₂ output (`0.04 kg/d`, `1.8 kWh`) with its 14-day harvest mass balance.
+  - `EVASystemsExpansion.fsh`: updated `ArtemisIV-SuitProvisioning-001` to reference `Device/xEVASSpacesuit` (valid R4 `SupplyDelivery` target) and `"Artemis IV HLS"`.
+  - `EnvironmentalMonitoring.fsh` & `LifeSupportTelemetry.fsh`: replaced fabricated `http://loinc.org#environmental` with `AerospaceObservationCategoryCS#environmental`, relaxed `EnvironmentalMonitoringLogicalModel` BackboneElements from `1..1` → `0..1`, and corrected CO₂ limit averaging window (`1-hr` → `24-hr average`).
+  - `MarsDirectProfiles.fsh` & `CrewedMarsMissions.fsh`: removed `ucum-bodyweight` binding from `ISRUProductionLog` (fixed to `#kg`) and updated Starship `surfaceStayDays` (`180` → `500`).
+  - `scripts/normalize_ndjson.py` & `input/images/*.ndjson`: stripped non-FHIR MongoDB `_id` fields from all 7 `SpaceHealth.*.ndjson` downloads and re-stamped all NDJSON downloads to `0.7.2`.
+- **Clinical, aerospace, and factual corrections**:
+  - `eclss.md`: removed LLM prompt leak (`"since the prompt asks for..."`), corrected `0.3–0.5% CO₂` (`3,000–5,000 ppm`), and fixed invalid `~4000 ppm/hr` unit.
+  - `missions-artemis.md`: corrected deep-space GCR dose rate (`2–3 orders of magnitude` → `roughly 2–4 times higher than LEO`, noting SPE spikes).
+  - `missions-marsdirect.md`: corrected NASA DRA 5.0 (`LEO assembly` instead of `Gateway staging`) and Starship conjunction-class surface stay (`~18-month / ~500-sol`).
+  - `crew-rescue.md` & `space-telemedicine.md`: corrected lunar (`~1.3 s`) and Mars (`3–22 min`) communication latency and speed-of-light framing for Mars relays.
+  - `radiation-tracking.md`: corrected organ-vs-effective-dose explanation and HERA acronym (*Hybrid Electronic Radiation Assessor*).
+  - `screening-analog.md`, `screening-astronaut.md`, `scuba-training.md`: corrected Star Harbor → NASTAR Center attribution, updated astronaut height range + `mmHg` + Inspiration4 vs. Axiom/ISS distinction, and fixed AMADEE desert vs. underwater framing.
+- **Broken markdown links & formatting**:
+  - Fixed `{::download="true"}` and grammar typos in `downloads.md`; percent-encoded unescaped URL parentheses in `missions-marsdirect.md`, `nutrition.md`, and `references.md`; fixed nested link brackets, cookie-error redirect URLs, and `www-acc.esa.int` in `references.md` and `mentalhealth.md`.
+
 ## 0.7.0 (2026-09-02) — quality-control release
 
 This release changes the canonical URL and a number of artifact ids. Implementers who

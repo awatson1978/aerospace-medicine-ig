@@ -1,4 +1,4 @@
-# MEDB 6.1 EVA Medical Requirements - Aerospace Medicine Implementation Guide v0.7.0
+# MEDB 6.1 EVA Medical Requirements - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-6-1-eva-medical | *Version*:0.7.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-6-1-eva-medical | *Version*:0.7.2 |
 | Active as of 2017-06-05 | *Computable Name*:MEDB61EVAMedical |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To document medical requirements for EVA including crew certification, prebreath
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-6-1-eva-medical",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "MEDB61EVAMedical",
   "title" : "MEDB 6.1 EVA Medical Requirements",
   "status" : "active",
@@ -81,7 +81,8 @@ To document medical requirements for EVA including crew certification, prebreath
         {
           "linkId" : "overview.mrid-number",
           "text" : "MRID Number and Title",
-          "type" : "display",
+          "type" : "string",
+          "readOnly" : true,
           "initial" : [
             {
               "valueString" : "MEDB 6.1 EVA Medical Requirements"

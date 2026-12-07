@@ -1,4 +1,4 @@
-# Biomanufacturing Procedure - Aerospace Medicine Implementation Guide v0.7.0
+# Biomanufacturing Procedure - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/biomanufacturing-procedure | *Version*:0.7.0 |
-| Active as of 2026-09-02 | *Computable Name*:BiomanufacturingProcedure |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/biomanufacturing-procedure | *Version*:0.7.2 |
+| Active as of 2026-12-07 | *Computable Name*:BiomanufacturingProcedure |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-biomanufacturing-pro
   "resourceType" : "StructureDefinition",
   "id" : "biomanufacturing-procedure",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/biomanufacturing-procedure",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "BiomanufacturingProcedure",
   "title" : "Biomanufacturing Procedure",
   "status" : "active",
-  "date" : "2026-09-02T13:24:45-05:00",
+  "date" : "2026-12-07T12:58:35-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -156,7 +156,7 @@ Other representations of profile: [CSV](StructureDefinition-biomanufacturing-pro
       {
         "id" : "Procedure.subject",
         "path" : "Procedure.subject",
-        "short" : "Habitat or mission where process is performed",
+        "short" : "Group representing habitat or mission where process is performed (FHIR R4 restricts Procedure.subject to Patient or Group)",
         "mustSupport" : true
       },
       {

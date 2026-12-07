@@ -1,4 +1,4 @@
-# Metabolic Suppression / Therapeutic Hibernation - Aerospace Medicine Implementation Guide v0.7.0
+# Metabolic Suppression / Therapeutic Hibernation - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * **Metabolic Suppression / Therapeutic Hibernation**

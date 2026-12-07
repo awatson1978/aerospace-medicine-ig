@@ -62,7 +62,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number and Title"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MEDB 1.6 Resting ECG"
 
 * item[0].item[1].linkId = "overview.sponsor"
@@ -525,7 +526,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number and Title"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MEDB 1.8 Audiometry"
 
 * item[0].item[1].linkId = "overview.sponsor"
@@ -878,7 +880,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number and Title"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MEDB 1.10 Ophthalmologic Examination"
 
 * item[0].item[1].linkId = "overview.sponsor"
@@ -1259,7 +1262,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MEDB 1.9 Dental Examination"
 
 * item[0].item[1].linkId = "overview.sponsor"
@@ -1382,7 +1386,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MEDB 1.11 Body Composition Assessment"
 
 * item[0].item[1].linkId = "overview.sponsor"
@@ -1534,7 +1539,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MEDB 1.14 Body Mass Measurement"
 
 * item[1].linkId = "preflight-measurements"

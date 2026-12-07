@@ -1,4 +1,4 @@
-# MEDB 1.9 Dental Examination - Aerospace Medicine Implementation Guide v0.7.0
+# MEDB 1.9 Dental Examination - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-9-dental-exam | *Version*:0.7.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-9-dental-exam | *Version*:0.7.2 |
 | Active as of 2017-06-05 | *Computable Name*:MEDB19DentalExam |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -48,7 +48,7 @@ To assess dental fitness for spaceflight and ensure crew are free of dental cond
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-9-dental-exam",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "MEDB19DentalExam",
   "title" : "MEDB 1.9 Dental Examination",
   "status" : "active",
@@ -77,7 +77,8 @@ To assess dental fitness for spaceflight and ensure crew are free of dental cond
         {
           "linkId" : "overview.mrid-number",
           "text" : "MRID Number",
-          "type" : "display",
+          "type" : "string",
+          "readOnly" : true,
           "initial" : [
             {
               "valueString" : "MEDB 1.9 Dental Examination"

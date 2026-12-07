@@ -1,4 +1,4 @@
-# Space Health Implementation Guide - Aerospace Medicine Implementation Guide v0.7.0
+# Space Health Implementation Guide - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * **Space Health Implementation Guide**
@@ -7,8 +7,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth | *Version*:0.7.0 |
-| Draft as of 2026-09-02 | *Computable Name*:AerospaceMedicineIG |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth | *Version*:0.7.2 |
+| Draft as of 2026-12-07 | *Computable Name*:AerospaceMedicineIG |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
 ### Overview
@@ -142,12 +142,12 @@ Significant portions of this Implementation Guide were developed with the assist
   "resourceType" : "ImplementationGuide",
   "id" : "mitre.fhir.spacehealth",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "AerospaceMedicineIG",
   "title" : "Aerospace Medicine Implementation Guide",
   "status" : "draft",
   "experimental" : true,
-  "date" : "2026-09-02T13:24:45-05:00",
+  "date" : "2026-12-07T12:58:35-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -176,7 +176,7 @@ Significant portions of this Implementation Guide were developed with the assist
       ],
       "uri" : "http://terminology.hl7.org/ImplementationGuide/hl7.terminology",
       "packageId" : "hl7.terminology.r4",
-      "version" : "7.3.0"
+      "version" : "7.5.0"
     },
     {
       "id" : "hl7ext",
@@ -188,7 +188,7 @@ Significant portions of this Implementation Guide were developed with the assist
       ],
       "uri" : "http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions",
       "packageId" : "hl7.fhir.uv.extensions.r4",
-      "version" : "5.3.0"
+      "version" : "5.4.1"
     },
     {
       "id" : "hl7_fhir_us_core",
@@ -3577,8 +3577,8 @@ Significant portions of this Implementation Guide were developed with the assist
         "reference" : {
           "reference" : "Procedure/Sterilization-DHMR-001"
         },
-        "name" : "DHMR Sterilization at 125C/50hr",
-        "description" : "Dry heat microbial reduction sterilization of Mars lander component at 125°C for 50 hours",
+        "name" : "DHMR Sterilization at 112C/30hr",
+        "description" : "Dry heat microbial reduction sterilization of Mars lander component at 112°C for 30 hours",
         "exampleCanonical" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/sterilization-procedure"
       },
       {
@@ -4348,7 +4348,7 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "StructureDefinition/gimbal-screening"
         },
         "name" : "Gimbal Screening",
-        "description" : "Screening protocol for Multi Axis Gimbal training device.",
+        "description" : "Screening bundle for Multi-Axis Gimbal training device.",
         "exampleBoolean" : false
       },
       {
@@ -6057,7 +6057,7 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "Procedure/BFRT-LowerBody-Session-001"
         },
         "name" : "Lower Body BFRT Session",
-        "description" : "Lower-body BFRT session at 30% 1RM with 80 mmHg occlusion pressure",
+        "description" : "Lower-body BFRT session at 30% 1RM with 150 mmHg thigh occlusion pressure (~70% LOP)",
         "exampleCanonical" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/bfrt-procedure"
       },
       {
@@ -10626,7 +10626,7 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "Observation/MicrobialAssay-SurfaceSwab-001"
         },
         "name" : "Surface Swab CFU Assay",
-        "description" : "Surface swab colony-forming unit assay of Mars lander deck panel",
+        "description" : "Post-sterilization surface swab colony-forming unit assay of Mars lander deck panel",
         "exampleCanonical" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/microbial-viability-assay"
       },
       {

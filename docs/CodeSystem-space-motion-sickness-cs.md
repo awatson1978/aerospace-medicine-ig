@@ -1,4 +1,4 @@
-# Space Motion Sickness Code System - Aerospace Medicine Implementation Guide v0.7.0
+# Space Motion Sickness Code System - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/space-motion-sickness-cs | *Version*:0.7.0 |
-| Active as of 2026-09-02 | *Computable Name*:SpaceMotionSicknessCS |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/space-motion-sickness-cs | *Version*:0.7.2 |
+| Active as of 2026-12-07 | *Computable Name*:SpaceMotionSicknessCS |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
@@ -28,12 +28,12 @@ Types of motion sickness encountered in space travel and related vestibular diso
   "resourceType" : "CodeSystem",
   "id" : "space-motion-sickness-cs",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/space-motion-sickness-cs",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "SpaceMotionSicknessCS",
   "title" : "Space Motion Sickness Code System",
   "status" : "active",
   "experimental" : true,
-  "date" : "2026-09-02T13:24:45-05:00",
+  "date" : "2026-12-07T12:58:35-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

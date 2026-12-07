@@ -17,12 +17,12 @@
      fhir:v "https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth"^^xsd:anyURI ;
      fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth>
   ] ; # 
-  fhir:version [ fhir:v "0.7.0"] ; # 
+  fhir:version [ fhir:v "0.7.2"] ; # 
   fhir:name [ fhir:v "AerospaceMedicineIG"] ; # 
   fhir:title [ fhir:v "Aerospace Medicine Implementation Guide"] ; # 
   fhir:status [ fhir:v "draft"] ; # 
   fhir:experimental [ fhir:v true] ; # 
-  fhir:date [ fhir:v "2026-09-02T13:24:45-05:00"^^xsd:dateTime] ; # 
+  fhir:date [ fhir:v "2026-12-07T12:58:35-07:00"^^xsd:dateTime] ; # 
   fhir:publisher [ fhir:v "MITRE"] ; # 
   fhir:contact ( [
      fhir:name [ fhir:v "MITRE" ] ;
@@ -53,7 +53,7 @@
        fhir:l <http://terminology.hl7.org/ImplementationGuide/hl7.terminology>
      ] ;
      fhir:packageId [ fhir:v "hl7.terminology.r4" ] ;
-     fhir:version [ fhir:v "7.3.0" ]
+     fhir:version [ fhir:v "7.5.0" ]
   ] [
      fhir:id [ fhir:v "hl7ext" ] ;
      fhir:extension ( [
@@ -71,7 +71,7 @@
        fhir:l <http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions>
      ] ;
      fhir:packageId [ fhir:v "hl7.fhir.uv.extensions.r4" ] ;
-     fhir:version [ fhir:v "5.3.0" ]
+     fhir:version [ fhir:v "5.4.1" ]
   ] [
      fhir:id [ fhir:v "hl7_fhir_us_core" ] ;
      fhir:uri [
@@ -5521,8 +5521,8 @@
          fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Procedure/Sterilization-DHMR-001> ;
          fhir:reference [ fhir:v "Procedure/Sterilization-DHMR-001" ]
        ] ;
-       fhir:name [ fhir:v "DHMR Sterilization at 125C/50hr" ] ;
-       fhir:description [ fhir:v "Dry heat microbial reduction sterilization of Mars lander component at 125°C for 50 hours" ] ;
+       fhir:name [ fhir:v "DHMR Sterilization at 112C/30hr" ] ;
+       fhir:description [ fhir:v "Dry heat microbial reduction sterilization of Mars lander component at 112°C for 30 hours" ] ;
        fhir:example [
          a fhir:Canonical ;
          fhir:v "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/sterilization-procedure"^^xsd:anyURI ;
@@ -6687,7 +6687,7 @@
          fhir:reference [ fhir:v "StructureDefinition/gimbal-screening" ]
        ] ;
        fhir:name [ fhir:v "Gimbal Screening" ] ;
-       fhir:description [ fhir:v "Screening protocol for Multi Axis Gimbal training device." ] ;
+       fhir:description [ fhir:v "Screening bundle for Multi-Axis Gimbal training device." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -9317,7 +9317,7 @@
          fhir:reference [ fhir:v "Procedure/BFRT-LowerBody-Session-001" ]
        ] ;
        fhir:name [ fhir:v "Lower Body BFRT Session" ] ;
-       fhir:description [ fhir:v "Lower-body BFRT session at 30% 1RM with 80 mmHg occlusion pressure" ] ;
+       fhir:description [ fhir:v "Lower-body BFRT session at 30% 1RM with 150 mmHg thigh occlusion pressure (~70% LOP)" ] ;
        fhir:example [
          a fhir:Canonical ;
          fhir:v "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/bfrt-procedure"^^xsd:anyURI ;
@@ -16275,7 +16275,7 @@
          fhir:reference [ fhir:v "Observation/MicrobialAssay-SurfaceSwab-001" ]
        ] ;
        fhir:name [ fhir:v "Surface Swab CFU Assay" ] ;
-       fhir:description [ fhir:v "Surface swab colony-forming unit assay of Mars lander deck panel" ] ;
+       fhir:description [ fhir:v "Post-sterilization surface swab colony-forming unit assay of Mars lander deck panel" ] ;
        fhir:example [
          a fhir:Canonical ;
          fhir:v "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/microbial-viability-assay"^^xsd:anyURI ;

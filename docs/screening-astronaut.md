@@ -1,4 +1,4 @@
-# Astronaut Training - Aerospace Medicine Implementation Guide v0.7.0
+# Astronaut Training - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * **Astronaut Training**
@@ -20,8 +20,8 @@ This page compares U.S. and international medical screening standards for astron
 NASA maintains rigorous medical certification standards for its astronaut corps. Basic requirements published for astronaut candidates include [1]:
 
 * Vision correctable to 20/20 in each eye
-* Blood pressure not exceeding 140/90 (sitting)
-* Height between 62 and 75 inches
+* Blood pressure not exceeding 140/90 mmHg (sitting)
+* Anthropometric fit within current spacecraft and spacesuit limits (modern Orion/commercial crew standards accommodate roughly 58.5 to 76 inches, replacing the Shuttle-era 62 to 75 inch window)
 
 Additional evaluations include:
 
@@ -65,7 +65,7 @@ NASA's OCHMO-STD-100.1A (2022) adds psychosocial history, lifestyle review, infe
 
 ##### SpaceX
 
-Orbital missions (for example, Inspiration4 and Axiom Ax-1) follow NASA/ISS standards, including:
+Orbital missions that dock with the ISS (for example, Axiom Ax-1) require NASA/Multilateral Space Medicine Board clearance under ISS standards, whereas free-flying commercial orbital missions (for example, Inspiration4) use provider-led aerospace medicine screening tailored to the flight profile, including:
 
 * Centrifuge training
 * Medical clearance by aerospace medicine professionals

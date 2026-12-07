@@ -15,7 +15,7 @@ Description: "A logical model representing Environmental Control and Life Suppor
   * co2Ppm 0..1 decimal "Carbon dioxide level (parts per million)"
     * ^short = "Carbon dioxide level"
     * ^definition = "Carbon dioxide concentration in cabin air, measured in parts per million (ppm)."
-    * ^comment = "Kept low (thousands of ppm) to prevent crew headaches, dizziness. Alerts if above allowable limit (NASA 3 mmHg ≈ 4000 ppm 1-hr)."
+    * ^comment = "Kept low (thousands of ppm) to prevent crew headaches, dizziness. Alerts if above allowable limit (NASA 3 mmHg ≈ 4000 ppm 24-hr average)."
   * n2Percent 0..1 decimal "Nitrogen concentration (percentage)"
     * ^short = "Nitrogen percentage"
     * ^definition = "Nitrogen concentration in cabin air, typically around 78%."

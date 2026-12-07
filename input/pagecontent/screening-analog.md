@@ -31,7 +31,7 @@ Other commercial efforts like **MMAARS** (Mars and Moon Astronautics Academy and
 
 - Most programs require participants to be adults (minimum age 18).
 - Some programs target specific age ranges; NASA's CHAPEA call required ages 30 to 55 [3].
-- Star Harbor has reported centrifuge test participants aged 22 to 88 [4].
+- NASTAR Center has reported centrifuge test participants aged 22 to 88 [9].
 
 #### Physical Fitness and Health
 

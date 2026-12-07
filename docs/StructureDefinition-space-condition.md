@@ -1,4 +1,4 @@
-# Space Health Condition - Aerospace Medicine Implementation Guide v0.7.0
+# Space Health Condition - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-condition | *Version*:0.7.0 |
-| Draft as of 2026-09-02 | *Computable Name*:SpaceCondition |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-condition | *Version*:0.7.2 |
+| Draft as of 2026-12-07 | *Computable Name*:SpaceCondition |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
@@ -39,11 +39,11 @@ Other representations of profile: [CSV](StructureDefinition-space-condition.csv)
   "resourceType" : "StructureDefinition",
   "id" : "space-condition",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-condition",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "SpaceCondition",
   "title" : "Space Health Condition",
   "status" : "draft",
-  "date" : "2026-09-02T13:24:45-05:00",
+  "date" : "2026-12-07T12:58:35-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

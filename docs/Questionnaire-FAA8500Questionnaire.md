@@ -1,4 +1,4 @@
-# FAA Form 8500-8 Questionnaire - Aerospace Medicine Implementation Guide v0.7.0
+# FAA Form 8500-8 Questionnaire - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/faa-form-8500-8 | *Version*:0.7.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/faa-form-8500-8 | *Version*:0.7.2 |
 | Active as of 2025-05-21 | *Computable Name*: |
 | **Copyright/Legal**: Federal Aviation Administration | |
 
@@ -27,7 +27,7 @@ Application for Airman Medical Certificate or Airman Medical & Student Pilot Cer
   "resourceType" : "Questionnaire",
   "id" : "FAA8500Questionnaire",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/faa-form-8500-8",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "title" : "FAA Form 8500-8 Questionnaire",
   "status" : "active",
   "date" : "2025-05-21",
@@ -59,18 +59,10 @@ Application for Airman Medical Certificate or Airman Medical & Student Pilot Cer
           "required" : true,
           "answerOption" : [
             {
-              "valueCoding" : {
-                "system" : "urn:oid:2.16.840.1.113883.6.1",
-                "code" : "432401000124109",
-                "display" : "Medical Certificate"
-              }
+              "valueString" : "Medical Certificate"
             },
             {
-              "valueCoding" : {
-                "system" : "urn:oid:2.16.840.1.113883.6.1",
-                "code" : "446021008",
-                "display" : "Medical and Student Pilot Certificate"
-              }
+              "valueString" : "Medical and Student Pilot Certificate"
             }
           ]
         },
@@ -1460,8 +1452,8 @@ Application for Airman Medical Certificate or Airman Medical & Student Pilot Cer
               "code" : [
                 {
                   "system" : "http://snomed.info/sct",
-                  "code" : "54550000",
-                  "display" : "Electroencephalogram"
+                  "code" : "29303009",
+                  "display" : "Electrocardiographic procedure"
                 }
               ],
               "text" : "Electrocardiogram (ECG)",
@@ -1520,9 +1512,8 @@ Application for Airman Medical Certificate or Airman Medical & Student Pilot Cer
         },
         {
           "linkId" : "ame-declaration",
-          "text" : "I hereby certify that I have personally reviewed the medical history and personally examined the applicant named on this medical examination report. This report with any attachment embodies my findings completely and correctly.",
-          "type" : "display",
-          "required" : true
+          "text" : "AME Declaration: I hereby certify that I have personally reviewed the medical history and personally examined the applicant named on this medical examination report. This report with any attachment embodies my findings completely and correctly.",
+          "type" : "display"
         },
         {
           "linkId" : "ame-signature",

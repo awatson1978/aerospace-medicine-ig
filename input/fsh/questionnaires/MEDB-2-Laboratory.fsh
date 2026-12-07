@@ -59,7 +59,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number and Title"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MEDB 2.1 Routine Laboratory Panel"
 
 * item[0].item[1].linkId = "overview.sponsor"
@@ -431,7 +432,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number and Title"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MEDB 2.2 MRSA Screening"
 
 * item[0].item[1].linkId = "overview.sponsor"
@@ -616,7 +618,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number and Title"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MEDB 2.3 Tuberculosis Testing"
 
 * item[0].item[1].linkId = "overview.sponsor"
@@ -758,7 +761,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number and Title"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MEDB 2.4 H. pylori Screening"
 
 * item[0].item[1].linkId = "overview.sponsor"

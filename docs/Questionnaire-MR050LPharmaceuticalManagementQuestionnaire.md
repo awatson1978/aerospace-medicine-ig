@@ -1,4 +1,4 @@
-# MR050L Pharmaceutical Management - Aerospace Medicine Implementation Guide v0.7.0
+# MR050L Pharmaceutical Management - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr050l-pharmaceutical-management | *Version*:0.7.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr050l-pharmaceutical-management | *Version*:0.7.2 |
 | Active as of 2017-06-05 | *Computable Name*:MR050LPharmaceuticalManagement |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ Manage pharmaceutical inventory, track storage conditions, monitor medication st
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr050l-pharmaceutical-management",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "MR050LPharmaceuticalManagement",
   "title" : "MR050L Pharmaceutical Management",
   "status" : "active",
@@ -81,7 +81,8 @@ Manage pharmaceutical inventory, track storage conditions, monitor medication st
         {
           "linkId" : "overview.mrid-number",
           "text" : "MRID Number and Title",
-          "type" : "display",
+          "type" : "string",
+          "readOnly" : true,
           "initial" : [
             {
               "valueString" : "MR050L Pharmaceutical Management"

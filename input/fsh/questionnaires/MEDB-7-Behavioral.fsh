@@ -62,7 +62,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number and Title"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MEDB 7.1 Preflight Psychiatric/Psychological Status Check"
 
 * item[0].item[1].linkId = "overview.sponsor"
@@ -467,7 +468,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number and Title"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MEDB 7.4 Crew Dynamics Assessment"
 
 * item[0].item[1].linkId = "overview.sponsor"
@@ -746,7 +748,8 @@ Usage: #definition
 
 * item[0].item[0].linkId = "overview.mrid-number"
 * item[0].item[0].text = "MRID Number and Title"
-* item[0].item[0].type = #display
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
 * item[0].item[0].initial.valueString = "MEDB 7.5 Family Support Evaluation"
 
 * item[0].item[1].linkId = "overview.sponsor"

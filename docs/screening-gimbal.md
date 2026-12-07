@@ -1,4 +1,4 @@
-# Gimbal Training - Aerospace Medicine Implementation Guide v0.7.0
+# Gimbal Training - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * **Gimbal Training**
@@ -58,7 +58,7 @@ After each session:
 
 The screening bundle is made up of the following artifacts, all of which exist in this guide:
 
-* [Gimbal Screening](StructureDefinition-gimbal-screening.md): a Bundle profile of type `document` whose entries carry the contraindicated Conditions, Procedures, Medications, and Observations reviewed before a ride
+* [Gimbal Screening](StructureDefinition-gimbal-screening.md): a Bundle profile of type `collection` whose optional entries carry any contraindicated Conditions, Procedures, Medications, and Observations reviewed before a ride
 * [G-SHOCK Centrifugal Trainer Eligibility Questionnaire](Questionnaire-GShockEligibility.md): the pre-screening eligibility questionnaire completed by the trainee
 * [Gimbal Contraindications](ValueSet-gimbal-contraindicated-conditions-vs.md): SNOMED CT concepts for the contraindicated conditions and procedures
 

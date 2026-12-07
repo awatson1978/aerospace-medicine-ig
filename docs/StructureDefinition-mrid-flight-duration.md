@@ -1,4 +1,4 @@
-# MRID Flight Duration Requirement - Aerospace Medicine Implementation Guide v0.7.0
+# MRID Flight Duration Requirement - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-flight-duration | *Version*:0.7.0 |
-| Active as of 2026-09-02 | *Computable Name*:MRIDFlightDuration |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-flight-duration | *Version*:0.7.2 |
+| Active as of 2026-12-07 | *Computable Name*:MRIDFlightDuration |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
 Indicates the flight duration requirements for this medical requirement (e.g., 'All flights', '>= 30 days', '>= 180 days')
@@ -43,11 +43,11 @@ Other representations of profile: [CSV](StructureDefinition-mrid-flight-duration
   "resourceType" : "StructureDefinition",
   "id" : "mrid-flight-duration",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-flight-duration",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "MRIDFlightDuration",
   "title" : "MRID Flight Duration Requirement",
   "status" : "active",
-  "date" : "2026-09-02T13:24:45-05:00",
+  "date" : "2026-12-07T12:58:35-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

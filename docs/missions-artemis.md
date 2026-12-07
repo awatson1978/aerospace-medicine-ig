@@ -1,4 +1,4 @@
-# Artemis - Aerospace Medicine Implementation Guide v0.7.0
+# Artemis - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * **Artemis**
@@ -38,7 +38,7 @@ The images below are the NASA mission maps for Artemis I and II. Mission maps fo
 Artemis missions introduce unique data modeling requirements distinct from ISS operations:
 
 * **Mission Context**: Unlike ISS (continuous habitation with regular crew rotation), Artemis missions are discrete expeditions with defined phases: launch, translunar injection, lunar orbit, descent, surface operations, ascent, trans-Earth injection, and re-entry. All health and environmental data must be tagged with mission ID and phase.
-* **Deep Space Environment**: Beyond Earth's magnetosphere, crews face galactic cosmic rays and solar particle events at doses 2-3 orders of magnitude higher than LEO. Continuous dosimetry, risk assessment, and shielding strategies are mission-critical.
+* **Deep Space Environment**: Beyond Earth's magnetosphere, crews face galactic cosmic ray (GCR) dose rates roughly 2–4 times higher than LEO (~1.2–1.8 mSv/day vs. ~0.4–0.5 mSv/day on ISS), with unshielded solar particle events (SPEs) capable of briefly spiking orders of magnitude above background. Continuous dosimetry, risk assessment, and shielding strategies are mission-critical.
 * **Lunar Surface Operations**: 1/6th gravity (not microgravity), extreme temperature variations (as low as about -230 °C in permanently shadowed polar craters, up to about +120 °C in equatorial daylight; LRO Diviner measurements, Paige et al. 2010), lunar dust exposure, and EVA operations in South Pole terrain with permanent shadows and high illumination ridges.
 * **Distributed Infrastructure**: Gateway (lunar orbit station), Human Landing System (Starship-HLS), Orion crew vehicle, lunar surface habitats, and Lunar Terrain Vehicle—each with distinct life support, telemetry, and medical capabilities.
 * **Communication Latency**: Minimal for lunar missions (~1.3 second one-way light time), but this architecture must scale to Mars missions with 3-20 minute delays—requiring asynchronous data exchange and autonomous medical decision support.

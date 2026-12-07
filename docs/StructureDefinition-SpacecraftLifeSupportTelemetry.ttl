@@ -17,11 +17,11 @@
      fhir:v "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/SpacecraftLifeSupportTelemetry"^^xsd:anyURI ;
      fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/SpacecraftLifeSupportTelemetry>
   ] ; # 
-  fhir:version [ fhir:v "0.7.0"] ; # 
+  fhir:version [ fhir:v "0.7.2"] ; # 
   fhir:name [ fhir:v "SpacecraftLifeSupportTelemetry"] ; # 
   fhir:title [ fhir:v "Spacecraft Life Support Telemetry"] ; # 
   fhir:status [ fhir:v "active"] ; # 
-  fhir:date [ fhir:v "2026-09-02T13:24:45-05:00"^^xsd:dateTime] ; # 
+  fhir:date [ fhir:v "2026-12-07T12:58:35-07:00"^^xsd:dateTime] ; # 
   fhir:publisher [ fhir:v "MITRE"] ; # 
   fhir:contact ( [
      fhir:name [ fhir:v "MITRE" ] ;
@@ -262,7 +262,7 @@
        fhir:path [ fhir:v "SpacecraftLifeSupportTelemetry.atmosphericComposition.co2Ppm" ] ;
        fhir:short [ fhir:v "Carbon dioxide level" ] ;
        fhir:definition [ fhir:v "Carbon dioxide concentration in cabin air, measured in parts per million (ppm)." ] ;
-       fhir:comment [ fhir:v "Kept low (thousands of ppm) to prevent crew headaches, dizziness. Alerts if above allowable limit (NASA 3 mmHg ≈ 4000 ppm 1-hr)." ] ;
+       fhir:comment [ fhir:v "Kept low (thousands of ppm) to prevent crew headaches, dizziness. Alerts if above allowable limit (NASA 3 mmHg ≈ 4000 ppm 24-hr average)." ] ;
        fhir:min [ fhir:v "0"^^xsd:nonNegativeInteger ] ;
        fhir:max [ fhir:v "1" ] ;
        fhir:base [
@@ -1867,7 +1867,7 @@
        fhir:path [ fhir:v "SpacecraftLifeSupportTelemetry.atmosphericComposition.co2Ppm" ] ;
        fhir:short [ fhir:v "Carbon dioxide level" ] ;
        fhir:definition [ fhir:v "Carbon dioxide concentration in cabin air, measured in parts per million (ppm)." ] ;
-       fhir:comment [ fhir:v "Kept low (thousands of ppm) to prevent crew headaches, dizziness. Alerts if above allowable limit (NASA 3 mmHg ≈ 4000 ppm 1-hr)." ] ;
+       fhir:comment [ fhir:v "Kept low (thousands of ppm) to prevent crew headaches, dizziness. Alerts if above allowable limit (NASA 3 mmHg ≈ 4000 ppm 24-hr average)." ] ;
        fhir:min [ fhir:v "0"^^xsd:nonNegativeInteger ] ;
        fhir:max [ fhir:v "1" ] ;
        fhir:type ( [

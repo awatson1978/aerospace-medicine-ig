@@ -1,4 +1,4 @@
-# Gimbal Screening - Aerospace Medicine Implementation Guide v0.7.0
+# Gimbal Screening - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,12 +8,12 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/gimbal-screening | *Version*:0.7.0 |
-| Draft as of 2026-09-02 | *Computable Name*:GimbalScreening |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/gimbal-screening | *Version*:0.7.2 |
+| Draft as of 2026-12-07 | *Computable Name*:GimbalScreening |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
-Screening protocol for Multi Axis Gimbal training device. 
+Screening bundle for Multi-Axis Gimbal training device. 
 
 **Usages:**
 
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-gimbal-screening.csv
   "resourceType" : "StructureDefinition",
   "id" : "gimbal-screening",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/gimbal-screening",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "GimbalScreening",
   "title" : "Gimbal Screening",
   "status" : "draft",
-  "date" : "2026-09-02T13:24:45-05:00",
+  "date" : "2026-12-07T12:58:35-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -55,7 +55,7 @@ Other representations of profile: [CSV](StructureDefinition-gimbal-screening.csv
       ]
     }
   ],
-  "description" : "Screening protocol for Multi Axis Gimbal training device.",
+  "description" : "Screening bundle for Multi-Axis Gimbal training device.",
   "copyright" : "Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124.",
   "fhirVersion" : "4.0.1",
   "mapping" : [
@@ -94,7 +94,7 @@ Other representations of profile: [CSV](StructureDefinition-gimbal-screening.csv
       {
         "id" : "Bundle.type",
         "path" : "Bundle.type",
-        "patternCode" : "document"
+        "patternCode" : "collection"
       },
       {
         "id" : "Bundle.entry",
@@ -106,17 +106,16 @@ Other representations of profile: [CSV](StructureDefinition-gimbal-screening.csv
               "path" : "resource.resolve()"
             }
           ],
-          "description" : "Slice based on the entry.resource pattern",
+          "description" : "Slice based on the entry.resource type",
           "ordered" : false,
           "rules" : "open"
-        },
-        "min" : 4
+        }
       },
       {
         "id" : "Bundle.entry:contraindicatedConditions",
         "path" : "Bundle.entry",
         "sliceName" : "contraindicatedConditions",
-        "min" : 1,
+        "min" : 0,
         "max" : "*",
         "mustSupport" : true
       },
@@ -133,7 +132,7 @@ Other representations of profile: [CSV](StructureDefinition-gimbal-screening.csv
         "id" : "Bundle.entry:contraindicatedProcedures",
         "path" : "Bundle.entry",
         "sliceName" : "contraindicatedProcedures",
-        "min" : 1,
+        "min" : 0,
         "max" : "*",
         "mustSupport" : true
       },
@@ -150,7 +149,7 @@ Other representations of profile: [CSV](StructureDefinition-gimbal-screening.csv
         "id" : "Bundle.entry:contraindicatedMedications",
         "path" : "Bundle.entry",
         "sliceName" : "contraindicatedMedications",
-        "min" : 1,
+        "min" : 0,
         "max" : "*",
         "mustSupport" : true
       },
@@ -167,7 +166,7 @@ Other representations of profile: [CSV](StructureDefinition-gimbal-screening.csv
         "id" : "Bundle.entry:contraindicatedObservations",
         "path" : "Bundle.entry",
         "sliceName" : "contraindicatedObservations",
-        "min" : 1,
+        "min" : 0,
         "max" : "*",
         "mustSupport" : true
       },

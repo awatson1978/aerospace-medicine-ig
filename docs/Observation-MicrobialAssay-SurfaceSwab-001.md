@@ -1,4 +1,4 @@
-# Surface Swab CFU Assay - Aerospace Medicine Implementation Guide v0.7.0
+# Surface Swab CFU Assay - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -20,7 +20,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 **subject**: Mars Lander - Deck Panel B-7
 
-**effective**: 2028-01-09 14:00:00+0000
+**effective**: 2028-01-11 16:00:00+0000
 
 > **component****code**:Bacteria [#/area] by Colony count**value**: 32 CFU/25cm2
 
@@ -74,7 +74,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
   "subject" : {
     "display" : "Mars Lander - Deck Panel B-7"
   },
-  "effectiveDateTime" : "2028-01-09T14:00:00Z",
+  "effectiveDateTime" : "2028-01-11T16:00:00Z",
   "component" : [
     {
       "code" : {

@@ -1,4 +1,4 @@
-# Circadian Phase - Aerospace Medicine Implementation Guide v0.7.0
+# Circadian Phase - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/circadian-phase | *Version*:0.7.0 |
-| Active as of 2026-09-02 | *Computable Name*:CircadianPhase |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/circadian-phase | *Version*:0.7.2 |
+| Active as of 2026-12-07 | *Computable Name*:CircadianPhase |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
 Circadian rhythm phase at the time of observation
@@ -46,11 +46,11 @@ Other representations of profile: [CSV](StructureDefinition-circadian-phase.csv)
   "resourceType" : "StructureDefinition",
   "id" : "circadian-phase",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/circadian-phase",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "CircadianPhase",
   "title" : "Circadian Phase",
   "status" : "active",
-  "date" : "2026-09-02T13:24:45-05:00",
+  "date" : "2026-12-07T12:58:35-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

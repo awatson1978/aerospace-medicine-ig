@@ -1,4 +1,4 @@
-# NASA Medical Requirements - Aerospace Medicine Implementation Guide v0.7.0
+# NASA Medical Requirements - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * **NASA Medical Requirements**

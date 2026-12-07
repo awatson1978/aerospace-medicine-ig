@@ -24,7 +24,7 @@ cd aerospace-medicine-ig
 ./_genonce.sh
 
 # open the documentation (assuming Mac + Chrome)
-open output/index.html
+open docs/index.html
 ```
 
 ### Local quality checks

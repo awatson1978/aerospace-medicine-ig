@@ -97,7 +97,7 @@ Description: "Blood products adapted for spaceflight including lyophilized RBCs 
 * ^status = #active
 
 * productCategory 0..1 MS
-* productCategory = #cells
+* productCategory ^short = "cells (e.g., lyophilized RBCs) or fluid (e.g., freeze-dried plasma)"
 
 * productCode 0..1 MS
 * productCode from SpaceBloodProductVS (extensible)

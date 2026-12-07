@@ -36,7 +36,7 @@ This page defines FHIR profiles for telemedicine encounters, consult requests, d
 
 **Deep-Space / Mars Transit**
 - Deep Space Network (DSN) for store-and-forward and low-bandwidth voice/data
-- Future hybrid constellations (Starlink-like) for improved latency and redundancy
+- Future hybrid constellations and Mars-orbiting optical relays for improved bandwidth, conjunction coverage, and redundancy (one-way propagation latency remains bound by the speed of light at 3–22 minutes)
 
 **ISRO Gaganyaan Program**
 - 2025 ISRO–SCTIMST memorandum of understanding reported to include telemedicine, biomedical support systems, and medical device development

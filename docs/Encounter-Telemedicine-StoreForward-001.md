@@ -1,4 +1,4 @@
-# Store-and-Forward Telemedicine Encounter - Aerospace Medicine Implementation Guide v0.7.0
+# Store-and-Forward Telemedicine Encounter - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -12,11 +12,11 @@ Profile: [Telemedicine Encounter](StructureDefinition-telemedicine-encounter.md)
 
 Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
-**Communication Latency**: 1.3 s(Details: UCUM codes = 's')
+**Communication Latency**: 0.4 s(Details: UCUM codes = 's')
 
 **status**: Finished
 
-**class**: [ActCode: VR](http://terminology.hl7.org/7.3.0/CodeSystem-v3-ActCode.html#v3-ActCode-VR) (virtual)
+**class**: [ActCode: VR](http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-VR) (virtual)
 
 **type**: Store-and-Forward
 
@@ -51,7 +51,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
     {
       "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/communication-latency",
       "valueQuantity" : {
-        "value" : 1.3,
+        "value" : 0.4,
         "unit" : "s",
         "system" : "http://unitsofmeasure.org",
         "code" : "s"

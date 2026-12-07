@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Mental Health - Aerospace Medicine Implementation Guide v0.7.0</title>
+    <title>Mental Health - Aerospace Medicine Implementation Guide v0.7.2</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.0 - ci-build
+            <span style="display:inline-block;">0.7.2 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Mental Health</h2>
   
 
@@ -657,7 +657,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h4 id="example-2-cumulative-stress-burden---mission-day-90">Example 2: Cumulative Stress Burden - Mission Day 90</h4>
 
-<p>The burden value is a composite index defined by this guide — a weighted roll-up of the mood, cognitive-readiness and social-connectedness component scores over the mission to date — not the output of a validated instrument. Because it is unit-less, it is carried with the UCUM annotation code <code class="language-plaintext highlighter-rouge">{score}</code> and the display text "stress units" the profile fixes; the component scores use the same annotation.</p>
+<p>The burden value is a composite index defined by this guide — a weighted roll-up of the mood, cognitive-readiness and social-connectedness component scores over the mission to date — not the output of a validated instrument. Because it is unit-less, it is carried with the UCUM annotation code <code class="language-plaintext highlighter-rouge">{score}</code> and the unit <code class="language-plaintext highlighter-rouge">"score"</code> fixed by the profile; the component scores use the same annotation.</p>
 
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
   </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Observation"</span><span class="p">,</span><span class="w">
@@ -682,7 +682,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   </span><span class="nl">"effectiveDateTime"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-06-01T00:00:00Z"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"valueQuantity"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
     </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="mi">245</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stress units"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"score"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://unitsofmeasure.org"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{score}"</span><span class="w">
   </span><span class="p">},</span><span class="w">
@@ -793,8 +793,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <ul>
   <li><a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2022.1046166/full">Sleep loss effects on physiology &amp; cognition</a></li>
   <li><a href="https://www.sciencedirect.com/science/article/abs/pii/S2468896722001434">Task impairment during spaceflight missions</a></li>
-  <li><a href="https://www.nature.com/articles/s41526-025-00545-1?error=cookies_not_supported&amp;code=b7a7d84a-1aed-44ed-8ff3-874edb58c05a">Identifying cognitive capabilities required for optimal surface extravehicular activity performance</a></li>
-  <li><a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1713354/full?utm_source=F-NTF&amp;utm_medium=EMLX&amp;utm_campaign=PRD_FEOPS_20170000_ARTICLE">Characterizing cognitive workload during simulated surface extravehicular activity with integrated virtual reality</a></li>
+  <li><a href="https://www.nature.com/articles/s41526-025-00545-1">Identifying cognitive capabilities required for optimal surface extravehicular activity performance</a></li>
+  <li><a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1713354/full">Characterizing cognitive workload during simulated surface extravehicular activity with integrated virtual reality</a></li>
 </ul>
 
 <h4 id="clinical-instruments-and-analog-evidence">Clinical Instruments and Analog Evidence</h4>
@@ -830,7 +830,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Wed, Sep 2, 2026 13:24-0500">2026-09-02</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 12:58-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

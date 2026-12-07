@@ -13,7 +13,8 @@ A 2025 review in *npj Microgravity* (Hu et al.) and related Human Research Progr
 
 - Low-load exercise (20–30% of one-repetition maximum, 1RM) combined with occlusion (40–80% of limb occlusion pressure) triggers anabolic signaling comparable to high-load training (Hu et al., 2025; Hackney et al., 2019)
 - Sex-specific adaptations (e.g., cuff pressure, session volume) are important in microgravity because of fluid shifts and cardiovascular deconditioning
-- Dual benefit: muscle preservation plus bone loading with reduced injury risk
+- Dual benefit: muscle preservation with preliminary evidence of favorable bone-turnover biomarker shifts and reduced mechanical joint load
+- **Vascular safety & thrombosis screening:** Because microgravity alters venous hemodynamics and increases venous stasis risk (see [Cardiovascular Countermeasures](cardiovascular-countermeasures.md)), BFRT protocols in spaceflight require individualized limb occlusion pressure (LOP) calibration, pre-session DVT/venous-thrombosis risk screening, and avoidance of prolonged suprasystolic occlusion
 
 ### FHIR Profiles and Extensions
 

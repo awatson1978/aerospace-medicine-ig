@@ -1,4 +1,4 @@
-# MEDB 2.1 Routine Laboratory Panel - Aerospace Medicine Implementation Guide v0.7.0
+# MEDB 2.1 Routine Laboratory Panel - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-1-routine-lab-panel | *Version*:0.7.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-1-routine-lab-panel | *Version*:0.7.2 |
 | Active as of 2017-06-05 | *Computable Name*:MEDB21RoutineLabPanel |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To assess pre- and postflight clinical laboratory values for comprehensive healt
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-1-routine-lab-panel",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "MEDB21RoutineLabPanel",
   "title" : "MEDB 2.1 Routine Laboratory Panel",
   "status" : "active",
@@ -81,7 +81,8 @@ To assess pre- and postflight clinical laboratory values for comprehensive healt
         {
           "linkId" : "overview.mrid-number",
           "text" : "MRID Number and Title",
-          "type" : "display",
+          "type" : "string",
+          "readOnly" : true,
           "initial" : [
             {
               "valueString" : "MEDB 2.1 Routine Laboratory Panel"

@@ -1,4 +1,4 @@
-# Artifacts Summary - Aerospace Medicine Implementation Guide v0.7.0
+# Artifacts Summary - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * **Artifacts Summary**
@@ -107,7 +107,7 @@ These define constraints on FHIR resources for systems conforming to this implem
 | [Environmental Monitoring](StructureDefinition-environmental-monitoring.md) | Profile for environmental monitoring. |
 | [Extravehicular Activity Procedure](StructureDefinition-eva-procedure.md) | Record of an Artemis mission EVA (moonwalk) with duration, location, participants, suit device, and metabolic data |
 | [Flow Directionality Index Observation](StructureDefinition-flow-directionality-index-observation.md) | FDI calculation with component times: FDI = ((t_forward - t_retrograde) / T_total) * (1 - t_zero / T_total). Range [-1, 1]. |
-| [Gimbal Screening](StructureDefinition-gimbal-screening.md) | Screening protocol for Multi Axis Gimbal training device. |
+| [Gimbal Screening](StructureDefinition-gimbal-screening.md) | Screening bundle for Multi-Axis Gimbal training device. |
 | [Habitat Environmental Monitoring](StructureDefinition-habitat-environmental-observation.md) | Observation of environmental conditions inside Mars habitat (pressure, O2, CO2, temperature, humidity, dust) |
 | [Habitat Location](StructureDefinition-habitat-location.md) | Location profile for lunar habitats, Gateway modules, and landing sites with selenographic coordinates and region code |
 | [Hydration Status Observation](StructureDefinition-hydration-status-observation.md) | Hydration status monitoring for space missions |
@@ -590,7 +590,7 @@ These are example instances that show what data produced and consumed by systems
 | [Crew Personal Dosimeter (example)](Device-radiation-detector-example.md) | Electronic personal dosimeter worn by the example astronaut during an ISS increment. |
 | [Cumulative Radiation Dose - Outbound Transit](Observation-CumulativeDose-Transit.md) | Cumulative galactic cosmic radiation dose accumulated by Commander Chen during the 6-month outbound Earth-Mars transit |
 | [Cumulative Radiation Dose, ISS Expedition 75 (example)](Observation-cumulative-radiation-dose-example.md) | Dose-equivalent accumulated over the first 180 days of an ISS increment, with rolling-period and career totals. |
-| [DHMR Sterilization at 125C/50hr](Procedure-Sterilization-DHMR-001.md) | Dry heat microbial reduction sterilization of Mars lander component at 125°C for 50 hours |
+| [DHMR Sterilization at 112C/30hr](Procedure-Sterilization-DHMR-001.md) | Dry heat microbial reduction sterilization of Mars lander component at 112°C for 30 hours |
 | [DLR Institute of Aerospace Medicine](Location-DLRAerospaceMedicine.md) | German Aerospace Center medical research institute |
 | [Daily Radiation Exposure, ISS Flight Day 45 (example)](Observation-space-radiation-exposure-example.md) | One day of dose-equivalent measured by the crew personal dosimeter, with organ-dose and dose-rate components. |
 | [Department of Defense](Organization-UsDeptOfDefence.md) | Organization - Department of Defense |
@@ -700,7 +700,7 @@ These are example instances that show what data produced and consumed by systems
 | [Location - SpaceGarage1](Location-LocationSpaceGarage.md) | Space Garage |
 | [Location - Telescope Crater](Location-LocationCrater2.md) | Lunar crater suitable for a space telescope. |
 | [Low-Load BFRT Protocol](ActivityDefinition-BFRT-Protocol-LowLoad-001.md) | Prescribed low-load BFRT protocol for lower extremity countermeasures |
-| [Lower Body BFRT Session](Procedure-BFRT-LowerBody-Session-001.md) | Lower-body BFRT session at 30% 1RM with 80 mmHg occlusion pressure |
+| [Lower Body BFRT Session](Procedure-BFRT-LowerBody-Session-001.md) | Lower-body BFRT session at 30% 1RM with 150 mmHg thigh occlusion pressure (~70% LOP) |
 | [Lunar Gateway HALO Module](Location-Gateway-HALO-Module.md) | Habitation and Logistics Outpost module of Lunar Gateway in NRHO |
 | [Lunar Gateway HALO Module](Location-LunarGatewayHALO.md) | Lunar Gateway Habitation and Logistics Outpost |
 | [Lunar Gateway Power and Propulsion Element](Location-LunarGatewayPPE.md) | Lunar Gateway Power and Propulsion Element |
@@ -789,7 +789,7 @@ These are example instances that show what data produced and consumed by systems
 | [Strawberry breakfast drink](Binary-artemis-006.md) |  |
 | [Strawberry jam](Binary-artemis-033.md) |  |
 | [Sun-Earth L1 Observatory](Location-SunEarthL1Station.md) | Space weather monitoring station at L1 |
-| [Surface Swab CFU Assay](Observation-MicrobialAssay-SurfaceSwab-001.md) | Surface swab colony-forming unit assay of Mars lander deck panel |
+| [Surface Swab CFU Assay](Observation-MicrobialAssay-SurfaceSwab-001.md) | Post-sterilization surface swab colony-forming unit assay of Mars lander deck panel |
 | [Tortillas](Binary-artemis-011.md) |  |
 | [Trauma EFAST Exam](Questionnaire-TraumaEFASTQuestionnaire.md) |  |
 | [Tropical fruit salad](Binary-artemis-022.md) |  |

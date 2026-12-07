@@ -1,4 +1,4 @@
-# Mars Direct Mission 2040 - Aerospace Medicine Implementation Guide v0.7.0
+# Mars Direct Mission 2040 - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -12,7 +12,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 **status**: In Progress
 
-**class**: [ActCode: FLD](http://terminology.hl7.org/7.3.0/CodeSystem-v3-ActCode.html#v3-ActCode-FLD) (field)
+**class**: [ActCode: FLD](http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-FLD) (field)
 
 **subject**: [Sarah Chen Female, DoB: 1990-03-15 ( https://awatson1978.github.io/aerospace-medicine-ig/identifier/astronaut-id#AST-2029-001)](Patient-MarsCrewMember1.md)
 

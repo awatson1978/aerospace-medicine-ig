@@ -66,6 +66,25 @@ function update_scripts_prompt() {
 }
 
 
+function sync_output_to_docs() {
+  if [ -d "./output" ]; then
+    echo "Moving build output to ./docs..."
+    local tmp_pkg=""
+    if [ -f "./docs/package-list.json" ] && [ ! -f "./output/package-list.json" ]; then
+      tmp_pkg=$(mktemp)
+      cp "./docs/package-list.json" "$tmp_pkg"
+    fi
+    rm -rf ./docs
+    mv ./output ./docs
+    if [ -n "$tmp_pkg" ]; then
+      mv "$tmp_pkg" "./docs/package-list.json"
+    fi
+    touch ./docs/.nojekyll
+    echo "Build output moved to ./docs."
+  fi
+}
+
+
 function build_ig() {
   if [ "$jar_location" != "not_found" ]; then
     args=()
@@ -73,6 +92,7 @@ function build_ig() {
       args+=("-tx" "n/a")
     fi
     java -Dfile.encoding=UTF-8 -jar "$jar_location" -ig . "${args[@]}" "$@"
+    sync_output_to_docs
   else
     echo "publisher.jar not found. Please run update."
   fi
@@ -82,6 +102,7 @@ function build_ig() {
 function build_nosushi() {
   if [ "$jar_location" != "not_found" ]; then
     java -Dfile.encoding=UTF-8 -jar "$jar_location" -ig . -no-sushi "$@"
+    sync_output_to_docs
   else
     echo "publisher.jar not found. Please run update."
   fi
@@ -90,6 +111,7 @@ function build_nosushi() {
 function build_notx() {
   if [ "$jar_location" != "not_found" ]; then
     java -Dfile.encoding=UTF-8 -jar "$jar_location" -ig . -tx n/a "$@"
+    sync_output_to_docs
   else
     echo "publisher.jar not found. Please run update."
   fi
@@ -97,7 +119,8 @@ function build_notx() {
 
 function jekyll_build() {
   echo "Running Jekyll build..."
-  jekyll build -s temp/pages -d output
+  jekyll build -s temp/pages -d docs
+  touch ./docs/.nojekyll
 }
 
 function cleanup() {

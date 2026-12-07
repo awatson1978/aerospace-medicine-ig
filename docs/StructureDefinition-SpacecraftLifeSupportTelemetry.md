@@ -1,4 +1,4 @@
-# Spacecraft Life Support Telemetry - Aerospace Medicine Implementation Guide v0.7.0
+# Spacecraft Life Support Telemetry - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/SpacecraftLifeSupportTelemetry | *Version*:0.7.0 |
-| Active as of 2026-09-02 | *Computable Name*:SpacecraftLifeSupportTelemetry |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/SpacecraftLifeSupportTelemetry | *Version*:0.7.2 |
+| Active as of 2026-12-07 | *Computable Name*:SpacecraftLifeSupportTelemetry |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
@@ -41,11 +41,11 @@ Other representations of profile: [CSV](StructureDefinition-SpacecraftLifeSuppor
   "resourceType" : "StructureDefinition",
   "id" : "SpacecraftLifeSupportTelemetry",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/SpacecraftLifeSupportTelemetry",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "SpacecraftLifeSupportTelemetry",
   "title" : "Spacecraft Life Support Telemetry",
   "status" : "active",
-  "date" : "2026-09-02T13:24:45-05:00",
+  "date" : "2026-12-07T12:58:35-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -107,7 +107,7 @@ Other representations of profile: [CSV](StructureDefinition-SpacecraftLifeSuppor
         "path" : "SpacecraftLifeSupportTelemetry.atmosphericComposition.co2Ppm",
         "short" : "Carbon dioxide level",
         "definition" : "Carbon dioxide concentration in cabin air, measured in parts per million (ppm).",
-        "comment" : "Kept low (thousands of ppm) to prevent crew headaches, dizziness. Alerts if above allowable limit (NASA 3 mmHg ≈ 4000 ppm 1-hr).",
+        "comment" : "Kept low (thousands of ppm) to prevent crew headaches, dizziness. Alerts if above allowable limit (NASA 3 mmHg ≈ 4000 ppm 24-hr average).",
         "min" : 0,
         "max" : "1",
         "type" : [

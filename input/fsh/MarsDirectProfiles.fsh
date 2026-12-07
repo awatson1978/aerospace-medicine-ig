@@ -212,7 +212,7 @@ Description: "Tracking ISRU propellant production (CH4/O2) for Mars return journ
 * value[x] 1..1 MS
 * value[x] only Quantity
 * valueQuantity.system = $ucum
-* valueQuantity.code from http://hl7.org/fhir/ValueSet/ucum-bodyweight (required)
+* valueQuantity.code = #kg
 * valueQuantity ^short = "Mass of propellant produced (kg CH4 or O2)"
 
 * device 0..1 MS

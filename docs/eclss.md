@@ -1,4 +1,4 @@
-# Life Support Systems (ECLSS) Telemetry - Aerospace Medicine Implementation Guide v0.7.0
+# Life Support Systems (ECLSS) Telemetry - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * **Life Support Systems (ECLSS) Telemetry**
@@ -20,7 +20,7 @@ Key atmospheric gases in a crewed cabin (primarily Nitrogen, Oxygen, Carbon Diox
 * **co2_ppm** (float, parts-per-million) – Carbon Dioxide concentration in cabin air. Nominally a few hundred to a few thousand ppm; controlled via scrubbers to stay below strict limits (the ISS operational limit is a 24-hour average of 3 mmHg, about 4,000 ppm; see the threshold table below). High CO₂ can cause headaches, drowsiness, and impaired cognition, progressing to more serious symptoms if levels rise (e.g. ≥~8000 ppm causes distress). Relevance: CO₂ is the primary metabolic waste gas and must be removed to prevent hypercapnia. ECLSS continuously scrubs CO₂ (e.g. LiOH canisters in Crew Dragon and Soyuz, regenerative scrubbers on ISS) and monitors cabin CO₂ to trigger alerts if thresholds are exceeded. Real-time ppCO₂ is typically displayed to crew/ground because if CO₂ removal fails, crew can become symptomatic within hours.
 
 
-  **Spacecraft notes:** ISS and Shuttle aimed for ~0.3–0.5% CO₂ (≈2300–3800 ppm) steady-state. NASA’s guidelines (the JSC 20584 SMACs and NASA-STD-3001) limit exposure (e.g. the 3 mmHg / 0.4 kPa 24-hour operational limit). Soyuz and Apollo (short-term missions) allowed CO₂ to climb a bit higher before canister changes, but all include this field. Use of ppm aligns with common reporting and SMAC values.
+  **Spacecraft notes:** ISS and Shuttle aimed for ~0.3–0.5% CO₂ (3,000–5,000 ppm) steady-state. NASA’s guidelines (the JSC 20584 SMACs and NASA-STD-3001) limit exposure (e.g. the 3 mmHg / 0.4 kPa / ~4,000 ppm 24-hour operational limit). Soyuz and Apollo (short-term missions) allowed CO₂ to climb a bit higher before canister changes, but all include this field. Use of ppm aligns with common reporting and SMAC values.
 * **n2_percent** (float, %) – Nitrogen concentration in cabin air. Normally ~78% in an Earth-like atmosphere. N₂ is an inert buffer gas that maintains total pressure and prevents excess oxygen. Relevance: While N₂ itself isn’t metabolically active, the total pressure and partial pressures of O₂/ N₂ are managed together. Too little N₂ results in low total pressure (risk of decompression sickness); too much N₂ at high pressure could raise risk of nitrogen narcosis, though spacecraft do not approach those levels. N₂ is typically not toxic, but its percentage drops if O₂ is increased for pressure adjustments.
 
 
@@ -144,7 +144,7 @@ Space is pervaded by ionizing radiation from cosmic rays and solar events. ECLSS
 * **radiation_shield_efficiency** (float, %) – Effective shielding percentage – an estimate of how much radiation is being blocked compared to an unshielded environment. Relevance: This gives context to dose readings. For example, in low-Earth orbit, Earth’s magnetic field already cuts a lot of radiation; inside a spacecraft, structure shields further. This percentage could be derived from instruments (inside vs outside readings). It’s a more advanced field and somewhat experimental.
 
 
-  **Spacecraft notes:** Likely used in design/testing phases – e.g., “our storm shelter gives 50% dose reduction”. In real-time ops, it might always report a nominal value (like 95% shielded) until in a storm where it might drop (because spectrum of radiation changed). This field is optional in telemetry but included for completeness since the prompt asks for “shielding status if reported.”
+  **Spacecraft notes:** Primarily used in design and testing phases (for example, characterizing storm-shelter dose reduction). In real-time operations, it is an optional telemetry field used when comparative inside/outside dosimetry or configurable shielding status is reported.
 
 ### Thresholds and Safety Limits (SMACs & Guidelines)
 
@@ -193,7 +193,7 @@ In summary, Table 1 below outlines the core JSON fields, their types/units, and 
 | | | | |
 | :--- | :--- | :--- | :--- |
 | `o2_percent` | float | % | Oxygen concentration in cabin air (≈21%). Crucial for breathing; must stay in safe range to avoid hypoxia/fire. |
-| `co2_ppm` | float | ppm | Carbon dioxide level. Kept low (~thousands ppm) to prevent symptoms; alerts if above NASA limit (~4000 ppm/hr). |
+| `co2_ppm` | float | ppm | Carbon dioxide level. Kept low (~thousands ppm) to prevent symptoms; alerts if above NASA limit (~4,000 ppm 24-hr average). |
 | `n2_percent` | float | % | Nitrogen concentration (~78%). Maintains pressure; changes indicate pressure adjustments. |
 | `ch4_ppm` | float | ppm | Methane level. Typically near 0. Monitored as a trace gas and flammability indicator. |
 | `h2_ppm` | float | ppm | Hydrogen level. Should be ~0; any reading flags a leak or issue (flammable). |

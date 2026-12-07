@@ -1,4 +1,4 @@
-# Lower Body BFRT Session - Aerospace Medicine Implementation Guide v0.7.0
+# Lower Body BFRT Session - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -12,7 +12,7 @@ Profile: [BFRT Procedure](StructureDefinition-bfrt-procedure.md)
 
 Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
-**Occlusion Pressure**: 80 mmHg(Details: UCUM codemm[Hg] = 'mm[Hg]')
+**Occlusion Pressure**: 150 mmHg(Details: UCUM codemm[Hg] = 'mm[Hg]')
 
 **Gravity Context**: Microgravity
 
@@ -30,7 +30,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 > 
 
-3 sets x 15 reps at 30% 1RM, 80 mmHg occlusion, 1-min rest between sets
+3 sets x 15 reps at 30% 1RM, 150 mmHg thigh occlusion (~70% limb occlusion pressure), 1-min rest between sets
 
 
 **usedReference**: [Device: status = active; manufacturer = Kaatsu Global; serialNumber = BFR-ISS-2028-001; modelNumber = Nano; type = Pneumatic Cuff](Device-BFRT-Pneumatic-Cuff-001.md)
@@ -60,7 +60,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
     {
       "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/occlusion-pressure",
       "valueQuantity" : {
-        "value" : 80,
+        "value" : 150,
         "unit" : "mmHg",
         "system" : "http://unitsofmeasure.org",
         "code" : "mm[Hg]"
@@ -106,7 +106,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
   ],
   "note" : [
     {
-      "text" : "3 sets x 15 reps at 30% 1RM, 80 mmHg occlusion, 1-min rest between sets"
+      "text" : "3 sets x 15 reps at 30% 1RM, 150 mmHg thigh occlusion (~70% limb occlusion pressure), 1-min rest between sets"
     }
   ],
   "usedReference" : [

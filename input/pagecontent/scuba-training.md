@@ -158,7 +158,7 @@ Robust quality assurance is essential for safe diving operations. All hardware (
 
 ### Future Directions
 
-- **Advanced simulation technologies**: Virtual reality and haptic feedback may be integrated into underwater training (as explored in European projects such as MOONDIVE and the Austrian Space Forum's AMADEE missions) to superimpose mission visuals on divers, enhancing realism without additional physical hazard.
+- **Advanced simulation technologies**: Virtual reality and haptic feedback may be integrated into underwater training (as explored in European underwater projects such as MOONDIVE, complementing surface analog programs like the Austrian Space Forum's desert AMADEE missions) to superimpose mission visuals on divers, enhancing realism without additional physical hazard.
 
 - **Enhanced physiological monitoring**: Wearable sensors (near-infrared spectroscopy, ECG patches) and AI-based analytics can provide richer real-time insight into diver health, allowing finer correlations between analog and spaceflight data.
 

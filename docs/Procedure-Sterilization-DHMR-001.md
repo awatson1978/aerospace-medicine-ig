@@ -1,10 +1,10 @@
-# DHMR Sterilization at 125C/50hr - Aerospace Medicine Implementation Guide v0.7.0
+# DHMR Sterilization at 112C/30hr - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **DHMR Sterilization at 125C/50hr**
+* **DHMR Sterilization at 112C/30hr**
 
-## Example Procedure: DHMR Sterilization at 125C/50hr
+## Example Procedure: DHMR Sterilization at 112C/30hr
 
 Information Source: [https://awatson1978.github.io/aerospace-medicine-ig/provenance/synthetic](https://awatson1978.github.io/aerospace-medicine-ig/provenance/synthetic)
 
@@ -20,7 +20,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 **subject**: Mars Sample Return Lander - Canister Assembly
 
-**performed**: 2028-01-10 08:00:00+0000 --> 2028-01-12 10:00:00+0000
+**performed**: 2028-01-10 08:00:00+0000 --> 2028-01-11 14:00:00+0000
 
 **outcome**: Successful
 
@@ -28,7 +28,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 > 
 
-DHMR at 125°C for 50 hours. Pre-treatment bioburden: 3.2×10⁴ spores. Post-treatment: <10 spores. 3.5-log reduction achieved.
+DHMR at 112°C for 30 hours (Viking-class terminal cycle). Pre-treatment bioburden: 3.2×10⁴ spores. Post-treatment: <3 spores. >4-log reduction achieved.
 
 
 
@@ -81,7 +81,7 @@ DHMR at 125°C for 50 hours. Pre-treatment bioburden: 3.2×10⁴ spores. Post-tr
   },
   "performedPeriod" : {
     "start" : "2028-01-10T08:00:00Z",
-    "end" : "2028-01-12T10:00:00Z"
+    "end" : "2028-01-11T14:00:00Z"
   },
   "outcome" : {
     "coding" : [
@@ -94,7 +94,7 @@ DHMR at 125°C for 50 hours. Pre-treatment bioburden: 3.2×10⁴ spores. Post-tr
   },
   "note" : [
     {
-      "text" : "DHMR at 125°C for 50 hours. Pre-treatment bioburden: 3.2×10⁴ spores. Post-treatment: <10 spores. 3.5-log reduction achieved."
+      "text" : "DHMR at 112°C for 30 hours (Viking-class terminal cycle). Pre-treatment bioburden: 3.2×10⁴ spores. Post-treatment: <3 spores. >4-log reduction achieved."
     }
   ]
 }

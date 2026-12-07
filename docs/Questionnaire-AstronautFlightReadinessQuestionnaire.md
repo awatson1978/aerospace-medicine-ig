@@ -1,4 +1,4 @@
-# Astronaut and Space Tourist Medical Screening Questionnaire - Aerospace Medicine Implementation Guide v0.7.0
+# Astronaut and Space Tourist Medical Screening Questionnaire - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/AstronautFlightReadinessQuestionnaire | *Version*:0.7.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/AstronautFlightReadinessQuestionnaire | *Version*:0.7.2 |
 | Active as of 2025-05-18 | *Computable Name*:AstronautFlightReadinessQuestionnaire |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -24,7 +24,7 @@ A medical screening form for astronaut or space tourism flight readiness, based 
   "resourceType" : "Questionnaire",
   "id" : "AstronautFlightReadinessQuestionnaire",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/AstronautFlightReadinessQuestionnaire",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "AstronautFlightReadinessQuestionnaire",
   "title" : "Astronaut and Space Tourist Medical Screening Questionnaire",
   "status" : "active",
@@ -46,14 +46,8 @@ A medical screening form for astronaut or space tourism flight readiness, based 
   "item" : [
     {
       "linkId" : "intro",
-      "text" : "Application for Space Tourism activities.",
+      "text" : "Application for Spaceflight Readiness and Commercial Spaceflight Medical Screening.",
       "type" : "display"
-    },
-    {
-      "linkId" : "citizenship",
-      "text" : "Are you a United States citizen?",
-      "type" : "boolean",
-      "required" : true
     },
     {
       "linkId" : "demographic-info",
@@ -97,12 +91,6 @@ A medical screening form for astronaut or space tourism flight readiness, based 
           "required" : true
         }
       ]
-    },
-    {
-      "linkId" : "age-check",
-      "text" : "Are you currently between the ages of 28 and 55?",
-      "type" : "boolean",
-      "required" : true
     },
     {
       "linkId" : "birthdate",
@@ -289,7 +277,21 @@ A medical screening form for astronaut or space tourism flight readiness, based 
         {
           "linkId" : "certStatus",
           "text" : "Medically cleared for spaceflight?",
-          "type" : "choice"
+          "type" : "choice",
+          "answerOption" : [
+            {
+              "valueString" : "Cleared"
+            },
+            {
+              "valueString" : "Cleared with Limitations"
+            },
+            {
+              "valueString" : "Deferred"
+            },
+            {
+              "valueString" : "Disqualified"
+            }
+          ]
         },
         {
           "linkId" : "certPhysician",

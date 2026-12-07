@@ -1,4 +1,4 @@
-# Artemis IV Suit Provisioning - Aerospace Medicine Implementation Guide v0.7.0
+# Artemis IV Suit Provisioning - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -21,11 +21,11 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 | | | |
 | :--- | :--- | :--- |
 | - | **Quantity** | **Item[x]** |
-| * | 2 suits | [DeviceDefinition: extension = Lunar Gravity (1/6g); manufacturer[x] = Axiom Space; modelNumber = AxEMU-v2; note = Configured for lunar surface EVA with enhanced lower-body mobility, dust-resistant seals, and integrated PLSS](DeviceDefinition-xEVAS-LunarSuit-Def-001.md) |
+| * | 2 suits | [Device: status = active; manufacturer = ; partNumber = Spacesuit](Device-xEVASSpacesuit.md) |
 
 **occurrence**: 2028-09-15
 
-**destination**: Artemis III HLS - Starship Lunar Lander
+**destination**: Artemis IV HLS - Starship Lunar Lander
 
 
 
@@ -64,12 +64,12 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
       "unit" : "suits"
     },
     "itemReference" : {
-      "reference" : "DeviceDefinition/xEVAS-LunarSuit-Def-001"
+      "reference" : "Device/xEVASSpacesuit"
     }
   },
   "occurrenceDateTime" : "2028-09-15",
   "destination" : {
-    "display" : "Artemis III HLS - Starship Lunar Lander"
+    "display" : "Artemis IV HLS - Starship Lunar Lander"
   }
 }
 

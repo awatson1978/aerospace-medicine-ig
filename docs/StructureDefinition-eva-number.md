@@ -1,4 +1,4 @@
-# EVA Number - Aerospace Medicine Implementation Guide v0.7.0
+# EVA Number - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/eva-number | *Version*:0.7.0 |
-| Active as of 2026-09-02 | *Computable Name*:EVANumber |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/eva-number | *Version*:0.7.2 |
+| Active as of 2026-12-07 | *Computable Name*:EVANumber |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
 Sequential EVA identifier within a mission (e.g., EVA-1, EVA-2)
@@ -44,11 +44,11 @@ Other representations of profile: [CSV](StructureDefinition-eva-number.csv), [Ex
   "resourceType" : "StructureDefinition",
   "id" : "eva-number",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/eva-number",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "EVANumber",
   "title" : "EVA Number",
   "status" : "active",
-  "date" : "2026-09-02T13:24:45-05:00",
+  "date" : "2026-12-07T12:58:35-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

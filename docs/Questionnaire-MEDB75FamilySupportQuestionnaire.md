@@ -1,4 +1,4 @@
-# MEDB 7.5 Family Support Evaluation - Aerospace Medicine Implementation Guide v0.7.0
+# MEDB 7.5 Family Support Evaluation - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-7-5-family-support | *Version*:0.7.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-7-5-family-support | *Version*:0.7.2 |
 | Active as of 2024-01-15 | *Computable Name*:MEDB75FamilySupport |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) | |
 
@@ -52,7 +52,7 @@ Evaluate astronaut family support systems, identify needs, and coordinate approp
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-7-5-family-support",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "MEDB75FamilySupport",
   "title" : "MEDB 7.5 Family Support Evaluation",
   "status" : "active",
@@ -81,7 +81,8 @@ Evaluate astronaut family support systems, identify needs, and coordinate approp
         {
           "linkId" : "overview.mrid-number",
           "text" : "MRID Number and Title",
-          "type" : "display",
+          "type" : "string",
+          "readOnly" : true,
           "initial" : [
             {
               "valueString" : "MEDB 7.5 Family Support Evaluation"

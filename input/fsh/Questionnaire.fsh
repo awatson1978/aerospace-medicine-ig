@@ -25,8 +25,8 @@ Usage: #definition
 * item[0].item[0].text = "APPLICATION FOR"
 * item[0].item[0].type = #choice
 * item[0].item[0].required = true
-* item[0].item[0].answerOption[0].valueCoding = urn:oid:2.16.840.1.113883.6.1#432401000124109 "Medical Certificate"
-* item[0].item[0].answerOption[1].valueCoding = urn:oid:2.16.840.1.113883.6.1#446021008 "Medical and Student Pilot Certificate"
+* item[0].item[0].answerOption[0].valueString = "Medical Certificate"
+* item[0].item[0].answerOption[1].valueString = "Medical and Student Pilot Certificate"
 
 * item[0].item[1].linkId = "certificate-class"
 * item[0].item[1].text = "CLASS OF MEDICAL CERTIFICATE APPLIED FOR"
@@ -808,7 +808,7 @@ Usage: #definition
 * item[6].item[5].item[4].text = "Electrocardiogram (ECG)"
 * item[6].item[5].item[4].type = #string
 * item[6].item[5].item[4].required = false
-* item[6].item[5].item[4].code = http://snomed.info/sct#54550000 "Electroencephalogram"
+* item[6].item[5].item[4].code = http://snomed.info/sct#29303009 "Electrocardiographic procedure"
 
 // AME CERTIFICATION SECTION 
 * item[7].linkId = "ame-certification"
@@ -841,10 +841,8 @@ Usage: #definition
 * item[7].item[3].required = false
 
 * item[7].item[4].linkId = "ame-declaration"
-* item[7].item[4].text = "AME Declaration"
+* item[7].item[4].text = "AME Declaration: I hereby certify that I have personally reviewed the medical history and personally examined the applicant named on this medical examination report. This report with any attachment embodies my findings completely and correctly."
 * item[7].item[4].type = #display
-* item[7].item[4].required = true
-* item[7].item[4].text = "I hereby certify that I have personally reviewed the medical history and personally examined the applicant named on this medical examination report. This report with any attachment embodies my findings completely and correctly."
 
 * item[7].item[5].linkId = "ame-signature"
 * item[7].item[5].text = "AME Signature"
@@ -1456,14 +1454,8 @@ Usage: #definition
 
 // Introduction
 * item[0].linkId = "intro"
-* item[0].text = "Application for Space Tourism activities."
+* item[0].text = "Application for Spaceflight Readiness and Commercial Spaceflight Medical Screening."
 * item[0].type = #display
-
-// US Citizenship
-* item[+].linkId = "citizenship"
-* item[=].text = "Are you a United States citizen?"
-* item[=].type = #boolean
-* item[=].required = true
 
 // Demographic Information
 * item[+].linkId = "demographic-info"
@@ -1505,12 +1497,6 @@ Usage: #definition
 * item[=].item[=].text = "Confirm Email Address"
 * item[=].item[=].type = #string
 * item[=].item[=].required = true
-
-// Age Check
-* item[+].linkId = "age-check"
-* item[=].text = "Are you currently between the ages of 28 and 55?"
-* item[=].type = #boolean
-* item[=].required = true
 
 // Birthdate
 * item[+].linkId = "birthdate"
@@ -1621,6 +1607,10 @@ Usage: #definition
 * item[=].item[+].linkId = "certStatus"
 * item[=].item[=].text = "Medically cleared for spaceflight?"
 * item[=].item[=].type = #choice
+* item[=].item[=].answerOption[0].valueString = "Cleared"
+* item[=].item[=].answerOption[+].valueString = "Cleared with Limitations"
+* item[=].item[=].answerOption[+].valueString = "Deferred"
+* item[=].item[=].answerOption[+].valueString = "Disqualified"
 * item[=].item[+].linkId = "certPhysician"
 * item[=].item[=].text = "Physician Name and Contact"
 * item[=].item[=].type = #string

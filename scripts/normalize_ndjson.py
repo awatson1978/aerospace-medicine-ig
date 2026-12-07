@@ -30,6 +30,7 @@ if __name__ == '__main__':
             continue
         resources = list(lib.load_existing(path).values())
         for r in resources:
+            r.pop('_id', None)
             if name == 'SpaceHealth.Patients.StarTrek.ndjson':
                 meta = r.setdefault('meta', {})
                 meta['source'] = f'{lib.canonical()}/provenance/fictional'

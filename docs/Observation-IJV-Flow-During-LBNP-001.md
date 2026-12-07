@@ -1,4 +1,4 @@
-# IJV Flow During LBNP (FDI = 0.85) - Aerospace Medicine Implementation Guide v0.7.0
+# IJV Flow During LBNP (FDI = 0.85) - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -35,7 +35,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 | | | |
 | :--- | :--- | :--- |
 | - | **Code** | **Value[x]** |
-| * | Flow Directionality Index | 0.85 ratio(Details: UCUM code{ratio} = '{ratio}') |
+| * | Flow Directionality Index | 0.702 ratio(Details: UCUM code{ratio} = '{ratio}') |
 
 
 
@@ -138,7 +138,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
         ]
       },
       "valueQuantity" : {
-        "value" : 0.85,
+        "value" : 0.702,
         "unit" : "ratio",
         "system" : "http://unitsofmeasure.org",
         "code" : "{ratio}"

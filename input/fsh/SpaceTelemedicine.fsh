@@ -224,7 +224,7 @@ Usage: #example
 * period.start = "2028-05-10T09:00:00Z"
 * period.end = "2028-05-10T09:15:00Z"
 * reasonCode = $sct#95320005 "Skin disorder"
-* extension[communicationLatency].valueQuantity.value = 1.3
+* extension[communicationLatency].valueQuantity.value = 0.4
 * extension[communicationLatency].valueQuantity.unit = "s"
 * extension[communicationLatency].valueQuantity.system = $ucum
 * extension[communicationLatency].valueQuantity.code = #s

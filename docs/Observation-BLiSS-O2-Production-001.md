@@ -1,4 +1,4 @@
-# BLiSS O2 Production Output - Aerospace Medicine Implementation Guide v0.7.0
+# BLiSS O2 Production Output - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -22,11 +22,11 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 **effective**: 2028-05-15 18:00:00+0000
 
-> **component****code**:Output Quantity**value**: 0.85 kg(Details: UCUM codekg = 'kg')
+> **component****code**:Output Quantity**value**: 0.04 kg(Details: UCUM codekg = 'kg')
 
-> **component****code**:Output Rate**value**: 0.85 kg/d(Details: UCUM codekg/d = 'kg/d')
+> **component****code**:Output Rate**value**: 0.04 kg/d(Details: UCUM codekg/d = 'kg/d')
 
-> **component****code**:Energy Input**value**: 1.2 kW(Details: UCUM codekW = 'kW')
+> **component****code**:Energy Input**value**: 1.8 kWh(Details: UCUM codekW.h = 'kW.h')
 
 
 
@@ -89,7 +89,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
         ]
       },
       "valueQuantity" : {
-        "value" : 0.85,
+        "value" : 0.04,
         "unit" : "kg",
         "system" : "http://unitsofmeasure.org",
         "code" : "kg"
@@ -106,7 +106,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
         ]
       },
       "valueQuantity" : {
-        "value" : 0.85,
+        "value" : 0.04,
         "unit" : "kg/d",
         "system" : "http://unitsofmeasure.org",
         "code" : "kg/d"
@@ -123,10 +123,10 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
         ]
       },
       "valueQuantity" : {
-        "value" : 1.2,
-        "unit" : "kW",
+        "value" : 1.8,
+        "unit" : "kWh",
         "system" : "http://unitsofmeasure.org",
-        "code" : "kW"
+        "code" : "kW.h"
       }
     }
   ]

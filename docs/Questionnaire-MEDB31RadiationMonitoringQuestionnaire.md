@@ -1,4 +1,4 @@
-# MEDB 3.1 Radiation Monitoring/Crew Personal Dosimetry - Aerospace Medicine Implementation Guide v0.7.0
+# MEDB 3.1 Radiation Monitoring/Crew Personal Dosimetry - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-3-1-radiation-monitoring | *Version*:0.7.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-3-1-radiation-monitoring | *Version*:0.7.2 |
 | Active as of 2017-06-05 | *Computable Name*:MEDB31RadiationMonitoring |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To monitor and document crew exposure to radiation and to maintain crew exposure
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-3-1-radiation-monitoring",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "MEDB31RadiationMonitoring",
   "title" : "MEDB 3.1 Radiation Monitoring/Crew Personal Dosimetry",
   "status" : "active",
@@ -81,7 +81,8 @@ To monitor and document crew exposure to radiation and to maintain crew exposure
         {
           "linkId" : "overview.mrid-number",
           "text" : "MRID Number and Title",
-          "type" : "display",
+          "type" : "string",
+          "readOnly" : true,
           "initial" : [
             {
               "valueString" : "MEDB 3.1 Radiation Monitoring/Crew Personal Dosimetry"
@@ -408,7 +409,8 @@ To monitor and document crew exposure to radiation and to maintain crew exposure
         {
           "linkId" : "preflight-activities.description",
           "text" : "Activity Description",
-          "type" : "display",
+          "type" : "string",
+          "readOnly" : true,
           "initial" : [
             {
               "valueString" : "No crew activities"

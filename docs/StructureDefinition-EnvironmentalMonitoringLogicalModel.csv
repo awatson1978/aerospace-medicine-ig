@@ -1,8 +1,8 @@
 "Id","Path","Slice Name","Alias(s)","Label","Min","Max","Must Support?","Is Modifier?","Is Summary?","Type(s)","Short","Definition","Comments","Requirements","Default Value","Meaning When Missing","Fixed Value","Pattern","Example","Minimum Value","Maximum Value","Maximum Length","Binding Strength","Binding Description","Binding Value Set","Code","Slicing Discriminator","Slicing Description","Slicing Ordered","Slicing Rules","Base Path","Base Min","Base Max","Condition(s)","Constraint(s)"
 "EnvironmentalMonitoringLogicalModel","EnvironmentalMonitoringLogicalModel","","","",0,*,"","","","null {[]} {[]}
 ","Environmental Monitoring API for Closed Biome Systems","A logical model representing the comprehensive environmental monitoring parameters for closed biome systems, including space habitats, lunar/Mars colonies, and Earth-based smart greenhouses.","","","","","","","","","",,,,,"",,,,"Base",0,*,"",""
-"EnvironmentalMonitoringLogicalModel.solarInputOutput","EnvironmentalMonitoringLogicalModel.solarInputOutput","","","",1,1,"","","","BackboneElement {[]} {[]}
-","Solar radiation and PAR measurements","Solar radiation and PAR measurements","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.solarInputOutput",1,1,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+"EnvironmentalMonitoringLogicalModel.solarInputOutput","EnvironmentalMonitoringLogicalModel.solarInputOutput","","","",0,1,"","","","BackboneElement {[]} {[]}
+","Solar radiation and PAR measurements","Solar radiation and PAR measurements","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.solarInputOutput",0,1,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 "
 "EnvironmentalMonitoringLogicalModel.solarInputOutput.id","EnvironmentalMonitoringLogicalModel.solarInputOutput.id","","","",0,1,"","","","string {[]} {[]}
 ","Unique id for inter-element referencing","Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.","","","","","","","","","",,,,,"",,,,"Element.id",0,1,"",""
@@ -29,8 +29,8 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","Total solar radiation on the biome exterior (W/m²)","Total solar radiation on the biome exterior (W/m²)","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.solarInputOutput.solarIrradianceWm2",0,1,"",""
 "EnvironmentalMonitoringLogicalModel.solarInputOutput.solarIrradianceWm2Avg","EnvironmentalMonitoringLogicalModel.solarInputOutput.solarIrradianceWm2Avg","","","",0,1,"","","","decimal {[]} {[]}
 ","Average solar irradiance over a period (W/m²)","Average solar irradiance over a period (W/m²)","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.solarInputOutput.solarIrradianceWm2Avg",0,1,"",""
-"EnvironmentalMonitoringLogicalModel.thermalMass","EnvironmentalMonitoringLogicalModel.thermalMass","","","",1,1,"","","","BackboneElement {[]} {[]}
-","Thermal mass and heat storage measurements","Thermal mass and heat storage measurements","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.thermalMass",1,1,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+"EnvironmentalMonitoringLogicalModel.thermalMass","EnvironmentalMonitoringLogicalModel.thermalMass","","","",0,1,"","","","BackboneElement {[]} {[]}
+","Thermal mass and heat storage measurements","Thermal mass and heat storage measurements","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.thermalMass",0,1,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 "
 "EnvironmentalMonitoringLogicalModel.thermalMass.id","EnvironmentalMonitoringLogicalModel.thermalMass.id","","","",0,1,"","","","string {[]} {[]}
 ","Unique id for inter-element referencing","Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.","","","","","","","","","",,,,,"",,,,"Element.id",0,1,"",""
@@ -61,8 +61,8 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","Temperature at top of habitat (°C) to measure stratification","Temperature at top of habitat (°C) to measure stratification","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.thermalMass.internalTempTopC",0,1,"",""
 "EnvironmentalMonitoringLogicalModel.thermalMass.internalTempBottomC","EnvironmentalMonitoringLogicalModel.thermalMass.internalTempBottomC","","","",0,1,"","","","decimal {[]} {[]}
 ","Temperature at bottom of habitat (°C) to measure stratification","Temperature at bottom of habitat (°C) to measure stratification","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.thermalMass.internalTempBottomC",0,1,"",""
-"EnvironmentalMonitoringLogicalModel.atmosphericLifeSupport","EnvironmentalMonitoringLogicalModel.atmosphericLifeSupport","","","",1,1,"","","","BackboneElement {[]} {[]}
-","Atmospheric conditions for life support","Atmospheric conditions for life support","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.atmosphericLifeSupport",1,1,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+"EnvironmentalMonitoringLogicalModel.atmosphericLifeSupport","EnvironmentalMonitoringLogicalModel.atmosphericLifeSupport","","","",0,1,"","","","BackboneElement {[]} {[]}
+","Atmospheric conditions for life support","Atmospheric conditions for life support","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.atmosphericLifeSupport",0,1,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 "
 "EnvironmentalMonitoringLogicalModel.atmosphericLifeSupport.id","EnvironmentalMonitoringLogicalModel.atmosphericLifeSupport.id","","","",0,1,"","","","string {[]} {[]}
 ","Unique id for inter-element referencing","Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.","","","","","","","","","",,,,,"",,,,"Element.id",0,1,"",""
@@ -101,8 +101,8 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","Hydrogen level (ppm) - ISS parameter for leak detection","Hydrogen level (ppm) - ISS parameter for leak detection","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.atmosphericLifeSupport.h2Ppm",0,1,"",""
 "EnvironmentalMonitoringLogicalModel.atmosphericLifeSupport.ch4Ppm","EnvironmentalMonitoringLogicalModel.atmosphericLifeSupport.ch4Ppm","","","",0,1,"","","","decimal {[]} {[]}
 ","Methane level (ppm) - ISS parameter for metabolic byproduct","Methane level (ppm) - ISS parameter for metabolic byproduct","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.atmosphericLifeSupport.ch4Ppm",0,1,"",""
-"EnvironmentalMonitoringLogicalModel.hvacPressureControl","EnvironmentalMonitoringLogicalModel.hvacPressureControl","","","",1,1,"","","","BackboneElement {[]} {[]}
-","HVAC and pressure regulation parameters","HVAC and pressure regulation parameters","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.hvacPressureControl",1,1,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+"EnvironmentalMonitoringLogicalModel.hvacPressureControl","EnvironmentalMonitoringLogicalModel.hvacPressureControl","","","",0,1,"","","","BackboneElement {[]} {[]}
+","HVAC and pressure regulation parameters","HVAC and pressure regulation parameters","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.hvacPressureControl",0,1,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 "
 "EnvironmentalMonitoringLogicalModel.hvacPressureControl.id","EnvironmentalMonitoringLogicalModel.hvacPressureControl.id","","","",0,1,"","","","string {[]} {[]}
 ","Unique id for inter-element referencing","Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.","","","","","","","","","",,,,,"",,,,"Element.id",0,1,"",""
@@ -127,8 +127,8 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","Air or fluid temperature into a heat exchanger unit (°C)","Air or fluid temperature into a heat exchanger unit (°C)","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.hvacPressureControl.heatExchangerInC",0,1,"",""
 "EnvironmentalMonitoringLogicalModel.hvacPressureControl.heatExchangerOutC","EnvironmentalMonitoringLogicalModel.hvacPressureControl.heatExchangerOutC","","","",0,1,"","","","decimal {[]} {[]}
 ","Outlet temperature after the exchanger (°C)","Outlet temperature after the exchanger (°C)","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.hvacPressureControl.heatExchangerOutC",0,1,"",""
-"EnvironmentalMonitoringLogicalModel.biomeHealth","EnvironmentalMonitoringLogicalModel.biomeHealth","","","",1,1,"","","","BackboneElement {[]} {[]}
-","Biome health indicators for water and air quality","Biome health indicators for water and air quality","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.biomeHealth",1,1,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+"EnvironmentalMonitoringLogicalModel.biomeHealth","EnvironmentalMonitoringLogicalModel.biomeHealth","","","",0,1,"","","","BackboneElement {[]} {[]}
+","Biome health indicators for water and air quality","Biome health indicators for water and air quality","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.biomeHealth",0,1,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 "
 "EnvironmentalMonitoringLogicalModel.biomeHealth.id","EnvironmentalMonitoringLogicalModel.biomeHealth.id","","","",0,1,"","","","string {[]} {[]}
 ","Unique id for inter-element referencing","Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.","","","","","","","","","",,,,,"",,,,"Element.id",0,1,"",""
@@ -153,8 +153,8 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","Soil or growth-medium moisture content (% volumetric water content)","Soil or growth-medium moisture content (% volumetric water content)","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.biomeHealth.soilMoisturePercent",0,1,"",""
 "EnvironmentalMonitoringLogicalModel.biomeHealth.vocPpm","EnvironmentalMonitoringLogicalModel.biomeHealth.vocPpm","","","",0,1,"","","","decimal {[]} {[]}
 ","Volatile Organic Compounds level (ppm of VOCs)","Volatile Organic Compounds level (ppm of VOCs)","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.biomeHealth.vocPpm",0,1,"",""
-"EnvironmentalMonitoringLogicalModel.externalEnvironment","EnvironmentalMonitoringLogicalModel.externalEnvironment","","","",1,1,"","","","BackboneElement {[]} {[]}
-","External environment parameters","External environment parameters","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.externalEnvironment",1,1,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+"EnvironmentalMonitoringLogicalModel.externalEnvironment","EnvironmentalMonitoringLogicalModel.externalEnvironment","","","",0,1,"","","","BackboneElement {[]} {[]}
+","External environment parameters","External environment parameters","","","","","","","","","",,,,,"",,,,"EnvironmentalMonitoringLogicalModel.externalEnvironment",0,1,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 "
 "EnvironmentalMonitoringLogicalModel.externalEnvironment.id","EnvironmentalMonitoringLogicalModel.externalEnvironment.id","","","",0,1,"","","","string {[]} {[]}
 ","Unique id for inter-element referencing","Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.","","","","","","","","","",,,,,"",,,,"Element.id",0,1,"",""

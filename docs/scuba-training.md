@@ -1,4 +1,4 @@
-# SCUBA Training and Dive Operations - Aerospace Medicine Implementation Guide v0.7.0
+# SCUBA Training and Dive Operations - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * **SCUBA Training and Dive Operations**
@@ -167,7 +167,7 @@ Robust quality assurance is essential for safe diving operations. All hardware (
 
 ### Future Directions
 
-* **Advanced simulation technologies**: Virtual reality and haptic feedback may be integrated into underwater training (as explored in European projects such as MOONDIVE and the Austrian Space Forum's AMADEE missions) to superimpose mission visuals on divers, enhancing realism without additional physical hazard.
+* **Advanced simulation technologies**: Virtual reality and haptic feedback may be integrated into underwater training (as explored in European underwater projects such as MOONDIVE, complementing surface analog programs like the Austrian Space Forum's desert AMADEE missions) to superimpose mission visuals on divers, enhancing realism without additional physical hazard.
 * **Enhanced physiological monitoring**: Wearable sensors (near-infrared spectroscopy, ECG patches) and AI-based analytics can provide richer real-time insight into diver health, allowing finer correlations between analog and spaceflight data.
 * **Personalized training protocols**: Based on individual medical responses (heart rate trends, cognitive scores), dive exposures and prebreathe procedures could be tailored to optimize safety and learning for each astronaut candidate.
 * **Dual-use equipment development**: New life-support hardware (closed-loop rebreathers or hybrid buoyancy-suit systems) may be designed for both deep diving and planetary EVA, streamlining research for both fields.

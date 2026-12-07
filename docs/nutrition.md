@@ -1,4 +1,4 @@
-# Nutrition - Aerospace Medicine Implementation Guide v0.7.0
+# Nutrition - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * **Nutrition**
@@ -281,9 +281,9 @@ A single rehydratable meal logged as an Observation. FHIR R4 has no `NutritionIn
       "code": {
         "coding": [
           {
-            "system": "http://loinc.org",
-            "code": "2692-2",
-            "display": "Protein [Mass/volume] in Serum or Plasma"
+            "system": "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/macronutrient-metrics-cs",
+            "code": "protein-grams",
+            "display": "Protein Intake (grams)"
           }
         ]
       },
@@ -491,7 +491,7 @@ Interfaces that promote adequate intake during appetite suppression phases.
 * [Long-Term Space Nutrition: A Scoping Review (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8747021/)
 * [Initial assessment of nutritional quality over 3 years storage (npj Microgravity)](https://www.nature.com/articles/s41526-017-0022-z)
 * [The Menu for Mars: Designing a Deep Space Food System](https://www.nasa.gov/humans-in-space/the-menu-for-mars-designing-a-deep-space-food-system/)
-* [Space Food for Thought: Challenges and Considerations for Food and Nutrition on Exploration Missions (The Journal of Nutrition)](https://jn.nutrition.org/article/S0022-3166(22)02310-0/fulltext)
+* [Space Food for Thought: Challenges and Considerations for Food and Nutrition on Exploration Missions (The Journal of Nutrition)](https://jn.nutrition.org/article/S0022-3166%2822%2902310-0/fulltext)
 
 #### Food Production in Space
 

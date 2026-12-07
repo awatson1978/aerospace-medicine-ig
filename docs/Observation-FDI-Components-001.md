@@ -1,4 +1,4 @@
-# FDI Observation with All Components - Aerospace Medicine Implementation Guide v0.7.0
+# FDI Observation with All Components - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -24,7 +24,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 **effective**: 2025-09-05 10:33:00+0000
 
-**value**: 0.85 ratio(Details: UCUM code{ratio} = '{ratio}')
+**value**: 0.702 ratio(Details: UCUM code{ratio} = '{ratio}')
 
 > **component****code**:Forward Flow Time**value**: 4.2 s(Details: UCUM codes = 's')
 
@@ -34,7 +34,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 > **component****code**:Total Sample Time**value**: 5 s(Details: UCUM codes = 's')
 
-> **component****code**:FDI Ratio**value**: 0.85 ratio(Details: UCUM code{ratio} = '{ratio}')
+> **component****code**:FDI Ratio**value**: 0.702 ratio(Details: UCUM code{ratio} = '{ratio}')
 
 
 
@@ -98,7 +98,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
   },
   "effectiveDateTime" : "2025-09-05T10:33:00Z",
   "valueQuantity" : {
-    "value" : 0.85,
+    "value" : 0.702,
     "unit" : "ratio",
     "system" : "http://unitsofmeasure.org",
     "code" : "{ratio}"
@@ -183,7 +183,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
         ]
       },
       "valueQuantity" : {
-        "value" : 0.85,
+        "value" : 0.702,
         "unit" : "ratio",
         "system" : "http://unitsofmeasure.org",
         "code" : "{ratio}"

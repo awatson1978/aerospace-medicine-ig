@@ -1,4 +1,4 @@
-# Space Omics - Aerospace Medicine Implementation Guide v0.7.0
+# Space Omics - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * **Space Omics**

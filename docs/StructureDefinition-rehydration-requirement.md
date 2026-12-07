@@ -1,4 +1,4 @@
-# Rehydration Requirement - Aerospace Medicine Implementation Guide v0.7.0
+# Rehydration Requirement - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/rehydration-requirement | *Version*:0.7.0 |
-| Active as of 2026-09-02 | *Computable Name*:RehydrationRequirement |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/rehydration-requirement | *Version*:0.7.2 |
+| Active as of 2026-12-07 | *Computable Name*:RehydrationRequirement |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
 Amount of water required to prepare space food
@@ -45,11 +45,11 @@ Other representations of profile: [CSV](StructureDefinition-rehydration-requirem
   "resourceType" : "StructureDefinition",
   "id" : "rehydration-requirement",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/rehydration-requirement",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "RehydrationRequirement",
   "title" : "Rehydration Requirement",
   "status" : "active",
-  "date" : "2026-09-02T13:24:45-05:00",
+  "date" : "2026-12-07T12:58:35-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

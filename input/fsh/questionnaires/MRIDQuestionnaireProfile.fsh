@@ -265,7 +265,8 @@ RuleSet: MRIDOverviewGroup(mridNumber, sponsor, discipline, category, references
 
 * item[=].item[+].linkId = "overview.mrid-number"
 * item[=].item[=].text = "MRID Number and Title"
-* item[=].item[=].type = #display
+* item[=].item[=].type = #string
+* item[=].item[=].readOnly = true
 * item[=].item[=].initial.valueString = {mridNumber}
 
 * item[=].item[+].linkId = "overview.sponsor"
@@ -343,7 +344,8 @@ RuleSet: MRIDPreflightTrainingGroupNA
 * item[=].type = #group
 * item[=].item[+].linkId = "preflight-training.description"
 * item[=].item[=].text = "Training Activity Description"
-* item[=].item[=].type = #display
+* item[=].item[=].type = #string
+* item[=].item[=].readOnly = true
 * item[=].item[=].initial.valueString = "N/A - No specific training required for this MRID"
 
 
@@ -357,5 +359,6 @@ RuleSet: MRIDPostflightDebriefGroupNA
 * item[=].type = #group
 * item[=].item[+].linkId = "postflight-debrief.description"
 * item[=].item[=].text = "Debrief Description"
-* item[=].item[=].type = #display
+* item[=].item[=].type = #string
+* item[=].item[=].readOnly = true
 * item[=].item[=].initial.valueString = "N/A - Included as part of Medical Operations overall debrief"

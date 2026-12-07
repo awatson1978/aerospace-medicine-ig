@@ -1,4 +1,4 @@
-# Emergency Response Value Set - Aerospace Medicine Implementation Guide v0.7.0
+# Emergency Response Value Set - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/emergency-response-vs | *Version*:0.7.0 |
-| Active as of 2026-09-02 | *Computable Name*:EmergencyResponseVS |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/emergency-response-vs | *Version*:0.7.2 |
+| Active as of 2026-12-07 | *Computable Name*:EmergencyResponseVS |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
@@ -48,12 +48,12 @@ Emergency response and evacuation options
   "resourceType" : "ValueSet",
   "id" : "emergency-response-vs",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/emergency-response-vs",
-  "version" : "0.7.0",
+  "version" : "0.7.2",
   "name" : "EmergencyResponseVS",
   "title" : "Emergency Response Value Set",
   "status" : "active",
   "experimental" : true,
-  "date" : "2026-09-02T13:24:45-05:00",
+  "date" : "2026-12-07T12:58:35-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

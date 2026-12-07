@@ -1,4 +1,4 @@
-# Hyperbaric Medicine - Aerospace Medicine Implementation Guide v0.7.0
+# Hyperbaric Medicine - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * **Hyperbaric Medicine**

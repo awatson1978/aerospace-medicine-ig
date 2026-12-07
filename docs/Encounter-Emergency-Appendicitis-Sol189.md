@@ -1,4 +1,4 @@
-# Autonomous Medical Encounter - Appendicitis Sol 189 - Aerospace Medicine Implementation Guide v0.7.0
+# Autonomous Medical Encounter - Appendicitis Sol 189 - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -18,7 +18,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 **status**: Finished
 
-**class**: [ActCode: EMER](http://terminology.hl7.org/7.3.0/CodeSystem-v3-ActCode.html#v3-ActCode-EMER) (emergency)
+**class**: [ActCode: EMER](http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-EMER) (emergency)
 
 **subject**: [Daniel Okafor Male, DoB: 1992-11-08 ( https://awatson1978.github.io/aerospace-medicine-ig/identifier/astronaut-id#AST-2029-002)](Patient-MarsCrewMember2.md)
 

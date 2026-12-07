@@ -17,7 +17,7 @@ The table below places Mars Direct alongside the three architectures that follow
 | **Architecture** | **Key Features** | **Commonalities** | **Differences** |
 |---|---|---|---|
 | **Mars Direct (1990)** | 2 launches (ERV + Hab); ISRU CH₄/O₂; 18-month surface stay; artificial gravity tether; 4 crew | Baseline | — |
-| **NASA DRA 5.0 (2009)** | 4-5 launches; Mars orbit rendezvous; crew of 6; nuclear thermal rockets; fission surface power; 2030s timeline | ISRU (O₂ via MOXIE tested on Perseverance); long surface stays; pre-deploy cargo | More infrastructure; slower timeline; Gateway staging vs. direct transit |
+| **NASA DRA 5.0 (2009)** | 4-5 launches; Mars orbit rendezvous; crew of 6; nuclear thermal rockets; fission surface power; 2030s timeline | ISRU (O₂ via MOXIE tested on Perseverance); long surface stays; pre-deploy cargo | More infrastructure; slower timeline; LEO assembly and Mars orbit rendezvous vs. direct transit |
 | **SpaceX Starship (2016-)** | Fully reusable 100 t vehicle; orbital refueling (on the order of ten tankers); land entire Starship; ISRU for return; 2029-2031 target | ISRU CH₄/O₂; direct flights; bold schedule | Orbital refueling required; 200-ton lander (new challenges); no artificial gravity; commercial funding |
 | **Project Athena (2025)** | Uncrewed demo by 2026; nuclear-electric propulsion; NASA-commercial partnership; post-Artemis pivot to Mars | Leverages SpaceX heavy lift; ISRU & nuclear power priority | Far faster timeline; NEP technology push; NASA reorganization proposal |
 
@@ -86,7 +86,7 @@ All resources link to the [MissionContext](StructureDefinition-mission-context.h
 
 #### 2. SpaceX Starship Surface Operations
 
-6-12 crew, 6-month stay (until the next return window). ISRU monitoring (hundreds of tonnes of O₂/CH₄ production), habitat environmental control (a larger crew means higher CO₂ load), EVAs deploying solar arrays, autonomous medicine for a larger crew (higher probability of a medical event), psychological dynamics in the Starship interior.
+6-12 crew, ~18-month (~500-sol) conjunction-class stay until the next Earth-Mars return window. ISRU monitoring (hundreds of tonnes of O₂/CH₄ production), habitat environmental control (a larger crew means higher CO₂ load), EVAs deploying solar arrays, autonomous medicine for a larger crew (higher probability of a medical event), psychological dynamics in the Starship interior.
 
 #### 3. Solar Storm Radiation Management
 
@@ -217,7 +217,7 @@ Integration with existing terminologies:
 - [NASA. NASA Space Flight Human-System Standard, Volume 1: Crew Health. NASA-STD-3001 Vol 1 Rev C, 2024](https://www.nasa.gov/wp-content/uploads/2024/03/nasa-std-3001-vol-1-rev-c.pdf)
 - [Zeitlin C, et al. Measurements of Energetic Particle Radiation in Transit to Mars on the Mars Science Laboratory. Science 340:1080-1084, 2013](https://doi.org/10.1126/science.1235989)
 - [Hassler DM, et al. Mars' Surface Radiation Environment Measured with the Mars Science Laboratory's Curiosity Rover. Science 343:1244797, 2014](https://doi.org/10.1126/science.1244797)
-- [Cucinotta FA, Durante M. Cancer risk from exposure to galactic cosmic rays: implications for space exploration. Lancet Oncology 7:431-435, 2006](https://doi.org/10.1016/S1470-2045(06)70695-7)
+- [Cucinotta FA, Durante M. Cancer risk from exposure to galactic cosmic rays: implications for space exploration. Lancet Oncology 7:431-435, 2006](https://doi.org/10.1016/S1470-2045%2806%2970695-7)
 - [Hecht MH, et al. Detection of Perchlorate and the Soluble Chemistry of Martian Soil at the Phoenix Lander Site. Science 325:64-67, 2009](https://doi.org/10.1126/science.1172466)
 - LeBlanc A, et al. Bone mineral and lean tissue loss after long duration space flight. Journal of Musculoskeletal and Neuronal Interactions 1(2):157-160, 2000.
 - NASA Science. Mars: Facts (planetary temperature range). NASA Science Mission Directorate.

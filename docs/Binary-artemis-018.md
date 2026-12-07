@@ -1,4 +1,4 @@
-# Barbecued beef brisket - Aerospace Medicine Implementation Guide v0.7.0
+# Barbecued beef brisket - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

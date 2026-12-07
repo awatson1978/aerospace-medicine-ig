@@ -19,7 +19,7 @@ This page defines FHIR profiles for documenting emergency conditions, evacuation
 
 **Key Constraints**
 - Limited time windows (minutes for depressurization/fire)
-- Communication latency (near-zero in LEO → minutes/hours in lunar or Mars transit)
+- Communication latency (near-zero in LEO → ~1.3 seconds one-way to the Moon → 3–22 minutes one-way in Mars transit)
 - Vehicle-specific egress paths (Dragon/Orion abort, Soyuz undock, lunar lander safe-haven)
 - The NASA Office of Inspector General (OIG) audit of the Human Landing System program (IG-26-004, 2026) notes that early Artemis lunar landings will have no dedicated external crew-rescue capability; survival depends entirely on onboard evacuation and safe-haven protocols.
 

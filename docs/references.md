@@ -1,4 +1,4 @@
-# References - Aerospace Medicine Implementation Guide v0.7.0
+# References - Aerospace Medicine Implementation Guide v0.7.2
 
 * [**Table of Contents**](toc.md)
 * **References**
@@ -31,6 +31,12 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [Charting the Future of Space: A Collaborative Vision for Innovative Commercial Partnerships and Sustainable Space Exploration](https://journals.sagepub.com/doi/10.1089/space.2024.0041)
 * [How Do Moon Missions Reflect Changes in Science's Social Contract?](https://49197025.hs-sites.com/how-do-moon-missions-reflect-changes-in-sciences-social-contract)
 * [FAA Urged to Revise its Approach to Radiation Exposure for Flight Crewmembers](https://www.nationalacademies.org/news/faa-urged-to-revise-its-approach-to-radiation-exposure-for-flight-crewmembers-current-approaches-are-insufficient-says-new-report)
+* [The National Space Transportation Policy (NSPM-17)](https://www.whitehouse.gov/presidential-actions/2026/08/national-security-presidential-memorandum-nspm-17/)
+* [CSF Urges the U.S. Congress to Fully Integrate Space Operations into National Airspace System](https://commercialspace.org/resources/csf-urges-the-u-s-congress-to-fully-integrate-space-operations-into-national-airspace-system/)
+* [Surface tensions: what a lunar coordination tabletop revealed about governance](https://www.espi.eu/news/surface-tensions/)
+* [Can we avoid land-grabs on the Moon through physics and geology instead of politics?](https://jatan.space/avoiding-lunar-land-grabs-through-physics-and-geology-not-politics/)
+* [The data dilemma: determining ownership of professional athlete data](https://doi.org/10.1080/17511321.2026.2669717)
+* [Can Human Spaceflight Be Ethical? Risk, Consent and Care with Dr. Konrad Szocik (video)](https://www.youtube.com/watch?v=UiA8d39_UhA)
 
 ### Actuarial Analysis
 
@@ -75,6 +81,9 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [Economics of In-Orbit Refueling (IOR) Interoperability](https://inorbitrefueling.org/economics-of-in-orbit-refueling-ior-interoperability/)
 * [Instinct Space — Rideshare Lunar Landers](https://www.youtube.com/watch?v=-WG8NVonbOo)
 * [From earth to orbit: mapping the economics of space tourism](https://www.emerald.com/jhth/article-abstract/2/2/318/1368772/From-earth-to-orbit-mapping-the-economics-of-space)
+* [NASA Seeks US Industry Plans for Commercial Space Stations](https://www.nasa.gov/news-release/nasa-seeks-us-industry-plans-for-commercial-space-stations/)
+* [In-Space Manufacturing: When We Stop Launching Everything](https://www.linkedin.com/pulse/in-space-manufacturing-when-we-stop-launching-everything-bajaj-ptgqc/)
+* [New Space Economy infographics and e-books](https://newspaceeconomy.ca/infographics/infographics-e-books/)
 
 ### Conferences
 
@@ -84,6 +93,7 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [Civil Space Collaboration Summit](https://mitre.brandlive.com/Civil-Space-Collaboration-Summit/en/home)
 * [HRP IWS 2025 – NASA](https://www.nasa.gov/hrp/iws-2025/)
 * [HRP Investigators' Workshop 2024](https://www.edgereg.net/er/EventHomePage/CustomPage.jsp?ActivityID=42008&ItemID=137127)
+* [2026 Lunar Development Conference - Day 2 - Part 3 (video)](https://www.youtube.com/watch?v=Dvr1wHU6Y_I)
 
 ### History
 
@@ -131,6 +141,11 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [Survival of NASA-cleanroom microbial isolates under simulated space and Martian conditions](https://journals.asm.org/doi/10.1128/aem.02065-25)
 * [Extraterrestrial infrastructures: Review of in-situ materials, envelope solutions, and energy performance of livable Martian and lunar habitats](https://www.sciencedirect.com/science/article/abs/pii/S0094576525006873)
 * [Beneath The Moon: Designing lunar habitats for protection & permanence](https://spacecomsecondstage.com/beneath-the-moon/)
+* [Space habitat design could shape astronaut mental health on Mars missions](https://www.thebrighterside.news/post/space-habitat-design-could-shape-astronaut-mental-health-on-mars-missions/)
+* [Lunar Habitat ACT](http://www.lunarACT.space)
+* [As-built shielding performance: construction variables in lunar habitat regolith cover](https://www.spacegeotech.org/post/as-built-shielding-performance-construction-variables-in-lunar-habitat-regolith-cover)
+* [Fine and ultrafine Martian dust presents additional risks for future crewed missions to Mars](https://pnas.org/doi/10.1073/pnas.2620747123)
+* [Mars Attacks: How Much Dust From the Red Planet Is Safe to Breathe?](https://www.rutgers.edu/news/mars-attacks-how-much-dust-red-planet-safe-breathe)
 
 ### Spacesuits & Space Technology
 
@@ -164,6 +179,11 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [Yokogawa and Toyota Partner on Control Platform for Lunar Rover Development](https://www.arcweb.com/blog/yokogawa-toyota-partner-control-platform-lunar-rover-development)
 * [Komatsu lunar machine project #2](https://www.youtube.com/watch?v=rZ7WkQkp8sA)
 * [Space Logistics Supply Chain for Interplanetary Missions](https://arc.aiaa.org/doi/epdf/10.2514/6.2024-85933)
+* [Wary of Artemis IV timeline, NASA is changing lunar spacesuit design](https://arstechnica.com/space/2026/09/wary-of-artemis-iv-timeline-nasa-is-changing-lunar-spacesuit-design/)
+* [Pants fit for a trip to Mars](https://www.technologyreview.com/2026/10/20/1145474/pants-fit-for-a-trip-to-mars/)
+* [Testing the Soviet Lunar Spacesuit under simulated Lunar gravity (video)](https://www.facebook.com/reel/2537407220039004)
+* [UF researchers uncover surprising boiling behavior in liquids that could advance future space missions](https://mae.ufl.edu/2026/08/11/uf-researchers-uncover-surprising-boiling-behavior-in-liquids-that-could-advance-future-space-missions/)
+* [From Nature to Orbit: Why Bio-Inspired Engineering Could Shape the Next Generation of Spacecraft](https://www.satellitetoday.com/opinion/2026/12/02/from-nature-to-orbit-why-bio-inspired-engineering-could-shape-the-next-generation-of-spacecraft/)
 
 ### Research Programs
 
@@ -180,6 +200,11 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [Josephine Allen broadens diversity in space health research](https://mse.ufl.edu/b-sure-program-josephine-allen-diversity-space-health-research/)
 * [ISRO signs MoU for space medicine](https://www.newindianexpress.com/states/karnataka/2025/Apr/26/isro-signs-mou-for-space-medicine)
 * [NASA Human Research Program Approach Plans](https://www.nasa.gov/wp-content/uploads/2026/06/hrp-rap-for-web-62026.pdf?emrc=3899e6)
+* [ISS National Lab-Sponsored Research Aims to Improve Cancer Treatments, Muscle Health, and Regenerative Medicine](https://issnationallab.org/press-releases/ng-25-cancer-treatments-muscle-health-regenerative-medicine/)
+* [Ground-Based Venous Thromboembolism (VTE) Pathophysiology and Analog Solicitation (TRISH)](https://spacehealth.bcm.edu/prog/VTE-2026/)
+* [Request for Information: Help Shape Human Health Research for the Future Moon Base](https://www.nasa.gov/hrp/request-for-information-help-shape-human-health-research-for-the-future-moon-base/)
+* [Help NASA Find Practical Ways to Monitor Astronaut Body Temperature in Low Earth Orbit](https://www.nasa.gov/help-nasa-find-practical-ways-to-monitor-astronaut-body-temperature-in-low-earth-orbit/)
+* [New Crops, Health Research Proposals to Help NASA Advance Exploration](https://science.nasa.gov/science-research/biological-physical-sciences/new-crops-health-research-proposals-to-help-nasa-advance-exploration/)
 
 ### Hermes / LunaNet
 
@@ -194,6 +219,10 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [Networks Keeping NASA's Artemis II Mission Connected](https://www.nasa.gov/missions/artemis/networks-keeping-nasas-artemis-ii-mission-connected/)
 * [Networks are keeping NASA's Artemis II mission connected](https://phys.org/news/2026-01-networks-nasa-artemis-ii-mission.html)
 * [Lasers could allow the world to watch Artemis II astronauts travel to the moon and back](https://abcnews.go.com/Technology/lasers-world-watch-artemis-ii-astronauts-travel-moon/story?id=129781981)
+* [SCaN cislunar industry demand signal](https://www.nasa.gov/wp-content/uploads/2026/08/scan-cislunar-industry-demand-signal.pdf)
+* [ESA tender action 189173: Solar System Internet reference frames and time](https://esastar-publication.sso.esa.int/ESATenderActions/details/189173)
+* [Intuitive Machines Selected for Multi-Satellite Communications Infrastructure Program](https://www.globenewswire.com/news-release/2026/08/17/3346024/0/en/intuitive-machines-selected-for-multi-satellite-communications-infrastructure-program.html)
+* [RF Digital Twin of the Moon for Lunar Communications](https://www.synopsys.com/blogs/chip-design/rf-digital-twin-of-the-moon.html)
 
 ### Analog Missions & Crew Research
 
@@ -207,12 +236,20 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [Characterizing cognitive workload during simulated surface extravehicular activity with integrated virtual reality](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1713354/full?utm_source=F-NTF&utm_medium=EMLX&utm_campaign=PRD_FEOPS_20170000_ARTICLE)
 * [A brief Meaningful Work and Enjoyment Scale (MeWES) for extreme operational environments](https://www.tandfonline.com/doi/full/10.1080/08995605.2026.2687217)
 * [Sleep structure and autonomic nervous system state during four months of isolation in a space analogue mission](https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2026.1720237/full)
+* [Crew of NASA's simulated Mars mission emerges after 378 days of isolation](https://www.reuters.com/science/crew-nasas-simulated-mars-mission-emerges-after-378-days-isolation-2026-11-01/)
+* [They spent more than a year inside a NASA hangar in Houston simulating life on Mars. Now, they're finally out](https://www.houstonpublicmedia.org/articles/news/nasa/2026/10/31/565803/they-spent-more-than-a-year-inside-a-nasa-hangar-in-houston-simulating-life-on-mars-now-theyre-finally-out/)
+* [My year on Mars (Nature Briefing)](https://www.linkedin.com/pulse/my-year-mars-nature-magazine-2f5ge/)
+* [LUNA Analog Facility (Analog Atlas)](https://atlas.iplabs.space/habitats/luna)
+* [Testing Astronaut Health in 30 Seconds of Weightlessness](https://mae.ucdavis.edu/news/testing-astronaut-health-30-seconds-weightlessness)
+* [Value dynamics and interpersonal tension among astronauts during International Space Station missions](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0351965)
+* [Sleep deprivation impairs team performance and cohesion](https://academic.oup.com/sleep/advance-article/doi/10.1093/sleep/zsaf288/8262229)
 
 ### Astronaut Training
 
 * [SEATEST – YouTube playlist](https://www.youtube.com/playlist?list=PLbyvawxScNbtkgEG0soDPUxSHVUnIfihN)
 * [Star Harbor plans world’s first training facility for space tourists](https://blooloop.com/technology/news/star-harbor-commercial-spaceflight-training-facility/)
 * [Sierra Space to start astronaut training program](https://spacenews.com/sierra-space-to-start-astronaut-training-program/)
+* [NASA Seeks Next Generation of Explorers to Join Astronaut Corps](https://www.nasa.gov/news-release/nasa-seeks-next-generation-of-explorers-to-join-astronaut-corps/)
 
 ### Artemis & Lunar Missions
 
@@ -235,6 +272,13 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [NASA Ignition: NASA News Conference (video)](https://www.youtube.com/watch?v=LZea4h8zxLY)
 * [NASA Ignition: NASA's Plan for Science and Discovery (video)](https://www.youtube.com/watch?v=BYH6W9iCs2E)
 * [Watchdog: NASA 'Ruled Out' Crew Rescue Capability for Artemis Moon Landing](https://www.flyingmag.com/nasa-crew-rescue-artemis-moon-landing/)
+* [NASA unveils ambitious $20 billion Moon Base strategy](https://abcnews.com/amp/Technology/nasa-unveils-ambitious-20-billion-moon-base-strategy/story?id=131361493)
+* [NASA releases trove of Moon data from historic Artemis II flight](https://www.nature.com/articles/d41586-026-03197-7)
+* [NASA, Northrop Grumman repurpose Gateway elements for Moon Base demo missions](https://spaceflightnow.com/2026/08/06/nasa-northrop-grumman-repurpose-gateway-elements-for-moon-base-demo-missions/)
+* [Artemis Program Restructured Lunar Base Strategic Approach](https://www.linkedin.com/pulse/artemis-program-restructured-lunar-base-strategic-porterfield-qt1rc/)
+* [National Academies Report Identifies Four Sites on the Moon for Crewed Missions to Pursue Scientific Research](https://www.linkedin.com/pulse/national-academies-report-identifies-four-sites-moon-crewed-missions-txbse/)
+* [NASA reveals new lunar rover PROMISE to launch to Moon in 2028](https://www.scientificamerican.com/article/nasa-reveals-new-lunar-rover-promise-to-launch-to-moon-in-2028/)
+* [Griffin-1's Thermal Journey to the Moon](https://www.linkedin.com/pulse/griffin-1s-thermal-journey-moon-voyagertechnologies-inc-2k9hc/)
 
 ### Astronaut Health & Space Medicine
 
@@ -261,7 +305,7 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [Scott Kelly on a year in space](https://www.theage.com.au/lifestyle/astronaut-scott-kelly-on-the-devastating-effects-of-a-year-in-space-20170922-gyn9iw.html)
 * [Astronaut blood samples & spaceflight risks](https://www.forbes.com/sites/allisongasparini/2022/06/06/astronaut-blood-samples-continue-to-shed-light-on-the-health-risks-of-spaceflight/?sh=9bebba270925)
 * [Life Sciences Data Archive](https://lsda.jsc.nasa.gov/)
-* [Identifying cognitive capabilities required for optimal surface extravehicular activity performance](https://www.nature.com/articles/s41526-025-00545-1?error=cookies_not_supported&code=b7a7d84a-1aed-44ed-8ff3-874edb58c05a)
+* [Identifying cognitive capabilities required for optimal surface extravehicular activity performance](https://www.nature.com/articles/s41526-025-00545-1)
 * [Microgravity-induced alterations in left atrial hemodynamics and thrombogenic risk: Insights from healthy and atrial fibrillation models](https://www.sciencedirect.com/science/article/abs/pii/S009457652600072X?dgcid=author)
 * [Patient-Led Smartwatch ECG Monitoring After AF Ablation: A Randomized Trial](https://www.sciencedirect.com/science/article/pii/S0735109725105792)
 * [Musculoskeletal responses to spaceflight: mechanisms, countermeasures, and key gaps](https://pubmed.ncbi.nlm.nih.gov/41217000/)
@@ -308,6 +352,32 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [Entering a new era for exercise countermeasures in human spaceflight](https://physoc.onlinelibrary.wiley.com/doi/full/10.1113/EP093248)
 * [Liquid Lifeline: NASA Tech Could Create IV Fluid In Space](https://www.nasa.gov/general/iv-fluid-in-space/)
 * [Monitoring and modulating interconnected physiological systems in space using portable closed-loop technologies](https://www.frontiersin.org/journals/network-physiology/articles/10.3389/fnetp.2026.1867627/full)
+* [Cardiovascular remodeling in spaceflight: Mechanotransduction, space radiation, and countermeasure strategies](https://doi.org/10.1016/j.pbiomolbio.2026.101963)
+* [Sex difference in orthostatic tolerance during simulated partial-gravity head-up tilts and efficacy of a lower body compression garment countermeasure](https://journals.physiology.org/doi/full/10.1152/japplphysiol.01130.2025)
+* [Hip Bone Mineral Density Loss Grades with Age and Mission Length in NASA Astronauts](http://asma.kglmeridian.com/view/journals/amhp/97/10/article-p872.xml)
+* [Stratified longitudinal transcriptomic analysis indicates age-associated mitochondrial dysfunction and immune response in astronauts aboard the ISS](https://www.nature.com/articles/s41526-026-00639-4)
+* [Orbiting towards myopathy: new paradigms of muscle atrophy in spaceflight](https://www.nature.com/articles/s41526-026-00664-3)
+* [Longitudinal metabolomics profiles reveal increased gut microbial protein fermentation during Spaceflight](https://www.nature.com/articles/s41467-026-74979-w)
+* [SpaceXray: Feasibility and Diagnostic Capabilities of On-Orbit Medical Radiography](https://pubs.rsna.org/doi/10.1148/radiol.260258)
+* [Caffeine consumption aboard the International Space Station and its relationship to sleep and cognitive performance](https://doi.org/10.1016/j.lssr.2026.03.007)
+* [Are Humans Perceptually and Motorically Prepared for Interstellar Travel? Lessons from Microgravity for Multigenerational Spaceflight](https://www.tandfonline.com/doi/full/10.1080/00222895.2026.2754482)
+* [Musculoskeletal responses to spaceflight: mechanisms, countermeasures, and key gaps](https://doi.org/10.1152/ajpcell.00649.2025)
+* [Monitoring and modulating interconnected physiological systems in space using portable closed-loop technologies](https://doi.org/10.3389/fnetp.2026.1867627)
+* [Risks of Decompression Sickness and Venous Thromboembolism during Spaceflight and Patent Foramen Ovale Implications](https://www.nasa.gov/organizations/ochmo/risks-of-decompression-sickness-and-venous-thromboembolism-during-spaceflight-and-patent-foramen-ovale-implications/)
+* [NASA's Integrated Medical Model (IMM)](https://www.nasa.gov/general/nasas-integrated-medical-model-imm/)
+* [NASA Integrated Medical Model (IMM) Overview](https://www.nasa.gov/nasa-integrated-medical-model-imm-overview/)
+* [Low Earth Orbit IMM Runs](https://www.nasa.gov/low-earth-orbit-imm-runs/)
+* [Procedural Medicine for Spaceflight (book)](https://shop.elsevier.com/books/procedural-medicine-for-spaceflight/levin/978-0-443-27552-4)
+* [What 20 Years of Imaging Astronauts Reveals](https://www.linkedin.com/pulse/what-20-years-imaging-astronauts-reveals-outer-limits-shayanfar-wjfdf/)
+* [Exercise keeps astronauts' hearts strong enough for flight to Mars](https://www.utsouthwestern.edu/newsroom/articles/year-2026/sept-exercise-keeps-astronauts-hearts-strong.html)
+* [Study leverages spaceflight to investigate molecular signs of neurodegeneration in brain organoids](https://www.eurekalert.org/news-releases/1152994)
+* [The Spaceflight Mitochondria Shock That Has Scientists Rethinking Oxygen (video)](https://www.youtube.com/watch?v=BC2Gy_CTW-8)
+* [NASA and ESA scientists advance hibernation research for Mars astronauts](https://www.dongascience.com/en/news/78960)
+* [Chinese scientists have bad news on having babies in space, but there is a silver lining](https://www.scmp.com/news/china/science/article/3360680/chinese-scientists-have-bad-news-having-babies-space-there-silver-lining)
+* [The Birds, the Bees, and the Astronauts (with Advanced SpaceLife Research Institute) (podcast)](https://www.wvxu.org/podcast/looking-up/2026-11-06/the-birds-the-bees-and-the-astronauts-with-advanced-spacelife-research-institute)
+* [The US military's race to make fake blood](https://www.technologyreview.com/2026/10/14/1145807/us-military-race-to-make-fake-blood/)
+* [Why Emergency Blood, Same-Pressure Suits, and Closed-Loop Tech Matter More Than Heavy Cargo for Lunar Bases](https://www.linkedin.com/pulse/why-emergency-blood-same-pressure-suits-closed-loop-tech-kocaalio%C4%9Flu-m8alf/)
+* [Astraporta: space medicine and inclusive space travel](https://astraporta.jp/)
 
 ### Aerospace Medicine Practice
 
@@ -317,7 +387,9 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [NASA astronauts talk ‘extreme medicine’](https://breaktimenews.co.uk/nasa-astronauts-talk-extreme-medicine/)
 * [Eye checks, pain studies, and spacesuit checks (ISS blog)](https://blogs.nasa.gov/spacestation/2020/01/10/eye-checks-pain-studies-and-spacesuit-checks-wrap-up-workweek/)
 * [Critical care: eight vital signs of patient monitoring (PDF)](http://publicationslist.org/data/m.elliott/ref-22/The%20eight%20vital%20signs%20of%20patient%20monitoring.pdf)
-* [Obstetric Transport and Factors Associated With Transport to the Intensive Care Unit](https://www.airmedicaljournal.com/article/S1067-991X(25)00270-6/abstract)
+* [Obstetric Transport and Factors Associated With Transport to the Intensive Care Unit](https://www.airmedicaljournal.com/article/S1067-991X%2825%2900270-6/abstract)
+* [Cleared for Launch: Pre-flight Medical Assessment in the Commercial Spaceflight Era](https://www.cureus.com/articles/490867-cleared-for-launch-pre-flight-medical-assessment-in-the-commercial-spaceflight-era)
+* [NTSB Releases Study on Drug Presence Trends Among Fatally Injured Pilots](https://www.ntsb.gov/news/press-releases/Pages/NR20260514.aspx)
 
 ### Space Traffic Management & Safety
 
@@ -325,7 +397,7 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [Traffic Coordination System for Space (TRaCSS)](https://space.commerce.gov/traffic-coordination-system-for-space-tracss/)
 * [China Calls NASA On Orbital Conjunction](https://payloadspace.com/china-calls-nasa-on-orbital-conjunction/)
 * [China delays Shenzhou-20 crew return after suspected space debris impact](https://spacenews.com/china-delays-shenzhou-20-crew-return-after-suspected-space-debris-impact/)
-* [NASA Awards Intuitive Machines Contract [Worth $4B]](https://investors.intuitivemachines.com/news-releases/news-release-details/nasa-awards-intuitive-machines-near-space-network-contract)
+* [NASA Awards Intuitive Machines Contract (Worth $4B)](https://investors.intuitivemachines.com/news-releases/news-release-details/nasa-awards-intuitive-machines-near-space-network-contract)
 * [Inside an effort to construct a lunar highway](https://aerospaceamerica.aiaa.org/inside-an-effort-to-construct-a-lunar-highway/)
 * [ESA's new project to keep an eye on Moon strikes](https://www.esa.int/Space_Safety/ESA_s_new_project_to_keep_an_eye_on_Moon_strikes)
 * [In 2022, an 'Ownerless' Rocket Collided with the Moon—While Many Pointed Fingers at Elon Musk, New Research Uncovers Its Real Source](https://glassalmanac.com/in-2022-an-ownerless-rocket-collided-with-the-moon-while-many-pointed-fingers-at-elon-musk-new-research-uncovers-its-real-source/)
@@ -367,7 +439,7 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [USGS map of Moon’s surface (video)](https://weather.com/science/space/video/usgs-releases-first-ever-map-of-moons-entire-surface?pl=pl-the-latest)
 * [Apollo astronauts had to go through customs](https://www.space.com/7044-moon-apollo-astronauts-customs.html)
 * [Europe aiming for ‘Moon Village’](https://www.space.com/32695-moon-colony-european-space-agency.html)
-* [Moon Village: humans and robots together](https://www-acc.esa.int/About_Us/DG_s_news_and_views/Moon_Village_humans_and_robots_together_on_the_Moon)
+* [Moon Village: humans and robots together](https://www.esa.int/About_Us/DG_s_news_and_views/Moon_Village_humans_and_robots_together_on_the_Moon)
 * [NASA Batmobile-like Mars rover concept](https://www.businessinsider.com/nasa-mars-rover-prototype-seadek-2017-5)
 * [China preparing for a manned lunar landing](https://www.iflscience.com/space/china-says-it-is-preparing-for-a-manned-lunar-landing/)
 * [China & Russia announce Moon research station plan](https://www.npr.org/2021/03/10/975579975/china-russia-announce-plan-to-build-moon-research-station)
@@ -375,6 +447,17 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [Musk on ‘Blade Runner’ truck](https://www.theverge.com/2018/11/2/18055158/elon-musk-tesla-pickup-truck-bladerunner-futuristic)
 * [Purposeful Passenger: Artemis I manikin](https://www.nasa.gov/feature/purposeful-passenger-artemis-i-manikin-helps-prepare-for-moon-missions-with-crew/)
 * [Chandrayaan to Bharatiya Lunar Base: Vision 2047 - India's Strategic Roadmap for Lunar Exploration](https://www.researchgate.net/publication/392171229_Chandrayaan_to_Bharatiya_Lunar_Base_Vision_2047_-India's_Strategic_Roadmap_for_Lunar_Exploration)
+* [Evaluating effects of moonquakes on lunar structural systems](https://link.springer.com/article/10.1007/s44461-026-00024-9)
+* [NASA mission seeks to confirm existence of lunar lava tube](https://aerospaceamerica.aiaa.org/nasa-mission-seeks-to-confirm-existence-of-lunar-lava-tube/)
+* [Racing to Build a Radio Telescope on the Moon](https://www.universetoday.com/articles/racing-to-build-a-radio-telescope-on-the-moon)
+* [Pakistan joins Moon race: First lunar rover Jinnah-1 set to fly with China in 2029](https://www-wionews-com.cdn.ampproject.org/c/s/www.wionews.com/world/pakistan-joins-moon-race-first-lunar-rover-jinnah-1-set-to-fly-with-china-in-2029-1786713109294/amp)
+* [Lunar Station Corp Integrates NASA Datasets to Model Commercial Surface Infrastructure](https://satnews.com/2026/08/13/lunar-station-corp-integrates-nasa-datasets-to-model-commercial-surface-infrastructure/)
+* [151 Colony Resupply: What Permanent Settlement on the Moon Actually Takes](https://www.linkedin.com/pulse/151-colony-resupply-what-permanent-settlement-moon-actually-wenzel-zltpe/)
+* [Lunar Temporary Works](https://www.spacegeotech.org/post/lunar-temporary-works)
+* [Lunar Highland Ground Variability and Residual Tilt Risk for Starship-Class Landers](https://www.spacegeotech.org/post/soft-interlayers-in-lunar-highland-regolith-residual-tilt-risk-for-starship-class-landers)
+* [Artemis Landing Sites - Construction-Oriented Geotechnical Screening Using OCR](https://www.spacegeotech.org/product-page/artemis-landing-sites-construction-oriented-geotechnical-screening-using-ocr)
+* [Estimating the Cost of Excavation on the Moon: A Protocol-Based Approach](https://www.sitework-estimating.com/writing/estimating-excavation-costs-on-the-moon)
+* [ISRU.AI Lunar Mobility Lab](http://ISRU.AI)
 
 ### Nuclear Reactors in Space
 
@@ -382,6 +465,8 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [Kilopower passes big ground test](https://www.space.com/40479-space-nuclear-reactor-kilopower-passes-big-test.html)
 * [National Strategy for Space Nuclear Power and Propulsion](https://www.federalregister.gov/documents/2020/12/23/2020-28457/posting-of-the-presidential-policy-directive-6-space-policy-national-strategy-for-space-nuclear)
 * [NASA’s new nuclear reactor could change exploration](https://www.discovermagazine.com/the-sciences/nasas-new-nuclear-reactor-could-change-space-exploration)
+* [Technology Maturation Plan for Space Nuclear Systems (NASA TM)](https://ntrs.nasa.gov/api/citations/20260010549/downloads/TMP%20for%20Space%20Nuclear%20Systems%20TM%20FINAL.pdf)
+* [Who Signs Off the Ground Before a Lunar Surface Reactor Is Installed?](https://www.spacegeotech.org/post/who-signs-off-the-ground-before-a-lunar-surface-reactor-is-installed)
 
 ### Calorie Restriction & Biosphere 2
 
@@ -419,6 +504,7 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [NASA/Fairchild “Growing Beyond Earth” program](https://fairchildgarden.org/gbe) – **Fairchild Tropical Botanic Garden**
 * [Innovation Studio for space farming R&D](https://www.nasa.gov/centers-and-facilities/kennedy/nasa-and-partners-open-first-public-space-agriculture-makerspace/) – **NASA Kennedy**
 * [Designing crops for space: NASA uses classrooms to test edible plants](https://www.washingtonpost.com/lifestyle/kidspost/growing-plants-space/2020/02/13/9a344ae6-4d28-11ea-bf44-f5043eb3918a_story.html) – **Washington Post**
+* [Growing crops in lunar habitats](https://www.dlr.de/en/latest/news/2026/growing-crops-in-lunar-habitats)
 
 ### Food Waste and Trash Management
 
@@ -444,6 +530,10 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [Impacts into the lunar permanently shadowed regions](https://www.clearskyscience.com/en/10.1038/s44453-026-00032-1)
 * [Lunar Innovation Park – Initial Surface Infrastructure to Kickstart a Space Resource Based Economy](https://ntrs.nasa.gov/api/citations/20260000627/downloads/328%20Lunar%20Innovation%20Park%20-%20Kickstarting%20STRIVES%203.pdf)
 * [Impact melt deposits in the south polar region of the Moon](https://www.sciencedirect.com/science/article/pii/S003206332600084X)
+* [Ice Confirmed at the Moon's Poles](https://www.jpl.nasa.gov/news/ice-confirmed-at-the-moons-poles/)
+* [Lunar regolith simulant milling under lunar gravity conditions](https://doi.org/10.1038/s44453-026-00057-6)
+* [Lunar link: Vermeer to build Moon site prep tool with Interlune](https://www.miningmagazine.com/surface/news-analysis/4534949/lunar-link-vermeer-build-moon-site-prep-tool-interlune)
+* [How the First Mine on the Moon Could Work (video)](https://www.youtube.com/watch?v=z8bUuX56_cU)
 
 ### NASA Programs, Research & Data
 
@@ -465,16 +555,21 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [NASA Transfers Management of Lunar Science Instruments](https://science.nasa.gov/blogs/science-news/2026/05/18/nasa-transfers-management-of-lunar-science-instruments/)
 * [The Space Omics and Medical Atlas (SOMA) and international astronaut biobank](https://www.nature.com/articles/s41586-024-07639-y)
 * [NASA FY 2026 Spending Plan for Appropriations Provided by P.L. 119-74](https://www.nasa.gov/wp-content/uploads/2026/07/nasa-fy2026-spending-plan-for-appropriations-provided-by-pl11974.pdf)
+* [NASA Launches Foundation Model to Support Medical Research](https://science.nasa.gov/science-research/biological-foundation-model-open-source/)
+* [NASA Biological and Physical Sciences](https://science.nasa.gov/biological-physical/)
 
 ### Biomanufacturing & Synthetic Biology
 
 * [Orbital biomanufacturing: the key to space resiliency, operational persistence, and ethical sustainability](https://www.nature.com/articles/s41526-026-00571-7)
 * [Synthetic biology-driven microbial protein factories for space](https://www.sciencedirect.com/science/article/pii/S295061662600015X)
+* [Space medicine breakthrough? Kidney and liver tissue bioprinted off Earth for 1st time ever](https://www.space.com/technology/space-medicine-breakthrough-kidney-and-liver-tissue-bioprinted-off-earth-for-1st-time-ever)
 
 ### Robotics & Planetary Exploration
 
 * [Cooperative robotic exploration of a planetary skylight surface and lava cave](https://www.science.org/doi/10.1126/scirobotics.adj9699)
 * [Digital Twin Models for Space Robotics: Objectives, Applications, and Challenges](https://www.sciencedirect.com/science/article/pii/S2590005626002250)
+* [MARE: Open-Source Lunar Rover Simulator, Unreal Engine 5 + ROS 2 (video)](https://www.youtube.com/watch?v=EI4HgbMFbBE)
+* [Inside Ben Riviere's Quest to Bring Autonomous Intelligence to Space](https://engineering.nyu.edu/news/inside-ben-rivieres-quest-bring-autonomous-intelligence-space)
 
 ### ISS Operations & Tools
 
@@ -495,6 +590,12 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [A systematic review identifying fitness metrics indicative of simulated astronaut extravehicular activity task performance](https://www.nature.com/articles/s41526-026-00619-8)
 * [The impact of 14-day head-down bed rest with or without an exercise countermeasure on standing balance control: a randomized controlled trial](https://www.nature.com/articles/s41526-026-00624-x)
 * [Block periodization versus traditional training theory: a review](https://pubmed.ncbi.nlm.nih.gov/18212712/)
+* [The link between body heat accrual and cognition: future considerations for in-flight exercise](https://journals.physiology.org/doi/full/10.1152/ajpregu.00035.2026)
+* [From Signal to Biological Meaning: A Systematic Review of Construct-Validity Evidence for External Training Load Metrics in Sport](https://doi.org/10.1186/s40798-026-01133-7)
+* [Understanding Training Load as Exposure and Dose](https://doi.org/10.1007/s40279-023-01833-0)
+* [Ground reaction forces during treadmill running in microgravity](https://doi.org/10.1016/j.jbiomech.2014.04.034)
+* [Maintaining Physical Performance: The Minimal Dose of Exercise Needed to Preserve Endurance and Strength Over Time](https://doi.org/10.1519/JSC.0000000000003964)
+* [The Minimum Effective Training Dose Required for 1RM Strength in Powerlifters](https://doi.org/10.3389/fspor.2021.713655)
 
 ### Historical Space Missions & Documents
 
@@ -503,4 +604,63 @@ Links collected while researching this guide, grouped by topic. Entries within a
 * [Manned Mars Landing Presentation To The Space Task Group](https://newspaceeconomy.ca/wp-content/uploads/2023/08/19690804_manned_mars_landing_presentation_to_the_space_task_group_by_dr._wernher_von_braun.pdf)
 * [Pope Francis and Expedition 53 Crew Exchange Thoughts About Humanity's Deepest and Oldest Questions](https://www.nasa.gov/blogs/spacestation/2017/10/26/pope-francis-and-expedition-53-crew-exchange-thoughts-about-humanitys-deepest-and-oldest-questions/)
 * [Apollo 16 Preliminary Science Report NASA SP-315](https://an.rsl.wustl.edu/apollo/data/a16/station4/srp/docs/soilmechanics_psr.pdf)
+
+### Space Radiation
+
+* [First evaluation of wearable radiation protection for human deep space exploration, as flown on Artemis I](https://www.science.org/doi/10.1126/sciadv.adz1892)
+* [Astronaut vest cuts radiation exposure in half](https://www.nature.com/articles/d41586-026-02556-8)
+* [Extensive Environmental Monitoring Dataset from the Rad Nano Dosimeter Experiment of the Axiom-4 Spaceflight](https://www.nature.com/articles/s41597-026-08063-9)
+* [DNA break clustering as a predictor of cell death across various radiation qualities: influence of cell size, cell asymmetry, and beam orientation](https://academic.oup.com/ib/article/doi/10.1093/intbio/zyae015/7762117)
+* [RadPhysBio: A Radiobiological Database for Predicting Human Cell Survival under Space-Relevant Ionizing Radiation](https://elib.dlr.de/226062/)
+* [Radiation Countermeasures for Deep-Space Exploration (preprint)](https://www.preprints.org/manuscript/202609.1073)
+* [New Preprint: Engineering On-Board Hypoxic Habitats for Astronaut Health and Radiation Protection (Biogerontology Research Foundation)](https://www.biogerontology.info/space-radiation-preprint)
+* [Radiation countermeasures press release (Biogerontology Research Foundation, via AP / EIN Presswire)](https://apnews.com/press-release/ein-presswire-newsmatics/press-release-d287b15c73070bc6eae653bfe5fd5951)
+* [Long-Duration Radiation Biology Studies in Space and Simulated Microgravity (COSPAR 2026 abstract)](https://ui.adsabs.harvard.edu/abs/2026cosp%E2%80%A646.2434S/abstract)
+* [Long-Duration Radiation Biology Studies in Space and Simulated Microgravity (COSPAR 2026 assembly listing)](https://app.cospar-assembly.org/2026/browser/presentation/39371)
+* [Space Radiation and Cancer Risk: What NASA's New Model Means for Astronauts](https://www.linkedin.com/pulse/space-radiation-cancer-risk-what-nasas-new-model-2025-van-der-merwe-gwadc/)
+* [How Bad Would a Super Solar Storm Be for The Moon Base? (video)](https://www.youtube.com/watch?v=R8_XwBxWsn0)
+
+### Mars Exploration
+
+* [A Science Strategy for the Human Exploration of Mars (National Academies)](https://www.nationalacademies.org/read/28594/chapter/1)
+* [The man who inspired Elon Musk to shoot for Mars](https://www.economist.com/interactive/1843/2026/10/09/the-man-who-inspired-elon-musk-to-shoot-for-mars)
+* [NASA's Perseverance Mars Rover Sets Off-World Record for Total Distance](https://www.friendsofnasa.org/2026/10/nasas-perseverance-mars-rover-sets-off.html)
+* [The Mars Society](https://www.marssociety.org/)
+
+### Orbital Mechanics & Trajectories
+
+* [Comet-type periodic motions and their out-of-plane bifurcations in the Earth-Moon CR3BP: a computational symplectic analysis](https://arxiv.org/abs/2602.16354)
+* [The Earth-Moon CR3BP: A full Atlas of low-energy fast periodic transfer orbits](https://arxiv.org/abs/astro-ph/0612386)
+* [Stable, Low-Energy Prograde Earth-Moon Cycler Orbits (AAS 25-621)](https://ross.aoe.vt.edu/papers/ross-roberts-tsoukkas-2025-AAS-25-621.pdf)
+* [The Sarin Window: How One Moon Flyby Opens the Hardest Mars Windows of the 2030s](https://www.linkedin.com/pulse/sarin-window-how-one-moon-flyby-opens-hardest-mars-2030s-sarin-csm-tuwvc/)
+* [Quantum for Space, Part 3 of 4: Trajectory Optimization](https://www.linkedin.com/pulse/quantum-space-part-3-4-trajectory-optimization-artificial-brain-zvlve/)
+* [Pumpkyn Explorer: Earth-Moon orbit families](https://pumpkyn.coorbital.com)
+* [orbital-engagement-lab (GitHub)](https://github.com/adamcohen8/orbital-engagement-lab)
+
+### Medical Imaging, Clinical AI & Health IT
+
+* [An open vision-language model for diverse medical applications](https://www.nature.com/articles/s41591-026-04626-w)
+* [An expert-level generalist AI for abdominal CT diagnosis](https://doi.org/10.1126/science.aec6129)
+* [AI-based digital pathology defines spatial border ecosystems in triple-negative breast cancer](https://www.science.org/doi/10.1126/science.aei6252)
+* [MedGemma for global healthcare](https://blog.google/innovation-and-ai/technology/health/medgemma-global-healthcare/)
+* [Ordin-Clinical-Inteligent: MedGemma 2 project (GitHub)](https://github.com/alyafi0899/Ordin-Clinical-Inteligent)
+* [Suki OS](https://www.suki.ai/os/)
+* [fhir-tx-encoder: encoding FHIR terminology concepts for machine learning applications (GitHub)](https://github.com/aehrc/fhir-tx-encoder)
+* [SMART Health Links for Imaging, Too (Or: How to Kill the Clipboard while Ditching the Disk)](https://www.linkedin.com/pulse/smart-health-links-imaging-too-how-kill-clipboard-while-mandel-md-udo5c/)
+* [Post-Quantum CareCommons](https://www.linkedin.com/pulse/post-quantum-carecommons-abigail-abbie-watson-uib4c/)
+* [Introducing sysml-fhir-bridge](https://www.linkedin.com/pulse/introducing-sysml-fhir-bridge-abigail-abbie-watson-ke2wc/)
+* [PPG simulator](https://ppgsimulator.netlify.app/)
+* [OHIF FHIR viewer mode](https://ohif.org/modes/fhir-viewer)
+* [Osteosarc: public DICOM radiology images](http://osteosarc.com)
+* [Help Miriam: liver lesion 3D render](http://helpmiriam.com/en/lesiones)
+* [3D Slicer](https://www.slicer.org/)
+* [Weasis](https://weasis.org/)
+* [MicroDicom](https://www.microdicom.com/)
+* [ITK-SNAP](https://www.itksnap.org/)
+* [Fiji (ImageJ)](https://imagej.net/software/fiji/)
+* [MITK](https://www.mitk.org/)
+* [MRIcroGL](https://www.nitrc.org/projects/mricrogl/)
+* [dcm2niix (GitHub)](https://github.com/rordenlab/dcm2niix)
+* [FSL](https://fsl.fmrib.ox.ac.uk/)
+* [MRtrix](https://www.mrtrix.org/)
 
