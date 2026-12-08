@@ -1,4 +1,4 @@
-# NASA HERA Analog Mission Application - Aerospace Medicine Implementation Guide v0.7.4
+# NASA HERA Analog Mission Application - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/HERAAnalogMissionApplication | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/HERAAnalogMissionApplication | *Version*:0.7.8 |
 | Active as of 2025-05-18 | *Computable Name*:HERAAnalogMissionApplication |
 | **Copyright/Legal**: This information collection meets the requirements of 44 U.S.C 3507. OMB control number 2700-0174, expires 04/30/2026. | |
 
@@ -27,7 +27,7 @@ To determine eligibility for the Flight Analog Project, including initial screen
   "resourceType" : "Questionnaire",
   "id" : "HERAAnalogMissionApplication",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/HERAAnalogMissionApplication",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "name" : "HERAAnalogMissionApplication",
   "title" : "NASA HERA Analog Mission Application",
   "status" : "active",
@@ -41,6 +41,15 @@ To determine eligibility for the Flight Analog Project, including initial screen
         {
           "system" : "url",
           "value" : "https://www.mitre.org/"
+        }
+      ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
         }
       ]
     }

@@ -1,4 +1,4 @@
-# MR022S Air Quality Monitoring - Aerospace Medicine Implementation Guide v0.7.4
+# MR022S Air Quality Monitoring - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr022s-air-quality | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr022s-air-quality | *Version*:0.7.8 |
 | Active as of 2017-06-05 | *Computable Name*:MR022SAirQuality |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To monitor atmospheric composition and quality aboard spacecraft to ensure crew 
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr022s-air-quality",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "name" : "MR022SAirQuality",
   "title" : "MR022S Air Quality Monitoring",
   "status" : "active",
@@ -65,6 +65,15 @@ To monitor atmospheric composition and quality aboard spacecraft to ensure crew 
         {
           "system" : "url",
           "value" : "https://www.mitre.org/"
+        }
+      ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
         }
       ]
     }

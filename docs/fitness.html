@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Fitness - Aerospace Medicine Implementation Guide v0.7.4</title>
+    <title>Fitness - Aerospace Medicine Implementation Guide v0.7.8</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.4 - ci-build
+            <span style="display:inline-block;">0.7.8 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.4) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.8) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Fitness</h2>
   
 
@@ -261,9 +261,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <div class="markdown-toc">
 <ul id="markdown-toc">
   <li><a href="#overview" id="markdown-toc-overview">Overview</a></li>
-  <li><a href="#exploration-constraints" id="markdown-toc-exploration-constraints">Exploration Constraints</a></li>
-  <li><a href="#study-design-groups" id="markdown-toc-study-design-groups">Study Design Groups</a></li>
-  <li><a href="#physical-performance-assessments" id="markdown-toc-physical-performance-assessments">Physical Performance Assessments</a></li>
+  <li><a href="#exploration-constraints-and-countermeasure-studies" id="markdown-toc-exploration-constraints-and-countermeasure-studies">Exploration Constraints and Countermeasure Studies</a></li>
   <li><a href="#fhir-implementation-architecture" id="markdown-toc-fhir-implementation-architecture">FHIR Implementation Architecture</a></li>
   <li><a href="#physiologic-and-environmental-considerations" id="markdown-toc-physiologic-and-environmental-considerations">Physiologic and Environmental Considerations</a></li>
   <li><a href="#monitoring-strategy" id="markdown-toc-monitoring-strategy">Monitoring Strategy</a></li>
@@ -283,53 +281,21 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </div>
 <h3 id="overview">Overview</h3>
 
-<p>When astronaut Scott Kelly completed his 340-day mission aboard the International Space Station, he spent an average of <strong>2.5 hours every single day</strong> on the exercise protocol—running on a treadmill with a harness pulling him down to simulate Earth's gravity, lifting weights on the Advanced Resistive Exercise Device (ARED), and cycling on the stationary bike. Despite this heroic effort, he still lost significant bone density and muscle mass. That is the standard ISS prescription: roughly two and a half hours a day, six days a week, once setup, changeover and stowage are counted alongside the exercise itself (NASA, <em>Astronaut Exercise</em>). This stark reality reveals the fundamental challenge of human spaceflight: in microgravity, the human body begins to atrophy almost immediately, and exercise becomes not just fitness training, but a <strong>medical countermeasure critical to mission success and crew survival</strong>.</p>
+<p>In microgravity, skeletal muscle and weight-bearing bone begin to decondition rapidly, making exercise a primary medical countermeasure rather than general fitness training. The standard International Space Station (ISS) exercise prescription allocates roughly <strong>2.5 hours per day, six days per week</strong> (including hardware setup, changeover, and stowage; NASA, <em>Astronaut Exercise</em>) across three core devices: the <strong>Advanced Resistive Exercise Device (ARED)</strong> (vacuum-cylinder resistance up to ~600 lb equivalent for squats and deadlifts), the vibration-isolated <strong>T2 treadmill</strong> (speeds up to ~12 mph under a bungee/harness load), and the <strong>Cycle Ergometer with Vibration Isolation and Stabilization (CEVIS)</strong>.</p>
 
-<p>On the ISS, astronauts face a paradox: they must exercise more intensely than Olympic athletes, yet they're doing it in an environment where even simple movements require conscious effort. The ARED system can simulate loads on the order of 600 pounds, making it possible to perform squats and deadlifts in space, and the T2 treadmill — vibration-isolated so that running does not shake the entire station — supports running speeds up to about 12 mph while a harness pulls the astronaut downward with a calibrated force (NASA ISS countermeasures hardware documentation; see References). Every workout session generates data: heart rate, simulated body weight, power output, exercise duration, and recovery metrics—all critical for physicians on the ground to assess whether the crew's fitness program is preventing the inexorable physiologic decline of spaceflight.</p>
+<p>Each session produces structured telemetry—heart rate, simulated body weight, power output, resistance load, duration, and recovery metrics—used by flight surgeons and exercise physiologists to evaluate countermeasure effectiveness.</p>
 
-<h3 id="exploration-constraints">Exploration Constraints</h3>
+<h3 id="exploration-constraints-and-countermeasure-studies">Exploration Constraints and Countermeasure Studies</h3>
 
-<p>Artemis-class vehicles impose severe mass, power, and volume limits. Future exercise systems must:</p>
+<p>Artemis-class and Mars transit vehicles impose strict mass, power, and habitable-volume limits that preclude flying full-size ISS hardware such as T2 and ARED. NASA's exploration exercise countermeasure studies (for example, evaluating treadmill replacement and compact multifunction devices such as the <strong>European Enhanced Exploration Exercise Device [E4D]</strong>; NTRS 20240000929) compare three representative protocol arms:</p>
+
 <ul>
-  <li>Use smaller footprints</li>
-  <li>Be lightweight</li>
-  <li>Consume fewer resources</li>
+  <li><strong>Control Group (Nominal ISS):</strong> T2 treadmill + CEVIS cycling + ARED resistive exercise</li>
+  <li><strong>Active Group 1 (No Treadmill):</strong> ARED + CEVIS only</li>
+  <li><strong>Active Group 2 (Compact Exploration):</strong> E4D multifunction system (resistive exercise, cycle ergometry, rowing, and rope pulling)</li>
 </ul>
 
-<p>Future lunar and Mars EVAs will involve heavier suits, longer durations, higher cognitive and physical workloads, and increased injury risk.</p>
-
-<h3 id="study-design-groups">Study Design Groups</h3>
-
-<p><strong>Control Group</strong>
-Nominal ISS exercise protocol:</p>
-<ul>
-  <li>T2 treadmill</li>
-  <li>CEVIS cycling</li>
-  <li>ARED resistance exercise</li>
-</ul>
-
-<p><strong>Active Group 1</strong>
-ARED + CEVIS only (treadmill removed)</p>
-
-<p><strong>Active Group 2</strong>
-E4D multifunction exercise system:</p>
-<ul>
-  <li>Resistive exercise</li>
-  <li>Cycle ergometry</li>
-  <li>Rowing</li>
-  <li>Rope pulling</li>
-</ul>
-
-<h3 id="physical-performance-assessments">Physical Performance Assessments</h3>
-
-<p>Key metrics evaluated across all groups:</p>
-<ul>
-  <li>VO₂peak</li>
-  <li>Isokinetic strength and endurance</li>
-  <li>Bench press strength and endurance</li>
-  <li>Leg press strength and endurance</li>
-  <li>IMTP (Isometric Mid-Thigh Pull)</li>
-</ul>
+<p>Across study arms, physical performance is evaluated with VO₂peak, isokinetic strength and endurance, bench press and leg press strength/endurance, and the Isometric Mid-Thigh Pull (IMTP). Future lunar and Mars EVAs will add suit mass, longer durations, and higher physical and cognitive workloads.</p>
 
 <h3 id="fhir-implementation-architecture">FHIR Implementation Architecture</h3>
 
@@ -430,24 +396,24 @@ E4D multifunction exercise system:</p>
 
 <h3 id="physiologic-and-environmental-considerations">Physiologic and Environmental Considerations</h3>
 
-<p>Exercise in microgravity is fundamentally different from Earth-based training—it's not about athletic performance enhancement, but about <strong>preventing catastrophic physiologic deterioration</strong>. Picture an astronaut six months into a mission: without countermeasures their weight-bearing bones would be losing about 1-1.5% of their mineral density every month, their antigravity muscles would already have shed a large fraction of their mass in the first days of flight, and their cardiovascular system would have adapted to the point where standing up after landing could cause them to faint. Exercise is the primary countermeasure against this collapse.</p>
+<p>In microgravity, exercise countermeasures target three coupled deconditioning processes:</p>
 
 <h4 id="muscle-atrophy">Muscle Atrophy</h4>
 
 <ul>
-  <li>Antigravity muscles (legs, back) atrophy fastest and earliest: short-duration flights before modern countermeasures showed losses of roughly <strong>20% of antigravity muscle mass within 5-11 days</strong> (LeBlanc et al. 1995)</li>
-  <li>Type I slow-twitch fibers convert to Type II fast-twitch, reducing endurance capacity</li>
-  <li>ARED resistive training provides loads on the order of <strong>600 lb equivalent</strong> to maintain muscle stimulus (NASA ISS countermeasures hardware documentation)</li>
-  <li>Eccentric loading (muscle lengthening under tension) is critical but difficult to achieve in microgravity</li>
+  <li>Antigravity muscles (calves, quadriceps, back extensors) atrophy rapidly: even short-duration Shuttle flights (~8 days) without modern resistive countermeasures produced measurable regional calf and quadriceps volume losses (~5–8%; LeBlanc et al. 1995), with larger losses over longer increments</li>
+  <li>Type I slow-twitch fibers shift toward Type II fast-twitch characteristics, reducing endurance capacity</li>
+  <li>ARED resistive training provides loads up to ~600 lb equivalent to preserve mechanical stimulus (NASA ISS countermeasures hardware documentation)</li>
+  <li>Eccentric loading (muscle lengthening under tension) is critical but harder to replicate in weightlessness</li>
 </ul>
 
 <h4 id="bone-loss">Bone Loss</h4>
 
 <ul>
-  <li>Weight-bearing bones lose about <strong>1-1.5% of bone mineral density per month</strong> in microgravity (LeBlanc, Spector, Evans &amp; Sibonga 2007)</li>
-  <li>The hip and spine are most affected, increasing fracture risk post-landing</li>
-  <li>Ground reaction forces during treadmill running provide the mechanical loading; the harness is typically set to deliver on the order of <strong>70-80% of body weight</strong>, below the 1 g equivalent that crew tolerance and harness comfort allow (NASA OCHMO Exercise Overview technical brief)</li>
-  <li>Resistance exercises with high loads stimulate osteoblast activity</li>
+  <li>Weight-bearing bones lose roughly <strong>1–1.5% of bone mineral density per month</strong> in microgravity without countermeasures (LeBlanc, Spector, Evans &amp; Sibonga 2007)</li>
+  <li>The hip and lumbar spine are most affected, elevating post-landing fracture risk</li>
+  <li>Treadmill harness loading is typically set to <strong>70–80% of body weight</strong> (the upper end of harness comfort and crew tolerance, still below a 1 g ground-reaction load; NASA OCHMO-TB-031)</li>
+  <li>High-load resistive exercises stimulate osteoblast activity and help attenuate bone resorption</li>
 </ul>
 
 <h4 id="cardiovascular-deconditioning">Cardiovascular Deconditioning</h4>
@@ -483,7 +449,7 @@ E4D multifunction exercise system:</p>
 
 <h3 id="monitoring-strategy">Monitoring Strategy</h3>
 
-<p>Analogous to radiation dosimetry's multi-layered approach, exercise monitoring integrates real-time telemetry, physiologic measurements, and long-term trend analysis. Every exercise session becomes a data-rich event that physicians analyze for signs of adequate countermeasure effectiveness or early indicators of deconditioning.</p>
+<p>Exercise monitoring combines per-session device telemetry, weekly activity summaries, and periodic clinical strength/aerobic assessments to track countermeasure effectiveness and detect early deconditioning.</p>
 
 <h4 id="real-time-session-monitoring">Real-Time Session Monitoring</h4>
 
@@ -673,14 +639,15 @@ E4D multifunction exercise system:</p>
 
 <h4 id="target-agnostic-plasma-biomarkers">Target-Agnostic Plasma Biomarkers</h4>
 
-<p>O-Link proximity extension assay platform measures ~5,400 plasma proteins simultaneously for biomarker discovery related to flow stasis and thrombosis progression.</p>
+<p>The Olink proximity extension assay platform measures ~5,400 plasma proteins simultaneously for biomarker discovery related to flow stasis and thrombosis progression.</p>
 
 <h4 id="mission-timeline-sampling">Mission Timeline Sampling</h4>
 
+<p>Representative sampling windows (where <code class="language-plaintext highlighter-rouge">L-</code> = days before launch, <code class="language-plaintext highlighter-rouge">FD</code> = flight day, and <code class="language-plaintext highlighter-rouge">R+</code> = days after return):</p>
 <ul>
   <li><strong>Preflight:</strong> L-270, L-180, L-90/50</li>
   <li><strong>Inflight:</strong> FD7, FD45, FD90, FD150</li>
-  <li><strong>Postflight:</strong> R-1/4, R+1/2, R+5/7, R+14/21</li>
+  <li><strong>Postflight:</strong> R+1/2, R+5/7, R+14/21</li>
 </ul>
 
 <h3 id="integration-with-existing-systems">Integration with Existing Systems</h3>
@@ -909,11 +876,7 @@ E4D multifunction exercise system:</p>
 <h4 id="exercise-equipment-and-protocols">Exercise Equipment and Protocols</h4>
 
 <ul>
-  <li><a href="https://www.nasa.gov/missions/station/iss-research/astronaut-exercise/">Astronaut Exercise - NASA</a></li>
-  <li><a href="https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-031-exercise-overview.pdf">Exercise Overview Technical Brief (NASA-STD-3001)</a></li>
   <li><a href="https://www1.grc.nasa.gov/space/human-research-program/advanced-exercise-concepts/exercise-countermeasures-lab/">Exercise Countermeasures Lab - NASA Glenn</a></li>
-  <li><a href="https://www.inverse.com/science/inside-the-extreme-workout-regimen-of-an-astronaut-stuck-at-the-international-space-station">Astronaut workout regimen on ISS</a></li>
-  <li><a href="https://ntrs.nasa.gov/citations/20100008451">Countermeasures (ARED, CEVIS, T2) Critical Readiness Review (NASA NTRS)</a></li>
 </ul>
 
 <h4 id="research-on-exercise-countermeasures">Research on Exercise Countermeasures</h4>
@@ -977,7 +940,7 @@ E4D multifunction exercise system:</p>
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.4 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 17:06-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.8 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 19:11-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

@@ -1,4 +1,4 @@
-# MEDB 1.11 Body Composition/DEXA - Aerospace Medicine Implementation Guide v0.7.4
+# MEDB 1.11 Body Composition/DEXA - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-11-body-composition | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-11-body-composition | *Version*:0.7.8 |
 | Active as of 2017-06-05 | *Computable Name*:MEDB111BodyComposition |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -48,7 +48,7 @@ To assess body composition including bone mineral density, lean mass, and fat ma
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-11-body-composition",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "name" : "MEDB111BodyComposition",
   "title" : "MEDB 1.11 Body Composition/DEXA",
   "status" : "active",
@@ -61,6 +61,15 @@ To assess body composition including bone mineral density, lean mass, and fat ma
         {
           "system" : "url",
           "value" : "https://www.mitre.org/"
+        }
+      ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
         }
       ]
     }

@@ -1,4 +1,4 @@
-# SCUBA Training and Dive Operations - Aerospace Medicine Implementation Guide v0.7.4
+# SCUBA Training and Dive Operations - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * **SCUBA Training and Dive Operations**
@@ -206,7 +206,7 @@ The [Example Neutral Buoyancy Training Session](Procedure-ExampleNeutralBuoyancy
 
 The [Example Training Dive Profile](Observation-ExampleDiveProfile.md) shows dive data collection including:
 
-* Maximum depth of 12 metres and a bottom time of 180 minutes
+* Maximum depth of 12 meters and a bottom time of 180 minutes
 * Water temperature
 
 A note on this profile: 12 m (40 ft) is the depth of the NBL pool, and NBL dives are surface-supplied rather than open-water SCUBA. On air, published no-decompression limits at 12 m are on the order of 140 to 160 minutes (140 min in recreational dive-planner tables; 163 min in the U.S. Navy Diving Manual air table) [8][9], so a 180-minute bottom time on air would exceed the limit. The NBL avoids this by supplying its support divers with oxygen-enriched air (nitrox), which lengthens the allowable bottom time at this depth [1]. The example is therefore only consistent with a nitrox breathing gas; implementers recording long shallow dives should document the gas mixture using the [`AdvancedDiveProfile`](StructureDefinition-advanced-dive-profile.md) breathing-gas component, or use a shorter bottom time when air is the gas.

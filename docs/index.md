@@ -1,13 +1,13 @@
-# Space Health Implementation Guide - Aerospace Medicine Implementation Guide v0.7.4
+# Aerospace Medicine Implementation Guide - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
-* **Space Health Implementation Guide**
+* **Aerospace Medicine Implementation Guide**
 
-## Space Health Implementation Guide
+## Aerospace Medicine Implementation Guide
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth | *Version*:0.7.8 |
 | Draft as of 2026-12-07 | *Computable Name*:AerospaceMedicineIG |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -42,7 +42,7 @@ This guide includes scenario-specific implementations of FHIR resources such as 
 * Emergency response modeling in pressurized rovers or habitats
 * Actuarial analysis of risk factors for the insurance industry.
 
-Ultimately, this implementation guide is not only a tool for simulating patients in space - it is a statement about the convergence of aerospace and clinical medicine, and a call to design our next-generation health systems with both Earth and space in mind. As we prepare for commercial space tourism, lunar occupations, and human Mars missions, the infrastructure we build must be informed by the highest standards of safety, interoperability, and resilience.
+Ultimately, this implementation guide is not only a tool for simulating patients in space — it bridges aerospace and clinical medicine to support next-generation health systems for both Earth and space. As commercial spaceflight, lunar habitation, and human Mars missions expand, this infrastructure provides a shared foundation for safety, interoperability, and resilience.
 
 ### Use-Case Scenarios
 
@@ -98,7 +98,7 @@ Copyright 2022-2026 The MITRE Corporation and Abigail Watson. This Implementatio
 
 The author acknowledges valuable discussions, domain insights, and informal technical feedback from collaborators and stakeholders across the aerospace medicine, clinical research, and space health communities. General domain awareness, conceptual framing, and use-case exploration reflected in this Implementation Guide have benefited from professional interactions with teams from Space ISAC and other NASA-affiliated researchers.
 
-The [TrialX](https://trialx.com/) team has provided collaborative feedback and is among the first organizations to implement content from this IG. Their work on the **HERMES** health data management platform, funded by the **Translational Research Institute for Space Health (TRISH)**, and in collaboration and stewardship of the **EXPAND** program — includes an ongoing effort to adopt FHIR-based interoperability standards in the HERMES platform. This independent adoption reflects a broader movement toward open, standards-based health data systems in human spaceflight.
+The [TrialX](https://trialx.com/) team has provided collaborative feedback and is among the first organizations to implement content from this IG. Their work on the **HERMES** health data management platform, funded by the **Translational Research Institute for Space Health (TRISH)** in collaboration with the **EXPAND** program, includes an ongoing effort to adopt FHIR-based interoperability standards in the HERMES platform. This independent adoption reflects a broader movement toward open, standards-based health data systems in human spaceflight.
 
 This Implementation Guide builds on a tradition of federally funded research and development in aerospace systems. MITRE's involvement in aerospace dates to the Apollo program and continues through its management of the CMS Alliance for Modernized Healthcare (AMH) and the Center for Advanced Aviation System Development (CAASD), where foundational work on clinical interoperability and aviation safety standards informs this guide's approach.
 
@@ -139,12 +139,12 @@ Significant portions of this Implementation Guide were developed with the assist
   "resourceType" : "ImplementationGuide",
   "id" : "mitre.fhir.spacehealth",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "name" : "AerospaceMedicineIG",
   "title" : "Aerospace Medicine Implementation Guide",
   "status" : "draft",
   "experimental" : true,
-  "date" : "2026-12-07T17:06:53-07:00",
+  "date" : "2026-12-07T19:11:03-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -153,6 +153,15 @@ Significant portions of this Implementation Guide were developed with the assist
         {
           "system" : "url",
           "value" : "https://www.mitre.org/"
+        }
+      ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
         }
       ]
     }
@@ -857,6 +866,63 @@ Significant portions of this Implementation Guide were developed with the assist
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter"
       }
     ],
+    "grouping" : [
+      {
+        "id" : "CoreShared",
+        "name" : "Core & Shared Infrastructure",
+        "description" : "Core astronaut, location, device, organization, condition, procedure, risk, and shared mission-context profiles and extensions."
+      },
+      {
+        "id" : "MissionsArtemis",
+        "name" : "Missions: Artemis Program",
+        "description" : "Artemis mission profiles, landing regions, devices, and Artemis II HRP health investigation profiles."
+      },
+      {
+        "id" : "MissionsMars",
+        "name" : "Missions: Mars Direct & Exploration",
+        "description" : "Mars Direct and crewed Mars mission profiles, landing sites, devices, ISRU logs, and autonomous encounter profiles."
+      },
+      {
+        "id" : "FlightReadiness",
+        "name" : "Flight Readiness & NASA Medical Requirements",
+        "description" : "FAA Form 8500-8, astronaut and analog screening questionnaires, gimbal screening, and NASA MRID questionnaires and terminology."
+      },
+      {
+        "id" : "Radiation",
+        "name" : "Radiation Tracking & Radioprotection",
+        "description" : "Space radiation exposure, detector, cumulative dose, summary report, and radioprotective countermeasure profiles."
+      },
+      {
+        "id" : "FitnessCardio",
+        "name" : "Exercise, Fitness & Cardiovascular Countermeasures",
+        "description" : "Exercise countermeasures, blood flow restriction training, LBNP/IJV hemodynamics, cardiac ECG, and musculoskeletal profiles."
+      },
+      {
+        "id" : "NutritionMetabolic",
+        "name" : "Nutrition, Glucose & Metabolic Monitoring",
+        "description" : "Space nutrition intake, products, inventory, hydration, continuous glucose monitoring, hematology, and body temperature profiles."
+      },
+      {
+        "id" : "MentalNeuro",
+        "name" : "Behavioral Health, Sleep & Neuro-Ocular Monitoring",
+        "description" : "Behavioral health states, cumulative stress, psychological countermeasures, sleep/circadian studies, motion sickness, and SANS ocular profiles."
+      },
+      {
+        "id" : "DivingHyperbaric",
+        "name" : "Diving, Neutral Buoyancy & Hyperbaric Medicine",
+        "description" : "Neutral buoyancy training sessions, dive profiles, medical clearance, decompression sickness, and hyperbaric chamber/treatment profiles."
+      },
+      {
+        "id" : "EnvironmentalEVA",
+        "name" : "Environmental Monitoring, Planetary Protection, Biomanufacturing & EVA",
+        "description" : "ECLSS and closed-biome telemetry models, planetary protection, BLiSS biomanufacturing, xEVAS suit logistics, and EVA DCS risk profiles."
+      },
+      {
+        "id" : "AcuteOmics",
+        "name" : "Space Telemedicine, Crew Rescue, Austere Care & Space Omics",
+        "description" : "Telemedicine encounters/consults, crew evacuation/emergency response, austere surgery/POCUS, transfusion medicine, and multi-omics profiles."
+      }
+    ],
     "resource" : [
       {
         "extension" : [
@@ -884,7 +950,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Actigraphy Metric Code System",
         "description" : "Metrics derived from wrist actigraphy for sleep-wake monitoring",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -898,7 +965,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Actigraphy Metric Value Set",
         "description" : "Actigraphy-derived metrics",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -912,7 +980,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Actigraphy Observation",
         "description" : "Wrist actigraphy-derived sleep-wake and activity metrics during spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -926,7 +995,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Advanced Dive Profile",
         "description" : "Comprehensive dive profile with enhanced data collection and regulatory compliance",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -940,7 +1010,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Aerospace Behavioral State Code System",
         "description" : "Codes describing behavioral and psychological state parameters in aerospace missions.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -954,7 +1025,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Aerospace Location Type",
         "description" : "Location types for lunar and planetary mission locations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -968,7 +1040,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Aerospace Location Type",
         "description" : "Types of locations used in lunar and planetary mission records (landing sites, orbital stations, surface habitats, outposts, analog facilities)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -982,7 +1055,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Aerospace Observation Category",
         "description" : "Observation categories for spacecraft and habitat telemetry that are not covered by the HL7 observation-category code system (operational, environmental, life-support)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -1024,7 +1098,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "All Artemis Devices",
         "description" : "Both certified and prototype Artemis devices (the complete Artemis device inventory)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -1038,7 +1113,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "All Mars Mission Devices",
         "description" : "Both certified and prototype Mars devices",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -1086,7 +1162,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Antiemetic Care Plan",
         "description" : "Care plan for antiemetic prophylaxis and rescue protocols across mission phases",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -1100,7 +1177,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Antiemetic Medication",
         "description" : "Antiemetic medications used for space motion sickness prophylaxis and treatment",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -1114,7 +1192,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Antiemetic Medication Administration",
         "description" : "Record of antiemetic medication administration during space missions",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -1128,7 +1207,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Antiemetic Medication Code System",
         "description" : "Antiemetic medications used for space motion sickness prophylaxis and treatment",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -1142,7 +1222,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Antiemetic Medication Value Set",
         "description" : "Antiemetic medications for spaceflight use",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -1156,7 +1237,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Antiemetic Protocol Code System",
         "description" : "Protocols for antiemetic administration in spaceflight contexts",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -1170,7 +1252,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Antiemetic Protocol Value Set",
         "description" : "Antiemetic administration protocols",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -1184,7 +1267,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Antioxidant Biomarker Code System",
         "description" : "Biomarkers of oxidative stress and antioxidant status",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -1198,7 +1282,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Antioxidant Biomarker Panel",
         "description" : "Panel of oxidative stress and antioxidant status biomarkers for monitoring radioprotective countermeasure efficacy",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -1212,7 +1297,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Antioxidant Biomarker Value Set",
         "description" : "Oxidative stress and antioxidant biomarkers",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -1271,7 +1357,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "ARCHeR Actigraphy Observation",
         "description" : "Actigraphy observation from the Actigraphy for Circadian Health during Exploration Research (ARCHeR) investigation",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -1285,7 +1372,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Areographic Coordinates",
         "description" : "Mars latitude and longitude for surface locations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -1313,7 +1401,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Artemis Certified Devices",
         "description" : "Flight-qualified Artemis mission hardware",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -1327,7 +1416,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Artemis Certified Devices",
         "description" : "Flight-qualified hardware and systems used in Artemis missions (Orion, SLS, xEMU, Starship-HLS, CLPS landers, Gateway modules, LTV, radioisotope power units, etc.)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -1439,7 +1529,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Artemis Landing Regions",
         "description" : "Candidate Artemis III south pole landing regions for Location bindings",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -1453,7 +1544,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Artemis Landing Regions",
         "description" : "Candidate Artemis III landing regions near the lunar south pole (within 6° of pole, near permanently shadowed craters)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -1467,7 +1559,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Artemis Missions",
         "description" : "All Artemis program missions I-XXX",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -1481,7 +1574,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Artemis Missions",
         "description" : "Historical and planned Artemis program missions with target destinations, launch dates, and status. Reflects the post-2026 replan in which Artemis III is a crewed low-Earth orbit test flight and Artemis IV is the first crewed lunar landing.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -1495,7 +1589,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Artemis Prototype Devices",
         "description" : "Developmental and test Artemis hardware",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -1509,7 +1604,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Artemis Prototype Devices",
         "description" : "Developmental and test hardware not yet flight-certified: demo units, ground analogs, next-generation prototypes, and planned LunaNet, surface mobility, habitat, logistics, ISRU, and surface power infrastructure elements",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -1523,7 +1619,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Artemis Radiation Exposure",
         "description" : "Radiation exposure observation for deep space missions with GCR vs SPE differentiation and shielding context",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -1537,7 +1634,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Artemis Radiation Measures",
         "description" : "Dose measure codes for ArtemisRadiationExposure.code",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -1551,7 +1649,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Artemis Radiation Measures",
         "description" : "Observation and component codes used by the ArtemisRadiationExposure profile: dose measures and the contextual components (radiation source, shielding condition, tissue type). Radiation source values come from SpaceRadiationTypeCS.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -1565,7 +1664,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Astrodynamics Observation",
         "description" : "An observation of a satellite or celestial object's orbital characteristics, using orbital elements.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -1579,7 +1679,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Astronaut and Space Tourist Medical Screening Questionnaire",
         "description" : "A medical screening form for astronaut or space tourism flight readiness, based on FAA Form 8500-8, NASA/ESA standards, and commercial vendor practices.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -1593,7 +1694,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Astronaut Patient Profile",
         "description" : "Patient profile for astronauts and space travelers",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -1607,7 +1709,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Autonomous Medical Encounter",
         "description" : "Encounter profile for crew-led medical events with no real-time ground support due to communication delays",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -1635,7 +1738,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "AVATAR Organ-on-Chip Device",
         "description" : "Organ-on-chip (microphysiological system) device from the AVATAR investigation for tissue-chip-based monitoring in spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -1666,7 +1770,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Barotrauma Assessment",
         "description" : "Assessment of pressure-related injuries (barotrauma)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -1680,7 +1785,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Behavioral Biomarker Code System",
         "description" : "Codes for physiologic and digital biomarkers related to behavioral health and stress.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -1694,7 +1800,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Behavioral Health Metrics Value Set",
         "description" : "Key behavioral health state metrics used in aerospace behavioral health monitoring.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -1708,7 +1815,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Behavioral Health State",
         "description" : "Point-in-time behavioral and psychological state assessment for aerospace missions.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -1722,7 +1830,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Behavioral Readiness Assessment",
         "description" : "Value set for behavioral/psychological flight readiness outcomes.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -1736,7 +1845,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "BFRT Activity Definition",
         "description" : "Prescribed BFRT protocol defining exercise parameters, occlusion pressure targets, and sex-specific adaptations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -1750,7 +1860,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "BFRT Care Plan",
         "description" : "Care plan for blood flow restriction training addressing bone loss and muscle atrophy countermeasures",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -1764,7 +1875,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "BFRT Device",
         "description" : "Blood flow restriction training occlusion cuff device",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -1778,7 +1890,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "BFRT Device Type Code System",
         "description" : "Types of blood flow restriction devices",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -1792,7 +1905,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "BFRT Device Type Value Set",
         "description" : "BFRT device types",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -1806,7 +1920,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "BFRT Outcome Code System",
         "description" : "Outcome measures for blood flow restriction training effectiveness",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -1820,7 +1935,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "BFRT Outcome Observation",
         "description" : "Outcome measurements from blood flow restriction training including musculoskeletal and bone biomarkers",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -1834,7 +1950,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "BFRT Outcome Value Set",
         "description" : "BFRT outcome measures",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -1862,7 +1979,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "BFRT Procedure",
         "description" : "Blood flow restriction training session performed in microgravity or partial gravity",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -1876,7 +1994,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "BFRT Protocol Code System",
         "description" : "Blood flow restriction training protocol types for microgravity exercise countermeasures",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -1890,7 +2009,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "BFRT Protocol Value Set",
         "description" : "Blood flow restriction training protocol types",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -1904,7 +2024,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Biobank Location",
         "description" : "Storage location details for astronaut biobank specimens",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -1918,7 +2039,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Biological Feedstock",
         "description" : "Biological feedstock or bioproduct used in or produced by biomanufacturing processes",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -1932,7 +2054,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Biomanufacturing Metric Code System",
         "description" : "Component codes for biomanufacturing output observations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -1946,7 +2069,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Biomanufacturing Procedure",
         "description" : "Biomanufacturing process execution for ISRU or life support production",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -1960,7 +2084,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Biomanufacturing Process Code System",
         "description" : "Biomanufacturing processes for in-situ resource utilization and life support",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -1974,7 +2099,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Biomanufacturing Process Value Set",
         "description" : "Biomanufacturing process types",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -1988,7 +2114,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Bioreactor Device",
         "description" : "Bioreactor device for in-situ biomanufacturing including photobioreactors and fermentation vessels",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -2030,7 +2157,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "BLiSS Output Code System",
         "description" : "Bioregenerative Life Support System (BLiSS) output types",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -2044,7 +2172,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "BLiSS Output Value Set",
         "description" : "Bioregenerative life support output types",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -2058,7 +2187,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "BLiSS Resource Output",
         "description" : "Observation of bioregenerative life support system resource output quantities and rates",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -2114,7 +2244,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Bone Density Measurement Site Value Set",
         "description" : "Anatomical sites for BMD measurement",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -2128,7 +2259,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Bone Density Method Code System",
         "description" : "Methods for bone mineral density measurement in spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -2142,7 +2274,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Bone Density Method Value Set",
         "description" : "Methods for BMD measurement",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -2156,7 +2289,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Bone Density Observation",
         "description" : "Bone mineral density measurement during spaceflight with method, site, and T/Z-score components",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -2280,7 +2414,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Calorie Deficit Assessment",
         "description" : "Quantifies acute and cumulative calorie deficits for astronauts",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -2294,7 +2429,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Calorie Deficit Risk Levels",
         "description" : "Risk categorization for caloric deficits",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -2308,7 +2444,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Calorie Deficit Risk Levels",
         "description" : "Risk categorization for caloric deficits",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -2339,7 +2476,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Cardiac Monitoring Code System",
         "description" : "Cardiac monitoring parameters for spaceflight ECG assessment",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -2353,7 +2491,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Cardiac Monitoring Value Set",
         "description" : "Cardiac monitoring parameters",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -2367,7 +2506,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Cardiovascular Fitness Assessment",
         "description" : "Assessment of cardiovascular fitness for diving",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -2415,7 +2555,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "CGM Device Type Code System",
         "description" : "Types of continuous glucose monitoring devices",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -2429,7 +2570,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "CGM Device Type Value Set",
         "description" : "Types of CGM devices",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -2457,7 +2599,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "CGM Metrics Value Set",
         "description" : "Standardized CGM metrics",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -2553,7 +2696,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Circadian Phase",
         "description" : "Circadian rhythm phase at the time of observation",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -2567,7 +2711,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Circadian Phase Code System",
         "description" : "Circadian rhythm phases for contextualizing temperature and physiological measurements",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -2581,7 +2726,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Circadian Phase Value Set",
         "description" : "Circadian rhythm phases",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -2595,7 +2741,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Circadian Rhythm Assessment",
         "description" : "Assessment of circadian rhythm parameters during spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -2609,7 +2756,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Circadian Rhythm Assessment Code System",
         "description" : "Parameters for circadian rhythm assessment in spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -2623,7 +2771,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Circadian Rhythm Assessment Value Set",
         "description" : "Circadian rhythm assessment parameters",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -2688,7 +2837,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Cognitive Performance Indicators Value Set",
         "description" : "Cognitive and vigilance performance indicators relevant to operational readiness.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -2701,8 +2851,9 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "StructureDefinition/space-equipment"
         },
         "name" : "Commercial Space Equipment",
-        "description" : "STUB - Device profile for commercial space equipment.",
-        "exampleBoolean" : false
+        "description" : "Base device profile for commercial space equipment.",
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -2716,7 +2867,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Communication Delay",
         "description" : "Earth-Mars light-time delay for data transmission context",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -2730,7 +2882,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Communication Latency",
         "description" : "One-way signal latency for telemedicine encounters, complementing the Mars-specific CommunicationDelay extension with general-purpose latency tracking",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -2744,7 +2897,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Communication Session Assessment",
         "description" : "Assessment of communication system performance during underwater training",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -2758,7 +2912,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Communication Systems Used",
         "description" : "Communication systems and protocols used during training",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -2772,7 +2927,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Complication Monitoring",
         "description" : "Monitoring for treatment complications",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -2926,7 +3082,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Continuous Glucose Monitoring Metrics Code System",
         "description" : "Standardized CGM metrics for spaceflight metabolic monitoring",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -2974,7 +3131,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Crew Coordination Assessment",
         "description" : "Assessment of crew coordination during simulation",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3058,7 +3216,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Cumulative Radiation Dose",
         "description" : "Cumulative radiation dose over daily, weekly, 30-day, annual, mission and career periods.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -3100,7 +3259,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Cumulative Stress Burden",
         "description" : "Longitudinal, integrated measure of cumulative stress burden analogous to cumulative radiation dose.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -3128,7 +3288,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "DCS Risk Value Set",
         "description" : "DCS risk factors and outcomes",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -3142,7 +3303,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Decompression Algorithm Used",
         "description" : "The specific decompression algorithm or table used",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3156,7 +3318,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Decompression Procedures",
         "description" : "Standardized decompression procedures and protocols",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3170,7 +3333,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Decompression Protocol",
         "description" : "Standardized decompression procedures for diving operations and space analog training",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3184,7 +3348,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Decompression Protocols and Procedures",
         "description" : "Standardized decompression protocols and safety procedures",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3198,7 +3363,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Decompression Sickness",
         "description" : "Decompression sickness occurring during diving or altitude training",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3212,7 +3378,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Decompression Sickness Risk Assessment",
         "description" : "Individual DCS susceptibility assessment for EVA planning",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -3226,7 +3393,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Decompression Sickness Risk Code System",
         "description" : "Decompression sickness risk factors and outcomes for EVA risk assessment",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -3254,7 +3422,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Derived From Activity Group",
         "description" : "Links aggregated metrics to source activity group observations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -3393,7 +3562,7 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "Device/JamesWebTelescope"
         },
         "name" : "Device - James Webb Telescope",
-        "description" : "Deep space telescope at Legrange Point 2",
+        "description" : "Deep space telescope at Lagrange Point 2",
         "exampleCanonical" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-equipment"
       },
       {
@@ -3590,7 +3759,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Dive Medical Clearance",
         "description" : "Medical clearance examination for diving operations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3604,7 +3774,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Dive Profile",
         "description" : "Comprehensive dive profile including depth, time, and environmental data",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3618,7 +3789,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Diving and Space Medicine Regulatory Compliance",
         "description" : "Regulatory standards and compliance codes for diving and space medicine",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3632,7 +3804,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Diving Equipment",
         "description" : "Equipment used for diving operations and underwater training",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3646,7 +3819,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Diving Medical Contraindications",
         "description" : "Medical conditions that contraindicate diving",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3660,7 +3834,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Diving Medical Contraindications",
         "description" : "Medical conditions that contraindicate diving activities",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3674,7 +3849,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Diving Medical Examinations",
         "description" : "Types of medical examinations for diving fitness",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3688,7 +3864,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Diving Medicine Code System",
         "description" : "Medical codes specific to diving medicine and hyperbaric treatments",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3716,7 +3893,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Dosimeter Types",
         "description" : "Types of radiation dosimeters",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -3758,7 +3936,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "ECG Interpretation Results",
         "description" : "Value set for ECG interpretation outcomes.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -3786,7 +3965,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Emergency Care Plan",
         "description" : "Evacuation and contingency plan addressing spaceflight emergency conditions",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -3814,7 +3994,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Emergency Evacuation Procedure",
         "description" : "Emergency evacuation or abort action performed during spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -3828,7 +4009,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Emergency Procedures",
         "description" : "Emergency decompression procedures if applicable",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3842,7 +4024,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Emergency Response Assessment",
         "description" : "Assessment of emergency response procedures",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3856,7 +4039,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Emergency Response Code System",
         "description" : "Emergency response and evacuation options for spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -3870,7 +4054,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Emergency Response Time",
         "description" : "Time from emergency recognition to response initiation",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3884,7 +4069,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Emergency Response Value Set",
         "description" : "Emergency response and evacuation options",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -3898,7 +4084,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Emergency Risk Assessment",
         "description" : "Probability prediction for spaceflight emergency types to support contingency planning",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -3912,7 +4099,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Energy Expenditure",
         "description" : "Total daily energy expenditure in kcal/day",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -3926,7 +4114,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Enhanced Hyperbaric Treatment",
         "description" : "Comprehensive hyperbaric oxygen therapy with full monitoring and safety protocols",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3940,7 +4129,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Environmental Conditions",
         "description" : "Environmental conditions during training session",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3954,7 +4144,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Environmental Factors",
         "description" : "Environmental conditions affecting decompression requirements",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -3968,7 +4159,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Environmental Monitoring",
         "description" : "Profile for environmental monitoring.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -3982,7 +4174,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Environmental Monitoring API for Closed Biome Systems",
         "description" : "A logical model representing the comprehensive environmental monitoring parameters for closed biome systems, including space habitats, lunar/Mars colonies, and Earth-based smart greenhouses.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -4024,7 +4217,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "EVA Number",
         "description" : "Sequential EVA identifier within a mission (e.g., EVA-1, EVA-2)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -4038,7 +4232,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "EVA Suit Inventory Metric Code System",
         "description" : "Component codes for EVA suit inventory and readiness observations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -4052,7 +4247,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "EVA Suit Provisioning Record",
         "description" : "Logistics record for EVA suit provisioning, delivery, and positioning",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -4066,7 +4262,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "EVA Suit State Code System",
         "description" : "Operational states of EVA suit systems",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -4080,7 +4277,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "EVA Suit State Value Set",
         "description" : "EVA suit operational states",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -4094,7 +4292,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Evidence Source",
         "description" : "Links clinical data to research evidence sources such as SHARED database entries or PubMed references",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -4108,7 +4307,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "EVS Units",
         "description" : "Units for Exercise Vital Sign measurements",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -4192,7 +4392,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Exercise Device",
         "description" : "Reference to the exercise equipment used (e.g., T2 Treadmill, ARED, CEVIS)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -4206,7 +4407,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Expanded Specimen Type Code System",
         "description" : "Specimen types for astronaut biobank and multi-omics analysis",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -4220,7 +4422,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Expanded Specimen Type Value Set",
         "description" : "Specimen types for astronaut biobank",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -4234,7 +4437,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Extravehicular Activity Procedure",
         "description" : "Record of an Artemis mission EVA (moonwalk) with duration, location, participants, suit device, and metabolic data",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -4248,7 +4452,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "FAA Form 8500-8 Questionnaire",
         "description" : "FAA Form 8500-8 Application for Airman Medical Certificate converted to FHIR Questionnaire format",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -4276,7 +4481,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Fitness Assessment Results",
         "description" : "Value set for fitness test termination criteria and outcomes.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -4290,7 +4496,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Flight Day",
         "description" : "Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -4304,7 +4511,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Flow Directionality Index Observation",
         "description" : "FDI calculation with component times: FDI = ((t_forward - t_retrograde) / T_total) * (1 - t_zero / T_total). Range [-1, 1].",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -4318,7 +4526,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "G-SHOCK Centrifugal Trainer Eligibility Questionnaire",
         "description" : "Pre-training screening questionnaire to determine eligibility for G-SHOCK multi-axis gimbal training",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -4332,7 +4541,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Gimbal Contraindications",
         "description" : "Contraindicated conditions for riding a multi-axis gimbal",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -4346,7 +4556,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Gimbal Screening",
         "description" : "Screening bundle for Multi-Axis Gimbal training device.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -4377,7 +4588,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Gravity Context",
         "description" : "Gravitational environment in which the observation, condition, or procedure occurred",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -4391,7 +4603,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Gravity Context Code System",
         "description" : "Gravitational environment contexts for observations and procedures",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -4405,7 +4618,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Gravity Context Value Set",
         "description" : "Gravitational environments for clinical context",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -4419,7 +4633,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Graybiel Motion Sickness Severity Scale",
         "description" : "Modified Graybiel scale for grading motion sickness severity in spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -4433,7 +4648,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Graybiel Motion Sickness Severity Value Set",
         "description" : "Graybiel severity grades for motion sickness",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -4478,7 +4694,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Habitat Environmental Monitoring",
         "description" : "Observation of environmental conditions inside Mars habitat (pressure, O2, CO2, temperature, humidity, dust)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -4492,7 +4709,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Habitat Location",
         "description" : "Location profile for lunar habitats, Gateway modules, and landing sites with selenographic coordinates and region code",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -4506,7 +4724,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Harness Load",
         "description" : "Percentage of body weight applied by harness during treadmill exercise",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -4554,7 +4773,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Human Mars Mission Plans",
         "description" : "Proposed and conceptual human mission architectures to Mars",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -4568,7 +4788,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Human Mars Mission Plans",
         "description" : "Proposed or conceptual human mission architectures to Mars (Mars Direct, NASA DRMs, SpaceX, etc.)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -4582,7 +4803,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Hydration Deficit",
         "description" : "Daily hydration deficit in liters per day",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -4596,7 +4818,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Hydration Product Types",
         "description" : "Types of hydration products used in space",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -4610,7 +4833,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Hydration Status Observation",
         "description" : "Hydration status monitoring for space missions",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -4624,7 +4848,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Hydration Types",
         "description" : "Types of hydration products used in space",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -4638,7 +4863,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Hyperbaric Chamber",
         "description" : "A medical facility equipped with a hyperbaric chamber for pressurized treatment",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -4652,7 +4878,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Hyperbaric Chamber Capabilities",
         "description" : "Specific capabilities of the hyperbaric chamber",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -4666,7 +4893,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Hyperbaric Chamber Capabilities",
         "description" : "Capabilities available in hyperbaric chambers",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -4680,7 +4908,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Hyperbaric Chamber Capabilities",
         "description" : "Capabilities and services available in hyperbaric chambers",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -4694,7 +4923,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Hyperbaric Chamber Configuration",
         "description" : "Configuration and setup of the hyperbaric chamber",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -4708,7 +4938,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Hyperbaric Chamber Type",
         "description" : "Type of hyperbaric chamber (monoplace, multiplace, etc.)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -4722,7 +4953,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Hyperbaric Chamber Types",
         "description" : "Types of hyperbaric chambers",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -4736,7 +4968,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Hyperbaric Chamber Types",
         "description" : "Types of hyperbaric chambers",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -4750,7 +4983,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Hyperbaric Treatment",
         "description" : "Hyperbaric oxygen therapy or chamber treatment",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -4778,7 +5012,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Hyperbaric Treatment Table",
         "description" : "Specific treatment table used (e.g., USN Table 6)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -4806,7 +5041,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "IJV Flow Grade Code System",
         "description" : "Internal jugular vein flow grading system based on spectral pulse-wave Doppler assessment",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -4820,7 +5056,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "IJV Flow Grade Value Set",
         "description" : "Internal jugular vein flow grades",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -4834,7 +5071,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Immune Biomarker Code System",
         "description" : "Immune function biomarkers monitored during spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -4848,7 +5086,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Immune Biomarker Panel",
         "description" : "Panel of immune function biomarkers for monitoring spaceflight-associated immune dysregulation",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -4876,7 +5115,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Immune Biomarker Value Set",
         "description" : "Immune function biomarkers",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -4889,7 +5129,7 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "Contract/SpaceTourismTravelInsuranceContract"
         },
         "name" : "Insurance - Contract",
-        "description" : "STUB - Space tourist insurance coverage.",
+        "description" : "Draft example of space tourist insurance coverage.",
         "exampleCanonical" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-insurance-contract"
       },
       {
@@ -4918,7 +5158,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Internal Jugular Vein Area Observation",
         "description" : "IJV cross-sectional area measured by ultrasound at end-diastole",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -4932,7 +5173,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Internal Jugular Vein Flow Observation",
         "description" : "IJV flow grade and Flow Directionality Index assessment via spectral pulse-wave Doppler",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -4946,7 +5188,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Internal Jugular Vein Pressure Observation",
         "description" : "IJV pressure measurement using ultrasound vessel wall near-closure method",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -4960,7 +5203,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Inventory Risk Flag",
         "description" : "Risk level for nutrition inventory status",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -4974,7 +5218,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Isolation Risk Factor",
         "description" : "Captures isolation and confinement risk factors affecting behavioral health",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -4988,7 +5233,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Isolation Syndrome Factor Code System",
         "description" : "Factors contributing to isolation, confinement, and psychosocial risk in aerospace missions.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -5002,7 +5248,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Isolation Syndrome Factors Value Set",
         "description" : "Risk factors related to isolation and confinement that affect behavioral health.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -5016,7 +5263,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "ISRU Metrics",
         "description" : "Measurement codes for in-situ resource utilization (ISRU) propellant production logs",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -5030,7 +5278,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "ISRU Production Log",
         "description" : "Tracking ISRU propellant production (CH4/O2) for Mars return journey",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -5072,7 +5321,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "ISRU System Status",
         "description" : "In-Situ Resource Utilization system status and propellant production levels",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -5170,7 +5420,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "ISS Crewmember Types",
         "description" : "Value set for types of ISS crewmembers by agency.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -5520,7 +5771,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Joint Assessment Code System",
         "description" : "Parameters for ultrasound-based joint health assessment",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -5562,7 +5814,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "LBNP Countermeasure System",
         "description" : "Lower Body Negative Pressure device with configurable pressure range",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -5576,7 +5829,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "LBNP Pressure Level",
         "description" : "Applied lower body negative pressure level in mmHg (negative values: -10 to -50 mmHg)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -5621,7 +5875,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Lessons Learned",
         "description" : "Lessons learned and recommendations from emergency response",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -5985,7 +6240,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Location Capabilities",
         "description" : "Specific capabilities and equipment available at location",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -5999,7 +6255,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Location Capabilities Code System",
         "description" : "Capabilities and services available at aerospace medicine locations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -6013,7 +6270,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Location Capabilities Value Set",
         "description" : "Capabilities and services available at aerospace medicine locations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -6027,7 +6285,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Location Hierarchy",
         "description" : "Hierarchical relationship between locations (parent/child)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -6069,7 +6328,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Lower Body Negative Pressure Procedure",
         "description" : "LBNP session applying sub-atmospheric pressure to the lower body as a countermeasure for cephalad fluid shift",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -6083,7 +6343,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Lunar Coordinates",
         "description" : "Selenographic latitude and longitude for lunar surface locations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -6184,7 +6445,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Macronutrient Metrics",
         "description" : "Measurement types for macronutrient tracking",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -6198,7 +6460,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Macronutrient Metrics",
         "description" : "Measurement types for macronutrient tracking",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -6333,7 +6596,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mars Crew Member Profile",
         "description" : "Patient profile for Mars crew with extensions for radiation career dose, flight certification, and baseline health metrics",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -6389,7 +6653,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mars Extravehicular Activity Procedure",
         "description" : "Record of Mars surface EVA with duration, location, participants, suit device, metabolic data, and dust exposure",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -6417,7 +6682,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mars Landing Sites",
         "description" : "Candidate landing sites for human Mars missions",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -6431,7 +6697,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mars Landing Sites (Candidate)",
         "description" : "Candidate landing sites for human Mars missions with areographic coordinates and site characteristics",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -6445,7 +6712,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mars Mission Devices - Certified",
         "description" : "Flight-qualified hardware for Mars missions",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -6459,7 +6727,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mars Mission Devices - Certified",
         "description" : "Flight-qualified hardware and systems operational or used in Mars mission planning (ISS heritage, Orion, etc.)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -6473,7 +6742,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mars Mission Devices - Prototype",
         "description" : "Developmental and test hardware for Mars missions",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -6487,7 +6757,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mars Mission Devices - Prototype",
         "description" : "Developmental or conceptual hardware for Mars missions (prototypes, test articles, planned systems)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -6501,7 +6772,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mars Missions",
         "description" : "All Mars missions (robotic and human, completed and planned)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -6515,7 +6787,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mars Missions",
         "description" : "NASA and international missions to Mars (robotic and conceptual human missions)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -6529,7 +6802,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mars Radiation Risk Assessment",
         "description" : "Radiation exposure risk assessment for long-duration deep space missions",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -6571,7 +6845,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Maximum Depth Reached",
         "description" : "Maximum depth reached during the dive requiring decompression",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -6585,7 +6860,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Maximum Operating Pressure",
         "description" : "Maximum pressure the chamber can safely operate at, or maximum pressure reached during a hyperbaric treatment",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -6599,7 +6875,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Maximum Training Depth",
         "description" : "Maximum depth reached during training session",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -6627,7 +6904,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 1.10 Ophthalmologic Examination",
         "description" : "NASA Medical Requirements Integration Document for ophthalmologic examination. Captures comprehensive eye examination data for monitoring Spaceflight Associated Neuro-ocular Syndrome (SANS).",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6641,7 +6919,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 1.11 Body Composition/DEXA",
         "description" : "NASA Medical Requirements Integration Document for body composition assessment using DEXA.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6655,7 +6934,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 1.14 Body Mass Measurement",
         "description" : "NASA Medical Requirements Integration Document for body mass measurement tracking.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6669,7 +6949,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 1.6 Resting ECG",
         "description" : "NASA Medical Requirements Integration Document for resting 12-lead ECG assessment. Captures pre- and postflight ECG recordings for cardiovascular evaluation of long-duration flight crew members.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6683,7 +6964,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 1.8 Audiometry",
         "description" : "NASA Medical Requirements Integration Document for audiometric assessment. Captures pre- and postflight hearing threshold data to monitor crew hearing status.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6697,7 +6979,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 1.9 Dental Examination",
         "description" : "NASA Medical Requirements Integration Document for dental examination. Captures comprehensive dental assessment data for spaceflight crew members.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6711,7 +6994,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 2.1 Routine Laboratory Panel",
         "description" : "NASA Medical Requirements Integration Document for routine laboratory panel. Captures comprehensive blood chemistry, hematology, and urinalysis data for spaceflight crew members.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6725,7 +7009,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 2.2 MRSA Screening",
         "description" : "NASA Medical Requirements Integration Document for MRSA screening. Screens crew members for Methicillin-resistant Staphylococcus aureus colonization prior to spaceflight.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6739,7 +7024,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 2.3 Tuberculosis Testing",
         "description" : "NASA Medical Requirements Integration Document for tuberculosis screening. Screens crew members for TB infection prior to spaceflight.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6753,7 +7039,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 2.4 H. pylori Screening",
         "description" : "NASA Medical Requirements Integration Document for Helicobacter pylori screening. Screens crew members for H. pylori infection prior to long-duration spaceflight.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6767,7 +7054,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 3.1 Radiation Monitoring/Crew Personal Dosimetry",
         "description" : "NASA Medical Requirements Integration Document for radiation monitoring and crew personal dosimetry. Captures crew radiation exposure data for occupational exposure documentation and health risk assessment.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6781,7 +7069,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 5.1 Aerobic Fitness Assessment",
         "description" : "NASA Medical Requirements Integration Document for aerobic fitness assessment. Captures VO2max and related cardiovascular fitness data for spaceflight crew members.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6795,7 +7084,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 5.2 Strength Assessment",
         "description" : "NASA Medical Requirements Integration Document for muscle strength assessment. Captures isokinetic and isometric strength data for spaceflight crew members.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6809,7 +7099,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 5.3 Exercise Prescription",
         "description" : "NASA Medical Requirements Integration Document for exercise prescription. Documents in-flight exercise countermeasures protocol and adherence.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6823,7 +7114,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 6.1 EVA Medical Requirements",
         "description" : "NASA Medical Requirements Integration Document for EVA medical requirements. Documents medical clearance, prebreathe protocol, and health monitoring for extravehicular activities.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6837,7 +7129,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 7.1 Preflight Psychiatric/Psychological Status Check",
         "description" : "NASA Medical Requirements Integration Document for preflight behavioral health assessment. Captures psychiatric/psychological assessment of behavioral readiness for flight and review of psychological services.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6851,7 +7144,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 7.4 Crew Dynamics Assessment",
         "description" : "NASA Medical Requirements Integration Document for crew dynamics assessment. Evaluates crew cohesion, interpersonal relationships, team functioning, and conflict management throughout mission phases.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6865,7 +7159,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MEDB 7.5 Family Support Evaluation",
         "description" : "NASA Medical Requirements Integration Document for family support evaluation. Assesses family support systems, identifies needs, and coordinates support services throughout mission phases.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -6879,7 +7174,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Medical Intervention",
         "description" : "Medical interventions provided during emergency response",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -6893,7 +7189,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Metabolic Risk Summary",
         "description" : "Evaluates risk from prolonged caloric deficits and metabolic stress",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -6921,7 +7218,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Microbial Contaminant Type Code System",
         "description" : "Types of microbial contamination relevant to planetary protection",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -6935,7 +7233,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Microbial Contaminant Type Value Set",
         "description" : "Types of microbial contamination",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -6949,7 +7248,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Microbial Contamination Condition",
         "description" : "Diagnosis of microbial contamination on spacecraft surfaces or equipment with planetary protection classification",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -6963,7 +7263,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Microbial Contamination Risk",
         "description" : "Forward contamination risk prediction for planetary protection compliance",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -6977,7 +7278,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Microbial Viability Assay",
         "description" : "Microbial viability assay measuring colony-forming units or most probable number on spacecraft surfaces",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -6991,7 +7293,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Microgravity Countermeasure Code System",
         "description" : "Countermeasure interventions for microgravity-induced cardiovascular and fluid shift effects",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -7005,7 +7308,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Microgravity Countermeasure Value Set",
         "description" : "Countermeasure interventions for microgravity cardiovascular effects",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -7019,7 +7323,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mission Context",
         "description" : "Links clinical observations and events to specific space missions",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -7033,7 +7338,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mission Context for Diagnostic Reports",
         "description" : "Links diagnostic reports to specific space missions",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -7047,7 +7353,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mission Phase",
         "description" : "Phase of the space mission during which the clinical event occurred",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -7061,7 +7368,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mission Phase Code System",
         "description" : "Phases of a space mission for temporal context of clinical observations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -7075,7 +7383,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mission Phase to NASA Mission Phase Timing",
         "description" : "Maps the clinical mission phases in MissionPhaseCS to the coarser NASA medical-requirements timing phases in NASAMissionPhaseCS. Pre-flight maps to preflight activity, all in-space phases map to inflight, and both post-flight phases map to postflight.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7089,7 +7398,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mission Phase Value Set",
         "description" : "Phases of a space mission",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -7103,7 +7413,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mission Plan",
         "description" : "Artemis mission timeline with phases, events, constraints, and medical protocols",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -7117,7 +7428,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mission Risk Assessment",
         "description" : "Risk assessment for space missions, covering mission-level, oncologic, musculoskeletal and other spaceflight risks.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -7131,7 +7443,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mission Timeline Plan",
         "description" : "Mars mission timeline with phases, events, EVA schedules, and medical protocols",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsMars"
       },
       {
         "extension" : [
@@ -7145,7 +7458,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MR008L Medical Hardware Maintenance",
         "description" : "NASA Medical Requirements Integration Document for medical hardware maintenance. Tracks calibration schedules, preventive maintenance, and equipment functionality verification.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7159,7 +7473,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MR022S Air Quality Monitoring",
         "description" : "NASA Medical Requirements Integration Document for atmospheric monitoring. Tracks air quality parameters to ensure crew health and safety.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7173,7 +7488,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MR026L Reconditioning Assessment",
         "description" : "NASA Medical Requirements Integration Document for postflight reconditioning. Tracks crew recovery and rehabilitation progress after long-duration spaceflight.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7187,7 +7503,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MR032L Telemedicine Setup",
         "description" : "NASA Medical Requirements Integration Document for telemedicine setup and operations. Configures communication links, verifies equipment, and ensures readiness for remote medical support.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7201,7 +7518,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MR036L Medical Kit Inventory",
         "description" : "NASA Medical Requirements Integration Document for medical kit inventory management. Tracks medical supplies, equipment status, and expiration dates aboard ISS.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7215,7 +7533,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MR050L Pharmaceutical Management",
         "description" : "NASA Medical Requirements Integration Document for pharmaceutical management aboard ISS. Tracks medication inventory, storage conditions, dispensing, and stability monitoring.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7229,7 +7548,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MR051L Water Quality Assessment",
         "description" : "NASA Medical Requirements Integration Document for water quality monitoring. Tracks potable and technical water quality parameters aboard the International Space Station.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7243,7 +7563,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MR054L Microbial Monitoring",
         "description" : "NASA Medical Requirements Integration Document for microbial monitoring. Tracks microbial populations in air, water, and surfaces aboard ISS.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7257,7 +7578,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MR087S EVA Prebreathe Protocol",
         "description" : "NASA Medical Requirements Integration Document for EVA prebreathe protocol. Tracks oxygen prebreathe procedures to prevent decompression sickness.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7271,7 +7593,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MR092L Solar Particle Event Protocol",
         "description" : "NASA Medical Requirements Integration Document for Solar Particle Event protocol. Monitors SPE alerts, coordinates crew protective actions, and tracks exposure during events.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7285,7 +7608,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MR093L Radiation Contingency",
         "description" : "NASA Medical Requirements Integration Document for radiation contingency events. Documents unexpected radiation events, crew response, and medical assessment.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7299,7 +7623,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MRID Discipline",
         "description" : "The medical discipline category for the medical requirement",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7313,7 +7638,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MRID Document Number",
         "description" : "The official MRID document identifier (e.g., MEDB 3.1, MR004L, MR005S)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7327,7 +7653,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MRID Flight Duration Requirement",
         "description" : "Indicates the flight duration requirements for this medical requirement (e.g., 'All flights', '>= 30 days', '>= 180 days')",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7341,7 +7668,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MRID Frequency",
         "description" : "How often this medical requirement applies (e.g., 'Every ISS Increment', 'Annual', 'Per mission')",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7355,7 +7683,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MRID Launch Context",
         "description" : "Context for pre-populating the questionnaire with astronaut/patient reference. Compatible with SDC launchContext pattern.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7369,7 +7698,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MRID Launch Context Name",
         "description" : "Names for launch context variables in MRID questionnaires",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7383,7 +7713,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MRID Launch Context Name CodeSystem",
         "description" : "Names for launch context variables",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7397,7 +7728,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MRID Launch Context Type",
         "description" : "FHIR resource types for launch context in MRID questionnaires",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7411,7 +7743,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MRID Launch Context Type CodeSystem",
         "description" : "FHIR resource types for launch context",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7425,7 +7758,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MRID Questionnaire Profile",
         "description" : "Profile for NASA Medical Requirements Integration Document (MRID) questionnaires.\nThis profile standardizes the structure and metadata for MEDB (Medical Evaluation\nDocuments, Volume B) and MR (Medical Requirements) documents translated to FHIR\nQuestionnaire resources for structured data capture.\n\nAll MRID questionnaires follow a standard structure with groups for:\n- Medical Requirements Overview (MRID metadata)\n- Preflight Training\n- Preflight Activities\n- In-Flight Activities\n- Postflight Activities\n- Data Delivery\n- Domain-Specific Results (e.g., radiation doses, ECG findings)\n- Postflight Debrief\n\nThe profile supports SDC-compatible extensions for:\n- Launch context (astronaut/patient reference)\n- Observation extraction from QuestionnaireResponse",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7439,7 +7773,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MRID Sponsor",
         "description" : "The NASA organizational sponsor responsible for the medical requirement",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7453,7 +7788,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Multi-Omics Observation",
         "description" : "Multi-omics analysis observation from astronaut molecular profiling",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -7481,7 +7817,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Cardiovascular Assessment Equipment",
         "description" : "Value set for cardiovascular assessment hardware.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7495,7 +7832,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Exercise Equipment",
         "description" : "Value set for exercise and fitness assessment hardware.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7509,7 +7847,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA HERA Analog Mission Application",
         "description" : "Application for the Human Exploration Research Analog (HERA) mission at NASA Johnson Space Center",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7537,7 +7876,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Medical Data Archive Systems",
         "description" : "Value set for data archive and delivery systems.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7551,7 +7891,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Medical Data Archive Systems",
         "description" : "Data archive and delivery systems for NASA medical data.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7565,7 +7906,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Medical Facilities",
         "description" : "Value set for medical testing facility locations.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7579,7 +7921,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Medical Facility Locations",
         "description" : "Medical testing facility locations for NASA medical requirements.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7593,7 +7936,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Medical Hardware",
         "description" : "Complete value set for all NASA medical hardware.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7607,7 +7951,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Medical Hardware",
         "description" : "Medical equipment and hardware used in NASA medical requirements.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7621,7 +7966,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Medical Personnel Roles",
         "description" : "Value set for medical personnel roles.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7635,7 +7981,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Medical Personnel Roles",
         "description" : "Personnel roles involved in NASA medical requirements.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7649,7 +7996,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Mission Phase Timing",
         "description" : "Mission phases and timing codes for medical requirements scheduling.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7663,7 +8011,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Mission Phases",
         "description" : "Value set for mission phase timing.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7677,7 +8026,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA MRID Medical Disciplines",
         "description" : "Value set for NASA MRID medical disciplines.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7691,7 +8041,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA MRID Medical Disciplines",
         "description" : "Medical disciplines categorizing NASA Medical Requirements Integration Documents.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7705,7 +8056,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA MRID Sponsor Organizations",
         "description" : "Value set for NASA MRID sponsor organizations.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7719,7 +8071,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA MRID Sponsor Organizations",
         "description" : "Organizations that sponsor medical requirements within NASA's Medical Requirements Integration Documents.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7747,7 +8100,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Postflight Schedule Offsets",
         "description" : "Value set for R-plus postflight schedule offsets.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7761,7 +8115,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Preflight Schedule Offsets",
         "description" : "Value set for L-minus preflight schedule offsets.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7775,7 +8130,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Radiation Monitoring Equipment",
         "description" : "Value set for radiation monitoring hardware.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7789,7 +8145,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Schedule Offset Notation",
         "description" : "L-minus and R-plus notation codes for mission timeline scheduling.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7803,7 +8160,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Schedule Offsets",
         "description" : "Complete value set for all mission schedule offsets.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -7817,7 +8175,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Spaceflight Standard Measures Code System",
         "description" : "Standardized assessments from the NASA Spaceflight Standard Measures program",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -7831,7 +8190,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Standard Measures Observation",
         "description" : "Standardized assessment from the NASA Spaceflight Standard Measures program for pre/in/post-flight comparison",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -7845,7 +8205,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "NASA Standard Measures Value Set",
         "description" : "NASA Spaceflight Standard Measures assessments",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -7873,7 +8234,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Neutral Buoyancy Facility",
         "description" : "Facility for underwater astronaut training",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -7901,7 +8263,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Neutral Buoyancy Training Activities",
         "description" : "Types of training activities conducted in neutral buoyancy environments",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -7915,7 +8278,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Neutral Buoyancy Training Code System",
         "description" : "Specialized codes for neutral buoyancy training activities and assessments",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -7929,7 +8293,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Neutral Buoyancy Training Session",
         "description" : "Training session in a neutral buoyancy facility for EVA simulation, including communication systems, safety protocols, regulatory compliance and environmental conditions",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -7943,7 +8308,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Nutrition Inventory Status",
         "description" : "Status levels for nutrition inventory management",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -7957,7 +8323,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Nutrition Inventory Status",
         "description" : "Status levels for nutrition inventory management",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -7971,7 +8338,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Nutrition Product (logical model)",
         "description" : "A product used for nutritional purposes. Logical model mirroring the FHIR R5 NutritionProduct resource so that R4 implementations can exchange space food-item catalogues; instances carry resourceType NutritionProduct.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -7997,9 +8365,9 @@ Significant portions of this Implementation Guide were developed with the assist
         "reference" : {
           "reference" : "Observation/Observation.Kepler.ECI.1"
         },
-        "name" : "Observation - Orbital Elements",
-        "description" : "Observation - Orbital Elements",
-        "exampleBoolean" : true
+        "name" : "Observation - Orbital Elements (ECI)",
+        "description" : "Example astrodynamics observation recording Keplerian orbital elements in the Earth-Centered Inertial (ECI) frame.",
+        "exampleCanonical" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/astrodynamics-observation"
       },
       {
         "extension" : [
@@ -8013,7 +8381,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Occlusion Pressure",
         "description" : "Applied limb occlusion pressure during blood flow restriction training",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -8027,7 +8396,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Omics Risk Assessment",
         "description" : "Personalized risk assessment derived from multi-omics molecular profiles",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -8041,7 +8411,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Operational Status",
         "description" : "Current operational status of the facility",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -8055,7 +8426,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Operational Status Code System",
         "description" : "Operational status codes for facilities and vehicles",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -8069,7 +8441,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Operational Status Value Set",
         "description" : "Operational status codes for facilities and vehicles",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -8265,7 +8638,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Organ-on-Chip Type Code System",
         "description" : "Types of organ-on-chip (microphysiological systems) used in the AVATAR investigation",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -8279,7 +8653,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Organ-on-Chip Type Value Set",
         "description" : "Types of organ-on-chip devices",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -8293,7 +8668,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Organ-Specific Dose Codes",
         "description" : "Codes for organ-specific radiation dose measurements (bone marrow, lens of eye, skin, CNS, thyroid, gonads, lung, GI tract, whole body).",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -8307,7 +8683,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Oxygen Concentration",
         "description" : "Oxygen concentration during treatment",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -8321,7 +8698,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Oxygen Delivery Capability",
         "description" : "Oxygen delivery capabilities of the chamber",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -8335,7 +8713,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Parabolic Flight Exposure",
         "description" : "Parabolic flight session providing brief microgravity exposure for research",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -8349,7 +8728,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Parabolic Flight Phase Code System",
         "description" : "Phases of a parabolic flight maneuver used in microgravity research",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -8363,7 +8743,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Parabolic Flight Phase Value Set",
         "description" : "Phases of a parabolic flight maneuver",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -8489,7 +8870,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Patient Monitoring",
         "description" : "Continuous patient monitoring during hyperbaric treatment",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -8534,7 +8916,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Personalized Countermeasure Plan",
         "description" : "Individualized countermeasure plan informed by multi-omics data for spaceflight health optimization",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -8579,7 +8962,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Planetary Protection Category",
         "description" : "COSPAR planetary protection category applicable to the procedure, device, or observation",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -8593,7 +8977,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Planetary Protection Category Code System",
         "description" : "COSPAR planetary protection categories for mission classification",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -8607,7 +8992,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Planetary Protection Category Value Set",
         "description" : "COSPAR planetary protection categories",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -8719,7 +9105,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Psychological Countermeasure Activity",
         "description" : "Documentation of psychological countermeasure interventions for behavioral health in aerospace missions.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -8733,7 +9120,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Psychological Countermeasure Code System",
         "description" : "Codes for psychological countermeasure interventions in aerospace missions.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -8764,7 +9152,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Pulmonary Function Assessment",
         "description" : "Assessment of respiratory function for diving",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -8792,7 +9181,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Radiation Countermeasures",
         "description" : "Protective measures taken during radiation exposure",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -8806,7 +9196,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Radiation Countermeasures",
         "description" : "Protective measures against radiation",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -8820,7 +9211,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Radiation Countermeasures Code System",
         "description" : "Protective measures against space radiation",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -8834,7 +9226,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Radiation Detection Device",
         "description" : "Device profile for personal and area radiation monitors used in spaceflight, with detector-property slices.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -8848,7 +9241,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Radiation Detector Type Code System",
         "description" : "Types of radiation detection equipment",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -8862,7 +9256,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Radiation Dose Units",
         "description" : "Units for radiation dose measurements",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -8904,7 +9299,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Radiation Shielding",
         "description" : "Shielding mass and composition for habitat or vehicle",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -8918,7 +9314,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Radioprotective Medication",
         "description" : "Radioprotective and antioxidant medications used as countermeasures against space radiation",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -8932,7 +9329,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Radioprotective Medication Administration",
         "description" : "Administration of radioprotective medication during space missions, typically timed relative to radiation exposure",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -8946,7 +9344,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Radioprotective Medication Code System",
         "description" : "Radioprotective and antioxidant medications for space radiation countermeasures",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -8960,7 +9359,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Radioprotective Medication Value Set",
         "description" : "Radioprotective medications for spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -8988,7 +9388,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Regulatory Compliance",
         "description" : "Regulatory standards compliance during training session",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -9002,7 +9403,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Regulatory Compliance Assessment",
         "description" : "Assessment of compliance with diving and space medicine regulatory standards",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -9016,7 +9418,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Regulatory Standards for Diving and Space Medicine",
         "description" : "Regulatory standards and compliance requirements",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -9030,7 +9433,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Rehydration Requirement",
         "description" : "Amount of water required to prepare space food",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -9058,7 +9462,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Rescue Procedures Used",
         "description" : "Specific rescue procedures and techniques employed",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -9068,10 +9473,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "RiskAssessment/RiskAssesmentAtmosphere"
+          "reference" : "RiskAssessment/RiskAssessmentAtmosphere"
         },
         "name" : "Risk - Atmosphere",
-        "description" : "Risk of flight running out of breathable atmosphere.  (i.e. suffocation)",
+        "description" : "Risk of flight running out of breathable atmosphere (hypoxia or hypercapnia).",
         "exampleCanonical" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-risk-assessment"
       },
       {
@@ -9082,10 +9487,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "RiskAssessment/RiskAssesmentCalorieRestriction"
+          "reference" : "RiskAssessment/RiskAssessmentCalorieRestriction"
         },
-        "name" : "Risk - Calorie Ristrction",
-        "description" : "Risk of calorie restriction among passengers. (i.e. starvation)",
+        "name" : "Risk - Calorie Restriction",
+        "description" : "Risk of sustained calorie restriction among crew or passengers.",
         "exampleCanonical" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-risk-assessment"
       },
       {
@@ -9096,10 +9501,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "RiskAssessment/RiskAssesmentCancer"
+          "reference" : "RiskAssessment/RiskAssessmentCancer"
         },
         "name" : "Risk - Cancer",
-        "description" : "Post-flight risk of cancer.  (i.e. cancer)",
+        "description" : "Post-flight risk of radiation-induced cancer.",
         "exampleCanonical" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-risk-assessment"
       },
       {
@@ -9110,10 +9515,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "RiskAssessment/RiskAssesmentFlightRisk"
+          "reference" : "RiskAssessment/RiskAssessmentFlightRisk"
         },
         "name" : "Risk - Catastrophic Failure",
-        "description" : "Risk of flight having a catastrophic engineering failure. (i.e. explotion)",
+        "description" : "Risk of flight having a catastrophic engineering failure (e.g., vehicle explosion or loss of containment).",
         "exampleCanonical" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-risk-assessment"
       },
       {
@@ -9124,10 +9529,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "RiskAssessment/RiskAssesmentContamination"
+          "reference" : "RiskAssessment/RiskAssessmentContamination"
         },
         "name" : "Risk - Contamination",
-        "description" : "Risk assessment of microbial contamination. (i.e. mildew)",
+        "description" : "Risk assessment of microbial contamination in spacecraft habitats.",
         "exampleCanonical" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-risk-assessment"
       },
       {
@@ -9138,7 +9543,7 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "RiskAssessment/RiskAssesmentMission"
+          "reference" : "RiskAssessment/RiskAssessmentMission"
         },
         "name" : "Risk - Mission",
         "description" : "Overall mission risk assessment for a space mission",
@@ -9156,7 +9561,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Safety Protocols",
         "description" : "Safety protocols and procedures followed during training",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -9170,7 +9576,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Safety Stop Compliance",
         "description" : "Compliance with required safety stops during ascent",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -9184,7 +9591,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "SANS Assessment",
         "description" : "Spaceflight-Associated Neuro-ocular Syndrome assessment including OCT, OCT-A, and clinical findings",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -9198,7 +9606,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "SANS Assessment Code System",
         "description" : "Parameters for Spaceflight-Associated Neuro-ocular Syndrome assessment",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -9212,7 +9621,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "SANS Assessment Value Set",
         "description" : "SANS assessment parameters",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -9240,7 +9650,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Sex-Specific Protocol",
         "description" : "Indicates sex-specific adaptations to the BFRT protocol based on known differences in vascular and musculoskeletal response",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -9268,7 +9679,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Shelf Life Decay",
         "description" : "Degradation of nutritional value over time in space conditions",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -9282,7 +9694,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Shielding Condition",
         "description" : "Shielding conditions for radiation exposure observations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -9296,7 +9709,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Shielding Condition",
         "description" : "Qualitative radiation shielding condition of the crew at the time of a radiation exposure measurement",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -9310,7 +9724,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Shielding Mass",
         "description" : "Effective shielding mass in g/cm²",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -9324,7 +9739,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Sleep Architecture Code System",
         "description" : "Sleep architecture parameters measured during spaceflight sleep studies",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -9338,7 +9754,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Sleep Architecture Value Set",
         "description" : "Sleep architecture parameters",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -9380,7 +9797,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Adverse Event",
         "description" : "Adverse events from medications or procedures during spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -9394,7 +9812,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Adverse Event Code System",
         "description" : "Adverse events associated with antiemetic and countermeasure medications in spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -9408,7 +9827,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Adverse Event Value Set",
         "description" : "Adverse events from spaceflight medications",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -9422,7 +9842,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Anemia Code System",
         "description" : "Parameters for spaceflight-associated anemia assessment",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -9436,7 +9857,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Anemia Value Set",
         "description" : "Spaceflight anemia assessment parameters",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -9450,7 +9872,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Blood Product",
         "description" : "Blood products adapted for spaceflight including lyophilized RBCs and freeze-dried plasma",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -9464,7 +9887,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Blood Product Code System",
         "description" : "Blood products adapted for spaceflight and austere environment use",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -9478,7 +9902,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Blood Product Value Set",
         "description" : "Blood products for spaceflight use",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -9492,7 +9917,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Body Temperature Observation",
         "description" : "Body temperature measurement during spaceflight with method, circadian context, and environmental factors",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -9506,7 +9932,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space CGM Device",
         "description" : "Continuous glucose monitoring device used during spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -9520,7 +9947,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space CGM Observation",
         "description" : "Continuous glucose monitoring observation during spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -9534,7 +9962,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space CGM Summary Report",
         "description" : "Summary report of CGM data over a reporting period during spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -9548,7 +9977,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space ECG Observation",
         "description" : "Electrocardiogram observation during spaceflight for cardiac arrhythmia monitoring",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -9562,7 +9992,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Emergency Condition",
         "description" : "Diagnosis of an emergency situation during spaceflight requiring immediate response",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -9576,7 +10007,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Emergency Type Code System",
         "description" : "Types of emergency situations during spaceflight operations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -9590,7 +10022,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Emergency Type Value Set",
         "description" : "Types of spaceflight emergency situations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -9604,7 +10037,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Exercise Activity Group",
         "description" : "Panel observation grouping related exercise measures for a single session (type, duration, intensity, HR)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -9618,7 +10052,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Exercise Activity Measure",
         "description" : "Individual exercise measurement (duration, intensity, heart rate, power output) for space-based physical activity",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -9632,7 +10067,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Exercise Modality Code System",
         "description" : "Spaceflight-specific exercise modalities used in microgravity and partial gravity environments (e.g., ISS treadmill, ARED resistive training, artificial gravity).",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -9646,7 +10082,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Exercise Modality Value Set",
         "description" : "Permitted space exercise modalities, derived from the Space Exercise Modality Code System.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -9660,7 +10097,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Exercise Performance Metric Code System",
         "description" : "Key performance metrics for space-based exercise sessions (e.g., power output, VO2 surrogate, effective ground reaction force).",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -9674,7 +10112,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Exercise Performance Metrics",
         "description" : "Performance metrics for space exercise (defined in SpacePerformanceMetricCS)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -9688,7 +10127,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Exercise Session",
         "description" : "Procedural record of a space-based exercise event, linking prescriptions, goals, devices, and observations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -9702,7 +10142,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Exercise Vital Sign Minutes Per Week",
         "description" : "Weekly exercise volume derived from mission exercise sessions (EVS - Exercise Vital Sign)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -9715,8 +10156,9 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "StructureDefinition/space-condition"
         },
         "name" : "Space Health Condition",
-        "description" : "Health conditions specific to outerspace environment.",
-        "exampleBoolean" : false
+        "description" : "Base profile for health conditions specific to the outer space environment.",
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -9730,21 +10172,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Health Procedure",
         "description" : "Health procedures performed in the spaceflight environment. Constrains Procedure for use with astronaut and analog-crew records.",
-        "exampleBoolean" : false
-      },
-      {
-        "extension" : [
-          {
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-            "valueString" : "StructureDefinition:resource"
-          }
-        ],
-        "reference" : {
-          "reference" : "StructureDefinition/space-insurance"
-        },
-        "name" : "Space insurance",
-        "description" : "STUB - Insurance plan for space travel",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -9757,8 +10186,24 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "StructureDefinition/space-insurance-contract"
         },
         "name" : "Space Insurance Contract",
-        "description" : "STUB - Specialized contract coverage for space travel",
-        "exampleBoolean" : false
+        "description" : "Draft base profile for specialized contract coverage for space travel.",
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
+      },
+      {
+        "extension" : [
+          {
+            "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+            "valueString" : "StructureDefinition:resource"
+          }
+        ],
+        "reference" : {
+          "reference" : "StructureDefinition/space-insurance"
+        },
+        "name" : "Space Insurance Plan",
+        "description" : "Draft base profile for space travel insurance plans.",
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -9772,7 +10217,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Joint Health Assessment",
         "description" : "Ultrasound-based joint health assessment during spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -9786,7 +10232,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Molecular Sequence",
         "description" : "Molecular sequence data from astronaut genomic, transcriptomic, or proteomic analysis",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -9800,7 +10247,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Motion Sickness Code System",
         "description" : "Types of motion sickness encountered in space travel and related vestibular disorders",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -9814,7 +10262,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Motion Sickness Condition",
         "description" : "Diagnosis and tracking of space motion sickness, terrestrial re-entry motion sickness, and related vestibular disorders",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -9842,7 +10291,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Motion Sickness Value Set",
         "description" : "Types of motion sickness in spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -9856,7 +10306,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Nutrition Intake",
         "description" : "Documentation of actual daily intake and hydration events for space missions",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -9870,7 +10321,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Nutrition Inventory Item",
         "description" : "Tracks food stores aboard spacecraft or planetary habitats",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -9884,7 +10336,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Nutrition Product",
         "description" : "Space-rated food, supplements, and electrolytes with mission-specific properties",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -9898,7 +10351,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Nutrition Product Types",
         "description" : "Types of nutritional products used in space missions",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -9912,7 +10366,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Nutrition Types",
         "description" : "Types of nutritional products available in space missions",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -9926,7 +10381,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Omics Type Code System",
         "description" : "Multi-omics analysis types for astronaut molecular profiling",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -9940,7 +10396,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Omics Type Value Set",
         "description" : "Multi-omics analysis types",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -9953,8 +10410,9 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "StructureDefinition/space-org"
         },
         "name" : "Space Organization",
-        "description" : "STUB - Organizations involved with astronautics and space travel.",
-        "exampleBoolean" : false
+        "description" : "Base profile for organizations involved with astronautics and space travel.",
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -9968,7 +10426,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space POCUS Type Code System",
         "description" : "Point-of-care ultrasound examination types for austere spaceflight environments",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -9982,7 +10441,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space POCUS Type Value Set",
         "description" : "POCUS examination types",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -9996,7 +10456,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Point-of-Care Ultrasound (POCUS)",
         "description" : "Point-of-care ultrasound examination in austere spaceflight environments",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10010,7 +10471,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Procedure Code System",
         "description" : "Operational procedures performed in spaceflight that have no SNOMED CT equivalent",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -10024,7 +10486,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Radiation Code System",
         "description" : "Measurement, dose-accumulation, organ-dose, detector-property and reporting concepts used by the space radiation profiles. Radiation types are in SpaceRadiationTypeCS; detector hardware types are in RadiationDetectorTypeCS.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -10038,7 +10501,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Radiation Dose Measurement Codes",
         "description" : "Codes for radiation dose measurements in space environments: LOINC total-dose and dose-rate codes plus source-specific dose codes from the Space Radiation Code System.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -10052,7 +10516,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Radiation Exposure",
         "description" : "Radiation dose measurement for a crew member during a space mission, with mission context, radiation type, shielding and countermeasure extensions and detailed dosimetry components.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -10066,7 +10531,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Radiation Exposure Summary",
         "description" : "Diagnostic report summarizing a crew member's radiation exposure over a mission or reporting period.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -10080,7 +10546,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Radiation Type",
         "description" : "Type of space radiation exposure",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -10094,7 +10561,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Radiation Type Code System",
         "description" : "Types of radiation encountered in space environments",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -10108,7 +10576,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Radiation Types",
         "description" : "Types of radiation encountered in space",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Radiation"
       },
       {
         "extension" : [
@@ -10122,7 +10591,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Sleep Study Observation",
         "description" : "Sleep architecture observation during spaceflight including PSG and actigraphy-derived measures",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -10136,7 +10606,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Specimen Collection",
         "description" : "Specimen collected during spaceflight using microgravity-adapted methods",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10150,7 +10621,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Specimen Type Code System",
         "description" : "Specimen types collected during spaceflight with microgravity-adapted methods",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10164,7 +10636,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Specimen Type Value Set",
         "description" : "Specimen types collected during spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10178,7 +10651,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Suit Configuration",
         "description" : "Configuration of space suit simulator used in training",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -10192,7 +10666,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Surgical Procedure",
         "description" : "Surgical procedure adapted for spaceflight austere environments, potentially using 3D-printed instruments",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10206,7 +10681,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Surgical Procedure Code System",
         "description" : "Surgical procedures adapted for spaceflight austere environments",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10220,7 +10696,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Surgical Procedure Value Set",
         "description" : "Surgical procedures for spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10234,7 +10711,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Transfusion Procedure",
         "description" : "Blood transfusion procedure adapted for spaceflight and austere environments",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10248,7 +10726,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Transfusion Procedure Code System",
         "description" : "Transfusion procedures adapted for spaceflight and austere environments",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10262,7 +10741,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Transfusion Procedure Value Set",
         "description" : "Transfusion procedures for spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10275,8 +10755,9 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "StructureDefinition/space-vehicle"
         },
         "name" : "Space Vehicle",
-        "description" : "STUB - Vehicles that maintain controled environments or life support systems (ambulances, space craft, submarines, etc)",
-        "exampleBoolean" : false
+        "description" : "Base profile for vehicles that maintain controlled environments or life support systems (spacecraft, pressurized rovers, submarines, etc.).",
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -10290,7 +10771,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Space Visual Effects",
         "description" : "CodeSystem for space visual effects not found in SNOMED CT",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -10304,7 +10786,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Spacecraft Life Support Telemetry",
         "description" : "A logical model representing Environmental Control and Life Support Systems (ECLSS) parameters monitored in spacecraft habitat modules.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -10318,7 +10801,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Spaceflight Anemia Panel",
         "description" : "Panel of hematological markers for spaceflight-associated anemia assessment",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -10332,7 +10816,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Spaceflight Specimen",
         "description" : "Biological specimen collected during spaceflight using microgravity-adapted methods",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MissionsArtemis"
       },
       {
         "extension" : [
@@ -10450,7 +10935,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Sterilization Method Code System",
         "description" : "Sterilization methods for planetary protection bioburden reduction",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -10464,7 +10950,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Sterilization Method Value Set",
         "description" : "Sterilization methods for planetary protection",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -10478,7 +10965,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Sterilization Procedure",
         "description" : "Sterilization procedure for planetary protection bioburden reduction (UV, DHMR, VHP, etc.)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -10540,7 +11028,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Stress Countermeasures Value Set",
         "description" : "Standardized set of psychological countermeasures used to mitigate stress and support mental health.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "MentalNeuro"
       },
       {
         "extension" : [
@@ -10554,7 +11043,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Suit Operational State",
         "description" : "Current operational configuration state of an EVA suit",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -10568,7 +11058,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Suit Provisioning Status Code System",
         "description" : "Provisioning and logistics status of EVA suit assets",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -10582,7 +11073,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Suit Provisioning Status Value Set",
         "description" : "Suit provisioning and logistics status",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -10596,7 +11088,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Suit Redundancy Assessment",
         "description" : "Assessment of EVA suit redundancy status, consumables remaining, and maintenance schedule",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -10638,7 +11131,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Task Completion Metrics",
         "description" : "Performance metrics for tasks completed during training",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -10652,7 +11146,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Telemedicine Communication",
         "description" : "Telemedicine communication request with clinical data and imaging payloads",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10666,7 +11161,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Telemedicine Consult Request",
         "description" : "Request for telemedicine consultation from crew medical officer to ground specialist",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10680,7 +11176,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Telemedicine Device",
         "description" : "Medical device used for telemedicine in spaceflight operations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10694,7 +11191,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Telemedicine Encounter",
         "description" : "Telemedicine encounter between crew and ground medical team",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10708,7 +11206,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Telemedicine Equipment Code System",
         "description" : "Medical equipment used for telemedicine in spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10722,7 +11221,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Telemedicine Equipment Value Set",
         "description" : "Telemedicine equipment types",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10736,7 +11236,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Telemedicine Modality Code System",
         "description" : "Telemedicine modalities for spaceflight medical operations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10750,7 +11251,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Telemedicine Modality Value Set",
         "description" : "Telemedicine modalities",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "AcuteOmics"
       },
       {
         "extension" : [
@@ -10764,7 +11266,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Temperature Measurement Method Code System",
         "description" : "Methods of body temperature measurement relevant to spaceflight",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -10778,7 +11281,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Temperature Measurement Method Value Set",
         "description" : "Methods of body temperature measurement",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -10792,7 +11296,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Tool Usage Assessment",
         "description" : "Assessment of tool manipulation and usage effectiveness",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -10823,7 +11328,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Total Decompression Time",
         "description" : "Total time required for decompression including all stops",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -10837,7 +11343,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Training Session Duration",
         "description" : "Duration of the neutral buoyancy training session",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -10851,7 +11358,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Training Session Objectives",
         "description" : "Specific training objectives for the session",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -10864,7 +11372,8 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "Questionnaire/TraumaEFASTQuestionnaire"
         },
         "name" : "Trauma EFAST Exam",
-        "exampleBoolean" : true
+        "exampleBoolean" : true,
+        "groupingId" : "FlightReadiness"
       },
       {
         "extension" : [
@@ -10878,7 +11387,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Treatment Duration",
         "description" : "Total duration of hyperbaric treatment",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -10923,7 +11433,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Type of Emergency",
         "description" : "Classification of the emergency situation",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -10937,7 +11448,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Ultrasound Monitoring Device",
         "description" : "Point-of-care ultrasound device for IJV imaging (e.g., Butterfly iQ3)",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -10951,7 +11463,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Underwater Communication System",
         "description" : "Communication equipment for underwater training operations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -10965,7 +11478,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Underwater Communication Systems",
         "description" : "Communication systems used in underwater training operations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -10979,7 +11493,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Underwater Communication Systems",
         "description" : "Communication systems and protocols for underwater training operations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -10993,7 +11508,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Underwater Emergency Response",
         "description" : "Emergency response procedures during underwater training operations",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -11007,7 +11523,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Underwater EVA Simulation",
         "description" : "Extravehicular activity simulation conducted underwater",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -11021,7 +11538,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Underwater Training Procedures",
         "description" : "Procedures and activities conducted during underwater training",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -11111,7 +11629,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Venous Flow Metric Code System",
         "description" : "Component codes for internal jugular vein flow directionality measurements",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "FitnessCardio"
       },
       {
         "extension" : [
@@ -11125,7 +11644,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Vestibular Function Assessment",
         "description" : "Assessment of inner ear and balance function",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "DivingHyperbaric"
       },
       {
         "extension" : [
@@ -11139,7 +11659,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Water Volume Units",
         "description" : "Units for measuring water volume",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "NutritionMetabolic"
       },
       {
         "extension" : [
@@ -11212,7 +11733,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "xEVAS Suit Definition",
         "description" : "Definition of an Exploration Extravehicular Activity Suit (xEVAS) including model, capabilities, and operational parameters",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "EnvironmentalEVA"
       },
       {
         "extension" : [
@@ -11225,8 +11747,9 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "StructureDefinition/space-location"
         },
         "name" : "xGeo Locations",
-        "description" : "STUB - Locations in outerspace, past the Karman line, such as a space ship or space habitat.",
-        "exampleBoolean" : false
+        "description" : "Base profile for locations in outer space past the Karman line, such as a spacecraft or space habitat.",
+        "exampleBoolean" : false,
+        "groupingId" : "CoreShared"
       },
       {
         "extension" : [
@@ -11262,7 +11785,7 @@ Significant portions of this Implementation Guide were developed with the assist
             }
           ],
           "nameUrl" : "index.html",
-          "title" : "Space Health Implementation Guide",
+          "title" : "Aerospace Medicine Implementation Guide",
           "generation" : "markdown"
         },
         {

@@ -2,7 +2,7 @@ Profile: SpaceOrg
 Parent: Organization
 Id: space-org
 Title: "Space Organization"
-Description: "STUB - Organizations involved with astronautics and space travel."
+Description: "Base profile for organizations involved with astronautics and space travel."
 
 Instance: SpaceForce
 InstanceOf: SpaceOrg
@@ -19,7 +19,7 @@ Title: "Department of Defense"
 Description: "Organization - Department of Defense"
 Usage: #example
 * insert ReferenceRecord
-* name = "ment of Defense"
+* name = "Department of Defense"
 
 
 Instance: UsDepartmentOfCommerce

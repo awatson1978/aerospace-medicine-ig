@@ -6,9 +6,9 @@ Description: "An observation of a satellite or celestial object's orbital charac
 
 
 Instance: Observation.Kepler.ECI.1
-InstanceOf: Observation
-Title: "Observation - Orbital Elements"
-Description: "Observation - Orbital Elements"
+InstanceOf: AstrodynamicsObservation
+Title: "Observation - Orbital Elements (ECI)"
+Description: "Example astrodynamics observation recording Keplerian orbital elements in the Earth-Centered Inertial (ECI) frame."
 Usage: #example
 * insert SyntheticExample
 * status = #final

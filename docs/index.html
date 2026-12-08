@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Space Health Implementation Guide - Aerospace Medicine Implementation Guide v0.7.4</title>
+    <title>Aerospace Medicine Implementation Guide - Aerospace Medicine Implementation Guide v0.7.8</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.4 - ci-build
+            <span style="display:inline-block;">0.7.8 - ci-build
 
 
             </span>
@@ -222,7 +222,7 @@
     <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
       <div class="container">  <!-- container -->
         <ul class="breadcrumb">
-          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Space Health Implementation Guide</b></li>
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Aerospace Medicine Implementation Guide</b></li>
 
         </ul>
       </div>  <!-- /container -->
@@ -242,8 +242,8 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.4) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
-  <h2>Space Health Implementation Guide</h2>
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.8) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Aerospace Medicine Implementation Guide</h2>
   
 
 
@@ -257,7 +257,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td colspan="4"><i>Official URL</i>: <span class="copy-text">https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth<button title="Click to copy URL" class="btn-copy" data-clipboard-text="https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth"/></span>
       </td>
       <td><i>Version</i>:
-      <span class="copy-text">0.7.4<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth|0.7.4"/></span>
+      <span class="copy-text">0.7.8<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth|0.7.8"/></span>
       </td>
     </tr>
 
@@ -367,7 +367,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   </li>
 </ul>
 
-<p>Ultimately, this implementation guide is not only a tool for simulating patients in space - it is a statement about the convergence of aerospace and clinical medicine, and a call to design our next-generation health systems with both Earth and space in mind. As we prepare for commercial space tourism, lunar occupations, and human Mars missions, the infrastructure we build must be informed by the highest standards of safety, interoperability, and resilience.</p>
+<p>Ultimately, this implementation guide is not only a tool for simulating patients in space — it bridges aerospace and clinical medicine to support next-generation health systems for both Earth and space. As commercial spaceflight, lunar habitation, and human Mars missions expand, this infrastructure provides a shared foundation for safety, interoperability, and resilience.</p>
 
 <h3 id="use-case-scenarios">Use-Case Scenarios</h3>
 
@@ -428,7 +428,7 @@ Public Release Case Number 25-1124.</p>
 
 <p>The author acknowledges valuable discussions, domain insights, and informal technical feedback from collaborators and stakeholders across the aerospace medicine, clinical research, and space health communities. General domain awareness, conceptual framing, and use-case exploration reflected in this Implementation Guide have benefited from professional interactions with teams from Space ISAC and other NASA-affiliated researchers.</p>
 
-<p>The <a href="https://trialx.com/">TrialX</a> team has provided collaborative feedback and is among the first organizations to implement content from this IG. Their work on the <strong>HERMES</strong> health data management platform, funded by the <strong>Translational Research Institute for Space Health (TRISH)</strong>, and in collaboration and stewardship of the <strong>EXPAND</strong> program — includes an ongoing effort to adopt FHIR-based interoperability standards in the HERMES platform. This independent adoption reflects a broader movement toward open, standards-based health data systems in human spaceflight.</p>
+<p>The <a href="https://trialx.com/">TrialX</a> team has provided collaborative feedback and is among the first organizations to implement content from this IG. Their work on the <strong>HERMES</strong> health data management platform, funded by the <strong>Translational Research Institute for Space Health (TRISH)</strong> in collaboration with the <strong>EXPAND</strong> program, includes an ongoing effort to adopt FHIR-based interoperability standards in the HERMES platform. This independent adoption reflects a broader movement toward open, standards-based health data systems in human spaceflight.</p>
 
 <p>This Implementation Guide builds on a tradition of federally funded research and development in aerospace systems. MITRE's involvement in aerospace dates to the Apollo program and continues through its management of the CMS Alliance for Modernized Healthcare (AMH) and the Center for Advanced Aviation System Development (CAASD), where foundational work on clinical interoperability and aviation safety standards informs this guide's approach.</p>
 
@@ -485,7 +485,7 @@ While LLMs significantly enhanced the efficiency and scope of this work, they ar
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.4 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 17:06-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.8 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 19:11-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

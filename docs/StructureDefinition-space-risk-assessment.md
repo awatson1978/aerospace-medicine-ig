@@ -1,4 +1,4 @@
-# Mission Risk Assessment - Aerospace Medicine Implementation Guide v0.7.4
+# Mission Risk Assessment - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-risk-assessment | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-risk-assessment | *Version*:0.7.8 |
 | Draft as of 2026-12-07 | *Computable Name*:SpaceRiskAssessment |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -17,7 +17,7 @@ Risk assessment for space missions, covering mission-level, oncologic, musculosk
 
 **Usages:**
 
-* Examples for this Profile: [RiskAssessment/RiskAssesmentAtmosphere](RiskAssessment-RiskAssesmentAtmosphere.md), [RiskAssessment/RiskAssesmentCalorieRestriction](RiskAssessment-RiskAssesmentCalorieRestriction.md), [RiskAssessment/RiskAssesmentCancer](RiskAssessment-RiskAssesmentCancer.md), [RiskAssessment/RiskAssesmentContamination](RiskAssessment-RiskAssesmentContamination.md)...Show 2 more,[RiskAssessment/RiskAssesmentFlightRisk](RiskAssessment-RiskAssesmentFlightRisk.md)and[RiskAssessment/RiskAssesmentMission](RiskAssessment-RiskAssesmentMission.md)
+* Examples for this Profile: [RiskAssessment/RiskAssessmentAtmosphere](RiskAssessment-RiskAssessmentAtmosphere.md), [RiskAssessment/RiskAssessmentCalorieRestriction](RiskAssessment-RiskAssessmentCalorieRestriction.md), [RiskAssessment/RiskAssessmentCancer](RiskAssessment-RiskAssessmentCancer.md), [RiskAssessment/RiskAssessmentContamination](RiskAssessment-RiskAssessmentContamination.md)...Show 2 more,[RiskAssessment/RiskAssessmentFlightRisk](RiskAssessment-RiskAssessmentFlightRisk.md)and[RiskAssessment/RiskAssessmentMission](RiskAssessment-RiskAssessmentMission.md)
 
 You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/mitre.fhir.spacehealth|current/StructureDefinition/space-risk-assessment)
 
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-space-risk-assessmen
   "resourceType" : "StructureDefinition",
   "id" : "space-risk-assessment",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-risk-assessment",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "name" : "SpaceRiskAssessment",
   "title" : "Mission Risk Assessment",
   "status" : "draft",
-  "date" : "2026-12-07T17:06:53-07:00",
+  "date" : "2026-12-07T19:11:03-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -51,6 +51,15 @@ Other representations of profile: [CSV](StructureDefinition-space-risk-assessmen
         {
           "system" : "url",
           "value" : "https://www.mitre.org/"
+        }
+      ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
         }
       ]
     }

@@ -1,4 +1,4 @@
-# Astronaut Training - Aerospace Medicine Implementation Guide v0.7.4
+# Astronaut Training - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * **Astronaut Training**
@@ -162,7 +162,7 @@ A brief family history of cardiac, neurological, and hereditary disease.
 Vital signs and system-specific findings:
 
 * LOINC 8302-2 Body height; 29463-7 Body weight; 8480-6 Systolic blood pressure; 8462-4 Diastolic blood pressure; 8867-4 Heart rate
-* System-specific assessments (vision, colour vision, hearing, heart murmur, and others) as coded exam findings
+* System-specific assessments (vision, color vision, hearing, heart murmur, and others) as coded exam findings
 
 #### Laboratory Tests and Imaging
 

@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Life Support Systems (ECLSS) Telemetry - Aerospace Medicine Implementation Guide v0.7.4</title>
+    <title>Life Support Systems (ECLSS) Telemetry - Aerospace Medicine Implementation Guide v0.7.8</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.4 - ci-build
+            <span style="display:inline-block;">0.7.8 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.4) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.8) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Life Support Systems (ECLSS) Telemetry</h2>
   
 
@@ -416,9 +416,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <p><em>Spacecraft notes:</em> This comes from crew-collected swabs and cultivation or genetic analysis (e.g. swab-to-sequencer methods on ISS). It’s an offline data point rather than real-time telemetry. Including it in the schema allows integrated environmental health monitoring (air and surfaces).</p>
   </li>
   <li>
-    <p><strong>air_filter_status (string/enum)</strong> – Cabin air filter status. E.g. "Nominal", "Clogged 50%", or a percentage of flow restriction. Relevance: A clogged filter can lead to increased particulate levels and reduced ventilation (which in turn can cause CO₂ pockets and uneven cooling).Monitoring filter health ensures air circulation is adequate.</p>
+    <p><strong>air_filter_status</strong> (string/enum) – Cabin air filter status. E.g. "Nominal", "Clogged 50%", or a percentage of flow restriction. Relevance: A clogged filter can lead to increased particulate levels and reduced ventilation (which in turn can cause CO₂ pockets and uneven cooling). Monitoring filter health ensures air circulation is adequate.</p>
 
-    <p><em>Spacecraft notes:</em> ISS uses multiple HEPA filters in its ventilation loops; their condition is checked by pressure drop measurements. Most spacecraft have at least a coarse filter for debris. This field would mostly flag when a filter change is needed. It complements the particulate count field (e.g., rising particle counts with a “OK” filter might mean a new particle source; rising counts with a high clog reading means filter can’t clean effectively).</p>
+    <p><em>Spacecraft notes:</em> ISS uses multiple HEPA filters in its ventilation loops; their condition is checked by pressure drop measurements. Most spacecraft have at least a coarse filter for debris. This field would mostly flag when a filter change is needed. It complements the particulate count field (e.g., rising particle counts with an "OK" filter might mean a new particle source; rising counts with a high clog reading means the filter cannot clean effectively).</p>
   </li>
 </ul>
 
@@ -427,12 +427,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <ul>
   <li>
-    <p><strong>radiation_dose_rate_uSv_per_hr</strong> (float, µSv/h) – Current radiation dose rate in the habitat, in micro-Sieverts per hour. This indicates how much ionizing radiation the crew is being exposed to at the moment. On the ISS, typical rates are on the order of ~20–100 µSv/h depending on orbital position and solar activity (equivalent to ~0.2–1 mSv per week). Relevance: Real-time dose rate lets crew and ground know if radiation is within normal bounds or spiking (as during a solar particle event). If a sudden increase occurs, it may indicate a solar flare/CME and prompt crew to take shelter in a more shielded module. Continuous dosimeters feed this field; for example, astronauts wear personal dosimeters and the ISS has area monitors, the data from which can be telemetered.</p>
+    <p><strong>radiation_dose_rate_uSv_per_hr</strong> (float, µSv/h) – Current radiation dose rate in the habitat, in microsieverts per hour. This indicates how much ionizing radiation the crew is being exposed to at the moment. On the ISS, typical rates are on the order of ~20–100 µSv/h depending on orbital position and solar activity (equivalent to ~0.2–1 mSv per week). Relevance: Real-time dose rate lets crew and ground know if radiation is within normal bounds or spiking (as during a solar particle event). If a sudden increase occurs, it may indicate a solar flare/CME and prompt crew to take shelter in a more shielded module. Continuous dosimeters feed this field; for example, astronauts wear personal dosimeters and the ISS has area monitors, the data from which can be telemetered.</p>
 
-    <p><em>Spacecraft notes</em>: All current crew vehicles have passive dosimeters, but reporting a unified real-time dose rate is typically done on ISS (which has an array of radiation sensors). Orion has planned active radiation sensors for deep space, which would produce such a reading. We use µSv/hour as units (the Sievert accounts for biological effect). This field essentially gives a “radiation weather” report inside the craft.</p>
+    <p><em>Spacecraft notes:</em> All current crew vehicles have passive dosimeters, but reporting a unified real-time dose rate is typically done on ISS (which has an array of radiation sensors). Orion has planned active radiation sensors for deep space, which would produce such a reading. We use µSv/hour as units (the sievert accounts for biological effect). This field essentially gives a "radiation weather" report inside the craft.</p>
   </li>
   <li>
-    <p><strong>radiation_cumulative_mSv</strong> (float, mSv) – Cumulative mission dose received by the crew (or location) in millisieverts. This accumulative counter starts from mission begin (or could be career cumulative for each astronaut, but here likely mission-based). Relevance: Long-term health risk (cancer, etc.) correlates with total radiation dose. NASA and other agencies impose career and mission dose limits (NASA's career limit is 600 mSv effective dose regardless of age or sex, per NASA-STD-3001 Volume 1 Revision C; ISS crews typically receive on the order of 70 mSv per six-month increment). Tracking cumulative dose ensures no crew exceeds safety limits. It also helps gauge when additional shielding or mission adjustments are needed.</p>
+    <p><strong>radiation_cumulative_mSv</strong> (float, mSv) – Cumulative mission dose received by the crew (or location) in millisieverts. This cumulative counter starts at mission start (or tracks career cumulative dose in medical records). Relevance: Long-term health risk (cancer, etc.) correlates with total radiation dose. NASA and other agencies impose career and mission dose limits (NASA's career limit is 600 mSv effective dose regardless of age or sex, per NASA-STD-3001 Volume 1 Revision C; ISS crews typically receive on the order of 70 mSv per six-month increment). Tracking cumulative dose ensures no crew exceeds safety limits. It also helps gauge when additional shielding or mission adjustments are needed.</p>
 
     <p><em>Spacecraft notes:</em> On ISS, astronauts average ~0.1–0.18 Sv/year (100–180 mSv/y). The cumulative field would reflect such exposure. For short missions (Shuttle ~10 days, Dragon ~1–2 days transit), cumulative dose might stay &lt;5 mSv. Still, including it allows comparison across missions and ensures even short excursions (like Artemis lunar missions, which might get higher dose due to deep-space radiation) are monitored. It resets each mission (unless tracking a particular individual’s lifetime dose, which is usually done in medical records rather than telemetry).</p>
   </li>
@@ -724,17 +724,16 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li><a href="https://www.sae.org/publications/technical-papers/content/2004-01-2546/">International Space Station (ISS) Major Constituent Analyzer (MCA) On-Orbit Performance (2004)</a></li>
   <li><a href="https://ntrs.nasa.gov/api/citations/19980058812/downloads/19980058812.pdf">Overview of the International Space Station System Level Trace Contaminant Injection Test</a></li>
   <li><a href="https://ntrs.nasa.gov/api/citations/20240005822/downloads/2024_ICES_Manuscript_Draft_TCC_364_4-26-24.pdf">Trace Contaminant Control Test Bed for Evaluation of TCC Prototypes with Vacuum Regenerable and Non-Regenerable Sorbents</a></li>
-  <li><a href="https://www.cdc.gov/niosh/docket/archive/pdfs/NIOSH-125/125-NASAJSC205841999.pdf">CDC - Spacecraft Maximum Allowable Concentrations for Airborn Contaminants</a></li>
-  <li><a href="https://www.nasa.gov/wp-content/uploads/2020/10/g-281237_eclss_0.pdf?emrc=67ffdc">NASA Fact Sheet - Environmental Control and Life Support System (ECLSS)</a></li>
+  <li><a href="https://www.cdc.gov/niosh/docket/archive/pdfs/NIOSH-125/125-NASAJSC205841999.pdf">CDC - Spacecraft Maximum Allowable Concentrations for Airborne Contaminants</a></li>
+  <li><a href="https://www.nasa.gov/wp-content/uploads/2020/10/g-281237_eclss_0.pdf">NASA Fact Sheet - Environmental Control and Life Support System (ECLSS)</a></li>
   <li><a href="https://nss.org/settlement/nasa/teacher/course/tccs.html">Air Revitalization: Trace Contaminant Control Systems (TCCS)</a></li>
-  <li><a href="https://www.researchgate.net/publication/343836842_Airborne_Particulate_Monitor_A_Real-time_Reference_Quality_Aerosol_Instrument_Payload_for_ISS_Air_Pollution_Quantification">Airborne Particulate Monitor: A Real-time Reference Quality Aerosol Instrument Payload for ISS Air Pollution Quantification</a></li>
   <li><a href="https://ttu-ir.tdl.org/items/7473c238-cf27-4673-accb-f92d32df6c59">Airborne Particulate Monitor: A Real-time Reference Quality Aerosol Instrument Payload for ISS Air Pollution Quantification</a></li>
   <li><a href="https://www.nasa.gov/missions/station/iss-research/monitoring-microorganisms/">NASA - Monitoring Microorganisms</a></li>
   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8229003/">A Microbial Monitoring System Demonstrated on the International Space Station Provides a Successful Platform for Detection of Targeted Microorganisms</a></li>
   <li><a href="https://pubmed.ncbi.nlm.nih.gov/33467183/">Real-Time Culture-Independent Microbial Profiling Onboard the International Space Station Using Nanopore Sequencing</a></li>
   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8038356/">Radiation on Earth or in Space: What Does It Change?</a></li>
   <li><a href="https://newspaceeconomy.ca/2023/03/28/nasas-iss-procedures-responding-to-space-weather/">NASA’s ISS Procedures: Responding to Space Weather</a></li>
-  <li><a href="https://www.nasa.gov/wp-content/uploads/2024/06/jsc-20584-smacs-rev-c-final.pdf?emrc=17fbbc">Spacecraft Maximum Allowable Concentrations for Airborne Contaminants </a></li>
+  <li><a href="https://www.nasa.gov/wp-content/uploads/2024/06/jsc-20584-smacs-rev-c-final.pdf">Spacecraft Maximum Allowable Concentrations for Airborne Contaminants (JSC 20584 Rev C)</a></li>
   <li><a href="https://link.springer.com/10.1007/978-3-319-09575-2_39-2">Russian Life Support Systems: Vostok, Voskhod, and Soyuz</a></li>
 </ul>
 
@@ -757,7 +756,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.4 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 17:06-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.8 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 19:11-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

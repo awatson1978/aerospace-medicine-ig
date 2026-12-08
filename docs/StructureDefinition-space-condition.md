@@ -1,4 +1,4 @@
-# Space Health Condition - Aerospace Medicine Implementation Guide v0.7.4
+# Space Health Condition - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,12 +8,12 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-condition | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-condition | *Version*:0.7.8 |
 | Draft as of 2026-12-07 | *Computable Name*:SpaceCondition |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
-Health conditions specific to outerspace environment. 
+Base profile for health conditions specific to the outer space environment. 
 
 **Usages:**
 
@@ -39,11 +39,11 @@ Other representations of profile: [CSV](StructureDefinition-space-condition.csv)
   "resourceType" : "StructureDefinition",
   "id" : "space-condition",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-condition",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "name" : "SpaceCondition",
   "title" : "Space Health Condition",
   "status" : "draft",
-  "date" : "2026-12-07T17:06:53-07:00",
+  "date" : "2026-12-07T19:11:03-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -54,9 +54,18 @@ Other representations of profile: [CSV](StructureDefinition-space-condition.csv)
           "value" : "https://www.mitre.org/"
         }
       ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
+        }
+      ]
     }
   ],
-  "description" : "Health conditions specific to outerspace environment.",
+  "description" : "Base profile for health conditions specific to the outer space environment.",
   "copyright" : "Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124.",
   "fhirVersion" : "4.0.1",
   "mapping" : [

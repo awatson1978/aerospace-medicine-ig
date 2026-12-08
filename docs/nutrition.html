@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Nutrition - Aerospace Medicine Implementation Guide v0.7.4</title>
+    <title>Nutrition - Aerospace Medicine Implementation Guide v0.7.8</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.4 - ci-build
+            <span style="display:inline-block;">0.7.8 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.4) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.8) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Nutrition</h2>
   
 
@@ -278,9 +278,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </div>
 <h3 id="overview">Overview</h3>
 
-<p>When the crew of <strong>Biosphere 2</strong> emerged after two years of sealed-habitat living, researchers were astonished: despite a chronic caloric deficit, the team exhibited <strong>improved cardiometabolic markers, reduced inflammatory profiles, and enhanced insulin sensitivity</strong>—findings later championed by Dr. Roy Walford and colleagues at UCLA. Their experiment foreshadowed a truth that space agencies now confront directly: <strong>astronauts often operate at an energetic deficit</strong>, sometimes unintentionally, sometimes as a result of mission constraints, and sometimes as a managed physiologic strategy.</p>
+<p>Astronauts on the International Space Station typically expend <strong>2,500–3,500 kcal/day</strong>, yet in-flight caloric deficits are common due to appetite suppression, sensory changes from cephalad fluid shifts, workload, and food-system constraints. Because sustained underfeeding accelerates muscle atrophy, bone loss, and cardiovascular deconditioning, NASA flight medicine actively tracks energy intake, macronutrient balance, and hydration as mission-critical operational variables. (Closed-habitat analogs such as <strong>Biosphere 2</strong>—see <a href="biomes.html">Biospheres</a>—also demonstrated that chronic caloric restriction alters cardiometabolic and inflammatory markers while reducing lean body mass.)</p>
 
-<p>On the <strong>International Space Station</strong>, astronauts routinely burn <strong>2,500–3,500 kcal/day</strong> yet may consume significantly less due to appetite suppression, shelf-life constraints, or inventory shortages. Every unaccounted calorie becomes an operational variable: mass budgeting, hydration balance, micro- and macronutrient sufficiency, muscle and bone preservation, cognitive performance, and long-term metabolic health. Tracking intake is therefore as mission-critical as monitoring radiation dose or EVA suit pressure.</p>
+<p>This section defines FHIR R4 profiles and terminology for logging meal intake, spaceflight nutrition products, consumable inventory status, hydration balance, and cumulative metabolic risk.</p>
 
 <h3 id="fhir-implementation-architecture">FHIR Implementation Architecture</h3>
 
@@ -328,7 +328,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   </tbody>
 </table>
 
-<p>These profiles parallel the architectural pattern used in radiation tracking—separating individual measurement, device/product specification, and longitudinal summaries.</p>
+<p>These profiles separate individual intake measurements, product specifications, inventory tracking, and longitudinal metabolic risk summaries while linking records to mission context.</p>
 
 <h4 id="data-architecture">Data Architecture</h4>
 
@@ -370,7 +370,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h3 id="physiologic-and-environmental-considerations">Physiologic and Environmental Considerations</h3>
 
-<p>Caloric deficit in space is not merely a dietary inconvenience—it is a <strong>whole-system physiologic perturbation</strong>. Picture an astronaut floating through the ISS after a six-hour EVA: their muscles are fatigued from fighting against the stiff spacesuit joints, their appetite is suppressed by the fluid shift that makes their face puffy and sinuses congested, and the pre-packaged meal floating nearby holds little appeal despite their body's desperate need for fuel. This is the daily reality of space nutrition—a constant battle between physiologic needs and environmental constraints.</p>
+<p>Caloric and fluid deficits in microgravity interact directly with musculoskeletal, cardiovascular, and immune adaptation:</p>
 
 <h4 id="microgravity-effects">Microgravity Effects</h4>
 
@@ -400,11 +400,11 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h3 id="monitoring-strategy">Monitoring Strategy</h3>
 
-<p>Analogous to radiation dosimetry's layered detection system, nutrition monitoring integrates multiple data streams to provide comprehensive tracking of astronaut nutritional status. Think of this as creating a complete metabolic picture—combining direct measurements of what astronauts consume with physiologic markers that reveal how their bodies are responding to the space environment and dietary intake.</p>
+<p>Nutrition monitoring integrates daily dietary intake logging, device-assisted tracking, physiologic biomarkers, and habitat consumable inventory telemetry.</p>
 
 <h4 id="daily-macronutrient-logging">Daily Macronutrient Logging</h4>
 
-<p>Recorded via <a href="StructureDefinition-space-nutrition-intake.html">SpaceNutritionIntake</a> observations. Each entry carries the caloric estimation error margin alongside the estimate, because in-flight intake is reconstructed from packaging and crew report rather than weighed.</p>
+<p>Recorded via <a href="StructureDefinition-space-nutrition-intake.html">SpaceNutritionIntake</a> observations. Because in-flight intake is typically reconstructed from food packaging and crew logs rather than weighed, operational workflows should account for estimation uncertainty alongside daily totals.</p>
 
 <h4 id="device-assisted-measurement">Device-Assisted Measurement</h4>
 
@@ -425,7 +425,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h4 id="inventory-telemetry">Inventory Telemetry</h4>
 
-<p>Habitat systems continuously track <strong>remaining consumables</strong>, mirroring ECLSS environmental data integration in radiation tracking.</p>
+<p>Habitat systems continuously track <strong>remaining consumables</strong>, integrating with ECLSS water and stowage telemetry.</p>
 
 <h4 id="risk-threshold-alerts">Risk Threshold Alerts</h4>
 
@@ -463,8 +463,6 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </ul>
 
 <h3 id="use-cases">Use Cases</h3>
-
-<p>Modeled after the 6-category structure of radiation tracking.</p>
 
 <h4 id="1-pre-flight-nutritional-baseline-assessment">1. Pre-Flight Nutritional Baseline Assessment</h4>
 
@@ -851,7 +849,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <ul>
   <li><a href="https://www.nasa.gov/missions/artemis/artemis-2/artemis-ii-whats-on-the-menu/">Artemis II: What's on the Menu? - NASA</a></li>
-  <li>NASA. Artemis II Crew Menu Infographic. NP-2026-01-001-JSC, March 2026: <a href="https://www.nasa.gov/wp-content/uploads/2026/03/np-2026-01-001-jsc-artemis-ii-crew-menu-infographic-3-06-26-pdf.png">https://www.nasa.gov/wp-content/uploads/2026/03/np-2026-01-001-jsc-artemis-ii-crew-menu-infographic-3-06-26-pdf.png</a></li>
+  <li>NASA. Artemis II Crew Menu Infographic (NP-2026-01-001-JSC, March 2026): <a href="https://www.nasa.gov/wp-content/uploads/2026/03/np-2026-01-001-jsc-artemis-ii-crew-menu-infographic-3-06-26-pdf.png">https://www.nasa.gov/wp-content/uploads/2026/03/np-2026-01-001-jsc-artemis-ii-crew-menu-infographic-3-06-26-pdf.png</a></li>
   <li>Smith SM, Zwart SR, Heer M. <em>Human Adaptation to Spaceflight: The Role of Nutrition.</em> NASA Johnson Space Center, NP-2014-10-018-JSC, 2014. Source for the spaceflight protein intake range and nutritional requirement context used in the risk thresholds above.</li>
   <li><a href="https://www.nasa.gov/directorates/esdmd/hhp/space-food-systems/">Space Food Systems - NASA</a></li>
   <li><a href="https://www.nasa.gov/sites/default/files/atoms/files/food_for_space_flight_tagged.pdf">NASA's Food for Space Flight</a></li>
@@ -910,7 +908,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.4 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 17:06-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.8 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 19:11-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

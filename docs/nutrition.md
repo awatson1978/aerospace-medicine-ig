@@ -1,4 +1,4 @@
-# Nutrition - Aerospace Medicine Implementation Guide v0.7.4
+# Nutrition - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * **Nutrition**
@@ -7,9 +7,9 @@
 
 ### Overview
 
-When the crew of **Biosphere 2** emerged after two years of sealed-habitat living, researchers were astonished: despite a chronic caloric deficit, the team exhibited **improved cardiometabolic markers, reduced inflammatory profiles, and enhanced insulin sensitivity**—findings later championed by Dr. Roy Walford and colleagues at UCLA. Their experiment foreshadowed a truth that space agencies now confront directly: **astronauts often operate at an energetic deficit**, sometimes unintentionally, sometimes as a result of mission constraints, and sometimes as a managed physiologic strategy.
+Astronauts on the International Space Station typically expend **2,500–3,500 kcal/day**, yet in-flight caloric deficits are common due to appetite suppression, sensory changes from cephalad fluid shifts, workload, and food-system constraints. Because sustained underfeeding accelerates muscle atrophy, bone loss, and cardiovascular deconditioning, NASA flight medicine actively tracks energy intake, macronutrient balance, and hydration as mission-critical operational variables. (Closed-habitat analogs such as **Biosphere 2**—see [Biospheres](biomes.md)—also demonstrated that chronic caloric restriction alters cardiometabolic and inflammatory markers while reducing lean body mass.)
 
-On the **International Space Station**, astronauts routinely burn **2,500–3,500 kcal/day** yet may consume significantly less due to appetite suppression, shelf-life constraints, or inventory shortages. Every unaccounted calorie becomes an operational variable: mass budgeting, hydration balance, micro- and macronutrient sufficiency, muscle and bone preservation, cognitive performance, and long-term metabolic health. Tracking intake is therefore as mission-critical as monitoring radiation dose or EVA suit pressure.
+This section defines FHIR R4 profiles and terminology for logging meal intake, spaceflight nutrition products, consumable inventory status, hydration balance, and cumulative metabolic risk.
 
 ### FHIR Implementation Architecture
 
@@ -24,7 +24,7 @@ On the **International Space Station**, astronauts routinely burn **2,500–3,50
 | [HydrationStatusObservation](StructureDefinition-hydration-status-observation.md) | Record hydration events and fluid balance | Fluid type, volume in UCUM units, hydration deficit extension |
 | [MetabolicRiskSummary](StructureDefinition-metabolic-risk-summary.md) | Evaluate risk from prolonged deficits | Muscle wasting, bone turnover, hormonal signs of underfeeding |
 
-These profiles parallel the architectural pattern used in radiation tracking—separating individual measurement, device/product specification, and longitudinal summaries.
+These profiles separate individual intake measurements, product specifications, inventory tracking, and longitudinal metabolic risk summaries while linking records to mission context.
 
 #### Data Architecture
 
@@ -61,7 +61,7 @@ Integration with existing terminologies:
 
 ### Physiologic and Environmental Considerations
 
-Caloric deficit in space is not merely a dietary inconvenience—it is a **whole-system physiologic perturbation**. Picture an astronaut floating through the ISS after a six-hour EVA: their muscles are fatigued from fighting against the stiff spacesuit joints, their appetite is suppressed by the fluid shift that makes their face puffy and sinuses congested, and the pre-packaged meal floating nearby holds little appeal despite their body's desperate need for fuel. This is the daily reality of space nutrition—a constant battle between physiologic needs and environmental constraints.
+Caloric and fluid deficits in microgravity interact directly with musculoskeletal, cardiovascular, and immune adaptation:
 
 #### Microgravity Effects
 
@@ -87,11 +87,11 @@ Long-term calorie deficit produced **improved metabolic markers** but also measu
 
 ### Monitoring Strategy
 
-Analogous to radiation dosimetry's layered detection system, nutrition monitoring integrates multiple data streams to provide comprehensive tracking of astronaut nutritional status. Think of this as creating a complete metabolic picture—combining direct measurements of what astronauts consume with physiologic markers that reveal how their bodies are responding to the space environment and dietary intake.
+Nutrition monitoring integrates daily dietary intake logging, device-assisted tracking, physiologic biomarkers, and habitat consumable inventory telemetry.
 
 #### Daily Macronutrient Logging
 
-Recorded via [SpaceNutritionIntake](StructureDefinition-space-nutrition-intake.md) observations. Each entry carries the caloric estimation error margin alongside the estimate, because in-flight intake is reconstructed from packaging and crew report rather than weighed.
+Recorded via [SpaceNutritionIntake](StructureDefinition-space-nutrition-intake.md) observations. Because in-flight intake is typically reconstructed from food packaging and crew logs rather than weighed, operational workflows should account for estimation uncertainty alongside daily totals.
 
 #### Device-Assisted Measurement
 
@@ -108,7 +108,7 @@ Recorded via [SpaceNutritionIntake](StructureDefinition-space-nutrition-intake.m
 
 #### Inventory Telemetry
 
-Habitat systems continuously track **remaining consumables**, mirroring ECLSS environmental data integration in radiation tracking.
+Habitat systems continuously track **remaining consumables**, integrating with ECLSS water and stowage telemetry.
 
 #### Risk Threshold Alerts
 
@@ -140,8 +140,6 @@ FHIR R5 introduces dedicated `NutritionIntake`, `NutritionProduct`, and `Invento
 * [RehydrationRequirement](StructureDefinition-rehydration-requirement.md) and [ShelfLifeDecay](StructureDefinition-shelf-life-decay.md) — water needed to prepare a product, and its degradation rate in space conditions
 
 ### Use Cases
-
-Modeled after the 6-category structure of radiation tracking.
 
 #### 1. Pre-Flight Nutritional Baseline Assessment
 
@@ -475,7 +473,7 @@ Interfaces that promote adequate intake during appetite suppression phases.
 #### Space Food Systems and Standards
 
 * [Artemis II: What's on the Menu? - NASA](https://www.nasa.gov/missions/artemis/artemis-2/artemis-ii-whats-on-the-menu/)
-* NASA. Artemis II Crew Menu Infographic. NP-2026-01-001-JSC, March 2026: [https://www.nasa.gov/wp-content/uploads/2026/03/np-2026-01-001-jsc-artemis-ii-crew-menu-infographic-3-06-26-pdf.png](https://www.nasa.gov/wp-content/uploads/2026/03/np-2026-01-001-jsc-artemis-ii-crew-menu-infographic-3-06-26-pdf.png)
+* NASA. Artemis II Crew Menu Infographic (NP-2026-01-001-JSC, March 2026): [https://www.nasa.gov/wp-content/uploads/2026/03/np-2026-01-001-jsc-artemis-ii-crew-menu-infographic-3-06-26-pdf.png](https://www.nasa.gov/wp-content/uploads/2026/03/np-2026-01-001-jsc-artemis-ii-crew-menu-infographic-3-06-26-pdf.png)
 * Smith SM, Zwart SR, Heer M. **Human Adaptation to Spaceflight: The Role of Nutrition.** NASA Johnson Space Center, NP-2014-10-018-JSC, 2014. Source for the spaceflight protein intake range and nutritional requirement context used in the risk thresholds above.
 * [Space Food Systems - NASA](https://www.nasa.gov/directorates/esdmd/hhp/space-food-systems/)
 * [NASA's Food for Space Flight](https://www.nasa.gov/sites/default/files/atoms/files/food_for_space_flight_tagged.pdf)

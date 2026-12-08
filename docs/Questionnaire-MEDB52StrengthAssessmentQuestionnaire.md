@@ -1,4 +1,4 @@
-# MEDB 5.2 Strength Assessment - Aerospace Medicine Implementation Guide v0.7.4
+# MEDB 5.2 Strength Assessment - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-5-2-strength-assessment | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-5-2-strength-assessment | *Version*:0.7.8 |
 | Active as of 2017-06-05 | *Computable Name*:MEDB52StrengthAssessment |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To assess pre- and postflight muscle strength using isokinetic and isometric tes
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-5-2-strength-assessment",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "name" : "MEDB52StrengthAssessment",
   "title" : "MEDB 5.2 Strength Assessment",
   "status" : "active",
@@ -65,6 +65,15 @@ To assess pre- and postflight muscle strength using isokinetic and isometric tes
         {
           "system" : "url",
           "value" : "https://www.mitre.org/"
+        }
+      ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
         }
       ]
     }

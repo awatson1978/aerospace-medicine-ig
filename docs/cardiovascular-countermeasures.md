@@ -1,4 +1,4 @@
-# Cardiovascular Countermeasures - Aerospace Medicine Implementation Guide v0.7.4
+# Cardiovascular Countermeasures - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * **Cardiovascular Countermeasures**
@@ -98,7 +98,7 @@ Doppler traces have historically been read into four ordinal grades. The right-h
 
 #### Flow Directionality Index (FDI)
 
-The FDI condenses a Doppler sample window into a single signed number by subtracting the time spent flowing backwards from the time spent flowing forwards, then penalising the time spent not flowing at all:
+The FDI condenses a Doppler sample window into a single signed number by subtracting the time spent flowing backwards from the time spent flowing forwards, then penalizing the time spent not flowing at all:
 
 `FDI = ((t_forward − t_retrograde) / T_total) × (1 − t_zero / T_total)`
 

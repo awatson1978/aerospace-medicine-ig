@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Mental Health - Aerospace Medicine Implementation Guide v0.7.4</title>
+    <title>Mental Health - Aerospace Medicine Implementation Guide v0.7.8</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.4 - ci-build
+            <span style="display:inline-block;">0.7.8 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.4) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.8) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Mental Health</h2>
   
 
@@ -277,9 +277,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </div>
 <h3 id="overview">Overview</h3>
 
-<p>In 1961, Soviet cosmonaut Yuri Gagarin became the first human in space—his mission lasted just 108 minutes. Today, astronauts routinely spend six months or more aboard the International Space Station, and future Mars missions will require crews to endure <strong>two to three years</strong> in deep space, isolated from Earth, confined in small habitats, and facing communication delays of up to 20 minutes each way. The question that haunts mission planners is not whether the crew can survive physically, but whether they can remain psychologically intact. History provides sobering lessons: reviews of polar expeditions report depressed mood, sleep disruption, irritability and interpersonal tension, and measurable cognitive decline among Antarctic winter-over crews (Palinkas &amp; Suedfeld 2008). Submarine crews report similar patterns. In space, where there is no escape, no privacy, and no easy rescue, a behavioral health crisis could doom an entire mission.</p>
+<p>Long-duration spaceflight exposes crews to sustained isolation, confinement, circadian disruption, and limited communication with Earth—conditions that will intensify on two- to three-year Mars missions with up to 22-minute one-way communication delays. Reviews of polar winter-over expeditions and submarine deployments document depressed mood, sleep disruption, irritability, interpersonal friction, and cognitive decrements in isolated, confined environments (Palinkas &amp; Suedfeld 2008).</p>
 
-<p>Unlike radiation exposure or bone loss—which accumulate predictably and can be measured with instruments—<strong>psychological stress is invisible, cumulative, and deeply personal</strong>. An astronaut might report feeling fine while their cortisol levels climb, their sleep fragments, and their reaction times slow. Crew members trained to be stoic and high-performing often suppress emotional distress until it erupts in critical moments. This module recognizes that mental health in space requires the same systematic, data-driven approach as physical health: <strong>continuous monitoring, evidence-based countermeasures, and longitudinal tracking across missions</strong>—treating psychological wellbeing not as a soft skill, but as a mission-critical physiological system.</p>
+<p>Because behavioral stress is cumulative and often underreported by high-performing crews, this module applies the same structured, longitudinal FHIR approach used for radiation and physiological tracking: pairing self-reported psychological states with objective biomarkers (cortisol, HRV, sleep, reaction time) and documented countermeasures.</p>
 
 <h3 id="fhir-implementation-architecture">FHIR Implementation Architecture</h3>
 
@@ -366,15 +366,15 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h3 id="physiologic-and-environmental-considerations">Physiologic and Environmental Considerations</h3>
 
-<p>The psychological challenges of spaceflight are not abstract stressors—they are <strong>concrete, measurable physiologic responses</strong> to an environment fundamentally hostile to human psychology. Picture an astronaut three months into a six-month mission: they wake in a sleeping bag attached to a wall, work shoulder-to-shoulder with the same five people they'll see every day for three more months, hear the constant hum of life support systems, smell the same recycled air, and look out the window to see the same view of Earth rotating below. There is no weather, no seasons, no spontaneity, no privacy. Every conversation with family on Earth has a multi-second delay. This is not adventure—this is sensory deprivation with interpersonal pressure, and the human brain was not designed for it.</p>
+<p>Spaceflight behavioral health stressors produce measurable physiologic and cognitive responses across several overlapping domains:</p>
 
 <h4 id="isolation-and-confinement">Isolation and Confinement</h4>
 
 <ul>
-  <li><strong>ICE syndrome</strong> (Isolated, Confined Environment) documented in Antarctic, submarine, and simulation studies</li>
-  <li>Symptoms include: depression, anxiety, irritability, social withdrawal, sleep disturbance, cognitive decline</li>
-  <li><strong>Third-quarter phenomenon</strong>: predictable mid-mission psychological nadir when novelty has worn off but end is not yet in sight</li>
-  <li>Reduced personal space (ISS: ~cubicle-sized sleeping quarters) eliminates solitude and privacy</li>
+  <li><strong>ICE syndrome</strong> (Isolated, Confined Environment) documented in Antarctic, submarine, and analog simulation studies</li>
+  <li>Symptoms include depression, anxiety, irritability, social withdrawal, sleep disturbance, and cognitive decline</li>
+  <li><strong>Third-quarter phenomenon</strong>: a proposed dip in mood and morale during the third quarter of a mission after novelty fades and before return feels imminent (empirical evidence across spaceflight and polar cohorts is mixed, making individualized longitudinal tracking preferable to assuming a fixed curve)</li>
+  <li>Reduced personal space (ISS crew quarters are roughly closet-sized) limits solitude and privacy</li>
 </ul>
 
 <h4 id="circadian-disruption">Circadian Disruption</h4>
@@ -398,7 +398,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <h4 id="communication-latency">Communication Latency</h4>
 
 <ul>
-  <li>Earth-Mars communication: <strong>3-20 minutes one-way delay</strong> depending on planetary positions</li>
+  <li>Earth-Mars communication: <strong>3–22 minutes one-way delay</strong> depending on planetary positions (versus near-real-time ~0.25–0.5 s in LEO and ~1.3 s to the Moon)</li>
   <li>Makes real-time counseling impossible; crew must be more autonomous</li>
   <li>Families and loved ones feel distant and disconnected</li>
   <li>News from Earth arrives stale and out of context</li>
@@ -836,7 +836,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.4 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 17:06-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.8 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 19:11-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

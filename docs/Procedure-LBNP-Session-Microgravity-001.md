@@ -1,4 +1,4 @@
-# LBNP Session at -30 mmHg During Microgravity - Aerospace Medicine Implementation Guide v0.7.4
+# LBNP Session at -30 mmHg During Microgravity - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

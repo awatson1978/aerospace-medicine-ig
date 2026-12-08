@@ -1,4 +1,4 @@
-# Mars Direct Mission Plan 2040 - Aerospace Medicine Implementation Guide v0.7.4
+# Mars Direct Mission Plan 2040 - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/PlanDefinition/MarsDirectMissionPlan2040 | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/PlanDefinition/MarsDirectMissionPlan2040 | *Version*:0.7.8 |
 | Active as of 2026-12-07 | *Computable Name*: |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -18,11 +18,11 @@ Mars Direct architecture mission with ERV pre-deployed, ISRU propellant producti
 * **Actions:**: **Url:**
   * : [Mars Direct Mission 2040 - Jezero Crater Landing](PlanDefinition-MarsDirectMissionPlan2040.md)
 * **Actions:**: **Version:**
-  * : 0.7.4
+  * : 0.7.8
 * **Actions:**: **Title:**
   * : Mars Direct Mission 2040 - Jezero Crater Landing
 * **Actions:**: **Date:**
-  * : 2026-12-07 17:06:53-0700
+  * : 2026-12-07 19:11:03-0700
 * **Actions:**: **Publisher:**
   * : MITRE
 * **Actions:**: **Description:**
@@ -60,7 +60,7 @@ Mars Direct architecture mission with ERV pre-deployed, ISRU propellant producti
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/PlanDefinition/MarsDirectMissionPlan2040",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "title" : "Mars Direct Mission 2040 - Jezero Crater Landing",
   "type" : {
     "coding" : [
@@ -72,7 +72,7 @@ Mars Direct architecture mission with ERV pre-deployed, ISRU propellant producti
     ]
   },
   "status" : "active",
-  "date" : "2026-12-07T17:06:53-07:00",
+  "date" : "2026-12-07T19:11:03-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -81,6 +81,15 @@ Mars Direct architecture mission with ERV pre-deployed, ISRU propellant producti
         {
           "system" : "url",
           "value" : "https://www.mitre.org/"
+        }
+      ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
         }
       ]
     }

@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Mars Direct - Aerospace Medicine Implementation Guide v0.7.4</title>
+    <title>Mars Direct - Aerospace Medicine Implementation Guide v0.7.8</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.4 - ci-build
+            <span style="display:inline-block;">0.7.8 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.4) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.8) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Mars Direct</h2>
   
 
@@ -275,15 +275,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 </div>
 <h3 id="overview">Overview</h3>
 
-<p>On November 16, 1990, Robert Zubrin unveiled <strong>Mars Direct</strong> at the Case for Mars conference—a plan so audacious yet elegant that it reshaped how humanity thought about reaching the Red Planet. Unlike NASA's 1989 Space Exploration Initiative, whose "90-Day Study" architecture called for dozens of launches at a cost commonly quoted at around $450 billion, Mars Direct proposed just <strong>two heavy-lift launches per mission</strong>, leveraging <strong>in-situ resource utilization (ISRU)</strong> to produce propellant on Mars itself (Zubrin &amp; Baker 1991).</p>
+<p>Proposed by Robert Zubrin and David Baker in 1990, <strong>Mars Direct</strong> offered a split-mission architecture for crewed Mars exploration using two heavy-lift launches per mission and <strong>in-situ resource utilization (ISRU)</strong> to manufacture return propellant on the Martian surface, sharply reducing launch mass relative to NASA's 1989 Space Exploration Initiative "90-Day Study" (Zubrin &amp; Baker 1991).</p>
 
-<p>The concept: Send an Earth Return Vehicle (ERV) first, equipped with a small nuclear reactor and chemical plant. Over roughly 10 months, this automated system harvests CO₂ from the Martian atmosphere, combines it with a few tonnes of hydrogen brought from Earth via the Sabatier reaction, and produces on the order of 100 tonnes of methane/oxygen propellant. Only after fuel production is confirmed does a second launch deliver four crew members in a Mars Habitat Unit. They spend <strong>18 months on Mars</strong>—a long-stay conjunction-class mission maximizing surface science—conducting EVAs, living in the habitat, then returning in the fueled ERV.</p>
+<p>In the Mars Direct baseline, an uncrewed Earth Return Vehicle (ERV) lands first with a small nuclear reactor and chemical plant. Over ~10 months, it reacts Martian atmospheric CO₂ with Earth-supplied hydrogen via the Sabatier reaction to produce ~100 tonnes of methane/oxygen propellant. Once propellant production is confirmed, a second launch sends a four-person crew in a Mars Habitat Unit for an <strong>18-month (~500-sol) conjunction-class surface stay</strong> before returning in the fueled ERV. The baseline also proposed a tethered artificial-gravity transit stage and a water-shielded solar-storm shelter.</p>
 
-<p>Mars Direct's elegance lay in <strong>leveraging proven 1990s technology</strong>: chemical rockets, nuclear power, cryogenic storage, robust life support—avoiding risky orbital rendezvous and on-orbit assembly. For transit, Zubrin proposed a tether to a spent stage, spinning to generate 1 g artificial gravity, mitigating bone loss and muscle atrophy. A storm shelter surrounded by water and provisions would protect the crew during solar particle events.</p>
+<p>Later architectures retained this split-mission and ISRU core while varying launch and propulsion designs: NASA's Design Reference Mission 1.0 ("Mars Semi-Direct", 1993) and Design Reference Architecture 5.0 (DRA 5.0, 2009) introduced Mars orbit rendezvous and nuclear thermal propulsion; SpaceX's Starship Mars plan proposes fully reusable heavy lift, orbital refueling (~10 tanker flights), and surface ISRU at a scale of hundreds of tonnes of CH₄/O₂; and Project Athena / Olympus (a 2025 proposal originally targeting uncrewed infrastructure demos by 2026) emphasized nuclear-electric propulsion and commercial heavy-lift partnerships.</p>
 
-<p><strong>The legacy lives on.</strong> NASA's 1993 Design Reference Mission (DRM 1.0) explicitly adapted Mars Direct into "Mars Semi-Direct," keeping split missions and ISRU but adding Mars Orbit Rendezvous. NASA's Design Reference Architecture 5.0 (DRA 5.0, 2009) envisions nuclear thermal rockets, fission surface power (tens of kilowatts for ISRU), and multiple heavy launches per mission—more complex but building on Mars Direct's ISRU foundation. SpaceX's Starship Mars plan represents a modern private-sector embodiment: fully reusable rockets, orbital refueling (on the order of ten tanker flights per Mars-bound Starship), direct Earth-to-Mars trajectories, and ISRU at a scale of hundreds of tonnes of CH₄/O₂ per vehicle, which published feasibility analyses estimate would require hundreds of kilowatts of continuous surface power (see the Starship feasibility papers in the References). Project Athena (2025), championed by Jared Isaacman, proposes accelerating Mars efforts with uncrewed infrastructure missions by 2026, nuclear-electric propulsion development, and NASA-commercial partnerships.</p>
-
-<p>But <strong>rockets are only half the story.</strong> A Mars mission is a <strong>biomedical crucible</strong>: roughly 2.5 years in the most hostile environment humans have attempted—six months of microgravity transit each way, 18 months on Mars in 0.38 g, communication delays of 5-20 minutes rendering real-time ground support impossible, cumulative radiation exposure on the order of 600-1,000 mSv (approaching or exceeding NASA's 600 mSv career limit), Martian dust exposure (perchlorates, lung irritation risk), and autonomous medical operations with no evacuation option. Every heartbeat, every milligram of calcium lost, every millisievert absorbed, every moment of psychological strain must be tracked, analyzed, and mitigated.</p>
+<p>From a medical informatics standpoint, a ~2.5-year Mars mission combines six-month microgravity transits each way, an 18-month surface stay in 0.38 g, 3–22 minute one-way communication delays, cumulative radiation doses of roughly 600–1,000 mSv (approaching or exceeding NASA's 600 mSv career limit), perchlorate-bearing Martian dust exposure, and autonomous medical care with no rapid evacuation option. This section defines FHIR profiles, extensions, and code systems for modeling Mars mission health, environmental, and ISRU data.</p>
 
 <h3 id="mission-architecture-comparison">Mission Architecture Comparison</h3>
 
@@ -313,13 +311,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     </tr>
     <tr>
       <td><strong>SpaceX Starship (2016-)</strong></td>
-      <td>Fully reusable 100 t vehicle; orbital refueling (on the order of ten tankers); land entire Starship; ISRU for return; 2029-2031 target</td>
+      <td>Fully reusable heavy-lift vehicle (~100 t payload); orbital refueling (~10 tankers); land entire Starship; ISRU for return; 2029-2031 target</td>
       <td>ISRU CH₄/O₂; direct flights; bold schedule</td>
-      <td>Orbital refueling required; 200-ton lander (new challenges); no artificial gravity; commercial funding</td>
+      <td>Orbital refueling required; ~200 t landed vehicle mass; no artificial gravity; commercial funding</td>
     </tr>
     <tr>
-      <td><strong>Project Athena (2025)</strong></td>
-      <td>Uncrewed demo by 2026; nuclear-electric propulsion; NASA-commercial partnership; post-Artemis pivot to Mars</td>
+      <td><strong>Project Athena / Olympus (2025)</strong></td>
+      <td>2025 proposal (originally targeting uncrewed demo by 2026); nuclear-electric propulsion; NASA-commercial partnership; post-Artemis pivot to Mars</td>
       <td>Leverages SpaceX heavy lift; ISRU &amp; nuclear power priority</td>
       <td>Far faster timeline; NEP technology push; NASA reorganization proposal</td>
     </tr>
@@ -389,6 +387,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h3 id="use-cases">Use Cases</h3>
 
+<p><em>All scenarios below are illustrative design cases for FHIR data modeling, not historical events.</em></p>
+
 <h4 id="1-mars-direct-mission-health-surveillance">1. Mars Direct Mission Health Surveillance</h4>
 
 <p>4 crew, 18-month surface stay. Continuous vitals (transit), daily logs, radiation dosimetry with SPE alerts, post-EVA assessments (roughly 200 surface EVAs), weekly bone trending, behavioral telecounseling every two weeks. These would be the first humans to accumulate more than 600 mSv, so long-term cancer risk tracking is essential.</p>
@@ -403,15 +403,15 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h4 id="4-autonomous-emergency-surgery-appendicitis">4. Autonomous Emergency Surgery: Appendicitis</h4>
 
-<p>This is an illustrative scenario, not an event that has occurred. A crew member develops right-lower-quadrant pain, fever, and an elevated white cell count. Ultrasound confirms appendicitis. With a ~15-minute one-way delay (~30-minute round trip), the CMO consults the digital protocol while the ground sends guidance. The crew administers anesthesia (ketamine), performs an appendectomy in 0.38 g, and starts post-operative antibiotics. In a full clinical workflow, the Encounter links pre-operative vitals and imaging, the Procedure, Medications, post-operative wound healing, and the resolved Condition; see the <a href="Encounter-Emergency-Appendicitis-Sol189.html">Autonomous Medical Encounter - Appendicitis Sol 189</a> Encounter example.</p>
+<p>A crew member develops right-lower-quadrant pain, fever, and an elevated white cell count. Ultrasound confirms appendicitis. With a ~15-minute one-way delay (~30-minute round trip), the CMO consults the digital protocol while the ground sends guidance. The crew administers anesthesia (ketamine), performs an appendectomy in 0.38 g, and starts post-operative antibiotics. In a full clinical workflow, the Encounter links pre-operative vitals and imaging, the Procedure, Medications, post-operative wound healing, and the resolved Condition; see the <a href="Encounter-Emergency-Appendicitis-Sol189.html">Autonomous Medical Encounter - Appendicitis Sol 189</a> Encounter example.</p>
 
 <h4 id="5-isru-failure-and-crew-stress">5. ISRU Failure and Crew Stress</h4>
 
-<p>This is an illustrative scenario, not an event that has occurred. On Sol 180 a Sabatier reactor fault cuts CH₄ production by 40%. Repairs take three weeks. Anxiety spikes (GAD-7 scores rise), sleep deteriorates (wearable sensors show reduced REM), and interpersonal tension grows. The RiskAssessment is updated: if production is not restored, the options are a one-way stay or a rescue (neither realistic—an immense psychological burden). The reactor is repaired on Sol 201 and post-crisis behavioral interventions follow. The data shows ISRU status as a critical psychological stressor.</p>
+<p>On Sol 180 a Sabatier reactor fault cuts CH₄ production by 40%. Repairs take three weeks. Anxiety spikes (GAD-7 scores rise), sleep deteriorates (wearable sensors show reduced REM), and interpersonal tension grows. The RiskAssessment is updated: if production is not restored, the options are a one-way stay or a rescue (neither realistic—an immense psychological burden). The reactor is repaired on Sol 201 and post-crisis behavioral interventions follow. The data shows ISRU status as a critical psychological stressor.</p>
 
 <h4 id="6-long-duration-bone-loss-fracture">6. Long-Duration Bone Loss Fracture</h4>
 
-<p>This is an illustrative scenario, not an event that has occurred. After 18 months on the surface (roughly 24 months of combined microgravity and partial-gravity unloading), a crew member falls during an EVA with severe ankle pain. Ultrasound suggests a fracture, confirmed by imaging. Closed reduction, splinting, pain management, and 6-8 weeks non-weight-bearing (a challenge in 0.38 g). Healing is monitored. The Condition links the fracture to bone demineralization (prior DEXA showed 15% loss), informing future countermeasure protocols.</p>
+<p>After 18 months on the surface (roughly 24 months of combined microgravity and partial-gravity unloading), a crew member falls during an EVA with severe ankle pain. Ultrasound suggests a fracture, confirmed by imaging. Closed reduction, splinting, pain management, and 6-8 weeks non-weight-bearing (a challenge in 0.38 g). Healing is monitored. The Condition links the fracture to bone demineralization (prior DEXA showed 15% loss), informing future countermeasure protocols.</p>
 
 <h3 id="fhir-profiles-and-extensions">FHIR Profiles and Extensions</h3>
 
@@ -476,7 +476,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <ul>
   <li><a href="CodeSystem-mars-missions-cs.html">MarsMissionsCS</a> / <a href="ValueSet-mars-missions-vs.html">MarsMissionsVS</a>: Robotic missions (Mariner 4, Viking, Pathfinder, Spirit, Opportunity, Curiosity, Perseverance) plus future crewed missions</li>
-  <li><a href="CodeSystem-crewed-mars-missions-cs.html">CrewedMarsMissionsCS</a> / <a href="ValueSet-crewed-mars-missions-vs.html">CrewedMarsMissionsVS</a>: Architectures (Mars Direct, DRM 3.0, DRA 5.0, Starship, Olympus)</li>
+  <li><a href="CodeSystem-crewed-mars-missions-cs.html">CrewedMarsMissionsCS</a> / <a href="ValueSet-crewed-mars-missions-vs.html">CrewedMarsMissionsVS</a>: Architectures (Mars Direct, DRM 3.0, DRA 5.0, Starship, Project Athena / Olympus)</li>
   <li><a href="CodeSystem-mars-landing-sites-cs.html">MarsLandingSitesCS</a> / <a href="ValueSet-mars-landing-sites-vs.html">MarsLandingSitesVS</a>: Candidate sites with coordinates (Jezero, Arcadia, Gale, Elysium, Hellas, Mawrth)</li>
   <li><a href="CodeSystem-mars-certified-devices-cs.html">MarsCertifiedDevicesCS</a> / <a href="ValueSet-mars-certified-devices-vs.html">MarsCertifiedDevicesVS</a>: Flight-qualified hardware (Orion, Crew Dragon, ISS ECLSS, EMU, Bio-Monitor)</li>
   <li><a href="CodeSystem-mars-prototype-devices-cs.html">MarsPrototypeDevicesCS</a> / <a href="ValueSet-mars-prototype-devices-vs.html">MarsPrototypeDevicesVS</a>: Developmental hardware (Starship, Mars Habitat, xEMU, ISRU Plant, Kilopower, rovers)</li>
@@ -498,10 +498,6 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <p><strong>Integration</strong>: Mars data feeds NASA's Lifetime Surveillance of Astronaut Health (LSAH) database for longitudinal tracking; terrestrial EHR handoff; delayed real-time dashboards for Mission Control; environmental alerts trigger operational responses; career dose tracking enforces exposure limits.</p>
 
 <p><strong>Future</strong>: Interplanetary standardization (asteroids, the moons of Jupiter and Saturn); AI-driven autonomous medicine (digital twins, predictive models); closed-loop life support plus medical ISRU (3D-printed pharmaceuticals, regenerative medicine); permanent-settlement medicine on Mars (obstetrics, pediatrics, community healthcare).</p>
-
-<hr />
-
-<p><strong>Mars Direct was never just about rockets—it was about believing humans could adapt and thrive in the most alien environment imaginable.</strong> The FHIR architectures in this Implementation Guide ensure every breath, heartbeat, millisievert, and moment of courage on Mars will be captured, preserved, and transformed into knowledge guiding future crews until Mars becomes humanity's second home.</p>
 
 <h3 id="references">References</h3>
 
@@ -584,7 +580,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.4 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 17:06-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.8 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 19:11-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

@@ -1,4 +1,4 @@
-# MR092L Solar Particle Event Protocol - Aerospace Medicine Implementation Guide v0.7.4
+# MR092L Solar Particle Event Protocol - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr092l-spe-protocol | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr092l-spe-protocol | *Version*:0.7.8 |
 | Active as of 2017-06-05 | *Computable Name*:MR092LSPEProtocol |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ Document Solar Particle Event monitoring, crew protective actions, and radiation
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr092l-spe-protocol",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "name" : "MR092LSPEProtocol",
   "title" : "MR092L Solar Particle Event Protocol",
   "status" : "active",
@@ -65,6 +65,15 @@ Document Solar Particle Event monitoring, crew protective actions, and radiation
         {
           "system" : "url",
           "value" : "https://www.mitre.org/"
+        }
+      ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
         }
       ]
     }

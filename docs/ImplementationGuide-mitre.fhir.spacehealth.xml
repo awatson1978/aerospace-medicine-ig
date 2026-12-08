@@ -7,18 +7,25 @@
 </div></div>
   </text>
   <url value="https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth"/>
-  <version value="0.7.4"/>
+  <version value="0.7.8"/>
   <name value="AerospaceMedicineIG"/>
   <title value="Aerospace Medicine Implementation Guide"/>
   <status value="draft"/>
   <experimental value="true"/>
-  <date value="2026-12-07T17:06:53-07:00"/>
+  <date value="2026-12-07T19:11:03-07:00"/>
   <publisher value="MITRE"/>
   <contact>
     <name value="MITRE"/>
     <telecom>
       <system value="url"/>
       <value value="https://www.mitre.org/"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="Aerospace Medicine IG Maintainers"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://github.com/awatson1978/aerospace-medicine-ig"/>
     </telecom>
   </contact>
   <description value="FHIR R4 profiles, terminology, questionnaires and examples for aerospace medicine, covering astronaut health monitoring, flight-readiness screening, NASA medical requirements, mission and device registries, and environmental health telemetry for spaceflight and analog missions."/>
@@ -456,6 +463,50 @@
         <valueString value="true"/>
       </extension>
     </extension>
+    <grouping id="CoreShared">
+      <name value="Core &amp; Shared Infrastructure"/>
+      <description value="Core astronaut, location, device, organization, condition, procedure, risk, and shared mission-context profiles and extensions."/>
+    </grouping>
+    <grouping id="MissionsArtemis">
+      <name value="Missions: Artemis Program"/>
+      <description value="Artemis mission profiles, landing regions, devices, and Artemis II HRP health investigation profiles."/>
+    </grouping>
+    <grouping id="MissionsMars">
+      <name value="Missions: Mars Direct &amp; Exploration"/>
+      <description value="Mars Direct and crewed Mars mission profiles, landing sites, devices, ISRU logs, and autonomous encounter profiles."/>
+    </grouping>
+    <grouping id="FlightReadiness">
+      <name value="Flight Readiness &amp; NASA Medical Requirements"/>
+      <description value="FAA Form 8500-8, astronaut and analog screening questionnaires, gimbal screening, and NASA MRID questionnaires and terminology."/>
+    </grouping>
+    <grouping id="Radiation">
+      <name value="Radiation Tracking &amp; Radioprotection"/>
+      <description value="Space radiation exposure, detector, cumulative dose, summary report, and radioprotective countermeasure profiles."/>
+    </grouping>
+    <grouping id="FitnessCardio">
+      <name value="Exercise, Fitness &amp; Cardiovascular Countermeasures"/>
+      <description value="Exercise countermeasures, blood flow restriction training, LBNP/IJV hemodynamics, cardiac ECG, and musculoskeletal profiles."/>
+    </grouping>
+    <grouping id="NutritionMetabolic">
+      <name value="Nutrition, Glucose &amp; Metabolic Monitoring"/>
+      <description value="Space nutrition intake, products, inventory, hydration, continuous glucose monitoring, hematology, and body temperature profiles."/>
+    </grouping>
+    <grouping id="MentalNeuro">
+      <name value="Behavioral Health, Sleep &amp; Neuro-Ocular Monitoring"/>
+      <description value="Behavioral health states, cumulative stress, psychological countermeasures, sleep/circadian studies, motion sickness, and SANS ocular profiles."/>
+    </grouping>
+    <grouping id="DivingHyperbaric">
+      <name value="Diving, Neutral Buoyancy &amp; Hyperbaric Medicine"/>
+      <description value="Neutral buoyancy training sessions, dive profiles, medical clearance, decompression sickness, and hyperbaric chamber/treatment profiles."/>
+    </grouping>
+    <grouping id="EnvironmentalEVA">
+      <name value="Environmental Monitoring, Planetary Protection, Biomanufacturing &amp; EVA"/>
+      <description value="ECLSS and closed-biome telemetry models, planetary protection, BLiSS biomanufacturing, xEVAS suit logistics, and EVA DCS risk profiles."/>
+    </grouping>
+    <grouping id="AcuteOmics">
+      <name value="Space Telemedicine, Crew Rescue, Austere Care &amp; Space Omics"/>
+      <description value="Telemedicine encounters/consults, crew evacuation/emergency response, austere surgery/POCUS, transfusion medicine, and multi-omics profiles."/>
+    </grouping>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="DiagnosticReport"/>
@@ -477,6 +528,7 @@
       <name value="Actigraphy Metric Code System"/>
       <description value="Metrics derived from wrist actigraphy for sleep-wake monitoring"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -488,6 +540,7 @@
       <name value="Actigraphy Metric Value Set"/>
       <description value="Actigraphy-derived metrics"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -499,6 +552,7 @@
       <name value="Actigraphy Observation"/>
       <description value="Wrist actigraphy-derived sleep-wake and activity metrics during spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -510,6 +564,7 @@
       <name value="Advanced Dive Profile"/>
       <description value="Comprehensive dive profile with enhanced data collection and regulatory compliance"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -521,6 +576,7 @@
       <name value="Aerospace Behavioral State Code System"/>
       <description value="Codes describing behavioral and psychological state parameters in aerospace missions."/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -532,6 +588,7 @@
       <name value="Aerospace Location Type"/>
       <description value="Location types for lunar and planetary mission locations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -543,6 +600,7 @@
       <name value="Aerospace Location Type"/>
       <description value="Types of locations used in lunar and planetary mission records (landing sites, orbital stations, surface habitats, outposts, analog facilities)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -554,6 +612,7 @@
       <name value="Aerospace Observation Category"/>
       <description value="Observation categories for spacecraft and habitat telemetry that are not covered by the HL7 observation-category code system (operational, environmental, life-support)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -587,6 +646,7 @@
       <name value="All Artemis Devices"/>
       <description value="Both certified and prototype Artemis devices (the complete Artemis device inventory)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -598,6 +658,7 @@
       <name value="All Mars Mission Devices"/>
       <description value="Both certified and prototype Mars devices"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
@@ -635,6 +696,7 @@
       <name value="Antiemetic Care Plan"/>
       <description value="Care plan for antiemetic prophylaxis and rescue protocols across mission phases"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -646,6 +708,7 @@
       <name value="Antiemetic Medication"/>
       <description value="Antiemetic medications used for space motion sickness prophylaxis and treatment"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -657,6 +720,7 @@
       <name value="Antiemetic Medication Administration"/>
       <description value="Record of antiemetic medication administration during space missions"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -668,6 +732,7 @@
       <name value="Antiemetic Medication Code System"/>
       <description value="Antiemetic medications used for space motion sickness prophylaxis and treatment"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -679,6 +744,7 @@
       <name value="Antiemetic Medication Value Set"/>
       <description value="Antiemetic medications for spaceflight use"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -690,6 +756,7 @@
       <name value="Antiemetic Protocol Code System"/>
       <description value="Protocols for antiemetic administration in spaceflight contexts"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -701,6 +768,7 @@
       <name value="Antiemetic Protocol Value Set"/>
       <description value="Antiemetic administration protocols"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -712,6 +780,7 @@
       <name value="Antioxidant Biomarker Code System"/>
       <description value="Biomarkers of oxidative stress and antioxidant status"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -723,6 +792,7 @@
       <name value="Antioxidant Biomarker Panel"/>
       <description value="Panel of oxidative stress and antioxidant status biomarkers for monitoring radioprotective countermeasure efficacy"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -734,6 +804,7 @@
       <name value="Antioxidant Biomarker Value Set"/>
       <description value="Oxidative stress and antioxidant biomarkers"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
@@ -780,6 +851,7 @@
       <name value="ARCHeR Actigraphy Observation"/>
       <description value="Actigraphy observation from the Actigraphy for Circadian Health during Exploration Research (ARCHeR) investigation"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -791,6 +863,7 @@
       <name value="Areographic Coordinates"/>
       <description value="Mars latitude and longitude for surface locations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -813,6 +886,7 @@
       <name value="Artemis Certified Devices"/>
       <description value="Flight-qualified Artemis mission hardware"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -824,6 +898,7 @@
       <name value="Artemis Certified Devices"/>
       <description value="Flight-qualified hardware and systems used in Artemis missions (Orion, SLS, xEMU, Starship-HLS, CLPS landers, Gateway modules, LTV, radioisotope power units, etc.)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -912,6 +987,7 @@
       <name value="Artemis Landing Regions"/>
       <description value="Candidate Artemis III south pole landing regions for Location bindings"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -923,6 +999,7 @@
       <name value="Artemis Landing Regions"/>
       <description value="Candidate Artemis III landing regions near the lunar south pole (within 6° of pole, near permanently shadowed craters)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -934,6 +1011,7 @@
       <name value="Artemis Missions"/>
       <description value="All Artemis program missions I-XXX"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -945,6 +1023,7 @@
       <name value="Artemis Missions"/>
       <description value="Historical and planned Artemis program missions with target destinations, launch dates, and status. Reflects the post-2026 replan in which Artemis III is a crewed low-Earth orbit test flight and Artemis IV is the first crewed lunar landing."/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -956,6 +1035,7 @@
       <name value="Artemis Prototype Devices"/>
       <description value="Developmental and test Artemis hardware"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -967,6 +1047,7 @@
       <name value="Artemis Prototype Devices"/>
       <description value="Developmental and test hardware not yet flight-certified: demo units, ground analogs, next-generation prototypes, and planned LunaNet, surface mobility, habitat, logistics, ISRU, and surface power infrastructure elements"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -978,6 +1059,7 @@
       <name value="Artemis Radiation Exposure"/>
       <description value="Radiation exposure observation for deep space missions with GCR vs SPE differentiation and shielding context"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -989,6 +1071,7 @@
       <name value="Artemis Radiation Measures"/>
       <description value="Dose measure codes for ArtemisRadiationExposure.code"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1000,6 +1083,7 @@
       <name value="Artemis Radiation Measures"/>
       <description value="Observation and component codes used by the ArtemisRadiationExposure profile: dose measures and the contextual components (radiation source, shielding condition, tissue type). Radiation source values come from SpaceRadiationTypeCS."/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1011,6 +1095,7 @@
       <name value="Astrodynamics Observation"/>
       <description value="An observation of a satellite or celestial object's orbital characteristics, using orbital elements."/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1022,6 +1107,7 @@
       <name value="Astronaut and Space Tourist Medical Screening Questionnaire"/>
       <description value="A medical screening form for astronaut or space tourism flight readiness, based on FAA Form 8500-8, NASA/ESA standards, and commercial vendor practices."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1033,6 +1119,7 @@
       <name value="Astronaut Patient Profile"/>
       <description value="Patient profile for astronauts and space travelers"/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1044,6 +1131,7 @@
       <name value="Autonomous Medical Encounter"/>
       <description value="Encounter profile for crew-led medical events with no real-time ground support due to communication delays"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1066,6 +1154,7 @@
       <name value="AVATAR Organ-on-Chip Device"/>
       <description value="Organ-on-chip (microphysiological system) device from the AVATAR investigation for tissue-chip-based monitoring in spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
@@ -1090,6 +1179,7 @@
       <name value="Barotrauma Assessment"/>
       <description value="Assessment of pressure-related injuries (barotrauma)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1101,6 +1191,7 @@
       <name value="Behavioral Biomarker Code System"/>
       <description value="Codes for physiologic and digital biomarkers related to behavioral health and stress."/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1112,6 +1203,7 @@
       <name value="Behavioral Health Metrics Value Set"/>
       <description value="Key behavioral health state metrics used in aerospace behavioral health monitoring."/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1123,6 +1215,7 @@
       <name value="Behavioral Health State"/>
       <description value="Point-in-time behavioral and psychological state assessment for aerospace missions."/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1134,6 +1227,7 @@
       <name value="Behavioral Readiness Assessment"/>
       <description value="Value set for behavioral/psychological flight readiness outcomes."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1145,6 +1239,7 @@
       <name value="BFRT Activity Definition"/>
       <description value="Prescribed BFRT protocol defining exercise parameters, occlusion pressure targets, and sex-specific adaptations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1156,6 +1251,7 @@
       <name value="BFRT Care Plan"/>
       <description value="Care plan for blood flow restriction training addressing bone loss and muscle atrophy countermeasures"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1167,6 +1263,7 @@
       <name value="BFRT Device"/>
       <description value="Blood flow restriction training occlusion cuff device"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1178,6 +1275,7 @@
       <name value="BFRT Device Type Code System"/>
       <description value="Types of blood flow restriction devices"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1189,6 +1287,7 @@
       <name value="BFRT Device Type Value Set"/>
       <description value="BFRT device types"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1200,6 +1299,7 @@
       <name value="BFRT Outcome Code System"/>
       <description value="Outcome measures for blood flow restriction training effectiveness"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1211,6 +1311,7 @@
       <name value="BFRT Outcome Observation"/>
       <description value="Outcome measurements from blood flow restriction training including musculoskeletal and bone biomarkers"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1222,6 +1323,7 @@
       <name value="BFRT Outcome Value Set"/>
       <description value="BFRT outcome measures"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1244,6 +1346,7 @@
       <name value="BFRT Procedure"/>
       <description value="Blood flow restriction training session performed in microgravity or partial gravity"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1255,6 +1358,7 @@
       <name value="BFRT Protocol Code System"/>
       <description value="Blood flow restriction training protocol types for microgravity exercise countermeasures"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1266,6 +1370,7 @@
       <name value="BFRT Protocol Value Set"/>
       <description value="Blood flow restriction training protocol types"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1277,6 +1382,7 @@
       <name value="Biobank Location"/>
       <description value="Storage location details for astronaut biobank specimens"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1288,6 +1394,7 @@
       <name value="Biological Feedstock"/>
       <description value="Biological feedstock or bioproduct used in or produced by biomanufacturing processes"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1299,6 +1406,7 @@
       <name value="Biomanufacturing Metric Code System"/>
       <description value="Component codes for biomanufacturing output observations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1310,6 +1418,7 @@
       <name value="Biomanufacturing Procedure"/>
       <description value="Biomanufacturing process execution for ISRU or life support production"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1321,6 +1430,7 @@
       <name value="Biomanufacturing Process Code System"/>
       <description value="Biomanufacturing processes for in-situ resource utilization and life support"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1332,6 +1442,7 @@
       <name value="Biomanufacturing Process Value Set"/>
       <description value="Biomanufacturing process types"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1343,6 +1454,7 @@
       <name value="Bioreactor Device"/>
       <description value="Bioreactor device for in-situ biomanufacturing including photobioreactors and fermentation vessels"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1376,6 +1488,7 @@
       <name value="BLiSS Output Code System"/>
       <description value="Bioregenerative Life Support System (BLiSS) output types"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1387,6 +1500,7 @@
       <name value="BLiSS Output Value Set"/>
       <description value="Bioregenerative life support output types"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1398,6 +1512,7 @@
       <name value="BLiSS Resource Output"/>
       <description value="Observation of bioregenerative life support system resource output quantities and rates"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1442,6 +1557,7 @@
       <name value="Bone Density Measurement Site Value Set"/>
       <description value="Anatomical sites for BMD measurement"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1453,6 +1569,7 @@
       <name value="Bone Density Method Code System"/>
       <description value="Methods for bone mineral density measurement in spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1464,6 +1581,7 @@
       <name value="Bone Density Method Value Set"/>
       <description value="Methods for BMD measurement"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1475,6 +1593,7 @@
       <name value="Bone Density Observation"/>
       <description value="Bone mineral density measurement during spaceflight with method, site, and T/Z-score components"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
@@ -1571,6 +1690,7 @@
       <name value="Calorie Deficit Assessment"/>
       <description value="Quantifies acute and cumulative calorie deficits for astronauts"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1582,6 +1702,7 @@
       <name value="Calorie Deficit Risk Levels"/>
       <description value="Risk categorization for caloric deficits"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1593,6 +1714,7 @@
       <name value="Calorie Deficit Risk Levels"/>
       <description value="Risk categorization for caloric deficits"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
@@ -1617,6 +1739,7 @@
       <name value="Cardiac Monitoring Code System"/>
       <description value="Cardiac monitoring parameters for spaceflight ECG assessment"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1628,6 +1751,7 @@
       <name value="Cardiac Monitoring Value Set"/>
       <description value="Cardiac monitoring parameters"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1639,6 +1763,7 @@
       <name value="Cardiovascular Fitness Assessment"/>
       <description value="Assessment of cardiovascular fitness for diving"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
@@ -1676,6 +1801,7 @@
       <name value="CGM Device Type Code System"/>
       <description value="Types of continuous glucose monitoring devices"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1687,6 +1813,7 @@
       <name value="CGM Device Type Value Set"/>
       <description value="Types of CGM devices"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1709,6 +1836,7 @@
       <name value="CGM Metrics Value Set"/>
       <description value="Standardized CGM metrics"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1783,6 +1911,7 @@
       <name value="Circadian Phase"/>
       <description value="Circadian rhythm phase at the time of observation"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1794,6 +1923,7 @@
       <name value="Circadian Phase Code System"/>
       <description value="Circadian rhythm phases for contextualizing temperature and physiological measurements"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1805,6 +1935,7 @@
       <name value="Circadian Phase Value Set"/>
       <description value="Circadian rhythm phases"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1816,6 +1947,7 @@
       <name value="Circadian Rhythm Assessment"/>
       <description value="Assessment of circadian rhythm parameters during spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1827,6 +1959,7 @@
       <name value="Circadian Rhythm Assessment Code System"/>
       <description value="Parameters for circadian rhythm assessment in spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1838,6 +1971,7 @@
       <name value="Circadian Rhythm Assessment Value Set"/>
       <description value="Circadian rhythm assessment parameters"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
@@ -1888,6 +2022,7 @@
       <name value="Cognitive Performance Indicators Value Set"/>
       <description value="Cognitive and vigilance performance indicators relevant to operational readiness."/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1897,8 +2032,9 @@
         <reference value="StructureDefinition/space-equipment"/>
       </reference>
       <name value="Commercial Space Equipment"/>
-      <description value="STUB - Device profile for commercial space equipment."/>
+      <description value="Base device profile for commercial space equipment."/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1910,6 +2046,7 @@
       <name value="Communication Delay"/>
       <description value="Earth-Mars light-time delay for data transmission context"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1921,6 +2058,7 @@
       <name value="Communication Latency"/>
       <description value="One-way signal latency for telemedicine encounters, complementing the Mars-specific CommunicationDelay extension with general-purpose latency tracking"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1932,6 +2070,7 @@
       <name value="Communication Session Assessment"/>
       <description value="Assessment of communication system performance during underwater training"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1943,6 +2082,7 @@
       <name value="Communication Systems Used"/>
       <description value="Communication systems and protocols used during training"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -1954,6 +2094,7 @@
       <name value="Complication Monitoring"/>
       <description value="Monitoring for treatment complications"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2075,6 +2216,7 @@
       <name value="Continuous Glucose Monitoring Metrics Code System"/>
       <description value="Standardized CGM metrics for spaceflight metabolic monitoring"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
@@ -2112,6 +2254,7 @@
       <name value="Crew Coordination Assessment"/>
       <description value="Assessment of crew coordination during simulation"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2178,6 +2321,7 @@
       <name value="Cumulative Radiation Dose"/>
       <description value="Cumulative radiation dose over daily, weekly, 30-day, annual, mission and career periods."/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2211,6 +2355,7 @@
       <name value="Cumulative Stress Burden"/>
       <description value="Longitudinal, integrated measure of cumulative stress burden analogous to cumulative radiation dose."/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2233,6 +2378,7 @@
       <name value="DCS Risk Value Set"/>
       <description value="DCS risk factors and outcomes"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2244,6 +2390,7 @@
       <name value="Decompression Algorithm Used"/>
       <description value="The specific decompression algorithm or table used"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2255,6 +2402,7 @@
       <name value="Decompression Procedures"/>
       <description value="Standardized decompression procedures and protocols"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2266,6 +2414,7 @@
       <name value="Decompression Protocol"/>
       <description value="Standardized decompression procedures for diving operations and space analog training"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2277,6 +2426,7 @@
       <name value="Decompression Protocols and Procedures"/>
       <description value="Standardized decompression protocols and safety procedures"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2288,6 +2438,7 @@
       <name value="Decompression Sickness"/>
       <description value="Decompression sickness occurring during diving or altitude training"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2299,6 +2450,7 @@
       <name value="Decompression Sickness Risk Assessment"/>
       <description value="Individual DCS susceptibility assessment for EVA planning"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2310,6 +2462,7 @@
       <name value="Decompression Sickness Risk Code System"/>
       <description value="Decompression sickness risk factors and outcomes for EVA risk assessment"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2332,6 +2485,7 @@
       <name value="Derived From Activity Group"/>
       <description value="Links aggregated metrics to source activity group observations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2440,7 +2594,7 @@
         <reference value="Device/JamesWebTelescope"/>
       </reference>
       <name value="Device - James Webb Telescope"/>
-      <description value="Deep space telescope at Legrange Point 2"/>
+      <description value="Deep space telescope at Lagrange Point 2"/>
       <exampleCanonical value="https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-equipment"/>
     </resource>
     <resource>
@@ -2596,6 +2750,7 @@
       <name value="Dive Medical Clearance"/>
       <description value="Medical clearance examination for diving operations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2607,6 +2762,7 @@
       <name value="Dive Profile"/>
       <description value="Comprehensive dive profile including depth, time, and environmental data"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2618,6 +2774,7 @@
       <name value="Diving and Space Medicine Regulatory Compliance"/>
       <description value="Regulatory standards and compliance codes for diving and space medicine"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2629,6 +2786,7 @@
       <name value="Diving Equipment"/>
       <description value="Equipment used for diving operations and underwater training"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2640,6 +2798,7 @@
       <name value="Diving Medical Contraindications"/>
       <description value="Medical conditions that contraindicate diving"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2651,6 +2810,7 @@
       <name value="Diving Medical Contraindications"/>
       <description value="Medical conditions that contraindicate diving activities"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2662,6 +2822,7 @@
       <name value="Diving Medical Examinations"/>
       <description value="Types of medical examinations for diving fitness"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2673,6 +2834,7 @@
       <name value="Diving Medicine Code System"/>
       <description value="Medical codes specific to diving medicine and hyperbaric treatments"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2695,6 +2857,7 @@
       <name value="Dosimeter Types"/>
       <description value="Types of radiation dosimeters"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2728,6 +2891,7 @@
       <name value="ECG Interpretation Results"/>
       <description value="Value set for ECG interpretation outcomes."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2750,6 +2914,7 @@
       <name value="Emergency Care Plan"/>
       <description value="Evacuation and contingency plan addressing spaceflight emergency conditions"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2772,6 +2937,7 @@
       <name value="Emergency Evacuation Procedure"/>
       <description value="Emergency evacuation or abort action performed during spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2783,6 +2949,7 @@
       <name value="Emergency Procedures"/>
       <description value="Emergency decompression procedures if applicable"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2794,6 +2961,7 @@
       <name value="Emergency Response Assessment"/>
       <description value="Assessment of emergency response procedures"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2805,6 +2973,7 @@
       <name value="Emergency Response Code System"/>
       <description value="Emergency response and evacuation options for spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2816,6 +2985,7 @@
       <name value="Emergency Response Time"/>
       <description value="Time from emergency recognition to response initiation"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2827,6 +2997,7 @@
       <name value="Emergency Response Value Set"/>
       <description value="Emergency response and evacuation options"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2838,6 +3009,7 @@
       <name value="Emergency Risk Assessment"/>
       <description value="Probability prediction for spaceflight emergency types to support contingency planning"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2849,6 +3021,7 @@
       <name value="Energy Expenditure"/>
       <description value="Total daily energy expenditure in kcal/day"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2860,6 +3033,7 @@
       <name value="Enhanced Hyperbaric Treatment"/>
       <description value="Comprehensive hyperbaric oxygen therapy with full monitoring and safety protocols"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2871,6 +3045,7 @@
       <name value="Environmental Conditions"/>
       <description value="Environmental conditions during training session"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2882,6 +3057,7 @@
       <name value="Environmental Factors"/>
       <description value="Environmental conditions affecting decompression requirements"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2893,6 +3069,7 @@
       <name value="Environmental Monitoring"/>
       <description value="Profile for environmental monitoring."/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2904,6 +3081,7 @@
       <name value="Environmental Monitoring API for Closed Biome Systems"/>
       <description value="A logical model representing the comprehensive environmental monitoring parameters for closed biome systems, including space habitats, lunar/Mars colonies, and Earth-based smart greenhouses."/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2937,6 +3115,7 @@
       <name value="EVA Number"/>
       <description value="Sequential EVA identifier within a mission (e.g., EVA-1, EVA-2)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2948,6 +3127,7 @@
       <name value="EVA Suit Inventory Metric Code System"/>
       <description value="Component codes for EVA suit inventory and readiness observations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2959,6 +3139,7 @@
       <name value="EVA Suit Provisioning Record"/>
       <description value="Logistics record for EVA suit provisioning, delivery, and positioning"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2970,6 +3151,7 @@
       <name value="EVA Suit State Code System"/>
       <description value="Operational states of EVA suit systems"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2981,6 +3163,7 @@
       <name value="EVA Suit State Value Set"/>
       <description value="EVA suit operational states"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -2992,6 +3175,7 @@
       <name value="Evidence Source"/>
       <description value="Links clinical data to research evidence sources such as SHARED database entries or PubMed references"/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3003,6 +3187,7 @@
       <name value="EVS Units"/>
       <description value="Units for Exercise Vital Sign measurements"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3069,6 +3254,7 @@
       <name value="Exercise Device"/>
       <description value="Reference to the exercise equipment used (e.g., T2 Treadmill, ARED, CEVIS)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3080,6 +3266,7 @@
       <name value="Expanded Specimen Type Code System"/>
       <description value="Specimen types for astronaut biobank and multi-omics analysis"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3091,6 +3278,7 @@
       <name value="Expanded Specimen Type Value Set"/>
       <description value="Specimen types for astronaut biobank"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3102,6 +3290,7 @@
       <name value="Extravehicular Activity Procedure"/>
       <description value="Record of an Artemis mission EVA (moonwalk) with duration, location, participants, suit device, and metabolic data"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3113,6 +3302,7 @@
       <name value="FAA Form 8500-8 Questionnaire"/>
       <description value="FAA Form 8500-8 Application for Airman Medical Certificate converted to FHIR Questionnaire format"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3135,6 +3325,7 @@
       <name value="Fitness Assessment Results"/>
       <description value="Value set for fitness test termination criteria and outcomes."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3146,6 +3337,7 @@
       <name value="Flight Day"/>
       <description value="Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N)."/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3157,6 +3349,7 @@
       <name value="Flow Directionality Index Observation"/>
       <description value="FDI calculation with component times: FDI = ((t_forward - t_retrograde) / T_total) * (1 - t_zero / T_total). Range [-1, 1]."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3168,6 +3361,7 @@
       <name value="G-SHOCK Centrifugal Trainer Eligibility Questionnaire"/>
       <description value="Pre-training screening questionnaire to determine eligibility for G-SHOCK multi-axis gimbal training"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3179,6 +3373,7 @@
       <name value="Gimbal Contraindications"/>
       <description value="Contraindicated conditions for riding a multi-axis gimbal"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3190,6 +3385,7 @@
       <name value="Gimbal Screening"/>
       <description value="Screening bundle for Multi-Axis Gimbal training device."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
@@ -3214,6 +3410,7 @@
       <name value="Gravity Context"/>
       <description value="Gravitational environment in which the observation, condition, or procedure occurred"/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3225,6 +3422,7 @@
       <name value="Gravity Context Code System"/>
       <description value="Gravitational environment contexts for observations and procedures"/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3236,6 +3434,7 @@
       <name value="Gravity Context Value Set"/>
       <description value="Gravitational environments for clinical context"/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3247,6 +3446,7 @@
       <name value="Graybiel Motion Sickness Severity Scale"/>
       <description value="Modified Graybiel scale for grading motion sickness severity in spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3258,6 +3458,7 @@
       <name value="Graybiel Motion Sickness Severity Value Set"/>
       <description value="Graybiel severity grades for motion sickness"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
@@ -3293,6 +3494,7 @@
       <name value="Habitat Environmental Monitoring"/>
       <description value="Observation of environmental conditions inside Mars habitat (pressure, O2, CO2, temperature, humidity, dust)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3304,6 +3506,7 @@
       <name value="Habitat Location"/>
       <description value="Location profile for lunar habitats, Gateway modules, and landing sites with selenographic coordinates and region code"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3315,6 +3518,7 @@
       <name value="Harness Load"/>
       <description value="Percentage of body weight applied by harness during treadmill exercise"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
@@ -3352,6 +3556,7 @@
       <name value="Human Mars Mission Plans"/>
       <description value="Proposed and conceptual human mission architectures to Mars"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3363,6 +3568,7 @@
       <name value="Human Mars Mission Plans"/>
       <description value="Proposed or conceptual human mission architectures to Mars (Mars Direct, NASA DRMs, SpaceX, etc.)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3374,6 +3580,7 @@
       <name value="Hydration Deficit"/>
       <description value="Daily hydration deficit in liters per day"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3385,6 +3592,7 @@
       <name value="Hydration Product Types"/>
       <description value="Types of hydration products used in space"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3396,6 +3604,7 @@
       <name value="Hydration Status Observation"/>
       <description value="Hydration status monitoring for space missions"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3407,6 +3616,7 @@
       <name value="Hydration Types"/>
       <description value="Types of hydration products used in space"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3418,6 +3628,7 @@
       <name value="Hyperbaric Chamber"/>
       <description value="A medical facility equipped with a hyperbaric chamber for pressurized treatment"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3429,6 +3640,7 @@
       <name value="Hyperbaric Chamber Capabilities"/>
       <description value="Specific capabilities of the hyperbaric chamber"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3440,6 +3652,7 @@
       <name value="Hyperbaric Chamber Capabilities"/>
       <description value="Capabilities available in hyperbaric chambers"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3451,6 +3664,7 @@
       <name value="Hyperbaric Chamber Capabilities"/>
       <description value="Capabilities and services available in hyperbaric chambers"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3462,6 +3676,7 @@
       <name value="Hyperbaric Chamber Configuration"/>
       <description value="Configuration and setup of the hyperbaric chamber"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3473,6 +3688,7 @@
       <name value="Hyperbaric Chamber Type"/>
       <description value="Type of hyperbaric chamber (monoplace, multiplace, etc.)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3484,6 +3700,7 @@
       <name value="Hyperbaric Chamber Types"/>
       <description value="Types of hyperbaric chambers"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3495,6 +3712,7 @@
       <name value="Hyperbaric Chamber Types"/>
       <description value="Types of hyperbaric chambers"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3506,6 +3724,7 @@
       <name value="Hyperbaric Treatment"/>
       <description value="Hyperbaric oxygen therapy or chamber treatment"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3528,6 +3747,7 @@
       <name value="Hyperbaric Treatment Table"/>
       <description value="Specific treatment table used (e.g., USN Table 6)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3550,6 +3770,7 @@
       <name value="IJV Flow Grade Code System"/>
       <description value="Internal jugular vein flow grading system based on spectral pulse-wave Doppler assessment"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3561,6 +3782,7 @@
       <name value="IJV Flow Grade Value Set"/>
       <description value="Internal jugular vein flow grades"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3572,6 +3794,7 @@
       <name value="Immune Biomarker Code System"/>
       <description value="Immune function biomarkers monitored during spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3583,6 +3806,7 @@
       <name value="Immune Biomarker Panel"/>
       <description value="Panel of immune function biomarkers for monitoring spaceflight-associated immune dysregulation"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3605,6 +3829,7 @@
       <name value="Immune Biomarker Value Set"/>
       <description value="Immune function biomarkers"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3614,7 +3839,7 @@
         <reference value="Contract/SpaceTourismTravelInsuranceContract"/>
       </reference>
       <name value="Insurance - Contract"/>
-      <description value="STUB - Space tourist insurance coverage."/>
+      <description value="Draft example of space tourist insurance coverage."/>
       <exampleCanonical value="https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-insurance-contract"/>
     </resource>
     <resource>
@@ -3638,6 +3863,7 @@
       <name value="Internal Jugular Vein Area Observation"/>
       <description value="IJV cross-sectional area measured by ultrasound at end-diastole"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3649,6 +3875,7 @@
       <name value="Internal Jugular Vein Flow Observation"/>
       <description value="IJV flow grade and Flow Directionality Index assessment via spectral pulse-wave Doppler"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3660,6 +3887,7 @@
       <name value="Internal Jugular Vein Pressure Observation"/>
       <description value="IJV pressure measurement using ultrasound vessel wall near-closure method"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3671,6 +3899,7 @@
       <name value="Inventory Risk Flag"/>
       <description value="Risk level for nutrition inventory status"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3682,6 +3911,7 @@
       <name value="Isolation Risk Factor"/>
       <description value="Captures isolation and confinement risk factors affecting behavioral health"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3693,6 +3923,7 @@
       <name value="Isolation Syndrome Factor Code System"/>
       <description value="Factors contributing to isolation, confinement, and psychosocial risk in aerospace missions."/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3704,6 +3935,7 @@
       <name value="Isolation Syndrome Factors Value Set"/>
       <description value="Risk factors related to isolation and confinement that affect behavioral health."/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3715,6 +3947,7 @@
       <name value="ISRU Metrics"/>
       <description value="Measurement codes for in-situ resource utilization (ISRU) propellant production logs"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3726,6 +3959,7 @@
       <name value="ISRU Production Log"/>
       <description value="Tracking ISRU propellant production (CH4/O2) for Mars return journey"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3759,6 +3993,7 @@
       <name value="ISRU System Status"/>
       <description value="In-Situ Resource Utilization system status and propellant production levels"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -3836,6 +4071,7 @@
       <name value="ISS Crewmember Types"/>
       <description value="Value set for types of ISS crewmembers by agency."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4111,6 +4347,7 @@
       <name value="Joint Assessment Code System"/>
       <description value="Parameters for ultrasound-based joint health assessment"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4144,6 +4381,7 @@
       <name value="LBNP Countermeasure System"/>
       <description value="Lower Body Negative Pressure device with configurable pressure range"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4155,6 +4393,7 @@
       <name value="LBNP Pressure Level"/>
       <description value="Applied lower body negative pressure level in mmHg (negative values: -10 to -50 mmHg)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4190,6 +4429,7 @@
       <name value="Lessons Learned"/>
       <description value="Lessons learned and recommendations from emergency response"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4476,6 +4716,7 @@
       <name value="Location Capabilities"/>
       <description value="Specific capabilities and equipment available at location"/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4487,6 +4728,7 @@
       <name value="Location Capabilities Code System"/>
       <description value="Capabilities and services available at aerospace medicine locations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4498,6 +4740,7 @@
       <name value="Location Capabilities Value Set"/>
       <description value="Capabilities and services available at aerospace medicine locations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4509,6 +4752,7 @@
       <name value="Location Hierarchy"/>
       <description value="Hierarchical relationship between locations (parent/child)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4542,6 +4786,7 @@
       <name value="Lower Body Negative Pressure Procedure"/>
       <description value="LBNP session applying sub-atmospheric pressure to the lower body as a countermeasure for cephalad fluid shift"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4553,6 +4798,7 @@
       <name value="Lunar Coordinates"/>
       <description value="Selenographic latitude and longitude for lunar surface locations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4632,6 +4878,7 @@
       <name value="Macronutrient Metrics"/>
       <description value="Measurement types for macronutrient tracking"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4643,6 +4890,7 @@
       <name value="Macronutrient Metrics"/>
       <description value="Measurement types for macronutrient tracking"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4748,6 +4996,7 @@
       <name value="Mars Crew Member Profile"/>
       <description value="Patient profile for Mars crew with extensions for radiation career dose, flight certification, and baseline health metrics"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4792,6 +5041,7 @@
       <name value="Mars Extravehicular Activity Procedure"/>
       <description value="Record of Mars surface EVA with duration, location, participants, suit device, metabolic data, and dust exposure"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4814,6 +5064,7 @@
       <name value="Mars Landing Sites"/>
       <description value="Candidate landing sites for human Mars missions"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4825,6 +5076,7 @@
       <name value="Mars Landing Sites (Candidate)"/>
       <description value="Candidate landing sites for human Mars missions with areographic coordinates and site characteristics"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4836,6 +5088,7 @@
       <name value="Mars Mission Devices - Certified"/>
       <description value="Flight-qualified hardware for Mars missions"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4847,6 +5100,7 @@
       <name value="Mars Mission Devices - Certified"/>
       <description value="Flight-qualified hardware and systems operational or used in Mars mission planning (ISS heritage, Orion, etc.)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4858,6 +5112,7 @@
       <name value="Mars Mission Devices - Prototype"/>
       <description value="Developmental and test hardware for Mars missions"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4869,6 +5124,7 @@
       <name value="Mars Mission Devices - Prototype"/>
       <description value="Developmental or conceptual hardware for Mars missions (prototypes, test articles, planned systems)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4880,6 +5136,7 @@
       <name value="Mars Missions"/>
       <description value="All Mars missions (robotic and human, completed and planned)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4891,6 +5148,7 @@
       <name value="Mars Missions"/>
       <description value="NASA and international missions to Mars (robotic and conceptual human missions)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4902,6 +5160,7 @@
       <name value="Mars Radiation Risk Assessment"/>
       <description value="Radiation exposure risk assessment for long-duration deep space missions"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4935,6 +5194,7 @@
       <name value="Maximum Depth Reached"/>
       <description value="Maximum depth reached during the dive requiring decompression"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4946,6 +5206,7 @@
       <name value="Maximum Operating Pressure"/>
       <description value="Maximum pressure the chamber can safely operate at, or maximum pressure reached during a hyperbaric treatment"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4957,6 +5218,7 @@
       <name value="Maximum Training Depth"/>
       <description value="Maximum depth reached during training session"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4979,6 +5241,7 @@
       <name value="MEDB 1.10 Ophthalmologic Examination"/>
       <description value="NASA Medical Requirements Integration Document for ophthalmologic examination. Captures comprehensive eye examination data for monitoring Spaceflight Associated Neuro-ocular Syndrome (SANS)."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -4990,6 +5253,7 @@
       <name value="MEDB 1.11 Body Composition/DEXA"/>
       <description value="NASA Medical Requirements Integration Document for body composition assessment using DEXA."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5001,6 +5265,7 @@
       <name value="MEDB 1.14 Body Mass Measurement"/>
       <description value="NASA Medical Requirements Integration Document for body mass measurement tracking."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5012,6 +5277,7 @@
       <name value="MEDB 1.6 Resting ECG"/>
       <description value="NASA Medical Requirements Integration Document for resting 12-lead ECG assessment. Captures pre- and postflight ECG recordings for cardiovascular evaluation of long-duration flight crew members."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5023,6 +5289,7 @@
       <name value="MEDB 1.8 Audiometry"/>
       <description value="NASA Medical Requirements Integration Document for audiometric assessment. Captures pre- and postflight hearing threshold data to monitor crew hearing status."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5034,6 +5301,7 @@
       <name value="MEDB 1.9 Dental Examination"/>
       <description value="NASA Medical Requirements Integration Document for dental examination. Captures comprehensive dental assessment data for spaceflight crew members."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5045,6 +5313,7 @@
       <name value="MEDB 2.1 Routine Laboratory Panel"/>
       <description value="NASA Medical Requirements Integration Document for routine laboratory panel. Captures comprehensive blood chemistry, hematology, and urinalysis data for spaceflight crew members."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5056,6 +5325,7 @@
       <name value="MEDB 2.2 MRSA Screening"/>
       <description value="NASA Medical Requirements Integration Document for MRSA screening. Screens crew members for Methicillin-resistant Staphylococcus aureus colonization prior to spaceflight."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5067,6 +5337,7 @@
       <name value="MEDB 2.3 Tuberculosis Testing"/>
       <description value="NASA Medical Requirements Integration Document for tuberculosis screening. Screens crew members for TB infection prior to spaceflight."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5078,6 +5349,7 @@
       <name value="MEDB 2.4 H. pylori Screening"/>
       <description value="NASA Medical Requirements Integration Document for Helicobacter pylori screening. Screens crew members for H. pylori infection prior to long-duration spaceflight."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5089,6 +5361,7 @@
       <name value="MEDB 3.1 Radiation Monitoring/Crew Personal Dosimetry"/>
       <description value="NASA Medical Requirements Integration Document for radiation monitoring and crew personal dosimetry. Captures crew radiation exposure data for occupational exposure documentation and health risk assessment."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5100,6 +5373,7 @@
       <name value="MEDB 5.1 Aerobic Fitness Assessment"/>
       <description value="NASA Medical Requirements Integration Document for aerobic fitness assessment. Captures VO2max and related cardiovascular fitness data for spaceflight crew members."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5111,6 +5385,7 @@
       <name value="MEDB 5.2 Strength Assessment"/>
       <description value="NASA Medical Requirements Integration Document for muscle strength assessment. Captures isokinetic and isometric strength data for spaceflight crew members."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5122,6 +5397,7 @@
       <name value="MEDB 5.3 Exercise Prescription"/>
       <description value="NASA Medical Requirements Integration Document for exercise prescription. Documents in-flight exercise countermeasures protocol and adherence."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5133,6 +5409,7 @@
       <name value="MEDB 6.1 EVA Medical Requirements"/>
       <description value="NASA Medical Requirements Integration Document for EVA medical requirements. Documents medical clearance, prebreathe protocol, and health monitoring for extravehicular activities."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5144,6 +5421,7 @@
       <name value="MEDB 7.1 Preflight Psychiatric/Psychological Status Check"/>
       <description value="NASA Medical Requirements Integration Document for preflight behavioral health assessment. Captures psychiatric/psychological assessment of behavioral readiness for flight and review of psychological services."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5155,6 +5433,7 @@
       <name value="MEDB 7.4 Crew Dynamics Assessment"/>
       <description value="NASA Medical Requirements Integration Document for crew dynamics assessment. Evaluates crew cohesion, interpersonal relationships, team functioning, and conflict management throughout mission phases."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5166,6 +5445,7 @@
       <name value="MEDB 7.5 Family Support Evaluation"/>
       <description value="NASA Medical Requirements Integration Document for family support evaluation. Assesses family support systems, identifies needs, and coordinates support services throughout mission phases."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5177,6 +5457,7 @@
       <name value="Medical Intervention"/>
       <description value="Medical interventions provided during emergency response"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5188,6 +5469,7 @@
       <name value="Metabolic Risk Summary"/>
       <description value="Evaluates risk from prolonged caloric deficits and metabolic stress"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5210,6 +5492,7 @@
       <name value="Microbial Contaminant Type Code System"/>
       <description value="Types of microbial contamination relevant to planetary protection"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5221,6 +5504,7 @@
       <name value="Microbial Contaminant Type Value Set"/>
       <description value="Types of microbial contamination"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5232,6 +5516,7 @@
       <name value="Microbial Contamination Condition"/>
       <description value="Diagnosis of microbial contamination on spacecraft surfaces or equipment with planetary protection classification"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5243,6 +5528,7 @@
       <name value="Microbial Contamination Risk"/>
       <description value="Forward contamination risk prediction for planetary protection compliance"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5254,6 +5540,7 @@
       <name value="Microbial Viability Assay"/>
       <description value="Microbial viability assay measuring colony-forming units or most probable number on spacecraft surfaces"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5265,6 +5552,7 @@
       <name value="Microgravity Countermeasure Code System"/>
       <description value="Countermeasure interventions for microgravity-induced cardiovascular and fluid shift effects"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5276,6 +5564,7 @@
       <name value="Microgravity Countermeasure Value Set"/>
       <description value="Countermeasure interventions for microgravity cardiovascular effects"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5287,6 +5576,7 @@
       <name value="Mission Context"/>
       <description value="Links clinical observations and events to specific space missions"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5298,6 +5588,7 @@
       <name value="Mission Context for Diagnostic Reports"/>
       <description value="Links diagnostic reports to specific space missions"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5309,6 +5600,7 @@
       <name value="Mission Phase"/>
       <description value="Phase of the space mission during which the clinical event occurred"/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5320,6 +5612,7 @@
       <name value="Mission Phase Code System"/>
       <description value="Phases of a space mission for temporal context of clinical observations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5331,6 +5624,7 @@
       <name value="Mission Phase to NASA Mission Phase Timing"/>
       <description value="Maps the clinical mission phases in MissionPhaseCS to the coarser NASA medical-requirements timing phases in NASAMissionPhaseCS. Pre-flight maps to preflight activity, all in-space phases map to inflight, and both post-flight phases map to postflight."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5342,6 +5636,7 @@
       <name value="Mission Phase Value Set"/>
       <description value="Phases of a space mission"/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5353,6 +5648,7 @@
       <name value="Mission Plan"/>
       <description value="Artemis mission timeline with phases, events, constraints, and medical protocols"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5364,6 +5660,7 @@
       <name value="Mission Risk Assessment"/>
       <description value="Risk assessment for space missions, covering mission-level, oncologic, musculoskeletal and other spaceflight risks."/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5375,6 +5672,7 @@
       <name value="Mission Timeline Plan"/>
       <description value="Mars mission timeline with phases, events, EVA schedules, and medical protocols"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsMars"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5386,6 +5684,7 @@
       <name value="MR008L Medical Hardware Maintenance"/>
       <description value="NASA Medical Requirements Integration Document for medical hardware maintenance. Tracks calibration schedules, preventive maintenance, and equipment functionality verification."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5397,6 +5696,7 @@
       <name value="MR022S Air Quality Monitoring"/>
       <description value="NASA Medical Requirements Integration Document for atmospheric monitoring. Tracks air quality parameters to ensure crew health and safety."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5408,6 +5708,7 @@
       <name value="MR026L Reconditioning Assessment"/>
       <description value="NASA Medical Requirements Integration Document for postflight reconditioning. Tracks crew recovery and rehabilitation progress after long-duration spaceflight."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5419,6 +5720,7 @@
       <name value="MR032L Telemedicine Setup"/>
       <description value="NASA Medical Requirements Integration Document for telemedicine setup and operations. Configures communication links, verifies equipment, and ensures readiness for remote medical support."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5430,6 +5732,7 @@
       <name value="MR036L Medical Kit Inventory"/>
       <description value="NASA Medical Requirements Integration Document for medical kit inventory management. Tracks medical supplies, equipment status, and expiration dates aboard ISS."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5441,6 +5744,7 @@
       <name value="MR050L Pharmaceutical Management"/>
       <description value="NASA Medical Requirements Integration Document for pharmaceutical management aboard ISS. Tracks medication inventory, storage conditions, dispensing, and stability monitoring."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5452,6 +5756,7 @@
       <name value="MR051L Water Quality Assessment"/>
       <description value="NASA Medical Requirements Integration Document for water quality monitoring. Tracks potable and technical water quality parameters aboard the International Space Station."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5463,6 +5768,7 @@
       <name value="MR054L Microbial Monitoring"/>
       <description value="NASA Medical Requirements Integration Document for microbial monitoring. Tracks microbial populations in air, water, and surfaces aboard ISS."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5474,6 +5780,7 @@
       <name value="MR087S EVA Prebreathe Protocol"/>
       <description value="NASA Medical Requirements Integration Document for EVA prebreathe protocol. Tracks oxygen prebreathe procedures to prevent decompression sickness."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5485,6 +5792,7 @@
       <name value="MR092L Solar Particle Event Protocol"/>
       <description value="NASA Medical Requirements Integration Document for Solar Particle Event protocol. Monitors SPE alerts, coordinates crew protective actions, and tracks exposure during events."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5496,6 +5804,7 @@
       <name value="MR093L Radiation Contingency"/>
       <description value="NASA Medical Requirements Integration Document for radiation contingency events. Documents unexpected radiation events, crew response, and medical assessment."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5507,6 +5816,7 @@
       <name value="MRID Discipline"/>
       <description value="The medical discipline category for the medical requirement"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5518,6 +5828,7 @@
       <name value="MRID Document Number"/>
       <description value="The official MRID document identifier (e.g., MEDB 3.1, MR004L, MR005S)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5529,6 +5840,7 @@
       <name value="MRID Flight Duration Requirement"/>
       <description value="Indicates the flight duration requirements for this medical requirement (e.g., 'All flights', '&gt;= 30 days', '&gt;= 180 days')"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5540,6 +5852,7 @@
       <name value="MRID Frequency"/>
       <description value="How often this medical requirement applies (e.g., 'Every ISS Increment', 'Annual', 'Per mission')"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5551,6 +5864,7 @@
       <name value="MRID Launch Context"/>
       <description value="Context for pre-populating the questionnaire with astronaut/patient reference. Compatible with SDC launchContext pattern."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5562,6 +5876,7 @@
       <name value="MRID Launch Context Name"/>
       <description value="Names for launch context variables in MRID questionnaires"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5573,6 +5888,7 @@
       <name value="MRID Launch Context Name CodeSystem"/>
       <description value="Names for launch context variables"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5584,6 +5900,7 @@
       <name value="MRID Launch Context Type"/>
       <description value="FHIR resource types for launch context in MRID questionnaires"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5595,6 +5912,7 @@
       <name value="MRID Launch Context Type CodeSystem"/>
       <description value="FHIR resource types for launch context"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5606,6 +5924,7 @@
       <name value="MRID Questionnaire Profile"/>
       <description value="Profile for NASA Medical Requirements Integration Document (MRID) questionnaires.&#xA;This profile standardizes the structure and metadata for MEDB (Medical Evaluation&#xA;Documents, Volume B) and MR (Medical Requirements) documents translated to FHIR&#xA;Questionnaire resources for structured data capture.&#xA;&#xA;All MRID questionnaires follow a standard structure with groups for:&#xA;- Medical Requirements Overview (MRID metadata)&#xA;- Preflight Training&#xA;- Preflight Activities&#xA;- In-Flight Activities&#xA;- Postflight Activities&#xA;- Data Delivery&#xA;- Domain-Specific Results (e.g., radiation doses, ECG findings)&#xA;- Postflight Debrief&#xA;&#xA;The profile supports SDC-compatible extensions for:&#xA;- Launch context (astronaut/patient reference)&#xA;- Observation extraction from QuestionnaireResponse"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5617,6 +5936,7 @@
       <name value="MRID Sponsor"/>
       <description value="The NASA organizational sponsor responsible for the medical requirement"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5628,6 +5948,7 @@
       <name value="Multi-Omics Observation"/>
       <description value="Multi-omics analysis observation from astronaut molecular profiling"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5650,6 +5971,7 @@
       <name value="NASA Cardiovascular Assessment Equipment"/>
       <description value="Value set for cardiovascular assessment hardware."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5661,6 +5983,7 @@
       <name value="NASA Exercise Equipment"/>
       <description value="Value set for exercise and fitness assessment hardware."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5672,6 +5995,7 @@
       <name value="NASA HERA Analog Mission Application"/>
       <description value="Application for the Human Exploration Research Analog (HERA) mission at NASA Johnson Space Center"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5694,6 +6018,7 @@
       <name value="NASA Medical Data Archive Systems"/>
       <description value="Value set for data archive and delivery systems."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5705,6 +6030,7 @@
       <name value="NASA Medical Data Archive Systems"/>
       <description value="Data archive and delivery systems for NASA medical data."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5716,6 +6042,7 @@
       <name value="NASA Medical Facilities"/>
       <description value="Value set for medical testing facility locations."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5727,6 +6054,7 @@
       <name value="NASA Medical Facility Locations"/>
       <description value="Medical testing facility locations for NASA medical requirements."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5738,6 +6066,7 @@
       <name value="NASA Medical Hardware"/>
       <description value="Complete value set for all NASA medical hardware."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5749,6 +6078,7 @@
       <name value="NASA Medical Hardware"/>
       <description value="Medical equipment and hardware used in NASA medical requirements."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5760,6 +6090,7 @@
       <name value="NASA Medical Personnel Roles"/>
       <description value="Value set for medical personnel roles."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5771,6 +6102,7 @@
       <name value="NASA Medical Personnel Roles"/>
       <description value="Personnel roles involved in NASA medical requirements."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5782,6 +6114,7 @@
       <name value="NASA Mission Phase Timing"/>
       <description value="Mission phases and timing codes for medical requirements scheduling."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5793,6 +6126,7 @@
       <name value="NASA Mission Phases"/>
       <description value="Value set for mission phase timing."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5804,6 +6138,7 @@
       <name value="NASA MRID Medical Disciplines"/>
       <description value="Value set for NASA MRID medical disciplines."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5815,6 +6150,7 @@
       <name value="NASA MRID Medical Disciplines"/>
       <description value="Medical disciplines categorizing NASA Medical Requirements Integration Documents."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5826,6 +6162,7 @@
       <name value="NASA MRID Sponsor Organizations"/>
       <description value="Value set for NASA MRID sponsor organizations."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5837,6 +6174,7 @@
       <name value="NASA MRID Sponsor Organizations"/>
       <description value="Organizations that sponsor medical requirements within NASA's Medical Requirements Integration Documents."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5859,6 +6197,7 @@
       <name value="NASA Postflight Schedule Offsets"/>
       <description value="Value set for R-plus postflight schedule offsets."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5870,6 +6209,7 @@
       <name value="NASA Preflight Schedule Offsets"/>
       <description value="Value set for L-minus preflight schedule offsets."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5881,6 +6221,7 @@
       <name value="NASA Radiation Monitoring Equipment"/>
       <description value="Value set for radiation monitoring hardware."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5892,6 +6233,7 @@
       <name value="NASA Schedule Offset Notation"/>
       <description value="L-minus and R-plus notation codes for mission timeline scheduling."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5903,6 +6245,7 @@
       <name value="NASA Schedule Offsets"/>
       <description value="Complete value set for all mission schedule offsets."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5914,6 +6257,7 @@
       <name value="NASA Spaceflight Standard Measures Code System"/>
       <description value="Standardized assessments from the NASA Spaceflight Standard Measures program"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5925,6 +6269,7 @@
       <name value="NASA Standard Measures Observation"/>
       <description value="Standardized assessment from the NASA Spaceflight Standard Measures program for pre/in/post-flight comparison"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5936,6 +6281,7 @@
       <name value="NASA Standard Measures Value Set"/>
       <description value="NASA Spaceflight Standard Measures assessments"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5958,6 +6304,7 @@
       <name value="Neutral Buoyancy Facility"/>
       <description value="Facility for underwater astronaut training"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5980,6 +6327,7 @@
       <name value="Neutral Buoyancy Training Activities"/>
       <description value="Types of training activities conducted in neutral buoyancy environments"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5991,6 +6339,7 @@
       <name value="Neutral Buoyancy Training Code System"/>
       <description value="Specialized codes for neutral buoyancy training activities and assessments"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6002,6 +6351,7 @@
       <name value="Neutral Buoyancy Training Session"/>
       <description value="Training session in a neutral buoyancy facility for EVA simulation, including communication systems, safety protocols, regulatory compliance and environmental conditions"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6013,6 +6363,7 @@
       <name value="Nutrition Inventory Status"/>
       <description value="Status levels for nutrition inventory management"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6024,6 +6375,7 @@
       <name value="Nutrition Inventory Status"/>
       <description value="Status levels for nutrition inventory management"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6035,6 +6387,7 @@
       <name value="Nutrition Product (logical model)"/>
       <description value="A product used for nutritional purposes. Logical model mirroring the FHIR R5 NutritionProduct resource so that R4 implementations can exchange space food-item catalogues; instances carry resourceType NutritionProduct."/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6054,9 +6407,9 @@
       <reference>
         <reference value="Observation/Observation.Kepler.ECI.1"/>
       </reference>
-      <name value="Observation - Orbital Elements"/>
-      <description value="Observation - Orbital Elements"/>
-      <exampleBoolean value="true"/>
+      <name value="Observation - Orbital Elements (ECI)"/>
+      <description value="Example astrodynamics observation recording Keplerian orbital elements in the Earth-Centered Inertial (ECI) frame."/>
+      <exampleCanonical value="https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/astrodynamics-observation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6068,6 +6421,7 @@
       <name value="Occlusion Pressure"/>
       <description value="Applied limb occlusion pressure during blood flow restriction training"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6079,6 +6433,7 @@
       <name value="Omics Risk Assessment"/>
       <description value="Personalized risk assessment derived from multi-omics molecular profiles"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6090,6 +6445,7 @@
       <name value="Operational Status"/>
       <description value="Current operational status of the facility"/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6101,6 +6457,7 @@
       <name value="Operational Status Code System"/>
       <description value="Operational status codes for facilities and vehicles"/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6112,6 +6469,7 @@
       <name value="Operational Status Value Set"/>
       <description value="Operational status codes for facilities and vehicles"/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6266,6 +6624,7 @@
       <name value="Organ-on-Chip Type Code System"/>
       <description value="Types of organ-on-chip (microphysiological systems) used in the AVATAR investigation"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6277,6 +6636,7 @@
       <name value="Organ-on-Chip Type Value Set"/>
       <description value="Types of organ-on-chip devices"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6288,6 +6648,7 @@
       <name value="Organ-Specific Dose Codes"/>
       <description value="Codes for organ-specific radiation dose measurements (bone marrow, lens of eye, skin, CNS, thyroid, gonads, lung, GI tract, whole body)."/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6299,6 +6660,7 @@
       <name value="Oxygen Concentration"/>
       <description value="Oxygen concentration during treatment"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6310,6 +6672,7 @@
       <name value="Oxygen Delivery Capability"/>
       <description value="Oxygen delivery capabilities of the chamber"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6321,6 +6684,7 @@
       <name value="Parabolic Flight Exposure"/>
       <description value="Parabolic flight session providing brief microgravity exposure for research"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6332,6 +6696,7 @@
       <name value="Parabolic Flight Phase Code System"/>
       <description value="Phases of a parabolic flight maneuver used in microgravity research"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6343,6 +6708,7 @@
       <name value="Parabolic Flight Phase Value Set"/>
       <description value="Phases of a parabolic flight maneuver"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6442,6 +6808,7 @@
       <name value="Patient Monitoring"/>
       <description value="Continuous patient monitoring during hyperbaric treatment"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6477,6 +6844,7 @@
       <name value="Personalized Countermeasure Plan"/>
       <description value="Individualized countermeasure plan informed by multi-omics data for spaceflight health optimization"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6512,6 +6880,7 @@
       <name value="Planetary Protection Category"/>
       <description value="COSPAR planetary protection category applicable to the procedure, device, or observation"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6523,6 +6892,7 @@
       <name value="Planetary Protection Category Code System"/>
       <description value="COSPAR planetary protection categories for mission classification"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6534,6 +6904,7 @@
       <name value="Planetary Protection Category Value Set"/>
       <description value="COSPAR planetary protection categories"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6622,6 +6993,7 @@
       <name value="Psychological Countermeasure Activity"/>
       <description value="Documentation of psychological countermeasure interventions for behavioral health in aerospace missions."/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6633,6 +7005,7 @@
       <name value="Psychological Countermeasure Code System"/>
       <description value="Codes for psychological countermeasure interventions in aerospace missions."/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
@@ -6657,6 +7030,7 @@
       <name value="Pulmonary Function Assessment"/>
       <description value="Assessment of respiratory function for diving"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6679,6 +7053,7 @@
       <name value="Radiation Countermeasures"/>
       <description value="Protective measures taken during radiation exposure"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6690,6 +7065,7 @@
       <name value="Radiation Countermeasures"/>
       <description value="Protective measures against radiation"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6701,6 +7077,7 @@
       <name value="Radiation Countermeasures Code System"/>
       <description value="Protective measures against space radiation"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6712,6 +7089,7 @@
       <name value="Radiation Detection Device"/>
       <description value="Device profile for personal and area radiation monitors used in spaceflight, with detector-property slices."/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6723,6 +7101,7 @@
       <name value="Radiation Detector Type Code System"/>
       <description value="Types of radiation detection equipment"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6734,6 +7113,7 @@
       <name value="Radiation Dose Units"/>
       <description value="Units for radiation dose measurements"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6767,6 +7147,7 @@
       <name value="Radiation Shielding"/>
       <description value="Shielding mass and composition for habitat or vehicle"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6778,6 +7159,7 @@
       <name value="Radioprotective Medication"/>
       <description value="Radioprotective and antioxidant medications used as countermeasures against space radiation"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6789,6 +7171,7 @@
       <name value="Radioprotective Medication Administration"/>
       <description value="Administration of radioprotective medication during space missions, typically timed relative to radiation exposure"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6800,6 +7183,7 @@
       <name value="Radioprotective Medication Code System"/>
       <description value="Radioprotective and antioxidant medications for space radiation countermeasures"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6811,6 +7195,7 @@
       <name value="Radioprotective Medication Value Set"/>
       <description value="Radioprotective medications for spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6833,6 +7218,7 @@
       <name value="Regulatory Compliance"/>
       <description value="Regulatory standards compliance during training session"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6844,6 +7230,7 @@
       <name value="Regulatory Compliance Assessment"/>
       <description value="Assessment of compliance with diving and space medicine regulatory standards"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6855,6 +7242,7 @@
       <name value="Regulatory Standards for Diving and Space Medicine"/>
       <description value="Regulatory standards and compliance requirements"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6866,6 +7254,7 @@
       <name value="Rehydration Requirement"/>
       <description value="Amount of water required to prepare space food"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6888,16 +7277,17 @@
       <name value="Rescue Procedures Used"/>
       <description value="Specific rescue procedures and techniques employed"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="RiskAssessment"/>
       </extension>
       <reference>
-        <reference value="RiskAssessment/RiskAssesmentAtmosphere"/>
+        <reference value="RiskAssessment/RiskAssessmentAtmosphere"/>
       </reference>
       <name value="Risk - Atmosphere"/>
-      <description value="Risk of flight running out of breathable atmosphere.  (i.e. suffocation)"/>
+      <description value="Risk of flight running out of breathable atmosphere (hypoxia or hypercapnia)."/>
       <exampleCanonical value="https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-risk-assessment"/>
     </resource>
     <resource>
@@ -6905,10 +7295,10 @@
         <valueString value="RiskAssessment"/>
       </extension>
       <reference>
-        <reference value="RiskAssessment/RiskAssesmentCalorieRestriction"/>
+        <reference value="RiskAssessment/RiskAssessmentCalorieRestriction"/>
       </reference>
-      <name value="Risk - Calorie Ristrction"/>
-      <description value="Risk of calorie restriction among passengers. (i.e. starvation)"/>
+      <name value="Risk - Calorie Restriction"/>
+      <description value="Risk of sustained calorie restriction among crew or passengers."/>
       <exampleCanonical value="https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-risk-assessment"/>
     </resource>
     <resource>
@@ -6916,10 +7306,10 @@
         <valueString value="RiskAssessment"/>
       </extension>
       <reference>
-        <reference value="RiskAssessment/RiskAssesmentCancer"/>
+        <reference value="RiskAssessment/RiskAssessmentCancer"/>
       </reference>
       <name value="Risk - Cancer"/>
-      <description value="Post-flight risk of cancer.  (i.e. cancer)"/>
+      <description value="Post-flight risk of radiation-induced cancer."/>
       <exampleCanonical value="https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-risk-assessment"/>
     </resource>
     <resource>
@@ -6927,10 +7317,10 @@
         <valueString value="RiskAssessment"/>
       </extension>
       <reference>
-        <reference value="RiskAssessment/RiskAssesmentFlightRisk"/>
+        <reference value="RiskAssessment/RiskAssessmentFlightRisk"/>
       </reference>
       <name value="Risk - Catastrophic Failure"/>
-      <description value="Risk of flight having a catastrophic engineering failure. (i.e. explotion)"/>
+      <description value="Risk of flight having a catastrophic engineering failure (e.g., vehicle explosion or loss of containment)."/>
       <exampleCanonical value="https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-risk-assessment"/>
     </resource>
     <resource>
@@ -6938,10 +7328,10 @@
         <valueString value="RiskAssessment"/>
       </extension>
       <reference>
-        <reference value="RiskAssessment/RiskAssesmentContamination"/>
+        <reference value="RiskAssessment/RiskAssessmentContamination"/>
       </reference>
       <name value="Risk - Contamination"/>
-      <description value="Risk assessment of microbial contamination. (i.e. mildew)"/>
+      <description value="Risk assessment of microbial contamination in spacecraft habitats."/>
       <exampleCanonical value="https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-risk-assessment"/>
     </resource>
     <resource>
@@ -6949,7 +7339,7 @@
         <valueString value="RiskAssessment"/>
       </extension>
       <reference>
-        <reference value="RiskAssessment/RiskAssesmentMission"/>
+        <reference value="RiskAssessment/RiskAssessmentMission"/>
       </reference>
       <name value="Risk - Mission"/>
       <description value="Overall mission risk assessment for a space mission"/>
@@ -6965,6 +7355,7 @@
       <name value="Safety Protocols"/>
       <description value="Safety protocols and procedures followed during training"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6976,6 +7367,7 @@
       <name value="Safety Stop Compliance"/>
       <description value="Compliance with required safety stops during ascent"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6987,6 +7379,7 @@
       <name value="SANS Assessment"/>
       <description value="Spaceflight-Associated Neuro-ocular Syndrome assessment including OCT, OCT-A, and clinical findings"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -6998,6 +7391,7 @@
       <name value="SANS Assessment Code System"/>
       <description value="Parameters for Spaceflight-Associated Neuro-ocular Syndrome assessment"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7009,6 +7403,7 @@
       <name value="SANS Assessment Value Set"/>
       <description value="SANS assessment parameters"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7031,6 +7426,7 @@
       <name value="Sex-Specific Protocol"/>
       <description value="Indicates sex-specific adaptations to the BFRT protocol based on known differences in vascular and musculoskeletal response"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7053,6 +7449,7 @@
       <name value="Shelf Life Decay"/>
       <description value="Degradation of nutritional value over time in space conditions"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7064,6 +7461,7 @@
       <name value="Shielding Condition"/>
       <description value="Shielding conditions for radiation exposure observations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7075,6 +7473,7 @@
       <name value="Shielding Condition"/>
       <description value="Qualitative radiation shielding condition of the crew at the time of a radiation exposure measurement"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7086,6 +7485,7 @@
       <name value="Shielding Mass"/>
       <description value="Effective shielding mass in g/cm²"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7097,6 +7497,7 @@
       <name value="Sleep Architecture Code System"/>
       <description value="Sleep architecture parameters measured during spaceflight sleep studies"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7108,6 +7509,7 @@
       <name value="Sleep Architecture Value Set"/>
       <description value="Sleep architecture parameters"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7141,6 +7543,7 @@
       <name value="Space Adverse Event"/>
       <description value="Adverse events from medications or procedures during spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7152,6 +7555,7 @@
       <name value="Space Adverse Event Code System"/>
       <description value="Adverse events associated with antiemetic and countermeasure medications in spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7163,6 +7567,7 @@
       <name value="Space Adverse Event Value Set"/>
       <description value="Adverse events from spaceflight medications"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7174,6 +7579,7 @@
       <name value="Space Anemia Code System"/>
       <description value="Parameters for spaceflight-associated anemia assessment"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7185,6 +7591,7 @@
       <name value="Space Anemia Value Set"/>
       <description value="Spaceflight anemia assessment parameters"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7196,6 +7603,7 @@
       <name value="Space Blood Product"/>
       <description value="Blood products adapted for spaceflight including lyophilized RBCs and freeze-dried plasma"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7207,6 +7615,7 @@
       <name value="Space Blood Product Code System"/>
       <description value="Blood products adapted for spaceflight and austere environment use"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7218,6 +7627,7 @@
       <name value="Space Blood Product Value Set"/>
       <description value="Blood products for spaceflight use"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7229,6 +7639,7 @@
       <name value="Space Body Temperature Observation"/>
       <description value="Body temperature measurement during spaceflight with method, circadian context, and environmental factors"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7240,6 +7651,7 @@
       <name value="Space CGM Device"/>
       <description value="Continuous glucose monitoring device used during spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7251,6 +7663,7 @@
       <name value="Space CGM Observation"/>
       <description value="Continuous glucose monitoring observation during spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7262,6 +7675,7 @@
       <name value="Space CGM Summary Report"/>
       <description value="Summary report of CGM data over a reporting period during spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7273,6 +7687,7 @@
       <name value="Space ECG Observation"/>
       <description value="Electrocardiogram observation during spaceflight for cardiac arrhythmia monitoring"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7284,6 +7699,7 @@
       <name value="Space Emergency Condition"/>
       <description value="Diagnosis of an emergency situation during spaceflight requiring immediate response"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7295,6 +7711,7 @@
       <name value="Space Emergency Type Code System"/>
       <description value="Types of emergency situations during spaceflight operations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7306,6 +7723,7 @@
       <name value="Space Emergency Type Value Set"/>
       <description value="Types of spaceflight emergency situations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7317,6 +7735,7 @@
       <name value="Space Exercise Activity Group"/>
       <description value="Panel observation grouping related exercise measures for a single session (type, duration, intensity, HR)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7328,6 +7747,7 @@
       <name value="Space Exercise Activity Measure"/>
       <description value="Individual exercise measurement (duration, intensity, heart rate, power output) for space-based physical activity"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7339,6 +7759,7 @@
       <name value="Space Exercise Modality Code System"/>
       <description value="Spaceflight-specific exercise modalities used in microgravity and partial gravity environments (e.g., ISS treadmill, ARED resistive training, artificial gravity)."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7350,6 +7771,7 @@
       <name value="Space Exercise Modality Value Set"/>
       <description value="Permitted space exercise modalities, derived from the Space Exercise Modality Code System."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7361,6 +7783,7 @@
       <name value="Space Exercise Performance Metric Code System"/>
       <description value="Key performance metrics for space-based exercise sessions (e.g., power output, VO2 surrogate, effective ground reaction force)."/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7372,6 +7795,7 @@
       <name value="Space Exercise Performance Metrics"/>
       <description value="Performance metrics for space exercise (defined in SpacePerformanceMetricCS)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7383,6 +7807,7 @@
       <name value="Space Exercise Session"/>
       <description value="Procedural record of a space-based exercise event, linking prescriptions, goals, devices, and observations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7394,6 +7819,7 @@
       <name value="Space Exercise Vital Sign Minutes Per Week"/>
       <description value="Weekly exercise volume derived from mission exercise sessions (EVS - Exercise Vital Sign)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7403,8 +7829,9 @@
         <reference value="StructureDefinition/space-condition"/>
       </reference>
       <name value="Space Health Condition"/>
-      <description value="Health conditions specific to outerspace environment."/>
+      <description value="Base profile for health conditions specific to the outer space environment."/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7416,17 +7843,7 @@
       <name value="Space Health Procedure"/>
       <description value="Health procedures performed in the spaceflight environment. Constrains Procedure for use with astronaut and analog-crew records."/>
       <exampleBoolean value="false"/>
-    </resource>
-    <resource>
-      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
-        <valueString value="StructureDefinition:resource"/>
-      </extension>
-      <reference>
-        <reference value="StructureDefinition/space-insurance"/>
-      </reference>
-      <name value="Space insurance"/>
-      <description value="STUB - Insurance plan for space travel"/>
-      <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7436,8 +7853,21 @@
         <reference value="StructureDefinition/space-insurance-contract"/>
       </reference>
       <name value="Space Insurance Contract"/>
-      <description value="STUB - Specialized contract coverage for space travel"/>
+      <description value="Draft base profile for specialized contract coverage for space travel."/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/space-insurance"/>
+      </reference>
+      <name value="Space Insurance Plan"/>
+      <description value="Draft base profile for space travel insurance plans."/>
+      <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7449,6 +7879,7 @@
       <name value="Space Joint Health Assessment"/>
       <description value="Ultrasound-based joint health assessment during spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7460,6 +7891,7 @@
       <name value="Space Molecular Sequence"/>
       <description value="Molecular sequence data from astronaut genomic, transcriptomic, or proteomic analysis"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7471,6 +7903,7 @@
       <name value="Space Motion Sickness Code System"/>
       <description value="Types of motion sickness encountered in space travel and related vestibular disorders"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7482,6 +7915,7 @@
       <name value="Space Motion Sickness Condition"/>
       <description value="Diagnosis and tracking of space motion sickness, terrestrial re-entry motion sickness, and related vestibular disorders"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7504,6 +7938,7 @@
       <name value="Space Motion Sickness Value Set"/>
       <description value="Types of motion sickness in spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7515,6 +7950,7 @@
       <name value="Space Nutrition Intake"/>
       <description value="Documentation of actual daily intake and hydration events for space missions"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7526,6 +7962,7 @@
       <name value="Space Nutrition Inventory Item"/>
       <description value="Tracks food stores aboard spacecraft or planetary habitats"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7537,6 +7974,7 @@
       <name value="Space Nutrition Product"/>
       <description value="Space-rated food, supplements, and electrolytes with mission-specific properties"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7548,6 +7986,7 @@
       <name value="Space Nutrition Product Types"/>
       <description value="Types of nutritional products used in space missions"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7559,6 +7998,7 @@
       <name value="Space Nutrition Types"/>
       <description value="Types of nutritional products available in space missions"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7570,6 +8010,7 @@
       <name value="Space Omics Type Code System"/>
       <description value="Multi-omics analysis types for astronaut molecular profiling"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7581,6 +8022,7 @@
       <name value="Space Omics Type Value Set"/>
       <description value="Multi-omics analysis types"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7590,8 +8032,9 @@
         <reference value="StructureDefinition/space-org"/>
       </reference>
       <name value="Space Organization"/>
-      <description value="STUB - Organizations involved with astronautics and space travel."/>
+      <description value="Base profile for organizations involved with astronautics and space travel."/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7603,6 +8046,7 @@
       <name value="Space POCUS Type Code System"/>
       <description value="Point-of-care ultrasound examination types for austere spaceflight environments"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7614,6 +8058,7 @@
       <name value="Space POCUS Type Value Set"/>
       <description value="POCUS examination types"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7625,6 +8070,7 @@
       <name value="Space Point-of-Care Ultrasound (POCUS)"/>
       <description value="Point-of-care ultrasound examination in austere spaceflight environments"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7636,6 +8082,7 @@
       <name value="Space Procedure Code System"/>
       <description value="Operational procedures performed in spaceflight that have no SNOMED CT equivalent"/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7647,6 +8094,7 @@
       <name value="Space Radiation Code System"/>
       <description value="Measurement, dose-accumulation, organ-dose, detector-property and reporting concepts used by the space radiation profiles. Radiation types are in SpaceRadiationTypeCS; detector hardware types are in RadiationDetectorTypeCS."/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7658,6 +8106,7 @@
       <name value="Space Radiation Dose Measurement Codes"/>
       <description value="Codes for radiation dose measurements in space environments: LOINC total-dose and dose-rate codes plus source-specific dose codes from the Space Radiation Code System."/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7669,6 +8118,7 @@
       <name value="Space Radiation Exposure"/>
       <description value="Radiation dose measurement for a crew member during a space mission, with mission context, radiation type, shielding and countermeasure extensions and detailed dosimetry components."/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7680,6 +8130,7 @@
       <name value="Space Radiation Exposure Summary"/>
       <description value="Diagnostic report summarizing a crew member's radiation exposure over a mission or reporting period."/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7691,6 +8142,7 @@
       <name value="Space Radiation Type"/>
       <description value="Type of space radiation exposure"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7702,6 +8154,7 @@
       <name value="Space Radiation Type Code System"/>
       <description value="Types of radiation encountered in space environments"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7713,6 +8166,7 @@
       <name value="Space Radiation Types"/>
       <description value="Types of radiation encountered in space"/>
       <exampleBoolean value="false"/>
+      <groupingId value="Radiation"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7724,6 +8178,7 @@
       <name value="Space Sleep Study Observation"/>
       <description value="Sleep architecture observation during spaceflight including PSG and actigraphy-derived measures"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7735,6 +8190,7 @@
       <name value="Space Specimen Collection"/>
       <description value="Specimen collected during spaceflight using microgravity-adapted methods"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7746,6 +8202,7 @@
       <name value="Space Specimen Type Code System"/>
       <description value="Specimen types collected during spaceflight with microgravity-adapted methods"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7757,6 +8214,7 @@
       <name value="Space Specimen Type Value Set"/>
       <description value="Specimen types collected during spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7768,6 +8226,7 @@
       <name value="Space Suit Configuration"/>
       <description value="Configuration of space suit simulator used in training"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7779,6 +8238,7 @@
       <name value="Space Surgical Procedure"/>
       <description value="Surgical procedure adapted for spaceflight austere environments, potentially using 3D-printed instruments"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7790,6 +8250,7 @@
       <name value="Space Surgical Procedure Code System"/>
       <description value="Surgical procedures adapted for spaceflight austere environments"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7801,6 +8262,7 @@
       <name value="Space Surgical Procedure Value Set"/>
       <description value="Surgical procedures for spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7812,6 +8274,7 @@
       <name value="Space Transfusion Procedure"/>
       <description value="Blood transfusion procedure adapted for spaceflight and austere environments"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7823,6 +8286,7 @@
       <name value="Space Transfusion Procedure Code System"/>
       <description value="Transfusion procedures adapted for spaceflight and austere environments"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7834,6 +8298,7 @@
       <name value="Space Transfusion Procedure Value Set"/>
       <description value="Transfusion procedures for spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7843,8 +8308,9 @@
         <reference value="StructureDefinition/space-vehicle"/>
       </reference>
       <name value="Space Vehicle"/>
-      <description value="STUB - Vehicles that maintain controled environments or life support systems (ambulances, space craft, submarines, etc)"/>
+      <description value="Base profile for vehicles that maintain controlled environments or life support systems (spacecraft, pressurized rovers, submarines, etc.)."/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7856,6 +8322,7 @@
       <name value="Space Visual Effects"/>
       <description value="CodeSystem for space visual effects not found in SNOMED CT"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7867,6 +8334,7 @@
       <name value="Spacecraft Life Support Telemetry"/>
       <description value="A logical model representing Environmental Control and Life Support Systems (ECLSS) parameters monitored in spacecraft habitat modules."/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7878,6 +8346,7 @@
       <name value="Spaceflight Anemia Panel"/>
       <description value="Panel of hematological markers for spaceflight-associated anemia assessment"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7889,6 +8358,7 @@
       <name value="Spaceflight Specimen"/>
       <description value="Biological specimen collected during spaceflight using microgravity-adapted methods"/>
       <exampleBoolean value="false"/>
+      <groupingId value="MissionsArtemis"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7981,6 +8451,7 @@
       <name value="Sterilization Method Code System"/>
       <description value="Sterilization methods for planetary protection bioburden reduction"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -7992,6 +8463,7 @@
       <name value="Sterilization Method Value Set"/>
       <description value="Sterilization methods for planetary protection"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8003,6 +8475,7 @@
       <name value="Sterilization Procedure"/>
       <description value="Sterilization procedure for planetary protection bioburden reduction (UV, DHMR, VHP, etc.)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8051,6 +8524,7 @@
       <name value="Stress Countermeasures Value Set"/>
       <description value="Standardized set of psychological countermeasures used to mitigate stress and support mental health."/>
       <exampleBoolean value="false"/>
+      <groupingId value="MentalNeuro"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8062,6 +8536,7 @@
       <name value="Suit Operational State"/>
       <description value="Current operational configuration state of an EVA suit"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8073,6 +8548,7 @@
       <name value="Suit Provisioning Status Code System"/>
       <description value="Provisioning and logistics status of EVA suit assets"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8084,6 +8560,7 @@
       <name value="Suit Provisioning Status Value Set"/>
       <description value="Suit provisioning and logistics status"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8095,6 +8572,7 @@
       <name value="Suit Redundancy Assessment"/>
       <description value="Assessment of EVA suit redundancy status, consumables remaining, and maintenance schedule"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8128,6 +8606,7 @@
       <name value="Task Completion Metrics"/>
       <description value="Performance metrics for tasks completed during training"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8139,6 +8618,7 @@
       <name value="Telemedicine Communication"/>
       <description value="Telemedicine communication request with clinical data and imaging payloads"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8150,6 +8630,7 @@
       <name value="Telemedicine Consult Request"/>
       <description value="Request for telemedicine consultation from crew medical officer to ground specialist"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8161,6 +8642,7 @@
       <name value="Telemedicine Device"/>
       <description value="Medical device used for telemedicine in spaceflight operations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8172,6 +8654,7 @@
       <name value="Telemedicine Encounter"/>
       <description value="Telemedicine encounter between crew and ground medical team"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8183,6 +8666,7 @@
       <name value="Telemedicine Equipment Code System"/>
       <description value="Medical equipment used for telemedicine in spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8194,6 +8678,7 @@
       <name value="Telemedicine Equipment Value Set"/>
       <description value="Telemedicine equipment types"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8205,6 +8690,7 @@
       <name value="Telemedicine Modality Code System"/>
       <description value="Telemedicine modalities for spaceflight medical operations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8216,6 +8702,7 @@
       <name value="Telemedicine Modality Value Set"/>
       <description value="Telemedicine modalities"/>
       <exampleBoolean value="false"/>
+      <groupingId value="AcuteOmics"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8227,6 +8714,7 @@
       <name value="Temperature Measurement Method Code System"/>
       <description value="Methods of body temperature measurement relevant to spaceflight"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8238,6 +8726,7 @@
       <name value="Temperature Measurement Method Value Set"/>
       <description value="Methods of body temperature measurement"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8249,6 +8738,7 @@
       <name value="Tool Usage Assessment"/>
       <description value="Assessment of tool manipulation and usage effectiveness"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
@@ -8273,6 +8763,7 @@
       <name value="Total Decompression Time"/>
       <description value="Total time required for decompression including all stops"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8284,6 +8775,7 @@
       <name value="Training Session Duration"/>
       <description value="Duration of the neutral buoyancy training session"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8295,6 +8787,7 @@
       <name value="Training Session Objectives"/>
       <description value="Specific training objectives for the session"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8305,6 +8798,7 @@
       </reference>
       <name value="Trauma EFAST Exam"/>
       <exampleBoolean value="true"/>
+      <groupingId value="FlightReadiness"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8316,6 +8810,7 @@
       <name value="Treatment Duration"/>
       <description value="Total duration of hyperbaric treatment"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
@@ -8351,6 +8846,7 @@
       <name value="Type of Emergency"/>
       <description value="Classification of the emergency situation"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8362,6 +8858,7 @@
       <name value="Ultrasound Monitoring Device"/>
       <description value="Point-of-care ultrasound device for IJV imaging (e.g., Butterfly iQ3)"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8373,6 +8870,7 @@
       <name value="Underwater Communication System"/>
       <description value="Communication equipment for underwater training operations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8384,6 +8882,7 @@
       <name value="Underwater Communication Systems"/>
       <description value="Communication systems used in underwater training operations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8395,6 +8894,7 @@
       <name value="Underwater Communication Systems"/>
       <description value="Communication systems and protocols for underwater training operations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8406,6 +8906,7 @@
       <name value="Underwater Emergency Response"/>
       <description value="Emergency response procedures during underwater training operations"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8417,6 +8918,7 @@
       <name value="Underwater EVA Simulation"/>
       <description value="Extravehicular activity simulation conducted underwater"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8428,6 +8930,7 @@
       <name value="Underwater Training Procedures"/>
       <description value="Procedures and activities conducted during underwater training"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8498,6 +9001,7 @@
       <name value="Venous Flow Metric Code System"/>
       <description value="Component codes for internal jugular vein flow directionality measurements"/>
       <exampleBoolean value="false"/>
+      <groupingId value="FitnessCardio"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8509,6 +9013,7 @@
       <name value="Vestibular Function Assessment"/>
       <description value="Assessment of inner ear and balance function"/>
       <exampleBoolean value="false"/>
+      <groupingId value="DivingHyperbaric"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8520,6 +9025,7 @@
       <name value="Water Volume Units"/>
       <description value="Units for measuring water volume"/>
       <exampleBoolean value="false"/>
+      <groupingId value="NutritionMetabolic"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-resource-format">
@@ -8577,6 +9083,7 @@
       <name value="xEVAS Suit Definition"/>
       <description value="Definition of an Exploration Extravehicular Activity Suit (xEVAS) including model, capabilities, and operational parameters"/>
       <exampleBoolean value="false"/>
+      <groupingId value="EnvironmentalEVA"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8586,8 +9093,9 @@
         <reference value="StructureDefinition/space-location"/>
       </reference>
       <name value="xGeo Locations"/>
-      <description value="STUB - Locations in outerspace, past the Karman line, such as a space ship or space habitat."/>
+      <description value="Base profile for locations in outer space past the Karman line, such as a spacecraft or space habitat."/>
       <exampleBoolean value="false"/>
+      <groupingId value="CoreShared"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8612,7 +9120,7 @@
           <valueUrl value="index.html"/>
         </extension>
         <nameUrl value="index.html"/>
-        <title value="Space Health Implementation Guide"/>
+        <title value="Aerospace Medicine Implementation Guide"/>
         <generation value="markdown"/>
       </page>
       <page>

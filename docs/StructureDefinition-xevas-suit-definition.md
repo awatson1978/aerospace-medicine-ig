@@ -1,4 +1,4 @@
-# xEVAS Suit Definition - Aerospace Medicine Implementation Guide v0.7.4
+# xEVAS Suit Definition - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/xevas-suit-definition | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/xevas-suit-definition | *Version*:0.7.8 |
 | Active as of 2026-12-07 | *Computable Name*:XEVASSuitDefinition |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-xevas-suit-definitio
   "resourceType" : "StructureDefinition",
   "id" : "xevas-suit-definition",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/xevas-suit-definition",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "name" : "XEVASSuitDefinition",
   "title" : "xEVAS Suit Definition",
   "status" : "active",
-  "date" : "2026-12-07T17:06:53-07:00",
+  "date" : "2026-12-07T19:11:03-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -51,6 +51,15 @@ Other representations of profile: [CSV](StructureDefinition-xevas-suit-definitio
         {
           "system" : "url",
           "value" : "https://www.mitre.org/"
+        }
+      ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
         }
       ]
     }

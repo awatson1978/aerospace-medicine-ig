@@ -1,11 +1,8 @@
-// This is a simple example of a FSH file.
-// This file can be renamed, and additional FSH files can be added.
-// SUSHI will look for definitions in any file using the .fsh ending.
 Profile: SpaceCondition
 Parent: Condition
 Id: space-condition
 Title: "Space Health Condition"
-Description: "Health conditions specific to outerspace environment."
+Description: "Base profile for health conditions specific to the outer space environment."
 
 
 

@@ -1,4 +1,4 @@
-# Commercial Space Equipment - Aerospace Medicine Implementation Guide v0.7.4
+# Commercial Space Equipment - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,12 +8,12 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-equipment | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-equipment | *Version*:0.7.8 |
 | Draft as of 2026-12-07 | *Computable Name*:SpaceEquipment |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
-STUB - Device profile for commercial space equipment. 
+Base device profile for commercial space equipment. 
 
 **Usages:**
 
@@ -40,11 +40,11 @@ Other representations of profile: [CSV](StructureDefinition-space-equipment.csv)
   "resourceType" : "StructureDefinition",
   "id" : "space-equipment",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-equipment",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "name" : "SpaceEquipment",
   "title" : "Commercial Space Equipment",
   "status" : "draft",
-  "date" : "2026-12-07T17:06:53-07:00",
+  "date" : "2026-12-07T19:11:03-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -55,9 +55,18 @@ Other representations of profile: [CSV](StructureDefinition-space-equipment.csv)
           "value" : "https://www.mitre.org/"
         }
       ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
+        }
+      ]
     }
   ],
-  "description" : "STUB - Device profile for commercial space equipment.",
+  "description" : "Base device profile for commercial space equipment.",
   "copyright" : "Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124.",
   "fhirVersion" : "4.0.1",
   "mapping" : [

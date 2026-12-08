@@ -10,7 +10,7 @@ title: Aerospace Medicine Implementation Guide
 description: FHIR R4 profiles, terminology, questionnaires and examples for aerospace medicine, covering astronaut health monitoring, flight-readiness screening, NASA medical requirements, mission and device registries, and environmental health telemetry for spaceflight and analog missions.
 status: draft # draft | active | retired | unknown
 experimental: true
-version: 0.7.6
+version: 0.7.8
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 dependencies:
   hl7.fhir.us.core: 4.0.0
@@ -23,12 +23,16 @@ license: CC-BY-ND-4.0 # https://www.hl7.org/fhir/valueset-spdx-license.html
 publisher:
   name: MITRE
   url: https://www.mitre.org/
-  # email: test@example.org
+contact:
+  - name: Aerospace Medicine IG Maintainers
+    telecom:
+      - system: url
+        value: https://github.com/awatson1978/aerospace-medicine-ig
 
 
 pages:
   index.md:
-    title: Space Health Implementation Guide
+    title: Aerospace Medicine Implementation Guide
   references.md:
     title: References
   eclss.md:
@@ -255,3 +259,506 @@ menu:
 #   if InstanceOf references a profile:
 #
 #   setId: always # always | standalone-only
+
+groups:
+  CoreShared:
+    name: Core & Shared Infrastructure
+    description: Core astronaut, location, device, organization, condition, procedure, risk, and shared mission-context profiles and extensions.
+    resources:
+      - CodeSystem/aerospace-behavioral-state-cs
+      - CodeSystem/behavioral-biomarker-cs
+      - CodeSystem/gravity-context-cs
+      - CodeSystem/isolation-syndrome-factor-cs
+      - CodeSystem/location-capabilities-cs
+      - CodeSystem/mission-phase-cs
+      - CodeSystem/operational-status-cs
+      - CodeSystem/psychological-countermeasure-cs
+      - CodeSystem/space-procedure-cs
+      - StructureDefinition/astrodynamics-observation
+      - StructureDefinition/astronaut
+      - StructureDefinition/evidence-source
+      - StructureDefinition/flight-day
+      - StructureDefinition/gravity-context
+      - StructureDefinition/location-capabilities
+      - StructureDefinition/location-hierarchy
+      - StructureDefinition/mission-phase
+      - StructureDefinition/operational-status
+      - StructureDefinition/space-condition
+      - StructureDefinition/space-equipment
+      - StructureDefinition/space-insurance
+      - StructureDefinition/space-insurance-contract
+      - StructureDefinition/space-location
+      - StructureDefinition/space-org
+      - StructureDefinition/space-procedure
+      - StructureDefinition/space-risk-assessment
+      - StructureDefinition/space-vehicle
+      - ValueSet/gravity-context-vs
+      - ValueSet/location-capabilities-vs
+      - ValueSet/mission-phase-vs
+      - ValueSet/operational-status-vs
+  MissionsArtemis:
+    name: "Missions: Artemis Program"
+    description: Artemis mission profiles, landing regions, devices, and Artemis II HRP health investigation profiles.
+    resources:
+      - CodeSystem/artemis-certified-devices-cs
+      - CodeSystem/artemis-landing-region-cs
+      - CodeSystem/artemis-mission-cs
+      - CodeSystem/artemis-prototype-devices-cs
+      - CodeSystem/artemis-radiation-measure-cs
+      - CodeSystem/immune-biomarker-cs
+      - CodeSystem/location-type-cs
+      - CodeSystem/nasa-standard-measures-cs
+      - CodeSystem/organ-chip-type-cs
+      - CodeSystem/shielding-condition-cs
+      - StructureDefinition/archer-actigraphy-observation
+      - StructureDefinition/artemis-radiation-exposure
+      - StructureDefinition/avatar-organ-chip
+      - StructureDefinition/eva-number
+      - StructureDefinition/eva-procedure
+      - StructureDefinition/habitat-location
+      - StructureDefinition/immune-biomarker-panel
+      - StructureDefinition/lunar-coordinates
+      - StructureDefinition/mission-plan
+      - StructureDefinition/radiation-shielding
+      - StructureDefinition/spaceflight-specimen
+      - StructureDefinition/standard-measures-observation
+      - ValueSet/artemis-all-devices-vs
+      - ValueSet/artemis-certified-devices-vs
+      - ValueSet/artemis-landing-region-vs
+      - ValueSet/artemis-mission-vs
+      - ValueSet/artemis-prototype-devices-vs
+      - ValueSet/artemis-radiation-measure-vs
+      - ValueSet/immune-biomarker-vs
+      - ValueSet/location-type-vs
+      - ValueSet/nasa-standard-measures-vs
+      - ValueSet/organ-chip-type-vs
+      - ValueSet/shielding-condition-vs
+  MissionsMars:
+    name: "Missions: Mars Direct & Exploration"
+    description: Mars Direct and crewed Mars mission profiles, landing sites, devices, ISRU logs, and autonomous encounter profiles.
+    resources:
+      - CodeSystem/aerospace-observation-category-cs
+      - CodeSystem/crewed-mars-missions-cs
+      - CodeSystem/isru-metrics-cs
+      - CodeSystem/mars-certified-devices-cs
+      - CodeSystem/mars-landing-sites-cs
+      - CodeSystem/mars-missions-cs
+      - CodeSystem/mars-prototype-devices-cs
+      - StructureDefinition/areographic-coordinates
+      - StructureDefinition/autonomous-medical-encounter
+      - StructureDefinition/communication-delay
+      - StructureDefinition/habitat-environmental-observation
+      - StructureDefinition/isru-production-log
+      - StructureDefinition/isru-status
+      - StructureDefinition/mars-crew-member
+      - StructureDefinition/mars-eva-procedure
+      - StructureDefinition/mars-radiation-risk-assessment
+      - StructureDefinition/mission-timeline-plan
+      - ValueSet/crewed-mars-missions-vs
+      - ValueSet/mars-all-devices-vs
+      - ValueSet/mars-certified-devices-vs
+      - ValueSet/mars-landing-sites-vs
+      - ValueSet/mars-missions-vs
+      - ValueSet/mars-prototype-devices-vs
+  FlightReadiness:
+    name: Flight Readiness & NASA Medical Requirements
+    description: FAA Form 8500-8, astronaut and analog screening questionnaires, gimbal screening, and NASA MRID questionnaires and terminology.
+    resources:
+      - CodeSystem/mrid-launch-context-name-cs
+      - CodeSystem/mrid-launch-context-type-cs
+      - CodeSystem/nasa-data-archive-cs
+      - CodeSystem/nasa-medical-facility-cs
+      - CodeSystem/nasa-medical-hardware-cs
+      - CodeSystem/nasa-medical-roles-cs
+      - CodeSystem/nasa-mission-phase-cs
+      - CodeSystem/nasa-mrid-discipline-cs
+      - CodeSystem/nasa-mrid-sponsor-cs
+      - CodeSystem/nasa-schedule-offset-cs
+      - ConceptMap/MissionPhaseToNASAMissionPhase
+      - Questionnaire/AstronautFlightReadinessQuestionnaire
+      - Questionnaire/FAA8500Questionnaire
+      - Questionnaire/GShockEligibility
+      - Questionnaire/HERAAnalogMissionApplication
+      - Questionnaire/MEDB110OphthalmologicExamQuestionnaire
+      - Questionnaire/MEDB111BodyCompositionQuestionnaire
+      - Questionnaire/MEDB114BodyMassQuestionnaire
+      - Questionnaire/MEDB16RestingECGQuestionnaire
+      - Questionnaire/MEDB18AudiometryQuestionnaire
+      - Questionnaire/MEDB19DentalExamQuestionnaire
+      - Questionnaire/MEDB21RoutineLabPanelQuestionnaire
+      - Questionnaire/MEDB22MRSAScreeningQuestionnaire
+      - Questionnaire/MEDB23TBTestingQuestionnaire
+      - Questionnaire/MEDB24HpyloriScreeningQuestionnaire
+      - Questionnaire/MEDB31RadiationMonitoringQuestionnaire
+      - Questionnaire/MEDB51AerobicFitnessQuestionnaire
+      - Questionnaire/MEDB52StrengthAssessmentQuestionnaire
+      - Questionnaire/MEDB53ExercisePrescriptionQuestionnaire
+      - Questionnaire/MEDB61EVAMedicalRequirementsQuestionnaire
+      - Questionnaire/MEDB71PsychStatusQuestionnaire
+      - Questionnaire/MEDB74CrewDynamicsQuestionnaire
+      - Questionnaire/MEDB75FamilySupportQuestionnaire
+      - Questionnaire/MR008LMedicalHardwareMaintenanceQuestionnaire
+      - Questionnaire/MR022SAirQualityQuestionnaire
+      - Questionnaire/MR026LReconditioningQuestionnaire
+      - Questionnaire/MR032LTelemedicineSetupQuestionnaire
+      - Questionnaire/MR036LMedicalKitInventoryQuestionnaire
+      - Questionnaire/MR050LPharmaceuticalManagementQuestionnaire
+      - Questionnaire/MR051LWaterQualityQuestionnaire
+      - Questionnaire/MR054LMicrobialMonitoringQuestionnaire
+      - Questionnaire/MR087SEVAPrebreathQuestionnaire
+      - Questionnaire/MR092LSPEProtocolQuestionnaire
+      - Questionnaire/MR093LRadiationContingencyQuestionnaire
+      - Questionnaire/TraumaEFASTQuestionnaire
+      - StructureDefinition/gimbal-screening
+      - StructureDefinition/mrid-discipline
+      - StructureDefinition/mrid-document-number
+      - StructureDefinition/mrid-flight-duration
+      - StructureDefinition/mrid-frequency
+      - StructureDefinition/mrid-launch-context
+      - StructureDefinition/mrid-questionnaire
+      - StructureDefinition/mrid-sponsor
+      - ValueSet/behavioral-readiness-vs
+      - ValueSet/ecg-interpretation-vs
+      - ValueSet/fitness-assessment-result-vs
+      - ValueSet/gimbal-contraindicated-conditions-vs
+      - ValueSet/iss-crewmember-type-vs
+      - ValueSet/mrid-launch-context-name-vs
+      - ValueSet/mrid-launch-context-type-vs
+      - ValueSet/nasa-cardiovascular-equipment-vs
+      - ValueSet/nasa-data-archive-vs
+      - ValueSet/nasa-exercise-equipment-vs
+      - ValueSet/nasa-medical-facility-vs
+      - ValueSet/nasa-medical-hardware-vs
+      - ValueSet/nasa-medical-roles-vs
+      - ValueSet/nasa-mission-phase-vs
+      - ValueSet/nasa-mrid-discipline-vs
+      - ValueSet/nasa-mrid-sponsor-vs
+      - ValueSet/nasa-postflight-offset-vs
+      - ValueSet/nasa-preflight-offset-vs
+      - ValueSet/nasa-radiation-equipment-vs
+      - ValueSet/nasa-schedule-offset-vs
+  Radiation:
+    name: Radiation Tracking & Radioprotection
+    description: Space radiation exposure, detector, cumulative dose, summary report, and radioprotective countermeasure profiles.
+    resources:
+      - CodeSystem/antioxidant-biomarker-cs
+      - CodeSystem/radiation-countermeasures-cs
+      - CodeSystem/radiation-detector-type-cs
+      - CodeSystem/radioprotective-medication-cs
+      - CodeSystem/space-radiation-cs
+      - CodeSystem/space-radiation-type-cs
+      - StructureDefinition/antioxidant-biomarker-panel
+      - StructureDefinition/cumulative-radiation-dose
+      - StructureDefinition/diagnostic-report-mission-context
+      - StructureDefinition/mission-context
+      - StructureDefinition/radiation-countermeasures
+      - StructureDefinition/radiation-detector
+      - StructureDefinition/radiation-type
+      - StructureDefinition/radioprotective-administration
+      - StructureDefinition/radioprotective-medication
+      - StructureDefinition/shielding-mass
+      - StructureDefinition/space-radiation-exposure
+      - StructureDefinition/space-radiation-summary
+      - ValueSet/antioxidant-biomarker-vs
+      - ValueSet/dosimeter-type-vs
+      - ValueSet/organ-dose-codes-vs
+      - ValueSet/radiation-countermeasures-vs
+      - ValueSet/radiation-dose-units-vs
+      - ValueSet/radioprotective-medication-vs
+      - ValueSet/space-radiation-dose-codes-vs
+      - ValueSet/space-radiation-type-vs
+  FitnessCardio:
+    name: Exercise, Fitness & Cardiovascular Countermeasures
+    description: Exercise countermeasures, blood flow restriction training, LBNP/IJV hemodynamics, cardiac ECG, and musculoskeletal profiles.
+    resources:
+      - CodeSystem/bfrt-device-type-cs
+      - CodeSystem/bfrt-outcome-cs
+      - CodeSystem/bfrt-protocol-cs
+      - CodeSystem/bone-density-method-cs
+      - CodeSystem/cardiac-monitoring-cs
+      - CodeSystem/ijv-flow-grade-cs
+      - CodeSystem/joint-assessment-cs
+      - CodeSystem/microgravity-countermeasure-cs
+      - CodeSystem/parabolic-flight-phase-cs
+      - CodeSystem/space-exercise-modality-cs
+      - CodeSystem/space-performance-metric-cs
+      - CodeSystem/venous-flow-metric-cs
+      - StructureDefinition/bfrt-activity-definition
+      - StructureDefinition/bfrt-care-plan
+      - StructureDefinition/bfrt-device
+      - StructureDefinition/bfrt-outcome-observation
+      - StructureDefinition/bfrt-procedure
+      - StructureDefinition/bone-density-observation
+      - StructureDefinition/derived-from-group
+      - StructureDefinition/exercise-device
+      - StructureDefinition/flow-directionality-index-observation
+      - StructureDefinition/harness-load
+      - StructureDefinition/internal-jugular-vein-area-observation
+      - StructureDefinition/internal-jugular-vein-flow-observation
+      - StructureDefinition/internal-jugular-vein-pressure-observation
+      - StructureDefinition/lbnp-countermeasure-system
+      - StructureDefinition/lbnp-pressure-level
+      - StructureDefinition/lower-body-negative-pressure-procedure
+      - StructureDefinition/occlusion-pressure
+      - StructureDefinition/parabolic-flight-exposure
+      - StructureDefinition/sex-specific-protocol
+      - StructureDefinition/space-ecg-observation
+      - StructureDefinition/space-evs-minutes-per-week
+      - StructureDefinition/space-exercise-activity-group
+      - StructureDefinition/space-exercise-activity-measure
+      - StructureDefinition/space-exercise-session
+      - StructureDefinition/space-joint-health-assessment
+      - StructureDefinition/ultrasound-monitoring-device
+      - ValueSet/bfrt-device-type-vs
+      - ValueSet/bfrt-outcome-vs
+      - ValueSet/bfrt-protocol-vs
+      - ValueSet/bone-density-method-vs
+      - ValueSet/bone-density-site-vs
+      - ValueSet/cardiac-monitoring-vs
+      - ValueSet/evs-units-vs
+      - ValueSet/ijv-flow-grade-vs
+      - ValueSet/microgravity-countermeasure-vs
+      - ValueSet/parabolic-flight-phase-vs
+      - ValueSet/space-exercise-modality-vs
+      - ValueSet/space-performance-metric-vs
+  NutritionMetabolic:
+    name: Nutrition, Glucose & Metabolic Monitoring
+    description: Space nutrition intake, products, inventory, hydration, continuous glucose monitoring, hematology, and body temperature profiles.
+    resources:
+      - CodeSystem/calorie-deficit-risk-cs
+      - CodeSystem/cgm-device-type-cs
+      - CodeSystem/cgm-metrics-cs
+      - CodeSystem/circadian-phase-cs
+      - CodeSystem/hydration-type-cs
+      - CodeSystem/macronutrient-metrics-cs
+      - CodeSystem/nutrition-inventory-status-cs
+      - CodeSystem/space-anemia-cs
+      - CodeSystem/space-nutrition-type-cs
+      - CodeSystem/temperature-measurement-method-cs
+      - StructureDefinition/NutritionProduct
+      - StructureDefinition/calorie-deficit-assessment
+      - StructureDefinition/circadian-phase
+      - StructureDefinition/energy-expenditure
+      - StructureDefinition/hydration-deficit
+      - StructureDefinition/hydration-status-observation
+      - StructureDefinition/inventory-risk-flag
+      - StructureDefinition/metabolic-risk-summary
+      - StructureDefinition/rehydration-requirement
+      - StructureDefinition/shelf-life-decay
+      - StructureDefinition/space-body-temperature
+      - StructureDefinition/space-cgm-device
+      - StructureDefinition/space-cgm-observation
+      - StructureDefinition/space-cgm-summary
+      - StructureDefinition/space-nutrition-intake
+      - StructureDefinition/space-nutrition-inventory-item
+      - StructureDefinition/space-nutrition-product
+      - StructureDefinition/spaceflight-anemia-panel
+      - ValueSet/calorie-deficit-risk-vs
+      - ValueSet/cgm-device-type-vs
+      - ValueSet/cgm-metrics-vs
+      - ValueSet/circadian-phase-vs
+      - ValueSet/hydration-type-vs
+      - ValueSet/macronutrient-metrics-vs
+      - ValueSet/nutrition-inventory-status-vs
+      - ValueSet/space-anemia-vs
+      - ValueSet/space-nutrition-type-vs
+      - ValueSet/temperature-measurement-method-vs
+      - ValueSet/water-volume-units-vs
+  MentalNeuro:
+    name: Behavioral Health, Sleep & Neuro-Ocular Monitoring
+    description: Behavioral health states, cumulative stress, psychological countermeasures, sleep/circadian studies, motion sickness, and SANS ocular profiles.
+    resources:
+      - CodeSystem/actigraphy-metric-cs
+      - CodeSystem/antiemetic-medication-cs
+      - CodeSystem/antiemetic-protocol-cs
+      - CodeSystem/circadian-assessment-cs
+      - CodeSystem/graybiel-severity-cs
+      - CodeSystem/sans-assessment-cs
+      - CodeSystem/sleep-architecture-cs
+      - CodeSystem/space-adverse-event-cs
+      - CodeSystem/space-motion-sickness-cs
+      - CodeSystem/space-visual-effects-cs
+      - StructureDefinition/actigraphy-observation
+      - StructureDefinition/antiemetic-administration
+      - StructureDefinition/antiemetic-care-plan
+      - StructureDefinition/antiemetic-medication
+      - StructureDefinition/behavioral-health-state
+      - StructureDefinition/circadian-rhythm-assessment
+      - StructureDefinition/cumulative-stress-burden
+      - StructureDefinition/isolation-risk
+      - StructureDefinition/psychological-countermeasure-activity
+      - StructureDefinition/sans-assessment
+      - StructureDefinition/space-adverse-event
+      - StructureDefinition/space-motion-sickness-condition
+      - StructureDefinition/space-sleep-study
+      - ValueSet/actigraphy-metric-vs
+      - ValueSet/antiemetic-medication-vs
+      - ValueSet/antiemetic-protocol-vs
+      - ValueSet/behavioral-health-metrics-vs
+      - ValueSet/circadian-assessment-vs
+      - ValueSet/cognitive-performance-indicators-vs
+      - ValueSet/graybiel-severity-vs
+      - ValueSet/isolation-syndrome-factors-vs
+      - ValueSet/sans-assessment-vs
+      - ValueSet/sleep-architecture-vs
+      - ValueSet/space-adverse-event-vs
+      - ValueSet/space-motion-sickness-vs
+      - ValueSet/stress-countermeasures-vs
+  DivingHyperbaric:
+    name: Diving, Neutral Buoyancy & Hyperbaric Medicine
+    description: Neutral buoyancy training sessions, dive profiles, medical clearance, decompression sickness, and hyperbaric chamber/treatment profiles.
+    resources:
+      - CodeSystem/decompression-protocol-cs
+      - CodeSystem/diving-medicine-cs
+      - CodeSystem/hyperbaric-capabilities-cs
+      - CodeSystem/hyperbaric-chamber-type-cs
+      - CodeSystem/neutral-buoyancy-training-cs
+      - CodeSystem/regulatory-compliance-cs
+      - CodeSystem/underwater-communication-cs
+      - StructureDefinition/advanced-dive-profile
+      - StructureDefinition/barotrauma-assessment
+      - StructureDefinition/cardiovascular-fitness
+      - StructureDefinition/chamber-configuration
+      - StructureDefinition/chamber-type
+      - StructureDefinition/communication-session-assessment
+      - StructureDefinition/communication-systems
+      - StructureDefinition/complication-monitoring
+      - StructureDefinition/crew-coordination
+      - StructureDefinition/decompression-algorithm
+      - StructureDefinition/decompression-protocol
+      - StructureDefinition/decompression-sickness
+      - StructureDefinition/dive-medical-clearance
+      - StructureDefinition/dive-profile
+      - StructureDefinition/diving-contraindications
+      - StructureDefinition/diving-equipment
+      - StructureDefinition/emergency-procedures
+      - StructureDefinition/emergency-type
+      - StructureDefinition/enhanced-hyperbaric-treatment
+      - StructureDefinition/environmental-conditions
+      - StructureDefinition/environmental-factors
+      - StructureDefinition/hyperbaric-capabilities
+      - StructureDefinition/hyperbaric-chamber
+      - StructureDefinition/hyperbaric-treatment
+      - StructureDefinition/lessons-learned
+      - StructureDefinition/maximum-depth
+      - StructureDefinition/maximum-depth-reached
+      - StructureDefinition/maximum-pressure
+      - StructureDefinition/medical-intervention
+      - StructureDefinition/neutral-buoyancy-facility
+      - StructureDefinition/neutral-buoyancy-session
+      - StructureDefinition/oxygen-capability
+      - StructureDefinition/oxygen-concentration
+      - StructureDefinition/patient-monitoring
+      - StructureDefinition/pulmonary-function
+      - StructureDefinition/regulatory-compliance
+      - StructureDefinition/regulatory-compliance-assessment
+      - StructureDefinition/rescue-procedures
+      - StructureDefinition/response-time
+      - StructureDefinition/safety-protocols
+      - StructureDefinition/safety-stop-compliance
+      - StructureDefinition/session-duration
+      - StructureDefinition/suit-configuration
+      - StructureDefinition/task-completion-metrics
+      - StructureDefinition/tool-usage-assessment
+      - StructureDefinition/total-decompression-time
+      - StructureDefinition/training-objectives
+      - StructureDefinition/treatment-duration
+      - StructureDefinition/treatment-table
+      - StructureDefinition/underwater-communication-system
+      - StructureDefinition/underwater-emergency-response
+      - StructureDefinition/underwater-emergency-response-ext
+      - StructureDefinition/underwater-eva-simulation
+      - StructureDefinition/vestibular-assessment
+      - ValueSet/decompression-procedures-vs
+      - ValueSet/diving-contraindicated-conditions-vs
+      - ValueSet/diving-medical-examinations-vs
+      - ValueSet/hyperbaric-capabilities-vs
+      - ValueSet/hyperbaric-chamber-type-vs
+      - ValueSet/neutral-buoyancy-training-activities-vs
+      - ValueSet/regulatory-standards-vs
+      - ValueSet/underwater-communication-systems-vs
+      - ValueSet/underwater-training-procedures-vs
+  EnvironmentalEVA:
+    name: Environmental Monitoring, Planetary Protection, Biomanufacturing & EVA
+    description: ECLSS and closed-biome telemetry models, planetary protection, BLiSS biomanufacturing, xEVAS suit logistics, and EVA DCS risk profiles.
+    resources:
+      - CodeSystem/biomanufacturing-metric-cs
+      - CodeSystem/biomanufacturing-process-cs
+      - CodeSystem/bliss-output-cs
+      - CodeSystem/dcs-risk-cs
+      - CodeSystem/eva-suit-inventory-metric-cs
+      - CodeSystem/eva-suit-state-cs
+      - CodeSystem/microbial-contaminant-type-cs
+      - CodeSystem/planetary-protection-category-cs
+      - CodeSystem/sterilization-method-cs
+      - CodeSystem/suit-provisioning-status-cs
+      - StructureDefinition/EnvironmentalMonitoringLogicalModel
+      - StructureDefinition/SpacecraftLifeSupportTelemetry
+      - StructureDefinition/biological-feedstock
+      - StructureDefinition/biomanufacturing-procedure
+      - StructureDefinition/bioreactor-device
+      - StructureDefinition/bliss-resource-output
+      - StructureDefinition/dcs-risk-assessment
+      - StructureDefinition/environmental-monitoring
+      - StructureDefinition/eva-suit-provisioning-record
+      - StructureDefinition/microbial-contamination-condition
+      - StructureDefinition/microbial-contamination-risk
+      - StructureDefinition/microbial-viability-assay
+      - StructureDefinition/planetary-protection-category
+      - StructureDefinition/sterilization-procedure
+      - StructureDefinition/suit-operational-state
+      - StructureDefinition/suit-redundancy-assessment
+      - StructureDefinition/xevas-suit-definition
+      - ValueSet/biomanufacturing-process-vs
+      - ValueSet/bliss-output-vs
+      - ValueSet/dcs-risk-vs
+      - ValueSet/eva-suit-state-vs
+      - ValueSet/microbial-contaminant-type-vs
+      - ValueSet/planetary-protection-category-vs
+      - ValueSet/sterilization-method-vs
+      - ValueSet/suit-provisioning-status-vs
+  AcuteOmics:
+    name: Space Telemedicine, Crew Rescue, Austere Care & Space Omics
+    description: Telemedicine encounters/consults, crew evacuation/emergency response, austere surgery/POCUS, transfusion medicine, and multi-omics profiles.
+    resources:
+      - CodeSystem/emergency-response-cs
+      - CodeSystem/expanded-specimen-type-cs
+      - CodeSystem/space-blood-product-cs
+      - CodeSystem/space-emergency-type-cs
+      - CodeSystem/space-omics-type-cs
+      - CodeSystem/space-pocus-type-cs
+      - CodeSystem/space-specimen-type-cs
+      - CodeSystem/space-surgical-procedure-cs
+      - CodeSystem/space-transfusion-procedure-cs
+      - CodeSystem/telemedicine-equipment-cs
+      - CodeSystem/telemedicine-modality-cs
+      - StructureDefinition/biobank-location
+      - StructureDefinition/communication-latency
+      - StructureDefinition/emergency-care-plan
+      - StructureDefinition/emergency-evacuation-procedure
+      - StructureDefinition/emergency-risk-assessment
+      - StructureDefinition/multi-omics-observation
+      - StructureDefinition/omics-risk-assessment
+      - StructureDefinition/personalized-countermeasure-plan
+      - StructureDefinition/space-blood-product
+      - StructureDefinition/space-emergency-condition
+      - StructureDefinition/space-molecular-sequence
+      - StructureDefinition/space-pocus
+      - StructureDefinition/space-specimen-collection
+      - StructureDefinition/space-surgical-procedure
+      - StructureDefinition/space-transfusion-procedure
+      - StructureDefinition/telemedicine-communication
+      - StructureDefinition/telemedicine-consult-request
+      - StructureDefinition/telemedicine-device
+      - StructureDefinition/telemedicine-encounter
+      - ValueSet/emergency-response-vs
+      - ValueSet/expanded-specimen-type-vs
+      - ValueSet/space-blood-product-vs
+      - ValueSet/space-emergency-type-vs
+      - ValueSet/space-omics-type-vs
+      - ValueSet/space-pocus-type-vs
+      - ValueSet/space-specimen-type-vs
+      - ValueSet/space-surgical-procedure-vs
+      - ValueSet/space-transfusion-procedure-vs
+      - ValueSet/telemedicine-equipment-vs
+      - ValueSet/telemedicine-modality-vs

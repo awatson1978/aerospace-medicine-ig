@@ -1,4 +1,4 @@
-# Insurance - Plan - Aerospace Medicine Implementation Guide v0.7.4
+# Insurance - Plan - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 Information Source: [https://awatson1978.github.io/aerospace-medicine-ig/provenance/synthetic](https://awatson1978.github.io/aerospace-medicine-ig/provenance/synthetic)
 
-Profile: [Space insurance](StructureDefinition-space-insurance.md)
+Profile: [Space Insurance Plan](StructureDefinition-space-insurance.md)
 
 Tag: test health data (Details: ActReason code HTEST = 'test health data')
 

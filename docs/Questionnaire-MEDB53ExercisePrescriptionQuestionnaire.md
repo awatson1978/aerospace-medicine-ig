@@ -1,4 +1,4 @@
-# MEDB 5.3 Exercise Prescription - Aerospace Medicine Implementation Guide v0.7.4
+# MEDB 5.3 Exercise Prescription - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-5-3-exercise-prescription | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-5-3-exercise-prescription | *Version*:0.7.8 |
 | Active as of 2017-06-05 | *Computable Name*:MEDB53ExercisePrescription |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To document and track in-flight exercise countermeasures prescription and crew a
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-5-3-exercise-prescription",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "name" : "MEDB53ExercisePrescription",
   "title" : "MEDB 5.3 Exercise Prescription",
   "status" : "active",
@@ -65,6 +65,15 @@ To document and track in-flight exercise countermeasures prescription and crew a
         {
           "system" : "url",
           "value" : "https://www.mitre.org/"
+        }
+      ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
         }
       ]
     }

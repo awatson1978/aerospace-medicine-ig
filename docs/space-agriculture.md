@@ -1,4 +1,4 @@
-# Space Agriculture - Aerospace Medicine Implementation Guide v0.7.4
+# Space Agriculture - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * **Space Agriculture**
@@ -32,18 +32,18 @@ Beyond counting colonies, the VEG-05 team sequenced the bacterial communities li
 
 **Key Findings**
 
-* Flight tissue samples had greater relative abundance than ground tissue samples.
+* Flight tissue samples showed greater bacterial richness/diversity than ground tissue samples.
 * Fruit had more genera in flight samples.
 * **Pseudomonas** was found only in ground fruit samples but was identified in all leaf samples.
 * **Burkholderia-Caballeronia-Paraburkholderia** was common in flight root and adventitious root samples.
 
 **Plant Compartments:** Fruit, Leaf, Root, Adventitious Root **Lighting Conditions:** Red-rich and Blue-rich **Experimental Conditions:** Flight vs Ground
 
-**Bacterial Genera Identified in VEG-05**
+**Bacterial Taxa (Genera and Families) Identified in VEG-05**
 
-**Red-Rich Flight:** Acinetobacter, Rhizobium, Azospirillum, Burkholderia, Curtobacterium, Dyadobacter, Erwiniaceae, Mesorhizobium, Methylobacterium-Methylorubrum, Paenarthrobacter, Paenibacillus, Pseudomonas, Sphingomonas
+**Red-Rich Flight:** **Acinetobacter**, **Rhizobium**, **Azospirillum**, **Burkholderia**, **Curtobacterium**, **Dyadobacter**, Erwiniaceae (family), **Mesorhizobium**, **Methylobacterium-Methylorubrum**, **Paenarthrobacter**, **Paenibacillus**, **Pseudomonas**, **Sphingomonas**
 
-**Blue-Rich Flight:** Afipia, Rhizobium, Azospirillum, Burkholderia, Dyadobacter, Edaphobacter, Erwiniaceae, Hydrotalea, Leifsonia, Methylobacterium-Methylorubrum, Nevskia, Rhizobiaceae, Sphingomonas
+**Blue-Rich Flight:** **Afipia**, **Rhizobium**, **Azospirillum**, **Burkholderia**, **Dyadobacter**, **Edaphobacter**, Erwiniaceae (family), **Hydrotalea**, **Leifsonia**, **Methylobacterium-Methylorubrum**, **Nevskia**, Rhizobiaceae (family), **Sphingomonas**
 
 **Ground Samples:** Lower diversity, dominated by **Pseudomonas**.
 
@@ -51,9 +51,9 @@ Beyond counting colonies, the VEG-05 team sequenced the bacterial communities li
 
 Fungi matter for two reasons in a sealed habitat: some genera (such as **Fusarium**) are plant pathogens that can wipe out a crop, and others (such as **Aspergillus** and **Penicillium**) can become a crew health concern if they colonize the cabin.
 
-**Flight Fungi:** Aspergillus, Cladorrhinum, Fusarium, Hypoxylon, Leucoagaricus, Kneiffiella, Paecilomyces, Penicillium, Trichoderma
+**Flight Fungi:** **Aspergillus**, **Cladorrhinum**, **Fusarium**, **Hypoxylon**, **Leucoagaricus**, **Kneiffiella**, **Paecilomyces**, **Penicillium**, **Trichoderma**
 
-**Ground Fungi:** Aspergillus, Blumeria, Cladorrhinum, Colletotrichum, Fusarium, Hypoxylon, Paecilomyces, Penicillium, Purpureocillium, Trichoderma, Ustilaginoidea
+**Ground Fungi:** **Aspergillus**, **Blumeria**, **Cladorrhinum**, **Colletotrichum**, **Fusarium**, **Hypoxylon**, **Paecilomyces**, **Penicillium**, **Purpureocillium**, **Trichoderma**, **Ustilaginoidea**
 
 **Key Finding:** More fungal genera were recovered from ground samples than from flight samples.
 

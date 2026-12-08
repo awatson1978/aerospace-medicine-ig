@@ -1,4 +1,4 @@
-# FAA Form 8500-8 Questionnaire - Aerospace Medicine Implementation Guide v0.7.4
+# FAA Form 8500-8 Questionnaire - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/faa-form-8500-8 | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/faa-form-8500-8 | *Version*:0.7.8 |
 | Active as of 2025-05-21 | *Computable Name*: |
 | **Copyright/Legal**: Federal Aviation Administration | |
 
@@ -27,7 +27,7 @@ Application for Airman Medical Certificate or Airman Medical & Student Pilot Cer
   "resourceType" : "Questionnaire",
   "id" : "FAA8500Questionnaire",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/faa-form-8500-8",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "title" : "FAA Form 8500-8 Questionnaire",
   "status" : "active",
   "date" : "2025-05-21",
@@ -39,6 +39,15 @@ Application for Airman Medical Certificate or Airman Medical & Student Pilot Cer
         {
           "system" : "url",
           "value" : "https://www.mitre.org/"
+        }
+      ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
         }
       ]
     }

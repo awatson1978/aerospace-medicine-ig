@@ -1,4 +1,4 @@
-# Department of Defense - Aerospace Medicine Implementation Guide v0.7.4
+# Department of Defense - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 Information Source: [https://awatson1978.github.io/aerospace-medicine-ig/provenance/public-record](https://awatson1978.github.io/aerospace-medicine-ig/provenance/public-record)
 
-**name**: ment of Defense
+**name**: Department of Defense
 
 
 
@@ -21,7 +21,7 @@ Information Source: [https://awatson1978.github.io/aerospace-medicine-ig/provena
   "meta" : {
     "source" : "https://awatson1978.github.io/aerospace-medicine-ig/provenance/public-record"
   },
-  "name" : "ment of Defense"
+  "name" : "Department of Defense"
 }
 
 ```

@@ -1,4 +1,4 @@
-# Artemis IV Mission Plan - Aerospace Medicine Implementation Guide v0.7.4
+# Artemis IV Mission Plan - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/PlanDefinition/Artemis-IV-Mission-Plan | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/PlanDefinition/Artemis-IV-Mission-Plan | *Version*:0.7.8 |
 | Active as of 2026-12-07 | *Computable Name*: |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -18,11 +18,11 @@ Artemis IV mission to land crew at Malapert Massif region, conduct 2 surface EVA
 * **Actions:**: **Url:**
   * : [Artemis IV Mission Plan - First Crewed Lunar South Pole Landing](PlanDefinition-Artemis-IV-Mission-Plan.md)
 * **Actions:**: **Version:**
-  * : 0.7.4
+  * : 0.7.8
 * **Actions:**: **Title:**
   * : Artemis IV Mission Plan - First Crewed Lunar South Pole Landing
 * **Actions:**: **Date:**
-  * : 2026-12-07 17:06:53-0700
+  * : 2026-12-07 19:11:03-0700
 * **Actions:**: **Publisher:**
   * : MITRE
 * **Actions:**: **Description:**
@@ -60,7 +60,7 @@ Artemis IV mission to land crew at Malapert Massif region, conduct 2 surface EVA
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/PlanDefinition/Artemis-IV-Mission-Plan",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "title" : "Artemis IV Mission Plan - First Crewed Lunar South Pole Landing",
   "type" : {
     "coding" : [
@@ -72,7 +72,7 @@ Artemis IV mission to land crew at Malapert Massif region, conduct 2 surface EVA
     ]
   },
   "status" : "active",
-  "date" : "2026-12-07T17:06:53-07:00",
+  "date" : "2026-12-07T19:11:03-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -81,6 +81,15 @@ Artemis IV mission to land crew at Malapert Massif region, conduct 2 surface EVA
         {
           "system" : "url",
           "value" : "https://www.mitre.org/"
+        }
+      ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
         }
       ]
     }

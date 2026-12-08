@@ -2,7 +2,7 @@ Profile: SpaceEquipment
 Parent: Device
 Id: space-equipment
 Title: "Commercial Space Equipment"
-Description: "STUB - Device profile for commercial space equipment."
+Description: "Base device profile for commercial space equipment."
 
 Instance: DeviceFlightRecorder
 InstanceOf: SpaceEquipment
@@ -175,7 +175,7 @@ Usage: #example
 Instance: JamesWebTelescope
 InstanceOf: SpaceEquipment
 Title: "Device - James Webb Telescope"
-Description: "Deep space telescope at Legrange Point 2"
+Description: "Deep space telescope at Lagrange Point 2"
 Usage: #example
 * insert SyntheticExample
 * status = #active

@@ -1,4 +1,4 @@
-# MR093L Radiation Contingency - Aerospace Medicine Implementation Guide v0.7.4
+# MR093L Radiation Contingency - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr093l-radiation-contingency | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr093l-radiation-contingency | *Version*:0.7.8 |
 | Active as of 2017-06-05 | *Computable Name*:MR093LRadiationContingency |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ Document radiation contingency events, crew protective response, exposure assess
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr093l-radiation-contingency",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "name" : "MR093LRadiationContingency",
   "title" : "MR093L Radiation Contingency",
   "status" : "active",
@@ -65,6 +65,15 @@ Document radiation contingency events, crew protective response, exposure assess
         {
           "system" : "url",
           "value" : "https://www.mitre.org/"
+        }
+      ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
         }
       ]
     }

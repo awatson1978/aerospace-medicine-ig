@@ -1,18 +1,14 @@
-// This is a simple example of a FSH file.
-// This file can be renamed, and additional FSH files can be added.
-// SUSHI will look for definitions in any file using the .fsh ending.
-
 Profile: SpaceLocation
 Parent: Location
 Id: space-location
 Title: "xGeo Locations"
-Description: "STUB - Locations in outerspace, past the Karman line, such as a space ship or space habitat."
+Description: "Base profile for locations in outer space past the Karman line, such as a spacecraft or space habitat."
 
 Profile: SpaceVehicle
 Parent: Location
 Id: space-vehicle
 Title: "Space Vehicle"
-Description: "STUB - Vehicles that maintain controled environments or life support systems (ambulances, space craft, submarines, etc)"
+Description: "Base profile for vehicles that maintain controlled environments or life support systems (spacecraft, pressurized rovers, submarines, etc.)."
 
 Instance: LocationInternationalSpaceStation
 InstanceOf: SpaceLocation

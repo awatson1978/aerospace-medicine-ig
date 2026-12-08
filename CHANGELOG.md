@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.7.8 (2026-12-07) — Wave 4 reference curation & IG packaging
+
+Fourth and final remediation wave following the diagnostic audit (see `.neon/diagnostic_audit_report.md` and `.neon/wave4_changelog.md`). Curates the reference library, cleans up FSH typos/stubs/dead files, and organizes the IG Artifacts page into clinical and mission domains.
+
+### Changed
+
+- **Reference library curation (`references.md`)**:
+  - Consolidated 33 fragmented sections into 12 domain categories, pruned 15 off-topic/tabloid/hotlinked-PNG entries, deduplicated URLs, stripped tracking query parameters, and normalized 529 entries.
+- **FSH hygiene & typo cleanup**:
+  - Renamed 6 misspelled `RiskAssesment*` instances to `RiskAssessment*` and fixed `"explotion"` / `"Calorie Ristrction"` (`RiskAssessment.fsh`); fixed `UsDeptOfDefence` name (`"ment of Defense"` → `"Department of Defense"`, `Organization.fsh`).
+  - Removed SUSHI starter boilerplate comments and `"STUB - "` prefixes from published descriptions (`Contract.fsh`, `InsurancePlan.fsh`, `Condition.fsh`, `Location.fsh`, `Device.fsh`, `Organization.fsh`) and fixed `"outer space"`, `"controlled"`, and `"Lagrange Point 2"`.
+  - Updated `Observation.Kepler.ECI.1` to instantiate `AstrodynamicsObservation` and removed 2 dead 100%-commented-out Kepler JSON files (`Observation.Kepler.ECEF.fsh`, `Observation.Kepler.SEZ.fsh`).
+- **IG packaging (`sushi-config.yaml`)**:
+  - Aligned `index.md` page title with `Aerospace Medicine Implementation Guide`, added `contact:` metadata, and grouped 457 conformance, terminology, ConceptMap, and Questionnaire artifacts into 11 domain `groups:` for `artifacts.html`.
+
 ## 0.7.6 (2026-12-07) — Wave 3 editorial & natural English polish
 
 Third remediation wave following the diagnostic audit (see `.neon/diagnostic_audit_report.md` and `.neon/wave3_changelog.md`). Standardizes IG voice, removes repetitive/theatrical prose, clarifies clinical and environmental scope, and aligns formatting across all 31 narrative pages.

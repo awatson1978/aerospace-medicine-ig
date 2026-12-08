@@ -1,4 +1,4 @@
-# Space Telemedicine - Aerospace Medicine Implementation Guide v0.7.4
+# Space Telemedicine - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * **Space Telemedicine**
@@ -116,7 +116,5 @@ It enables a unified Autonomous & Connected Medical Operations framework for com
 * NASA. [Deep Space Network](https://www.nasa.gov/directorates/somd/space-communications-navigation-program/deep-space-network/) – Space Communications and Navigation (SCaN) program.
 * Federal Communications Commission. [FCC Adopts Framework for Supplemental Coverage from Space](https://www.fcc.gov/document/fcc-adopts-framework-supplemental-coverage-space); [Wireless Medical Telemetry Service (WMTS)](https://www.fcc.gov/wireless/bureau-divisions/mobility-division/wireless-medical-telemetry-service-wmts).
 * ASTM International. [Committee F47 on Commercial Spaceflight](https://www.astm.org/committee-f47-commercial-spaceflight.html).
-* Overbey EG, et al. The Space Omics and Medical Atlas (SOMA) and international astronaut biobank. **Nature** 632:1145–1154, 2024. [https://doi.org/10.1038/s41586-024-07639-y](https://doi.org/10.1038/s41586-024-07639-y)
-* Scott RT, et al. Biomonitoring and precision health in deep space supported by artificial intelligence. **Nature Machine Intelligence** 5, 2023. [https://doi.org/10.1038/s42256-023-00617-5](https://doi.org/10.1038/s42256-023-00617-5)
 * SpaceNews. [Taking 'remote care' to new heights — how space can shape the future of healthcare](https://spacenews.com/taking-remote-care-to-new-heights-how-space-can-shape-the-future-of-healthcare/).
 

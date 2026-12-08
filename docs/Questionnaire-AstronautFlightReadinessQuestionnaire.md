@@ -1,4 +1,4 @@
-# Astronaut and Space Tourist Medical Screening Questionnaire - Aerospace Medicine Implementation Guide v0.7.4
+# Astronaut and Space Tourist Medical Screening Questionnaire - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/AstronautFlightReadinessQuestionnaire | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/AstronautFlightReadinessQuestionnaire | *Version*:0.7.8 |
 | Active as of 2025-05-18 | *Computable Name*:AstronautFlightReadinessQuestionnaire |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -24,7 +24,7 @@ A medical screening form for astronaut or space tourism flight readiness, based 
   "resourceType" : "Questionnaire",
   "id" : "AstronautFlightReadinessQuestionnaire",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/AstronautFlightReadinessQuestionnaire",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "name" : "AstronautFlightReadinessQuestionnaire",
   "title" : "Astronaut and Space Tourist Medical Screening Questionnaire",
   "status" : "active",
@@ -37,6 +37,15 @@ A medical screening form for astronaut or space tourism flight readiness, based 
         {
           "system" : "url",
           "value" : "https://www.mitre.org/"
+        }
+      ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
         }
       ]
     }

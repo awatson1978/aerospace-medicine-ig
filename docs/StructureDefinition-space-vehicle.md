@@ -1,4 +1,4 @@
-# Space Vehicle - Aerospace Medicine Implementation Guide v0.7.4
+# Space Vehicle - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,12 +8,12 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-vehicle | *Version*:0.7.4 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-vehicle | *Version*:0.7.8 |
 | Draft as of 2026-12-07 | *Computable Name*:SpaceVehicle |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
-STUB - Vehicles that maintain controled environments or life support systems (ambulances, space craft, submarines, etc) 
+Base profile for vehicles that maintain controlled environments or life support systems (spacecraft, pressurized rovers, submarines, etc.). 
 
 **Usages:**
 
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-space-vehicle.csv), 
   "resourceType" : "StructureDefinition",
   "id" : "space-vehicle",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-vehicle",
-  "version" : "0.7.4",
+  "version" : "0.7.8",
   "name" : "SpaceVehicle",
   "title" : "Space Vehicle",
   "status" : "draft",
-  "date" : "2026-12-07T17:06:53-07:00",
+  "date" : "2026-12-07T19:11:03-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -53,9 +53,18 @@ Other representations of profile: [CSV](StructureDefinition-space-vehicle.csv), 
           "value" : "https://www.mitre.org/"
         }
       ]
+    },
+    {
+      "name" : "Aerospace Medicine IG Maintainers",
+      "telecom" : [
+        {
+          "system" : "url",
+          "value" : "https://github.com/awatson1978/aerospace-medicine-ig"
+        }
+      ]
     }
   ],
-  "description" : "STUB - Vehicles that maintain controled environments or life support systems (ambulances, space craft, submarines, etc)",
+  "description" : "Base profile for vehicles that maintain controlled environments or life support systems (spacecraft, pressurized rovers, submarines, etc.).",
   "copyright" : "Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124.",
   "fhirVersion" : "4.0.1",
   "mapping" : [

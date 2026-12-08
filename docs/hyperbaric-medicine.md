@@ -1,4 +1,4 @@
-# Hyperbaric Medicine - Aerospace Medicine Implementation Guide v0.7.4
+# Hyperbaric Medicine - Aerospace Medicine Implementation Guide v0.7.8
 
 * [**Table of Contents**](toc.md)
 * **Hyperbaric Medicine**
@@ -61,7 +61,7 @@ Comprehensive DCS management begins with rapid symptom identification (joint pai
 
 #### Space Medicine Correlation
 
-Studying crew members in underwater analogs yields valuable insights into human physiology that overlap with space medicine. For example, immersion-induced fluid shifts (centralization of blood volume due to buoyancy) share features with microgravity fluid redistribution. Research has shown that immersion reduces peripheral fluid extravasation and increases central blood volume, much as fluid moves headward in space [3]. Thermal regulation is another common challenge: wearing pressurized suits or wetsuits in water can lead to heat stress similar to extravehicular activity overheating. Cognitive performance and crew psychology under stress are monitored (mission planners track workload, team dynamics, and stress markers during long dives). Because these analog studies occur in controlled environments, physiologic measurements (heart rate variability, oxygen consumption, sleep patterns) from underwater missions can be directly compared with spaceflight data. Patterns of deconditioning (muscle fatigue, bone stress) during repeated long dives can inform countermeasures for microgravity effects. In essence, the underwater analog acts as a surrogate laboratory where hypotheses about space physiology can be tested and refined.
+Studying crew members in underwater analogs yields valuable insights into human physiology that overlap with space medicine. For example, immersion-induced fluid shifts (centralization of blood volume due to buoyancy) share features with microgravity fluid redistribution. Research has shown that immersion reduces peripheral fluid extravasation and increases central blood volume, much as fluid moves headward in space [3]. Thermal regulation is another common challenge: wearing pressurized suits or wetsuits in water can lead to heat stress similar to extravehicular activity overheating. Cognitive performance and crew psychology under stress are monitored (mission planners track workload, team dynamics, and stress markers during long dives). Because these analog studies occur in controlled environments, physiologic measurements (heart rate variability, oxygen consumption, sleep patterns) from underwater missions can be directly compared with spaceflight data. Patterns of deconditioning (muscle fatigue, skeletal unloading) during repeated long dives can inform countermeasures for microgravity effects. In essence, the underwater analog acts as a surrogate laboratory where hypotheses about space physiology can be tested and refined.
 
 ### Implementation Considerations
 
@@ -122,8 +122,8 @@ This implementation guide defines code systems and value sets for hyperbaric med
 
 ### References
 
-* [1] NASA Human Health and Performance Directorate. EVA and Environmental Physiology (Space Suits and Exploration Operations). https://www.nasa.gov/directorates/esdmd/hhp/space-suits-and-exploration-operations/
-* [2] NOAA Office of Marine and Aviation Operations. NOAA Operating Standards for Hyperbaric Chambers (Recompression Chamber Operations), 2017. https://www.omao.noaa.gov/sites/default/files/documents/NOAA%20Operating%20Standards%20for%20Hyperbaric%20Chambers%20Final%2001-2017.pdf
-* [3] Pendergast DR, et al. The Circulatory Effects of Increased Hydrostatic Pressure Due to Immersion and Submersion. Frontiers in Physiology, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8326965/
-* [4] HL7 International. Value Set: Provider Taxonomy (NUCC Health Care Provider Taxonomy), FHIR continuous integration build. https://build.fhir.org/valueset-provider-taxonomy.html
+* [1] [NASA Human Health and Performance Directorate. EVA and Environmental Physiology (Space Suits and Exploration Operations)](https://www.nasa.gov/directorates/esdmd/hhp/space-suits-and-exploration-operations/)
+* [2] [NOAA Office of Marine and Aviation Operations. NOAA Operating Standards for Hyperbaric Chambers (Recompression Chamber Operations), 2017](https://www.omao.noaa.gov/sites/default/files/documents/NOAA%20Operating%20Standards%20for%20Hyperbaric%20Chambers%20Final%2001-2017.pdf)
+* [3] [Pendergast DR, et al. The Circulatory Effects of Increased Hydrostatic Pressure Due to Immersion and Submersion.**Frontiers in Physiology**, 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8326965/)
+* [4] [HL7 International. Value Set: Provider Taxonomy (NUCC Health Care Provider Taxonomy), FHIR R4](https://hl7.org/fhir/R4/valueset-provider-taxonomy.html)
 
