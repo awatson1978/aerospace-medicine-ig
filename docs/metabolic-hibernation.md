@@ -1,4 +1,4 @@
-# Metabolic Suppression / Therapeutic Hibernation - Aerospace Medicine Implementation Guide v0.7.2
+# Metabolic Suppression / Therapeutic Hibernation - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **Metabolic Suppression / Therapeutic Hibernation**
@@ -108,9 +108,18 @@ Prospective laboratory study in healthy humans with:
 * `DiagnosticReport` – metabolic suppression assessment
 * `Device` – infusion pumps, calorimetry equipment
 
+#### Related Existing Profiles
+
+While hibernation-specific protocol profiles are not yet defined, the guide already includes sleep, circadian, and thermoregulation profiles used in torpor and metabolic-suppression research:
+
+* [Space Sleep Study](StructureDefinition-space-sleep-study.md) — Polysomnography and sleep-architecture metrics
+* [Actigraphy Observation](StructureDefinition-actigraphy-observation.md) — Continuous rest-activity monitoring
+* [Circadian Rhythm Assessment](StructureDefinition-circadian-rhythm-assessment.md) — Circadian phase and period tracking
+* [Space Body Temperature](StructureDefinition-space-body-temperature.md) — Core/oral body temperature with circadian context
+
 #### Proposed Profiles (not yet defined)
 
-No FSH artifacts exist for this domain yet. The names below record design intent and are deliberately unlinked.
+No dedicated hibernation-protocol FSH artifacts exist yet. The names below record design intent and are deliberately unlinked.
 
 * `MetabolicSuppressionProtocol` - a CarePlan profile describing the loading dose, infusion schedule, daily off-period, and rewarming criteria.
 * `MetabolicSuppressionObservation` - an Observation profile for energy expenditure, core temperature, and gas exchange measured under suppression.

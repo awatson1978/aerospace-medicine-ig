@@ -1,4 +1,4 @@
-# Artemis IV Mission Encounter - Aerospace Medicine Implementation Guide v0.7.2
+# Artemis IV Mission Encounter - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -16,7 +16,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 **subject**: [Jane Astronaut Female, DoB: 1980-01-01 ( https://awatson1978.github.io/aerospace-medicine-ig/identifier/astronaut-id#AST-001)](Patient-ExampleAstronaut.md)
 
-**period**: 2027-09-01 00:00:00+0000 --> (ongoing)
+**period**: 2028-09-01 00:00:00+0000 --> (ongoing)
 
 
 
@@ -46,7 +46,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
     "reference" : "Patient/ExampleAstronaut"
   },
   "period" : {
-    "start" : "2027-09-01T00:00:00Z"
+    "start" : "2028-09-01T00:00:00Z"
   }
 }
 

@@ -61,7 +61,7 @@ Questionnaires transcribed from the NASA Medical Requirements Integration Docume
 
 ### Fictional Patients
 
-Eight Patient resources named after Star Trek characters, used as example subjects throughout the guide. They are tagged `HTEST` and carry `meta.source` ending in `/provenance/fictional`; do not load them into a production system.
+Eight synthetic/fictional Patient resources (three named after Star Trek characters—Janeway, Kirk, and Sarek—plus five generic spaceflight crew and worker personas), used as example subjects throughout the guide. They are tagged `HTEST` and carry `meta.source` ending in `/provenance/fictional`; do not load them into a production system.
 
 - [SpaceHealth.Patients.StarTrek.ndjson](SpaceHealth.Patients.StarTrek.ndjson)
 

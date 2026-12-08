@@ -59,11 +59,11 @@ LBNP seals the lower body in a chamber held below cabin pressure, drawing blood 
 
 **IJV Cross-Sectional Area**
 - Butterfly iQ3 ultrasound
-- Compremium frames captured at end-diastole
+- Compression frames captured at end-diastole
 - Average of 2 blinded operators (3rd operator if discrepancy >10%)
 
 **IJV Pressure**
-- Compremium video assessment
+- Compression video assessment
 - Vessel wall near-closure method
 
 **IJV Flow**
@@ -135,7 +135,10 @@ These are preliminary results from three primary subjects (n=3). They are direct
 - [LBNPCountermeasureSystem](StructureDefinition-lbnp-countermeasure-system.html) - the LBNP chamber itself
 
 **Extension**
-- [LBNPPressureLevel](StructureDefinition-lbnp-pressure-level.html) - the applied negative pressure in mmHg, carried on both the procedure and the observations made during it
+- [LBNPPressureLevel](StructureDefinition-lbnp-pressure-level.html) - the applied negative pressure in mmHg, carried on `LowerBodyNegativePressureProcedure` and `InternalJugularVeinFlowObservation`
+
+**Related Cardiac Profile**
+- [SpaceECGObservation](StructureDefinition-space-ecg-observation.html) - spaceflight ECG and arrhythmia classification observation
 
 ##### Proposed Profiles (not yet defined)
 
@@ -159,12 +162,12 @@ The guide carries synthetic worked instances for a single -30 mmHg LBNP exposure
 - [LBNP Chamber Device](Device-LBNP-Chamber-001.html) - the countermeasure system used for the exposure.
 - [Butterfly iQ3 Ultrasound](Device-Butterfly-iQ3-001.html) - the handheld imaging device used for IJV assessment.
 - [LBNP Session at -30 mmHg During Microgravity](Procedure-LBNP-Session-Microgravity-001.html) - the procedure record, tagged with gravity context and pressure level.
-- [IJV Flow During LBNP (FDI = 0.85)](Observation-IJV-Flow-During-LBNP-001.html) - a Grade 1 flow observation carrying the computed FDI.
+- [IJV Flow During LBNP (FDI = 0.702)](Observation-IJV-Flow-During-LBNP-001.html) - a Grade 1 flow observation carrying the computed FDI.
 - [FDI Observation with All Components](Observation-FDI-Components-001.html) - the same index broken out into its five timing components.
 
 ### Standardized Terminologies
 
-Three code systems describe the countermeasure, the flow grade, and the flight phase; a fourth supplies the FDI component codes. Each has a matching value set for binding.
+Three code systems describe the countermeasure, the flow grade, and the flight phase (each with a matching value set for binding); a fourth (`VenousFlowMetricCS`) supplies the FDI component codes directly.
 
 - [MicrogravityCountermeasureCS](CodeSystem-microgravity-countermeasure-cs.html) (lbnp, venous-flow-monitoring, fluid-shift-mitigation, anti-sans-protocol, venous-thrombosis-prevention) - [value set](ValueSet-microgravity-countermeasure-vs.html)
 - [IJVFlowGradeCS](CodeSystem-ijv-flow-grade-cs.html) (grade-1 … grade-4) - [value set](ValueSet-ijv-flow-grade-vs.html)
@@ -174,10 +177,10 @@ Three code systems describe the countermeasure, the flow grade, and the flight p
 ### Architectural Alignment
 
 This content aligns with and extends existing IG sections:
-- Neutral Buoyancy Training and Decompression Medicine
-- Radiation Exposure Tracking
-- Environmental Exposure Medicine
-- Physiologic Adaptation Tracking
+- [SCUBA Training](scuba-training.html) and [Hyperbaric Medicine](hyperbaric-medicine.html) (neutral buoyancy and decompression medicine)
+- [Blood Flow Restriction Training](blood-flow-restriction.html) (venous occlusion countermeasures and thrombosis safety)
+- [Radiation Tracking](radiation-tracking.html)
+- [Exercise & Fitness](fitness.html) (exercise-side venous stasis and hemostasis monitoring)
 
 It contributes to a generalized **Environmental Exposure + Physiologic Countermeasure** framework applicable to microgravity, hypergravity, radiation, decompression, EVA stressors, and fluid redistribution. Exercise-side venous stasis and hemostasis monitoring is described on the [Fitness](fitness.html) page.
 

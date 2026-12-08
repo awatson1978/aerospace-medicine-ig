@@ -1,4 +1,4 @@
-# Analog Mission Training - Aerospace Medicine Implementation Guide v0.7.2
+# Analog Mission Training - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **Analog Mission Training**
@@ -15,7 +15,7 @@ By practicing operations in realistic analog settings, crews can identify potent
 
 ### Commercial Analog Training Programs (Star Harbor and Others)
 
-In recent years, commercial space companies have developed analog training programs to broaden access to astronaut-like experiences. **Star Harbor**, for instance, is establishing a private spaceflight training campus in Colorado, announced with a planned opening in 2026 [4].
+In recent years, commercial space companies have developed analog training programs to broaden access to astronaut-like experiences. **Star Harbor**, for instance, has proposed a private spaceflight training campus in Colorado, originally announced with a planned opening in 2026 [4].
 
 Star Harbor's planned 53-acre facility is to feature:
 
@@ -115,7 +115,7 @@ Despite differences, both value health, resilience, and teamwork. NASA integrate
 
 ### FHIR Mapping
 
-Analog-mission applications are represented in this guide as FHIR Questionnaires; the [NASA HERA Analog Mission Application](Questionnaire-HERAAnalogMissionApplication.md) captures the background, health, and availability items a candidate completes, and each completed application becomes a `QuestionnaireResponse`. The applicant is recorded with the [Astronaut](StructureDefinition-astronaut.md) Patient profile, which also serves crew members of real missions, so screening results carry forward unchanged if the participant later flies. Facilities such as habitats, pools, and centrifuges are recorded as Location resources using the [xGeo Locations](StructureDefinition-space-location.md) profile, which the guide's underwater-training facilities also build on. Selection decisions and medical clearances that arise from the application are then documented as Procedure and Observation resources tied to the same patient, the pattern used by the [Dive Medical Clearance](StructureDefinition-dive-medical-clearance.md) profile for underwater analogs.
+Analog-mission applications are represented in this guide as FHIR Questionnaires; the [NASA HERA Analog Mission Application](Questionnaire-HERAAnalogMissionApplication.md) captures the background, health, and confinement-consent items a candidate completes, and each completed application becomes a `QuestionnaireResponse`. The applicant is recorded with the [Astronaut](StructureDefinition-astronaut.md) Patient profile, which also serves crew members of real missions, so screening results carry forward unchanged if the participant later flies. Facilities such as habitats, pools, and centrifuges are recorded as Location resources using the [xGeo Locations](StructureDefinition-space-location.md) profile, which the guide's underwater-training facilities also build on. Selection decisions and medical clearances that arise from the application are then documented as Procedure and Observation resources tied to the same patient, the pattern used by the [Dive Medical Clearance](StructureDefinition-dive-medical-clearance.md) profile for underwater analogs. For behavioral and psychosocial monitoring during analog confinement, see [Mental Health](mentalhealth.md).
 
 ### Summary
 

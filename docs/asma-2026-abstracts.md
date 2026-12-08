@@ -1,4 +1,4 @@
-# AsMA 2026 Abstracts - Aerospace Medicine Implementation Guide v0.7.2
+# AsMA 2026 Abstracts - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **AsMA 2026 Abstracts**
@@ -15,11 +15,11 @@ The table below lists each poster, its topic, and the profile or profiles in thi
 | :--- | :--- | :--- | :--- |
 | [1] | 47 | Cardiac arrhythmia risk | [SpaceECGObservation](StructureDefinition-space-ecg-observation.md) |
 | [2] | 49 | Ultrasound joint health | [SpaceJointHealthAssessment](StructureDefinition-space-joint-health-assessment.md) |
-| [3] | 50 | N-Acetylcysteine radioprotection | [RadioprotectiveMedication](StructureDefinition-radioprotective-medication.md),[AntioxidantBiomarkerPanel](StructureDefinition-antioxidant-biomarker-panel.md) |
+| [3] | 50 | N-Acetylcysteine radioprotection | [RadioprotectiveMedication](StructureDefinition-radioprotective-medication.md),[RadioprotectiveAdministration](StructureDefinition-radioprotective-administration.md),[AntioxidantBiomarkerPanel](StructureDefinition-antioxidant-biomarker-panel.md) |
 | [4] | 51 | Oral body temperature | [SpaceBodyTemperature](StructureDefinition-space-body-temperature.md) |
-| [5] | 52 | CGM in spaceflight | [SpaceCGMDevice](StructureDefinition-space-cgm-device.md),[SpaceCGMObservation](StructureDefinition-space-cgm-observation.md) |
-| [6] | 53 | Torpor and sleep | [SpaceSleepStudy](StructureDefinition-space-sleep-study.md),[CircadianRhythmAssessment](StructureDefinition-circadian-rhythm-assessment.md) |
-| [7] | 54 | RBC rehydration | [SpaceBloodProduct](StructureDefinition-space-blood-product.md),[SpaceTransfusionProcedure](StructureDefinition-space-transfusion-procedure.md) |
+| [5] | 52 | CGM in spaceflight | [SpaceCGMDevice](StructureDefinition-space-cgm-device.md),[SpaceCGMObservation](StructureDefinition-space-cgm-observation.md),[SpaceCGMSummary](StructureDefinition-space-cgm-summary.md) |
+| [6] | 53 | Torpor and sleep | [SpaceSleepStudy](StructureDefinition-space-sleep-study.md),[ActigraphyObservation](StructureDefinition-actigraphy-observation.md),[CircadianRhythmAssessment](StructureDefinition-circadian-rhythm-assessment.md) |
+| [7] | 54 | RBC rehydration | [SpaceBloodProduct](StructureDefinition-space-blood-product.md),[SpaceTransfusionProcedure](StructureDefinition-space-transfusion-procedure.md),[SpaceSpecimenCollection](StructureDefinition-space-specimen-collection.md) |
 | [8] | 57 | Austere blood banking | [SpaceBloodProduct](StructureDefinition-space-blood-product.md) |
 | [9] | 68 | UWF OCT-A for SANS | [SANSAssessment](StructureDefinition-sans-assessment.md) |
 | [10] | 108 | Postpartum recovery after spaceflight | [BoneDensityObservation](StructureDefinition-bone-density-observation.md) |
@@ -34,7 +34,6 @@ The table below lists each poster, its topic, and the profile or profiles in thi
 
 The abstracts span the following clinical domains, each with dedicated FHIR profiles in this guide:
 
-* **Motion Sickness** - SMS/TRMS diagnosis, antiemetic medications, adverse events, care plans
 * **Temperature Monitoring** - Oral body temperature with circadian context
 * **Continuous Glucose Monitoring** - CGM device, observations, summary reports
 * **Sleep and Circadian Rhythms** - Sleep architecture, actigraphy, circadian assessment
@@ -49,13 +48,13 @@ The abstracts span the following clinical domains, each with dedicated FHIR prof
 
 ### Shared Infrastructure
 
-All of these profiles use the shared extensions for mission context described on the profile pages:
+Most of the clinical observation and procedure profiles above reuse a subset of the guide's shared mission-context extensions (product/medication definitions such as `RadioprotectiveMedication` and `SpaceBloodProduct` do not carry mission-context extensions):
 
 * [MissionContext](StructureDefinition-mission-context.md) - Links to mission encounter
 * [GravityContext](StructureDefinition-gravity-context.md) - Gravitational environment
 * [MissionPhase](StructureDefinition-mission-phase.md) - Mission phase timing
 * [FlightDay](StructureDefinition-flight-day.md) - Flight day number
-* [EvidenceSource](StructureDefinition-evidence-source.md) - Research evidence links
+* [EvidenceSource](StructureDefinition-evidence-source.md) - Optional research-evidence citation extension (defined in `SharedExtensions.fsh` for future binding)
 
 ### References
 

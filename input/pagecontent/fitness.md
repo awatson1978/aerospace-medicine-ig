@@ -60,7 +60,7 @@ The shared extensions used on these profiles are [MissionContext](StructureDefin
 - `ExerciseCountermeasureSession` - a countermeasure-oriented session profile that would tie a prescription, its adherence, and the physiologic response into one record, above the level of the per-session procedure that exists today.
 - `SpaceflightFitnessAssessment` - a periodic fitness-test panel (VO₂peak, isokinetic strength, IMTP) distinct from the routine session measures.
 
-Venous flow and hemostasis profiles are the concern of the [Cardiovascular Countermeasures](cardiovascular-countermeasures.html) page, which defines the IJV flow, pressure, area and Flow Directionality Index profiles.
+Venous flow and hemostasis profiles are the concern of the [Cardiovascular Countermeasures](cardiovascular-countermeasures.html) page, which defines the IJV flow, pressure, area and Flow Directionality Index profiles. For low-load exploration resistance training, see [Blood Flow Restriction Training](blood-flow-restriction.html). Related musculoskeletal and NASA operational profiles include [Bone Density Observation](StructureDefinition-bone-density-observation.html), [Space Joint Health Assessment](StructureDefinition-space-joint-health-assessment.html), and the `MEDB 5.1–5.3` fitness questionnaires on [NASA Medical Requirements](nasa-medical-requirements.html).
 
 #### Data Architecture
 
@@ -79,9 +79,9 @@ All measurements link to **MissionContext** extensions used throughout the IG.
 
 New code systems and value sets:
 
-- **[SpaceExerciseModalityCS](CodeSystem-space-exercise-modality-cs.html)**: treadmill, cycle-ergometer, ARED-resistive, resistive-squat, resistive-deadlift, ag-centrifuge
+- **[SpaceExerciseModalityCS](CodeSystem-space-exercise-modality-cs.html)**: `treadmill`, `cycle-ergometer`, `ared-resistive`, `resistive-squat`, `resistive-deadlift`, `resistive-calfraise`, `elastic-band`, `body-weight-sim`, `ag-centrifuge`
 - **[SpaceExerciseModalityVS](ValueSet-space-exercise-modality-vs.html)**: ValueSet for space exercise modalities
-- **[SpacePerformanceMetricCS](CodeSystem-space-performance-metric-cs.html)**: mean-power, peak-power, simulated-bw, total-work, vo2-surrogate, recovery-hr
+- **[SpacePerformanceMetricCS](CodeSystem-space-performance-metric-cs.html)**: `mean-power`, `peak-power`, `simulated-bw`, `total-work`, `vo2-surrogate`, `recovery-hr`, `hr-reserve-percent`, `ground-reaction-force`, `resistance-level`, `cadence`
 - **[SpacePerformanceMetricVS](ValueSet-space-performance-metric-vs.html)**: ValueSet for exercise performance metrics
 - **[EVSUnitsVS](ValueSet-evs-units-vs.html)**: Exercise Vital Sign (EVS) unit measurements
 
@@ -492,11 +492,11 @@ The panel carries no value of its own. It names the three measures above through
 
 ### Architectural Alignment
 
-This content extends the existing **Fitness** / **Exercise Countermeasures** section of the Aerospace Medicine IG and integrates tightly with:
-- Cardiovascular Countermeasures (LBNP, IJV hemodynamics, cephalad fluid shift)
-- Neutral Buoyancy and EVA simulation
-- Radiation Tracking
-- Longitudinal astronaut health surveillance
+This module integrates with:
+- [Cardiovascular Countermeasures](cardiovascular-countermeasures.html) (LBNP, IJV hemodynamics, cephalad fluid shift)
+- [Blood Flow Restriction Training](blood-flow-restriction.html) (low-mass exploration resistance countermeasures)
+- [SCUBA Training](scuba-training.html) and [EVA Systems](eva-systems.html) (neutral buoyancy and EVA workload)
+- [Radiation Tracking](radiation-tracking.html) and [NASA Medical Requirements](nasa-medical-requirements.html) (`MEDB 5.1–5.3`)
 
 It supports a unified **Physiologic Countermeasure + Hemostasis Monitoring** framework for exploration missions.
 

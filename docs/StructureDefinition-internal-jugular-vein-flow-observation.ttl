@@ -17,11 +17,11 @@
      fhir:v "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/internal-jugular-vein-flow-observation"^^xsd:anyURI ;
      fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/internal-jugular-vein-flow-observation>
   ] ; # 
-  fhir:version [ fhir:v "0.7.2"] ; # 
+  fhir:version [ fhir:v "0.7.4"] ; # 
   fhir:name [ fhir:v "InternalJugularVeinFlowObservation"] ; # 
   fhir:title [ fhir:v "Internal Jugular Vein Flow Observation"] ; # 
   fhir:status [ fhir:v "active"] ; # 
-  fhir:date [ fhir:v "2026-12-07T12:58:35-07:00"^^xsd:dateTime] ; # 
+  fhir:date [ fhir:v "2026-12-07T17:06:53-07:00"^^xsd:dateTime] ; # 
   fhir:publisher [ fhir:v "MITRE"] ; # 
   fhir:contact ( [
      fhir:name [ fhir:v "MITRE" ] ;
@@ -589,7 +589,7 @@
        fhir:path [ fhir:v "Observation.extension" ] ;
        fhir:sliceName [ fhir:v "flightDay" ] ;
        fhir:short [ fhir:v "Flight Day" ] ;
-       fhir:definition [ fhir:v "Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)" ] ;
+       fhir:definition [ fhir:v "Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N)." ] ;
        fhir:min [ fhir:v "0"^^xsd:nonNegativeInteger ] ;
        fhir:max [ fhir:v "1" ] ;
        fhir:base [

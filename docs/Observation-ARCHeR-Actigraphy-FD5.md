@@ -1,4 +1,4 @@
-# ARCHeR Actigraphy - Flight Day 5 - Aerospace Medicine Implementation Guide v0.7.2
+# ARCHeR Actigraphy - Flight Day 5 - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -12,7 +12,7 @@ Profile: [ARCHeR Actigraphy Observation](StructureDefinition-archer-actigraphy-o
 
 Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
-**Mission Context**: [Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2027-09-01 00:00:00+0000 --> (ongoing)](Encounter-Artemis-IV-Mission.md)
+**Mission Context**: [Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2028-09-01 00:00:00+0000 --> (ongoing)](Encounter-Artemis-IV-Mission.md)
 
 **Mission Phase**: Outbound Transit
 
@@ -24,7 +24,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 **subject**: [Jane Astronaut Female, DoB: 1980-01-01 ( https://awatson1978.github.io/aerospace-medicine-ig/identifier/astronaut-id#AST-001)](Patient-ExampleAstronaut.md)
 
-**effective**: 2028-03-20 00:00:00+0000 --> 2028-03-21 00:00:00+0000
+**effective**: 2028-09-06 00:00:00+0000 --> 2028-09-07 00:00:00+0000
 
 > **component****code**:Interdaily Stability (IS)**value**: 0.72 1(Details: UCUM code1 = '1')
 
@@ -98,8 +98,8 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
     "reference" : "Patient/ExampleAstronaut"
   },
   "effectivePeriod" : {
-    "start" : "2028-03-20T00:00:00Z",
-    "end" : "2028-03-21T00:00:00Z"
+    "start" : "2028-09-06T00:00:00Z",
+    "end" : "2028-09-07T00:00:00Z"
   },
   "component" : [
     {

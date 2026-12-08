@@ -1,4 +1,4 @@
-# ISRU Metrics - Aerospace Medicine Implementation Guide v0.7.2
+# ISRU Metrics - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/isru-metrics-cs | *Version*:0.7.2 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/isru-metrics-cs | *Version*:0.7.4 |
 | Active as of 2026-12-07 | *Computable Name*:ISRUMetricsCS |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -28,12 +28,12 @@ Measurement codes for in-situ resource utilization (ISRU) propellant production 
   "resourceType" : "CodeSystem",
   "id" : "isru-metrics-cs",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/isru-metrics-cs",
-  "version" : "0.7.2",
+  "version" : "0.7.4",
   "name" : "ISRUMetricsCS",
   "title" : "ISRU Metrics",
   "status" : "active",
   "experimental" : true,
-  "date" : "2026-12-07T12:58:35-07:00",
+  "date" : "2026-12-07T17:06:53-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

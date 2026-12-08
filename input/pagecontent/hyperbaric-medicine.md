@@ -41,9 +41,9 @@ Decompression sickness risk is a key concern shared by divers and astronauts. Th
 - **Symptoms**: Detailed symptom tracking and progression
 - **Treatment Response**: Hyperbaric therapy effectiveness
 
-**Associated Procedures:**
-- **[`DecompressionProtocol`](StructureDefinition-decompression-protocol.html)**: Standardized decompression procedures
-- **[`BarotraumaAssessment`](StructureDefinition-barotrauma-assessment.html)**: Assessment of pressure-related injuries
+**Associated Procedures & Assessments:**
+- **[`DecompressionProtocol`](StructureDefinition-decompression-protocol.html)** (`Procedure`): Standardized decompression procedures
+- **[`BarotraumaAssessment`](StructureDefinition-barotrauma-assessment.html)** (`Observation`): Clinical assessment of pressure-related injuries
 
 Comprehensive DCS management begins with rapid symptom identification (joint pain, neurological signs) and classification of severity. If DCS is suspected, the affected individual is promptly transferred to hyperbaric treatment. Treatment response is closely monitored: symptoms are recorded before, during, and after recompression therapy, ensuring that the protocol (for example, U.S. Navy Treatment Table 6) is followed and adjusted as needed. After treatment, **outcome assessment** documents resolution or any residual deficits. Detailed medical notes and follow-up evaluations inform the astronaut's return-to-training timeline. Training programs also analyze DCS incidents to improve prevention: gas switch schedules, depth and time limits, and pre-dive oxygen prebreathe are reviewed in light of any "near miss" or decompression case. This iterative profiling of DCS events and responses supports evidence-based refinements to both dive practices and spaceflight prebreathe protocols.
 
@@ -73,24 +73,25 @@ Hyperbaric chamber operations demand rigorous quality assurance. All chamber har
 
 This implementation guide provides FHIR profiles for hyperbaric medicine and decompression management. The data model supports:
 
-- **Condition Documentation**: Using the [`DecompressionSickness`](StructureDefinition-decompression-sickness.html) profile for DCS cases and [`BarotraumaAssessment`](StructureDefinition-barotrauma-assessment.html) for pressure injuries
-- **Treatment Protocols**: Via the [`HyperbaricTreatment`](StructureDefinition-hyperbaric-treatment.html) and [`EnhancedHyperbaricTreatment`](StructureDefinition-enhanced-hyperbaric-treatment.html) profiles
-- **Facility Management**: Through the [`HyperbaricChamber`](StructureDefinition-hyperbaric-chamber.html) location profile
-- **Decompression Procedures**: Using the [`DecompressionProtocol`](StructureDefinition-decompression-protocol.html) profile
+- **Condition & Assessment Documentation**: Using the [`DecompressionSickness`](StructureDefinition-decompression-sickness.html) (`Condition`) profile for DCS cases and [`BarotraumaAssessment`](StructureDefinition-barotrauma-assessment.html) (`Observation`) for pressure-injury assessments
+- **Treatment Protocols**: Via the [`HyperbaricTreatment`](StructureDefinition-hyperbaric-treatment.html) and [`EnhancedHyperbaricTreatment`](StructureDefinition-enhanced-hyperbaric-treatment.html) (`Procedure`) profiles
+- **Facility Management**: Through the [`HyperbaricChamber`](StructureDefinition-hyperbaric-chamber.html) (`Location`) profile
+- **Decompression Procedures**: Using the [`DecompressionProtocol`](StructureDefinition-decompression-protocol.html) (`Procedure`) profile
 
 The table below groups these profiles by the kind of record each one produces.
 
 | Profile Category | Primary Profiles | Purpose |
 |------------------|------------------|---------|
-| **Conditions** | [`DecompressionSickness`](StructureDefinition-decompression-sickness.html), [`BarotraumaAssessment`](StructureDefinition-barotrauma-assessment.html) | Document DCS cases and pressure-related injuries |
+| **Conditions** | [`DecompressionSickness`](StructureDefinition-decompression-sickness.html) | Document DCS cases |
+| **Assessments (Observations)** | [`BarotraumaAssessment`](StructureDefinition-barotrauma-assessment.html) | Document pressure-related injury assessments |
 | **Treatments** | [`HyperbaricTreatment`](StructureDefinition-hyperbaric-treatment.html), [`EnhancedHyperbaricTreatment`](StructureDefinition-enhanced-hyperbaric-treatment.html) | Capture hyperbaric therapy protocols and outcomes |
 | **Facilities** | [`HyperbaricChamber`](StructureDefinition-hyperbaric-chamber.html) | Track chamber specifications and capabilities |
 | **Protocols** | [`DecompressionProtocol`](StructureDefinition-decompression-protocol.html) | Standardize decompression procedures |
 
 ### Examples
 
-- [Example Hyperbaric Chamber](Location-ExampleHyperbaricChamber.html) and [NASA Hyperbaric Facility](Location-NASAHyperbaricFacility.html): chamber locations recorded with the [`HyperbaricChamber`](StructureDefinition-hyperbaric-chamber.html) profile, showing chamber type, maximum pressure, and treatment capabilities.
-- [Hyperbaric Treatment Chamber](Location-HyperbaricChamberFacility.html): a plain Location record for a treatment facility attached to an underwater training centre.
+- [Example Hyperbaric Chamber](Location-ExampleHyperbaricChamber.html) and [NASA Hyperbaric Facility](Location-NASAHyperbaricFacility.html): chamber locations recorded with the [`HyperbaricChamber`](StructureDefinition-hyperbaric-chamber.html) profile (the profile supports extensions for chamber type, maximum pressure, and treatment capabilities).
+- [Hyperbaric Treatment Chamber](Location-HyperbaricChamberFacility.html): a plain Location record for a treatment facility attached to an underwater training center.
 
 ### Standardized Terminologies
 
@@ -105,8 +106,8 @@ This implementation guide defines code systems and value sets for hyperbaric med
 #### Value Sets for Implementation
 - **[`DivingMedicalExaminations`](ValueSet-diving-medical-examinations-vs.html)**: Standardized diving medical assessments
 - **[`DecompressionProcedures`](ValueSet-decompression-procedures-vs.html)**: Decompression treatment and safety procedures
-- **[`HyperbaricCapabilities`](ValueSet-hyperbaric-capabilities-vs.html)**: Chamber capability codes
-- **[`HyperbaricChamberType`](ValueSet-hyperbaric-chamber-type-vs.html)**: Chamber type codes
+- **[`HyperbaricCapabilitiesVS`](ValueSet-hyperbaric-capabilities-vs.html)**: Chamber capability codes
+- **[`HyperbaricChamberTypeVS`](ValueSet-hyperbaric-chamber-type-vs.html)**: Chamber type codes
 
 ### References
 

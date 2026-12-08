@@ -21,8 +21,8 @@ Usage: #example
 * category = $obs-cat#exam "Exam"
 * code = $sct#30920001 "Circadian rhythm"
 * subject = Reference(Patient/ExampleAstronaut)
-* effectivePeriod.start = "2028-03-20T00:00:00Z"
-* effectivePeriod.end = "2028-03-21T00:00:00Z"
+* effectivePeriod.start = "2028-09-06T00:00:00Z"
+* effectivePeriod.end = "2028-09-07T00:00:00Z"
 
 * component[restActivityRhythm].code = ActigraphyMetricCS#interdaily-stability "Interdaily Stability (IS)"
 * component[restActivityRhythm].valueQuantity.value = 0.72
@@ -52,7 +52,7 @@ Usage: #example
 Instance: Immune-Panel-PreFlight
 InstanceOf: ImmuneBiomarkerPanel
 Title: "Immune Biomarker Panel - Pre-flight Baseline"
-Description: "Pre-flight baseline immune biomarker panel for Artemis II crew member"
+Description: "Pre-flight baseline immune biomarker panel for Artemis IV crew member"
 Usage: #example
 * insert SyntheticExample
 
@@ -60,7 +60,7 @@ Usage: #example
 * category = $obs-cat#laboratory "Laboratory"
 * code = ImmuneBiomarkerCS#immune-panel "Immune Function Panel"
 * subject = Reference(Patient/ExampleAstronaut)
-* effectiveDateTime = "2028-02-15T10:00:00Z"
+* effectiveDateTime = "2028-08-02T10:00:00Z"
 
 * component[il6].code = ImmuneBiomarkerCS#il-6 "Interleukin-6 (IL-6)"
 * component[il6].valueQuantity.value = 1.5
@@ -110,7 +110,7 @@ Usage: #example
 * category = $obs-cat#exam "Exam"
 * code = NASAStandardMeasuresCS#grip-strength "Grip Strength"
 * subject = Reference(Patient/ExampleAstronaut)
-* effectiveDateTime = "2028-02-15T14:00:00Z"
+* effectiveDateTime = "2028-08-02T14:00:00Z"
 * valueQuantity.value = 45.2
 * valueQuantity.unit = "kg"
 * valueQuantity.system = $ucum

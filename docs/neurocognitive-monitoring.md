@@ -1,4 +1,4 @@
-# Neurocognitive Monitoring - Aerospace Medicine Implementation Guide v0.7.2
+# Neurocognitive Monitoring - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **Neurocognitive Monitoring**
@@ -24,7 +24,7 @@ Spaceflight induces structural and functional brain changes (cephalad fluid shif
 * Elevated blood biomarkers of brain injury and degeneration
 * Spaceflight Associated Neuro-Ocular Syndrome (SANS) — severity increases with mission duration
 
-These findings come from Roberts et al. (2019), which compared pre- and post-flight MRI in long-duration crews; the full citation is in the References section below.
+These neuroimaging findings come from Roberts et al. (2019), which compared pre- and post-flight MRI in long-duration crews (blood biomarkers of brain injury were reported separately by zu Eulenburg et al., **JAMA Neurology**, 2021); see the References section below.
 
 ### Cognition Test Battery
 
@@ -129,7 +129,7 @@ The neurocognitive profiles below are design intent for a future ballot cycle. N
 * `NeurocognitiveDomainVS` - a value set for the underlying domains (attention, processing speed, working memory, spatial orientation).
 * `NeurobehavioralOperationalStateVS` - readiness states derived from the above.
 
-Mission-phase tagging does not need a new code system: use the existing [MissionPhaseCS](CodeSystem-mission-phase-cs.md), which already carries pre-flight, launch-ascent, transit, orbital-ops, surface-ops, and post-flight phases.
+Mission-phase tagging does not need a new code system: use the existing [MissionPhaseCS](CodeSystem-mission-phase-cs.md), which already carries `pre-flight`, `launch-ascent`, `transit-outbound`, `orbital-ops`, `lunar-surface-ops`, `mars-surface-ops`, `transit-return`, `post-flight-acute`, and `post-flight-reconditioning` phases.
 
 #### Example Use Cases
 
@@ -140,11 +140,11 @@ Mission-phase tagging does not need a new code system: use the existing [Mission
 
 This content extends existing IG patterns for longitudinal physiologic monitoring and operational risk management. It integrates naturally with:
 
-* Radiation Exposure Tracking
-* Sleep and Fatigue Monitoring
-* Vestibular Adaptation
-* Behavioral Health / Mental Health
-* EVA Workload Assessment
+* [Radiation Tracking](radiation-tracking.md)
+* [Mental Health](mentalhealth.md) (behavioral health, PVT reaction time, and sleep/circadian monitoring)
+* [Motion Sickness](motion-sickness.md) and [SCUBA Training](scuba-training.md) (vestibular adaptation)
+* [Metabolic Hibernation](metabolic-hibernation.md) (sleep preservation and circadian profiles)
+* [EVA Systems](eva-systems.md) (EVA cognitive workload assessment)
 
 It supports the broader **Environmental Exposure + Physiologic Countermeasure** framework and real-time operational readiness analytics.
 

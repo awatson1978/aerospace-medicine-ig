@@ -1,4 +1,4 @@
-# Motion Sickness - Aerospace Medicine Implementation Guide v0.7.2
+# Motion Sickness - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **Motion Sickness**
@@ -57,7 +57,7 @@ Each stage of an SMS episode maps onto a different FHIR resource: the diagnosis 
 | [SpaceAdverseEvent](StructureDefinition-space-adverse-event.md) | AdverseEvent | Medication adverse events (e.g., urinary retention, sedation) |
 | [AntiemeticCarePlan](StructureDefinition-antiemetic-care-plan.md) | CarePlan | Prophylactic and rescue treatment protocols |
 
-All four resource types carry the shared [MissionContext](StructureDefinition-mission-context.md), [GravityContext](StructureDefinition-gravity-context.md), and [FlightDay](StructureDefinition-flight-day.md) extensions, so an episode can be placed on a mission timeline alongside radiation, exercise, and behavioral health data.
+These profiles reuse the shared mission-context extensions so episodes align on a mission timeline alongside [radiation](radiation-tracking.md), [exercise](fitness.md), and [behavioral health](mentalhealth.md) data: `SpaceMotionSicknessCondition` carries [MissionContext](StructureDefinition-mission-context.md), [GravityContext](StructureDefinition-gravity-context.md), and [FlightDay](StructureDefinition-flight-day.md); `AntiemeticAdministration` carries `MissionContext` and `GravityContext`; `SpaceAdverseEvent` carries `MissionContext` and `FlightDay`; and `AntiemeticCarePlan` carries `MissionContext` (`AntiemeticMedication` is a product definition without mission-context extensions).
 
 ### Adverse Events
 

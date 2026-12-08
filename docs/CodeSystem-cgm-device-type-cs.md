@@ -1,4 +1,4 @@
-# CGM Device Type Code System - Aerospace Medicine Implementation Guide v0.7.2
+# CGM Device Type Code System - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/cgm-device-type-cs | *Version*:0.7.2 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/cgm-device-type-cs | *Version*:0.7.4 |
 | Active as of 2026-12-07 | *Computable Name*:CGMDeviceTypeCS |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -28,12 +28,12 @@ Types of continuous glucose monitoring devices
   "resourceType" : "CodeSystem",
   "id" : "cgm-device-type-cs",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/cgm-device-type-cs",
-  "version" : "0.7.2",
+  "version" : "0.7.4",
   "name" : "CGMDeviceTypeCS",
   "title" : "CGM Device Type Code System",
   "status" : "active",
   "experimental" : true,
-  "date" : "2026-12-07T12:58:35-07:00",
+  "date" : "2026-12-07T17:06:53-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

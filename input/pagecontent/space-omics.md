@@ -49,8 +49,8 @@ Cornell Aerospace Medicine Biobank (CAMbank) stores viably frozen specimens for 
 
 #### Core Profiles
 
-- **[Multi-Omics Observation](StructureDefinition-multi-omics-observation.html)** – Captures platform, read counts, quality metrics, and cross-omics correlations for any assay (genomics, proteomics, metabolomics, etc.)
-- **[Space Molecular Sequence](StructureDefinition-space-molecular-sequence.html)** – Extends `MolecularSequence` with spaceflight context (mission phase, radiation exposure, microgravity duration, telomere dynamics)
+- **[Multi-Omics Observation](StructureDefinition-multi-omics-observation.html)** – Captures omics layer (`SpaceOmicsTypeVS`), specimen reference, platform/read-count components, and mission-phase/flight-day context for any assay (genomics, proteomics, metabolomics, etc.)
+- **[Space Molecular Sequence](StructureDefinition-space-molecular-sequence.html)** – Base `MolecularSequence` profile constraining `type`, `patient`, and `referenceSeq` (spaceflight-context extensions such as mission phase and telomere dynamics are planned for a future release)
 - **[Omics Risk Assessment](StructureDefinition-omics-risk-assessment.html)** – Personalized risk scores derived from multi-omic signatures (telomere, cytokine, immune activation, cell-type shifts)
 - **[Personalized Countermeasure Plan](StructureDefinition-personalized-countermeasure-plan.html)** – Links omics-derived risks to individualized interventions (exercise, nutrition, pharmacologic, sleep, radiation countermeasures)
 - **[Biobank Location](StructureDefinition-biobank-location.html)** (extension) – Records where a specimen is banked so that a Specimen can be traced back to CAMbank or another repository
@@ -69,7 +69,7 @@ Cornell Aerospace Medicine Biobank (CAMbank) stores viably frozen specimens for 
 
 - [Space Omics Type Code System](CodeSystem-space-omics-type-cs.html) and [Value Set](ValueSet-space-omics-type-vs.html) – genomics, transcriptomics, proteomics, metabolomics, epigenomics, microbiomics, lipidomics
 - [Expanded Specimen Type Code System](CodeSystem-expanded-specimen-type-cs.html) and [Value Set](ValueSet-expanded-specimen-type-vs.html) – dried-blood-spot, extracellular-vesicle, nasal/skin/oral/gut microbiome samples, hair-follicle, exhaled-breath-condensate
-- Mission context for an omics observation uses the shared [Mission Phase](CodeSystem-mission-phase-cs.html) and [Gravity Context](CodeSystem-gravity-context-cs.html) code systems rather than an omics-specific value set
+- Mission context for an omics observation uses the shared [MissionContext](StructureDefinition-mission-context.html), [MissionPhase](StructureDefinition-mission-phase.html) ([MissionPhaseCS](CodeSystem-mission-phase-cs.html)), and [FlightDay](StructureDefinition-flight-day.html) extensions rather than an omics-specific value set
 
 #### Proposed Terminology (not yet defined)
 - `SpaceOmicsPlatformCS` – specific assay platforms (WGS, snRNA-seq, cfRNA, spatial-transcriptomics, untargeted-proteomics); the Space Omics Type codes above cover the omics layer but not the platform

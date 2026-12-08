@@ -1,4 +1,4 @@
-# EVA Systems - Aerospace Medicine Implementation Guide v0.7.2
+# EVA Systems - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **EVA Systems**
@@ -21,30 +21,21 @@ This page defines FHIR profiles for xEVAS suit definitions, provisioning records
 
 #### Recommended Resources
 
-* `Device` – spacesuit hardware
-* `SupplyDelivery` / `Inventory` – provisioning and logistics
-* `Observation` / `RiskAssessment` – redundancy and status tracking
+* `Device` / `DeviceDefinition` – spacesuit hardware and model specifications
+* `SupplyDelivery` – provisioning and logistics
+* `Observation` / `RiskAssessment` – redundancy, status, and DCS risk tracking
 * `Procedure` – EVA operations and maintenance
 
 #### Core Profiles
 
-* **[xEVAS Suit Definition](StructureDefinition-xevas-suit-definition.md)** – Standardized description of a specific xEVAS suit model with: 
-* Model / configuration (xEMU, AxEMU, etc.)
-* Capabilities (mobility, life support duration, thermal control)
-* Operational parameters (maximum EVA duration, pressure, consumable capacities)
-* Current configuration, via the [Suit Operational State](StructureDefinition-suit-operational-state.md) extension
- 
-* **[EVA Suit Provisioning Record](StructureDefinition-eva-suit-provisioning-record.md)** – Tracks logistics and delivery of suits and components: 
-* Delivery status, serial numbers, and configuration
-* Assigned crewmember and mission manifest
-* Chain-of-custody and planetary-protection compliance
- 
-* **[Suit Redundancy Assessment](StructureDefinition-suit-redundancy-assessment.md)** – Captures current redundancy status for EVA operations: 
-* Number of operational suits vs. required spares
-* Consumables status (oxygen, battery, water, CO₂ scrubber)
-* Maintenance history and remaining life
-* Risk flags for mission-critical shortfalls
- 
+* **[xEVAS Suit Definition](StructureDefinition-xevas-suit-definition.md)** – Standardized `DeviceDefinition` for a spacesuit model capturing model name, manufacturer, physical/operational properties (such as maximum operating pressure and EVA duration), and gravity context. Individual suit `Device` instances can record their current configuration via the [Suit Operational State](StructureDefinition-suit-operational-state.md) extension.
+* **[EVA Suit Provisioning Record](StructureDefinition-eva-suit-provisioning-record.md)** – `SupplyDelivery` profile tracking suit provisioning status, supplied suit quantity/device reference, occurrence date, and destination.
+* **[Suit Redundancy Assessment](StructureDefinition-suit-redundancy-assessment.md)** – `Observation` profile capturing primary suit status, backup suit status, aggregate consumables remaining (hours), and next maintenance due date.
+
+#### Related EVA Clinical & Operational Profiles
+
+* **[DCS Risk Assessment](StructureDefinition-dcs-risk-assessment.md)** – Individualized EVA decompression sickness susceptibility assessment
+* **[EVA Procedure](StructureDefinition-eva-procedure.md)** and **[Mars EVA Procedure](StructureDefinition-mars-eva-procedure.md)** – Lunar and Martian extravehicular activity procedure profiles
 
 #### Proposed Profiles (not yet defined)
 
@@ -73,7 +64,9 @@ This page defines FHIR profiles for xEVAS suit definitions, provisioning records
 
 This content integrates with:
 
-* Crew Health Monitoring (EVA physiological data)
+* [Artemis](missions-artemis.md) and [Mars Direct](missions-marsdirect.md) (lunar and Mars EVA operations)
+* [Hyperbaric Medicine](hyperbaric-medicine.md) and [SCUBA Training](scuba-training.md) (EVA prebreathe, DCS risk, and neutral buoyancy training)
+* [NASA Medical Requirements](nasa-medical-requirements.md) (`MEDB 6.1` EVA Medical Requirements and `MR087S` Prebreathe Protocol)
 * [Space Telemedicine](space-telemedicine.md) (real-time suit telemetry consults)
 * [Crew Evacuation and Emergency Response](crew-rescue.md) (EVA abort scenarios)
 * [Planetary Protection](planetary-protection.md) (suit decontamination)

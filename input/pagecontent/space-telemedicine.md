@@ -58,11 +58,13 @@ This page defines FHIR profiles for telemedicine encounters, consult requests, d
   - subject constrained to the [Astronaut](StructureDefinition-astronaut.html) profile
   - Network provider (Starlink, LunaNet, DSN, TDRS) and autonomy level (real-time, delayed, autonomous) are intended additions and are not yet modeled
 
-- **[Telemedicine Consult Request](StructureDefinition-telemedicine-consult-request.html)** – Extends `ServiceRequest` for CMO-to-ground specialist requests, including urgency, suspected condition, and available onboard data
+- **[Telemedicine Consult Request](StructureDefinition-telemedicine-consult-request.html)** – Extends `ServiceRequest` for CMO-to-ground specialist requests, capturing modality code, clinical reason (`reasonCode`), and consultation notes (`note`)
 
-- **[Telemedicine Communication](StructureDefinition-telemedicine-communication.html)** – Extends `CommunicationRequest` for transmission of images, video, waveforms, or device telemetry with payload metadata and quality metrics
+- **[Telemedicine Communication](StructureDefinition-telemedicine-communication.html)** – Extends `CommunicationRequest` for asynchronous or real-time transmission of clinical messages, images, or telemetry
 
-- **[Telemedicine Device](StructureDefinition-telemedicine-device.html)** – Extends `Device` for specialized hardware (remote ultrasound probes, digital stethoscopes, handheld diagnostics) with calibration, connectivity, and latency characteristics
+- **[Telemedicine Device](StructureDefinition-telemedicine-device.html)** – Extends `Device` for telemedicine hardware (remote ultrasound probes, digital stethoscopes, handheld diagnostics) with device type, status, and mission context
+
+- **[Space POCUS](StructureDefinition-space-pocus.html)** *(related austere-care profile)* – Extends `Procedure` for remote-guided point-of-care ultrasound exams performed in flight
 
 #### Proposed Profiles (not yet defined)
 - `TelemedicineCarePlan` – Links encounters, consults, and transmitted data into a cohesive care episode

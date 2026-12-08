@@ -1,4 +1,4 @@
-# Blood Flow Restriction Training - Aerospace Medicine Implementation Guide v0.7.2
+# Blood Flow Restriction Training - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **Blood Flow Restriction Training**
@@ -30,28 +30,11 @@ A 2025 review in **npj Microgravity** (Hu et al.) and related Human Research Pro
 
 #### Core Profiles
 
-* **[BFRT Device](StructureDefinition-bfrt-device.md)** – Extends `Device` with: 
-* Cuff type (pneumatic, intelligent, elastic wrap)
-* Limb (upper/lower), target occlusion pressure, safety limits
-* Integrated sensors (pressure, heart rate, EMG)
- 
-* **[BFRT Procedure](StructureDefinition-bfrt-procedure.md)** – Documents a single BFRT session with: 
-* Occlusion pressure (via the [Occlusion Pressure](StructureDefinition-occlusion-pressure.md) extension), inflation/deflation timing, exercise modality
-* Gravity context (microgravity, lunar, Martian)
-* Real-time monitoring and adverse event flags
- 
-* **[BFRT Activity Definition](StructureDefinition-bfrt-activity-definition.md)** – Prescribed protocol template with: 
-* Sex-specific adaptations (via the [Sex-Specific Protocol](StructureDefinition-sex-specific-protocol.md) extension: cuff pressure, load, volume)
-* Session frequency, duration, progression rules
-* Integration with traditional resistance or aerobic exercise
- 
-* **[BFRT Outcome Observation](StructureDefinition-bfrt-outcome-observation.md)** – Standardized results including: 
-* Muscle cross-sectional area (CSA)
-* Bone biomarkers (P1NP, CTX)
-* Muscle thickness (ultrasound)
-* Strength/endurance metrics
- 
-* **[BFRT Care Plan](StructureDefinition-bfrt-care-plan.md)** – Links BFRT activities into a comprehensive countermeasure plan addressing muscle atrophy and bone loss, with goals, monitoring schedule, and contingency rules
+* **[BFRT Device](StructureDefinition-bfrt-device.md)** – Extends `Device` with cuff type (`BFRTCuffTypeVS`: pneumatic, intelligent, elastic wrap), manufacturer/model/serial metadata, patient assignment, and mission context.
+* **[BFRT Procedure](StructureDefinition-bfrt-procedure.md)** – Documents a single BFRT session with protocol code, target `bodySite`, cuff `usedReference`, occlusion pressure (via the [Occlusion Pressure](StructureDefinition-occlusion-pressure.md) extension), gravity context, and session notes.
+* **[BFRT Activity Definition](StructureDefinition-bfrt-activity-definition.md)** – Prescribed protocol template carrying protocol code, [Sex-Specific Protocol](StructureDefinition-sex-specific-protocol.md) extension, and regimen parameters.
+* **[BFRT Outcome Observation](StructureDefinition-bfrt-outcome-observation.md)** – Standardized results including muscle cross-sectional area (CSA), bone turnover biomarkers (P1NP, CTX), and muscle thickness.
+* **[BFRT Care Plan](StructureDefinition-bfrt-care-plan.md)** – Links BFRT activities into a countermeasure plan addressing muscle atrophy and bone loss.
 
 #### Proposed Profiles (not yet defined)
 

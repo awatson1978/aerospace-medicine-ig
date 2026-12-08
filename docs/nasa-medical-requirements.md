@@ -1,4 +1,4 @@
-# NASA Medical Requirements - Aerospace Medicine Implementation Guide v0.7.2
+# NASA Medical Requirements - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **NASA Medical Requirements**
@@ -9,9 +9,9 @@
 
 NASA's Medical Requirements Integration Documents (MRIDs) define the standardized data collection requirements for crew health assessment across all phases of spaceflight. Maintained under the JSC28913 baseline by NASA's Medical Operations division at Johnson Space Center, the MRID system ensures consistent, traceable health monitoring from preflight certification through postflight reconditioning.
 
-Each MRID specifies what data must be collected, who it applies to, when it is required, and how the data is archived. The documents are organized into major categories: the **Medical Evaluation Documents Board (MEDB)** series covers clinical assessments performed directly on crew members, while the **Medical Requirements (MR)** series covers environmental monitoring, equipment management, and operational medical support.
+Each MRID specifies what data must be collected, who it applies to, when it is required, and how the data is archived. The documents are organized into major categories: the **Medical Evaluation Documents, Volume B (MEDB)** series covers clinical assessments performed directly on crew members, while the **Medical Requirements (MR)** series covers environmental monitoring, equipment management, and operational medical support. The tables below cover a curated subset of the JSC 28913 MRID baseline.
 
-The original MRID documentation is maintained in the [MRID document library](https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12) of NASA's Life Sciences Data Archive (LSDA), hosted on the NASA Life Sciences Portal (NLSP). The portal does not expose stable links to individual documents, so the tables below name each MRID in plain text and link instead to this guide's FHIR Questionnaire representation of it. Each questionnaire records its provenance in `meta.source`, which points back to the NLSP MRID library. Every questionnaire conforms to the [MRID Questionnaire](StructureDefinition-mrid-questionnaire.md) profile, which fixes the metadata group (MRID number, sponsor, discipline, purpose, deliverables) that all of them share.
+The original MRID documentation is maintained in the [MRID document library](https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12) of NASA's Life Sciences Data Archive (LSDA), hosted on the NASA Life Sciences Portal (NLSP). The portal does not expose stable links to individual documents, so the tables below name each MRID in plain text and link instead to this guide's FHIR Questionnaire representation of it. Each questionnaire records its provenance in `meta.source`, which points back to the NLSP MRID library. The instances currently use base FHIR `Questionnaire` with a shared overview metadata group (MRID number, sponsor, discipline, purpose, deliverables), alongside the target [MRID Questionnaire](StructureDefinition-mrid-questionnaire.md) profile.
 
 In the tables, **L-** dates count down to launch and **R+** dates count from return; for example, L-60 days means 60 days before launch and R+3 days means three days after landing.
 
@@ -108,6 +108,12 @@ Operational medical requirements cover the logistics of maintaining medical capa
 | MR050L | [Pharmaceutical Management](Questionnaire-MR050LPharmaceuticalManagementQuestionnaire.md) | ISS operations - all crew | Resource management - medication safety | In-flight continuous |
 | MR032L | [Telemedicine Setup](Questionnaire-MR032LTelemedicineSetupQuestionnaire.md) | All ISS crew | Mission support - remote medical capability | Preflight training; in-flight verification |
 | MR008L | [Medical Hardware Maintenance](Questionnaire-MR008LMedicalHardwareMaintenanceQuestionnaire.md) | All on-orbit and ground medical equipment | Equipment management - calibration and maintenance | Continuous maintenance scheduling |
+
+### Terminology and Related Clinical Pages
+
+* **Phase Mapping:** [MissionPhaseToNASAMissionPhase](ConceptMap-MissionPhaseToNASAMissionPhase.md) maps the granular clinical phases in `MissionPhaseCS` to the coarser NASA MRID timing phases (`NASAMissionPhaseCS`).
+* **Terminology Downloads:** [NASA.CodeSystems.ndjson](NASA.CodeSystems.ndjson) and [NASA.ValueSets.ndjson](NASA.ValueSets.ndjson) package the NASA MRID sponsors, disciplines, hardware, and timing code systems/value sets.
+* **Related Clinical Pages:** [Radiation Tracking](radiation-tracking.md) (MEDB 3.1, MR092L, MR093L), [Exercise & Fitness](fitness.md) (MEDB 5.1–5.3), [EVA Systems](eva-systems.md) (MEDB 6.1, MR087S), [Mental Health](mentalhealth.md) (MEDB 7.1, 7.4, 7.5), [Life Support Systems (ECLSS)](eclss.md) (MR022S, MR051L, MR054L), and [Space Telemedicine](space-telemedicine.md) (MR032L).
 
 ### References
 

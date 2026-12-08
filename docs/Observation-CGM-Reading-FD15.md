@@ -1,4 +1,4 @@
-# CGM Glucose Reading - Flight Day 15 - Aerospace Medicine Implementation Guide v0.7.2
+# CGM Glucose Reading - Flight Day 15 - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -12,7 +12,7 @@ Profile: [Space CGM Observation](StructureDefinition-space-cgm-observation.md)
 
 Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
-**Mission Context**: [Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2027-09-01 00:00:00+0000 --> (ongoing)](Encounter-Artemis-IV-Mission.md)
+**Mission Context**: [Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2028-09-01 00:00:00+0000 --> (ongoing)](Encounter-Artemis-IV-Mission.md)
 
 **Flight Day**: 15
 
@@ -28,7 +28,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 **value**: 105 mg/dL(Details: UCUM codemg/dL = 'mg/dL')
 
-**device**: [Device: extension = ->Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2027-09-01 00:00:00+0000 --> (ongoing); status = active; manufacturer = Dexcom, Inc.; serialNumber = DG7-2028-001; modelNumber = G7; type = Dexcom G7](Device-CGM-Dexcom-G7-001.md)
+**device**: [Device: extension = ->Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2028-09-01 00:00:00+0000 --> (ongoing); status = active; manufacturer = Dexcom, Inc.; serialNumber = DG7-2028-001; modelNumber = G7; type = Dexcom G7](Device-CGM-Dexcom-G7-001.md)
 
 > **component****code**:Time in Range (TIR)**value**: 85 %(Details: UCUM code% = '%')
 

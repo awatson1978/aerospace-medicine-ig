@@ -1,4 +1,4 @@
-# Space Health Implementation Guide - Aerospace Medicine Implementation Guide v0.7.2
+# Space Health Implementation Guide - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **Space Health Implementation Guide**
@@ -7,7 +7,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth | *Version*:0.7.2 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth | *Version*:0.7.4 |
 | Draft as of 2026-12-07 | *Computable Name*:AerospaceMedicineIG |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -65,23 +65,20 @@ The profiles and examples in this guide were organized around a set of mission s
 
 ### Provenance and Example Data
 
-Every example instance in this guide carries a `meta.source` that says where its data came from, so that a consuming system can tell test data from reference data. Synthetic subjects use `https://awatson1978.github.io/aerospace-medicine-ig/provenance/synthetic`; fictional characters (the Star Trek-named crew used to make the examples memorable) use `/provenance/fictional`; real facilities, agencies, and missions taken from public documents use `/provenance/public-record`; and instances transcribed from an external document carry that document's URL (the NASA Medical Requirements Integration Document questionnaires, for example, cite the NASA Life Sciences Portal library). Synthetic and fictional resources additionally carry the `HTEST` tag from `http://terminology.hl7.org/CodeSystem/v3-ActReason`, which marks them as test health data that must never be treated as a real patient record. [Catherine Janeway](Patient-janeway.md) is an example of a fictional patient, and [ExampleAstronaut](Patient-ExampleAstronaut.md) is the single synthetic subject used across the guide's clinical examples.
+Every example instance in this guide carries a `meta.source` that says where its data came from, so that a consuming system can tell test data from reference data. Synthetic subjects use `https://awatson1978.github.io/aerospace-medicine-ig/provenance/synthetic`; fictional characters (the Star Trek-named crew used to make the examples memorable) use `/provenance/fictional`; real facilities, agencies, and missions taken from public documents use `/provenance/public-record`; and instances transcribed from an external document carry that document's URL (the NASA Medical Requirements Integration Document questionnaires, for example, cite the NASA Life Sciences Portal library). Synthetic and fictional resources additionally carry the `HTEST` tag from `http://terminology.hl7.org/CodeSystem/v3-ActReason`, which marks them as test health data that must never be treated as a real patient record. [Kathryn Janeway](Patient-janeway.md) is an example of a fictional patient, and [ExampleAstronaut](Patient-ExampleAstronaut.md) is the primary synthetic subject used across the guide's clinical examples (supplemented by [MarsCrewMember1](Patient-MarsCrewMember1.md) and [MarsCrewMember2](Patient-MarsCrewMember2.md) in the Mars Direct scenarios).
 
 ### Roadmap
 
-The following topics are planned but not yet covered by a page or profile set in this guide:
+The following topics are planned for future expansion beyond the current pages and profile sets in this guide:
 
-* Medical imaging
-* Sensor calibration
-* Timekeeping
-* Fungal microbiome
-* Waste and water recycling
-* Lunar base and rover missions
-* Commercial space missions
-* Spacesuit environmental monitoring
-* Distance and location
-* Atmospherics
-* X-ray evaluation
+* Medical imaging (DICOM / orbital ultrasound workflows)
+* Sensor calibration and drift tracking
+* Deep-space timekeeping and relativistic synchronization
+* Fungal microbiome surveillance
+* Closed-loop waste and water recycling telemetry
+* Lunar base and pressurized rover operations
+* Commercial spaceflight mission profiles (beyond current NDJSON registries)
+* X-ray and radiographic evaluation
 
 ### Publication Notice and Acknowledgements
 
@@ -142,12 +139,12 @@ Significant portions of this Implementation Guide were developed with the assist
   "resourceType" : "ImplementationGuide",
   "id" : "mitre.fhir.spacehealth",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth",
-  "version" : "0.7.2",
+  "version" : "0.7.4",
   "name" : "AerospaceMedicineIG",
   "title" : "Aerospace Medicine Implementation Guide",
   "status" : "draft",
   "experimental" : true,
-  "date" : "2026-12-07T12:58:35-07:00",
+  "date" : "2026-12-07T17:06:53-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -4292,7 +4289,7 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "StructureDefinition/flight-day"
         },
         "name" : "Flight Day",
-        "description" : "Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)",
+        "description" : "Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).",
         "exampleBoolean" : false
       },
       {
@@ -4864,7 +4861,7 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "Observation/Immune-Panel-PreFlight"
         },
         "name" : "Immune Biomarker Panel - Pre-flight Baseline",
-        "description" : "Pre-flight baseline immune biomarker panel for Artemis II crew member",
+        "description" : "Pre-flight baseline immune biomarker panel for Artemis IV crew member",
         "exampleCanonical" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/immune-biomarker-panel"
       },
       {
@@ -7427,7 +7424,7 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "StructureDefinition/mrid-questionnaire"
         },
         "name" : "MRID Questionnaire Profile",
-        "description" : "Profile for NASA Medical Requirements Integration Document (MRID) questionnaires.\nThis profile standardizes the structure and metadata for MEDB (Medical Evaluation\nDocument Baseline) and MR (Medical Requirements) documents translated to FHIR\nQuestionnaire resources for structured data capture.\n\nAll MRID questionnaires follow a standard structure with groups for:\n- Medical Requirements Overview (MRID metadata)\n- Preflight Training\n- Preflight Activities\n- In-Flight Activities\n- Postflight Activities\n- Data Delivery\n- Domain-Specific Results (e.g., radiation doses, ECG findings)\n- Postflight Debrief\n\nThe profile supports SDC-compatible extensions for:\n- Launch context (astronaut/patient reference)\n- Observation extraction from QuestionnaireResponse",
+        "description" : "Profile for NASA Medical Requirements Integration Document (MRID) questionnaires.\nThis profile standardizes the structure and metadata for MEDB (Medical Evaluation\nDocuments, Volume B) and MR (Medical Requirements) documents translated to FHIR\nQuestionnaire resources for structured data capture.\n\nAll MRID questionnaires follow a standard structure with groups for:\n- Medical Requirements Overview (MRID metadata)\n- Preflight Training\n- Preflight Activities\n- In-Flight Activities\n- Postflight Activities\n- Data Delivery\n- Domain-Specific Results (e.g., radiation doses, ECG findings)\n- Postflight Debrief\n\nThe profile supports SDC-compatible extensions for:\n- Launch context (astronaut/patient reference)\n- Observation extraction from QuestionnaireResponse",
         "exampleBoolean" : false
       },
       {
@@ -9830,7 +9827,7 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "Condition/SMS-Episode-FD2"
         },
         "name" : "Space Motion Sickness Episode - Flight Day 2",
-        "description" : "Moderate SMS episode on flight day 2 during ISS expedition",
+        "description" : "Moderate SMS episode on flight day 2 during Artemis IV mission",
         "exampleCanonical" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-motion-sickness-condition"
       },
       {

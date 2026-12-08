@@ -1,4 +1,4 @@
-# SpaceX Starbase - Aerospace Medicine Implementation Guide v0.7.2
+# SpaceX Starbase - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

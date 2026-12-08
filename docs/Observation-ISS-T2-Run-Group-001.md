@@ -1,4 +1,4 @@
-# ISS T2 Treadmill Session - Activity Group - Aerospace Medicine Implementation Guide v0.7.2
+# ISS T2 Treadmill Session - Activity Group - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -14,7 +14,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 **Mission Context**: [Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2025-03-01 00:00:00+0000 --> (ongoing)](Encounter-ISS-Exp75-InFlight.md)
 
-**Exercise Device**: [Device: status = active; manufacturer = NASA; modelNumber = T2-TVIS; type =](Device-ISS-T2-Treadmill.md)
+**Exercise Device**: [Device: status = active; manufacturer = NASA; modelNumber = T2-COLBERT; type =](Device-ISS-T2-Treadmill.md)
 
 **Harness Load**: 75 %(Details: UCUM code% = '%')
 

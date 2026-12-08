@@ -17,6 +17,10 @@ Unlike radiation exposure or bone loss—which accumulate predictably and can be
 
 These profiles follow the same architectural patterns as radiation dosimetry and nutrition tracking—separating individual measurements, cumulative burden, and intervention documentation while linking all to mission context.
 
+##### Related Existing Profiles
+- **[Space Sleep Study](StructureDefinition-space-sleep-study.html)**, **[Actigraphy Observation](StructureDefinition-actigraphy-observation.html)**, and **[Circadian Rhythm Assessment](StructureDefinition-circadian-rhythm-assessment.html)**: Sleep architecture and circadian rhythm profiles (complementing behavioral mood/stress tracking)
+- **[Neurocognitive Monitoring](neurocognitive-monitoring.html)** and **[NASA Medical Requirements](nasa-medical-requirements.html)** (`MEDB 7.1`, `MEDB 7.4`, `MEDB 7.5`): Cognitive performance testing and NASA behavioral health MRID questionnaires
+
 ##### Proposed Profiles (not yet defined)
 
 - `IsolationRiskFactor` - an Observation profile for a single confinement or psychosocial stressor (interpersonal friction, sensory monotony, communication latency). Today these are recorded as plain Observations coded from [IsolationSyndromeFactorCS](CodeSystem-isolation-syndrome-factor-cs.html), and the [IsolationRisk](StructureDefinition-isolation-risk.html) extension carries the same concepts on a countermeasure Procedure; a dedicated profile would constrain the observation form.

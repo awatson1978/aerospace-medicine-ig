@@ -1,4 +1,4 @@
-# Space Telemedicine - Aerospace Medicine Implementation Guide v0.7.2
+# Space Telemedicine - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **Space Telemedicine**
@@ -66,9 +66,10 @@ This page defines FHIR profiles for telemedicine encounters, consult requests, d
 * subject constrained to the [Astronaut](StructureDefinition-astronaut.md) profile
 * Network provider (Starlink, LunaNet, DSN, TDRS) and autonomy level (real-time, delayed, autonomous) are intended additions and are not yet modeled
  
-* **[Telemedicine Consult Request](StructureDefinition-telemedicine-consult-request.md)** – Extends `ServiceRequest` for CMO-to-ground specialist requests, including urgency, suspected condition, and available onboard data
-* **[Telemedicine Communication](StructureDefinition-telemedicine-communication.md)** – Extends `CommunicationRequest` for transmission of images, video, waveforms, or device telemetry with payload metadata and quality metrics
-* **[Telemedicine Device](StructureDefinition-telemedicine-device.md)** – Extends `Device` for specialized hardware (remote ultrasound probes, digital stethoscopes, handheld diagnostics) with calibration, connectivity, and latency characteristics
+* **[Telemedicine Consult Request](StructureDefinition-telemedicine-consult-request.md)** – Extends `ServiceRequest` for CMO-to-ground specialist requests, capturing modality code, clinical reason (`reasonCode`), and consultation notes (`note`)
+* **[Telemedicine Communication](StructureDefinition-telemedicine-communication.md)** – Extends `CommunicationRequest` for asynchronous or real-time transmission of clinical messages, images, or telemetry
+* **[Telemedicine Device](StructureDefinition-telemedicine-device.md)** – Extends `Device` for telemedicine hardware (remote ultrasound probes, digital stethoscopes, handheld diagnostics) with device type, status, and mission context
+* **[Space POCUS](StructureDefinition-space-pocus.md)** **(related austere-care profile)** – Extends `Procedure` for remote-guided point-of-care ultrasound exams performed in flight
 
 #### Proposed Profiles (not yet defined)
 

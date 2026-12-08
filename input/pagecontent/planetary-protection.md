@@ -11,7 +11,7 @@ Recent work on the survival of NASA-cleanroom microbial isolates under simulated
 
 ### COSPAR Planetary Protection Categories
 
-COSPAR assigns each mission a category based on the target body and mission type, and the category determines how much bioburden control is required. The summary below follows the COSPAR Policy on Planetary Protection (2021 revision); the policy itself defines subcategories (for example IVa, IVb, IVc for Mars landers, and restricted versus unrestricted Earth return) that this guide encodes in the [Planetary Protection Category Code System](CodeSystem-planetary-protection-category-cs.html).
+COSPAR assigns each mission a category based on the target body and mission type, and the category determines how much bioburden control is required. The summary below follows the COSPAR Policy on Planetary Protection (2021 revision); the guide's [Planetary Protection Category Code System](CodeSystem-planetary-protection-category-cs.html) currently encodes top-level Categories I–V (subcategories such as IVa–IVc and restricted vs. unrestricted Earth return can be added in a future revision).
 
 | Category | Description                              | Typical Missions                  |
 |----------|------------------------------------------|-----------------------------------|
@@ -48,25 +48,13 @@ Planetary protection in practice comes down to two activities: reducing the numb
 
 #### Core Profiles
 
-- **[Microbial Contamination Condition](StructureDefinition-microbial-contamination-condition.html)** – Records a detected or potential contamination event with:
-  - COSPAR category (via the [Planetary Protection Category](StructureDefinition-planetary-protection-category.html) extension)
-  - Affected spacecraft/hardware location
-  - Contaminant type (bacterial spore, vegetative bacteria, fungal spore, biofilm)
-  - Severity and mission impact
+- **[Microbial Contamination Condition](StructureDefinition-microbial-contamination-condition.html)** – Records a detected or potential contamination event with COSPAR category (via [Planetary Protection Category](StructureDefinition-planetary-protection-category.html)), contaminant type (`MicrobialContaminantTypeVS`), onset time, mission context, and free-text location/impact notes.
 
-- **[Microbial Contamination Risk](StructureDefinition-microbial-contamination-risk.html)** – Captures forward or backward contamination risk assessment, including probability category, mitigation status, and COSPAR compliance level
+- **[Microbial Contamination Risk](StructureDefinition-microbial-contamination-risk.html)** – Captures forward or backward contamination risk assessment with predicted contaminant type, decimal probability (`0.0–1.0`), mitigation notes, basis references, and COSPAR category.
 
-- **[Sterilization Procedure](StructureDefinition-sterilization-procedure.html)** – Documents sterilization actions with:
-  - Method (DHMR, VHP, UV, etc.)
-  - Process parameters (temperature, duration, dose, concentration)
-  - Pre- and post-sterilization verification
-  - Hardware or surface targeted
+- **[Sterilization Procedure](StructureDefinition-sterilization-procedure.html)** – Documents sterilization actions with method (`SterilizationMethodVS`: DHMR, VHP, UV, etc.), performed period, outcome, COSPAR category, and free-text process parameters (`note`).
 
-- **[Microbial Viability Assay](StructureDefinition-microbial-viability-assay.html)** – Standardized assay results with:
-  - Method (MPN, CFU, ATP, qPCR)
-  - Quantitative counts
-  - Contaminant identification (genus/species or taxon)
-  - Sample source (surface swab, air, water, hardware)
+- **[Microbial Viability Assay](StructureDefinition-microbial-viability-assay.html)** – Standardized assay results with MPN and CFU count component slices, contaminant type, COSPAR category, and assay notes.
 
 #### Proposed Profiles (not yet defined)
 - `PlanetaryProtectionSummary` – DiagnosticReport aggregating all assays and procedures for a mission element

@@ -1,4 +1,4 @@
-# Mission Phase to NASA Mission Phase Timing - Aerospace Medicine Implementation Guide v0.7.2
+# Mission Phase to NASA Mission Phase Timing - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ConceptMap/MissionPhaseToNASAMissionPhase | *Version*:0.7.2 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ConceptMap/MissionPhaseToNASAMissionPhase | *Version*:0.7.4 |
 | Active as of 2026-09-02 | *Computable Name*:MissionPhaseToNASAMissionPhase |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -24,7 +24,7 @@ Maps the clinical mission phases in MissionPhaseCS to the coarser NASA medical-r
   "resourceType" : "ConceptMap",
   "id" : "MissionPhaseToNASAMissionPhase",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/ConceptMap/MissionPhaseToNASAMissionPhase",
-  "version" : "0.7.2",
+  "version" : "0.7.4",
   "name" : "MissionPhaseToNASAMissionPhase",
   "title" : "Mission Phase to NASA Mission Phase Timing",
   "status" : "active",

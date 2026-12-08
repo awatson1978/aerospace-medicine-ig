@@ -180,7 +180,7 @@ Vital signs and system-specific findings:
 
 The questionnaire design above maps onto artifacts that already exist in this guide:
 
-- [Astronaut Flight Readiness Questionnaire](Questionnaire-AstronautFlightReadinessQuestionnaire.html): the spaceflight readiness form modelled on the outline in this page
+- [Astronaut Flight Readiness Questionnaire](Questionnaire-AstronautFlightReadinessQuestionnaire.html): a baseline spaceflight readiness intake form covering demographics, flight profile, medical history, medications, vitals, functional capacity, and clearance status (the coded LOINC/SNOMED/PHQ-9/GAD-7 sections above serve as the target EHR-integrated blueprint)
 - [FAA Form 8500-8 Questionnaire](Questionnaire-FAA8500Questionnaire.html): the aviation medical application used as the baseline
 - [G-SHOCK Centrifugal Trainer Eligibility Questionnaire](Questionnaire-GShockEligibility.html): a device-specific screening questionnaire
 - [NASA HERA Analog Mission Application](Questionnaire-HERAAnalogMissionApplication.html): an analog-mission application form

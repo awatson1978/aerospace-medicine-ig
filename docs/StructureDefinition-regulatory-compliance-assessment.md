@@ -1,4 +1,4 @@
-# Regulatory Compliance Assessment - Aerospace Medicine Implementation Guide v0.7.2
+# Regulatory Compliance Assessment - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/regulatory-compliance-assessment | *Version*:0.7.2 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/regulatory-compliance-assessment | *Version*:0.7.4 |
 | Draft as of 2026-12-07 | *Computable Name*:RegulatoryComplianceAssessment |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-regulatory-complianc
   "resourceType" : "StructureDefinition",
   "id" : "regulatory-compliance-assessment",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/regulatory-compliance-assessment",
-  "version" : "0.7.2",
+  "version" : "0.7.4",
   "name" : "RegulatoryComplianceAssessment",
   "title" : "Regulatory Compliance Assessment",
   "status" : "draft",
-  "date" : "2026-12-07T12:58:35-07:00",
+  "date" : "2026-12-07T17:06:53-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

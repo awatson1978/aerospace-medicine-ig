@@ -1,4 +1,4 @@
-# MEDB 7.4 Crew Dynamics Assessment - Aerospace Medicine Implementation Guide v0.7.2
+# MEDB 7.4 Crew Dynamics Assessment - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-7-4-crew-dynamics | *Version*:0.7.2 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-7-4-crew-dynamics | *Version*:0.7.4 |
 | Active as of 2024-01-15 | *Computable Name*:MEDB74CrewDynamics |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) | |
 
@@ -52,7 +52,7 @@ Monitor crew cohesion, interpersonal dynamics, and team performance throughout m
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-7-4-crew-dynamics",
-  "version" : "0.7.2",
+  "version" : "0.7.4",
   "name" : "MEDB74CrewDynamics",
   "title" : "MEDB 7.4 Crew Dynamics Assessment",
   "status" : "active",

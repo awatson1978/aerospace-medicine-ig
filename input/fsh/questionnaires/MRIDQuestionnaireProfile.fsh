@@ -21,7 +21,7 @@ Title: "MRID Questionnaire Profile"
 Description: """
 Profile for NASA Medical Requirements Integration Document (MRID) questionnaires.
 This profile standardizes the structure and metadata for MEDB (Medical Evaluation
-Document Baseline) and MR (Medical Requirements) documents translated to FHIR
+Documents, Volume B) and MR (Medical Requirements) documents translated to FHIR
 Questionnaire resources for structured data capture.
 
 All MRID questionnaires follow a standard structure with groups for:

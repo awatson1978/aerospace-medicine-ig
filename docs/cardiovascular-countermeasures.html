@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Cardiovascular Countermeasures - Aerospace Medicine Implementation Guide v0.7.2</title>
+    <title>Cardiovascular Countermeasures - Aerospace Medicine Implementation Guide v0.7.4</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.2 - ci-build
+            <span style="display:inline-block;">0.7.4 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.4) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Cardiovascular Countermeasures</h2>
   
 
@@ -348,13 +348,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <p><strong>IJV Cross-Sectional Area</strong></p>
 <ul>
   <li>Butterfly iQ3 ultrasound</li>
-  <li>Compremium frames captured at end-diastole</li>
+  <li>Compression frames captured at end-diastole</li>
   <li>Average of 2 blinded operators (3rd operator if discrepancy &gt;10%)</li>
 </ul>
 
 <p><strong>IJV Pressure</strong></p>
 <ul>
-  <li>Compremium video assessment</li>
+  <li>Compression video assessment</li>
   <li>Vessel wall near-closure method</li>
 </ul>
 
@@ -467,7 +467,12 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p><strong>Extension</strong></p>
 <ul>
-  <li><a href="StructureDefinition-lbnp-pressure-level.html">LBNPPressureLevel</a> - the applied negative pressure in mmHg, carried on both the procedure and the observations made during it</li>
+  <li><a href="StructureDefinition-lbnp-pressure-level.html">LBNPPressureLevel</a> - the applied negative pressure in mmHg, carried on <code class="language-plaintext highlighter-rouge">LowerBodyNegativePressureProcedure</code> and <code class="language-plaintext highlighter-rouge">InternalJugularVeinFlowObservation</code></li>
+</ul>
+
+<p><strong>Related Cardiac Profile</strong></p>
+<ul>
+  <li><a href="StructureDefinition-space-ecg-observation.html">SpaceECGObservation</a> - spaceflight ECG and arrhythmia classification observation</li>
 </ul>
 
 <h5 id="proposed-profiles-not-yet-defined">Proposed Profiles (not yet defined)</h5>
@@ -497,13 +502,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li><a href="Device-LBNP-Chamber-001.html">LBNP Chamber Device</a> - the countermeasure system used for the exposure.</li>
   <li><a href="Device-Butterfly-iQ3-001.html">Butterfly iQ3 Ultrasound</a> - the handheld imaging device used for IJV assessment.</li>
   <li><a href="Procedure-LBNP-Session-Microgravity-001.html">LBNP Session at -30 mmHg During Microgravity</a> - the procedure record, tagged with gravity context and pressure level.</li>
-  <li><a href="Observation-IJV-Flow-During-LBNP-001.html">IJV Flow During LBNP (FDI = 0.85)</a> - a Grade 1 flow observation carrying the computed FDI.</li>
+  <li><a href="Observation-IJV-Flow-During-LBNP-001.html">IJV Flow During LBNP (FDI = 0.702)</a> - a Grade 1 flow observation carrying the computed FDI.</li>
   <li><a href="Observation-FDI-Components-001.html">FDI Observation with All Components</a> - the same index broken out into its five timing components.</li>
 </ul>
 
 <h3 id="standardized-terminologies">Standardized Terminologies</h3>
 
-<p>Three code systems describe the countermeasure, the flow grade, and the flight phase; a fourth supplies the FDI component codes. Each has a matching value set for binding.</p>
+<p>Three code systems describe the countermeasure, the flow grade, and the flight phase (each with a matching value set for binding); a fourth (<code class="language-plaintext highlighter-rouge">VenousFlowMetricCS</code>) supplies the FDI component codes directly.</p>
 
 <ul>
   <li><a href="CodeSystem-microgravity-countermeasure-cs.html">MicrogravityCountermeasureCS</a> (lbnp, venous-flow-monitoring, fluid-shift-mitigation, anti-sans-protocol, venous-thrombosis-prevention) - <a href="ValueSet-microgravity-countermeasure-vs.html">value set</a></li>
@@ -516,10 +521,10 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>This content aligns with and extends existing IG sections:</p>
 <ul>
-  <li>Neutral Buoyancy Training and Decompression Medicine</li>
-  <li>Radiation Exposure Tracking</li>
-  <li>Environmental Exposure Medicine</li>
-  <li>Physiologic Adaptation Tracking</li>
+  <li><a href="scuba-training.html">SCUBA Training</a> and <a href="hyperbaric-medicine.html">Hyperbaric Medicine</a> (neutral buoyancy and decompression medicine)</li>
+  <li><a href="blood-flow-restriction.html">Blood Flow Restriction Training</a> (venous occlusion countermeasures and thrombosis safety)</li>
+  <li><a href="radiation-tracking.html">Radiation Tracking</a></li>
+  <li><a href="fitness.html">Exercise &amp; Fitness</a> (exercise-side venous stasis and hemostasis monitoring)</li>
 </ul>
 
 <p>It contributes to a generalized <strong>Environmental Exposure + Physiologic Countermeasure</strong> framework applicable to microgravity, hypergravity, radiation, decompression, EVA stressors, and fluid redistribution. Exercise-side venous stasis and hemostasis monitoring is described on the <a href="fitness.html">Fitness</a> page.</p>
@@ -550,7 +555,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 12:58-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.4 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 17:06-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

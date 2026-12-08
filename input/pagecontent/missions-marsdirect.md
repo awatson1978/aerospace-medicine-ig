@@ -29,7 +29,7 @@ The table below places Mars Direct alongside the three architectures that follow
 
 **Mars Surface (18 months, 0.38 g)**: Partial gravity insufficient to prevent bone and muscle loss (long-term effects unknown); Martian dust (perchlorates, silica-like particles leading to respiratory irritation and equipment degradation); thermal extremes (about -125 °C near the winter poles to about +20 °C at the equator at midday; NASA Mars Facts); EVA workloads; habitat confinement; psychological isolation.
 
-**Return Transit (6 months, microgravity)**: Cumulative bone loss over 12-24 months of unloading; radiation approaching career limits; crew fatigue; aging equipment.
+**Return Transit (6 months, microgravity)**: Cumulative bone loss over 24–30 months of combined microgravity and partial-gravity unloading; radiation approaching career limits; crew fatigue; aging equipment.
 
 **Total radiation**: On the order of 600-1,000 mSv over 2.5 years, versus roughly 50-200 mSv per year on the ISS. The Mars Science Laboratory's RAD instrument measured about 1.8 mSv/day dose equivalent during interplanetary cruise (Zeitlin et al. 2013) and about 0.6-0.7 mSv/day on the Martian surface (Hassler et al. 2014); a 360-day round-trip transit alone accounts for roughly 660 mSv. Beyond Earth's magnetosphere, continuous **galactic cosmic rays (GCR)**—high-energy protons and heavy ions from distant supernovae—are joined by unpredictable **solar particle events (SPEs)** that can deliver lethal doses in hours without shielding. NASA frames its exposure standard around a 3% risk of exposure-induced death from cancer; projected lifetime cancer risk for a Mars mission is of that order, with wide uncertainty bounds (Cucinotta & Durante 2006).
 
@@ -39,7 +39,7 @@ The table below places Mars Direct alongside the three architectures that follow
 
 **EVAs**: Unlike zero-g spacewalks, Mars EVAs involve walking and climbing in 0.38 g, in suits at roughly 4 psi of oxygen (with pre-breathe to avoid decompression sickness). Hundreds of EVAs over 500 sols lead to repetitive orthopedic strain (shoulder injuries are common on ISS), chronic fatigue, and cumulative dust exposure. Biomedical telemetry: heart rate, suit pressure, O₂, thermal regulation.
 
-**Habitat life support**: 21% O₂, roughly 8-14.7 psi pressure, temperature and humidity control. O₂ generation (water electrolysis), CO₂ scrubbing (solid amine/Sabatier), trace contaminant removal, dust monitoring. Power (solar, batteries, possibly a Kilopower fission reactor) sustains life support; a power failure means rapid CO₂ buildup or hypoxia. Water recycling (urine to potable water, humidity recovery) runs closed-loop with minimal resupply.
+**Habitat life support**: Either an Earth-normal atmosphere (14.7 psi / 101 kPa at 21% O₂) or an exploration atmosphere (~8.2 psi / 56.5 kPa at ~34% O₂ to maintain physiological ppO₂ while reducing EVA prebreathe), with temperature and humidity control. O₂ generation (water electrolysis), CO₂ scrubbing (solid amine/Sabatier), trace contaminant removal, dust monitoring. Power (solar, batteries, possibly a Kilopower fission reactor) sustains life support; a power failure means rapid CO₂ buildup or hypoxia. Water recycling (urine to potable water, humidity recovery) runs closed-loop with minimal resupply.
 
 #### Autonomous Medical Operations
 
@@ -94,7 +94,7 @@ Dosimetry detects a sudden spike (an SPE begins). An automated alert sends the c
 
 #### 4. Autonomous Emergency Surgery: Appendicitis
 
-This is an illustrative scenario, not an event that has occurred. A crew member develops right-lower-quadrant pain, fever, and an elevated white cell count. Ultrasound confirms appendicitis. With a 12-minute one-way delay, the CMO consults the digital protocol while the ground sends guidance (24-minute round trip). The crew administers anesthesia (ketamine), performs an appendectomy in 0.38 g, and starts post-operative antibiotics. The Encounter captures pre-operative vitals and imaging, the Procedure (steps), Medications, post-operative wound healing, and the resolved Condition. See the [Autonomous Medical Encounter - Appendicitis Sol 189](Encounter-Emergency-Appendicitis-Sol189.html) example.
+This is an illustrative scenario, not an event that has occurred. A crew member develops right-lower-quadrant pain, fever, and an elevated white cell count. Ultrasound confirms appendicitis. With a ~15-minute one-way delay (~30-minute round trip), the CMO consults the digital protocol while the ground sends guidance. The crew administers anesthesia (ketamine), performs an appendectomy in 0.38 g, and starts post-operative antibiotics. In a full clinical workflow, the Encounter links pre-operative vitals and imaging, the Procedure, Medications, post-operative wound healing, and the resolved Condition; see the [Autonomous Medical Encounter - Appendicitis Sol 189](Encounter-Emergency-Appendicitis-Sol189.html) Encounter example.
 
 #### 5. ISRU Failure and Crew Stress
 
@@ -121,7 +121,7 @@ This is an illustrative scenario, not an event that has occurred. After 18 month
 
 #### Extensions
 
-- [MissionContext](StructureDefinition-mission-context.html) — Links a resource to a specific Mars mission Encounter and phase
+- [MissionContext](StructureDefinition-mission-context.html) — Links a resource to a specific Mars mission Encounter (paired with [MissionPhase](StructureDefinition-mission-phase.html) for phase tagging)
 - [AreographicCoordinates](StructureDefinition-areographic-coordinates.html) — Mars latitude and longitude for Location resources
 - [ISRUStatus](StructureDefinition-isru-status.html) — Links to ISRU production status
 - [EVANumber](StructureDefinition-eva-number.html) — Sequential EVA identifier (shared with the Artemis module)
@@ -132,7 +132,7 @@ This is an illustrative scenario, not an event that has occurred. After 18 month
 - [MarsEVAProcedure](StructureDefinition-mars-eva-procedure.html): Surface EVAs—duration, location, participants, suit, metabolic data, dust exposure, post-EVA health check
 - [HabitatEnvironmentalObservation](StructureDefinition-habitat-environmental-observation.html): Atmospheric monitoring—O₂ %, CO₂, pressure, temperature, humidity, dust; subject is the habitat Location
 - [ISRUProductionLog](StructureDefinition-isru-production-log.html): ISRU output—propellant mass (kg CH₄, O₂), reactor status, power; links to the ISRU plant Device
-- [MarsCrewMemberProfile](StructureDefinition-mars-crew-member.html): Patient—radiation career dose, flight certification, bone baseline, resilience score
+- [MarsCrewMemberProfile](StructureDefinition-mars-crew-member.html): Base crew-member `Patient` profile (planned extensions include career radiation dose, flight certification, bone baseline, and resilience score)
 - [MissionTimelinePlan](StructureDefinition-mission-timeline-plan.html): PlanDefinition—phases (launch, transit, operations, return), medical protocols, EVA schedules
 - [MarsRadiationRiskAssessment](StructureDefinition-mars-radiation-risk-assessment.html): Long-duration exposure—basis is cumulative dose; prediction is cancer/CNS risk
 - [AutonomousMedicalEncounter](StructureDefinition-autonomous-medical-encounter.html): Crew-led events with no real-time ground support; groups Observations, Procedures, Conditions, and Medications with communication-delay context
@@ -144,7 +144,7 @@ The following synthetic instances illustrate a Mars Direct-style mission from cr
 - [Mars Direct Mission 2040](Encounter-MarsDirectMission2040.html) — Encounter spanning the whole mission
 - [Mars Direct Mission Plan 2040](PlanDefinition-MarsDirectMissionPlan2040.html) — MissionTimelinePlan with phases and EVA schedule
 - [Mars Crew Member - Commander Chen](Patient-MarsCrewMember1.html) and [Mission Specialist Okafor](Patient-MarsCrewMember2.html) — crew Patient records
-- [Mars Surface Habitat - Jezero Crater](Location-MarsHabitat-Jezero.html) — habitat Location with areographic coordinates
+- [Mars Surface Habitat - Jezero Crater](Location-MarsHabitat-Jezero.html) — habitat Location positioned at Jezero Crater (18.38°N, 77.58°E)
 - [ISRU Propellant Production Plant](Device-ISRU-Plant-Jezero-1.html) — ISRU plant Device
 - [Habitat Environmental Conditions - Sol 125](Observation-HabitatEnvironment-Sol125.html) — HabitatEnvironmentalObservation
 - [ISRU Production Log - Sol 210](Observation-ISRU-Production-Sol210.html) — ISRUProductionLog
@@ -163,7 +163,7 @@ The Mars module defines its own code systems for missions, landing sites, and ha
 - [MarsCertifiedDevicesCS](CodeSystem-mars-certified-devices-cs.html) / [MarsCertifiedDevicesVS](ValueSet-mars-certified-devices-vs.html): Flight-qualified hardware (Orion, Crew Dragon, ISS ECLSS, EMU, Bio-Monitor)
 - [MarsPrototypeDevicesCS](CodeSystem-mars-prototype-devices-cs.html) / [MarsPrototypeDevicesVS](ValueSet-mars-prototype-devices-vs.html): Developmental hardware (Starship, Mars Habitat, xEMU, ISRU Plant, Kilopower, rovers)
 - [MarsAllDevicesVS](ValueSet-mars-all-devices-vs.html): Combined certified and prototype devices
-- [AerospaceObservationCategoryCS](CodeSystem-aerospace-observation-category-cs.html): Observation categories used by the habitat and ISRU profiles (environmental, ISRU)
+- [AerospaceObservationCategoryCS](CodeSystem-aerospace-observation-category-cs.html): Observation categories used by the habitat and ISRU profiles (`operational`, `environmental`, `life-support`)
 - [ISRUMetricsCS](CodeSystem-isru-metrics-cs.html): Component codes for ISRU production logs (propellant mass, reactor status, power)
 
 Integration with existing terminologies:

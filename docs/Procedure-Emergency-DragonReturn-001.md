@@ -1,4 +1,4 @@
-# Emergency Dragon Return - Aerospace Medicine Implementation Guide v0.7.2
+# Emergency Dragon Return - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -20,7 +20,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 **subject**: [Jane Astronaut Female, DoB: 1980-01-01 ( https://awatson1978.github.io/aerospace-medicine-ig/identifier/astronaut-id#AST-001)](Patient-ExampleAstronaut.md)
 
-**performed**: 2028-07-15 15:00:00+0000 --> 2028-07-16 03:45:00+0000
+**performed**: 2025-07-15 15:00:00+0000 --> 2025-07-16 03:45:00+0000
 
 **reasonReference**: [Condition Rapid Depressurization](Condition-Emergency-RapidDepress-001.md)
 
@@ -82,8 +82,8 @@ Crew evacuated via Crew Dragon-8, undocking at T+30 min, splashdown at T+12.75 h
     "reference" : "Patient/ExampleAstronaut"
   },
   "performedPeriod" : {
-    "start" : "2028-07-15T15:00:00Z",
-    "end" : "2028-07-16T03:45:00Z"
+    "start" : "2025-07-15T15:00:00Z",
+    "end" : "2025-07-16T03:45:00Z"
   },
   "reasonReference" : [
     {

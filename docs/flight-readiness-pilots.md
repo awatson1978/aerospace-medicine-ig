@@ -1,4 +1,4 @@
-# EHR Use for Pilot Certification - Aerospace Medicine Implementation Guide v0.7.2
+# EHR Use for Pilot Certification - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **EHR Use for Pilot Certification**
@@ -7,13 +7,13 @@
 
 ### Overview
 
-The Office of Aerospace Medicine (OAM) plays a critical role in aviation safety by establishing medical standards for flight fitness and issuing medical certificates to pilots. Integration of Electronic Health Records (EHR) with the aeromedical certification process presents an opportunity to enhance safety, improve efficiency, and reduce administrative burden.
+The FAA Office of Aerospace Medicine (OAM) plays a critical role in aviation safety by establishing medical standards for flight fitness and issuing medical certificates to pilots. Integration of Electronic Health Records (EHR) with the aeromedical certification process presents an opportunity to enhance safety, improve efficiency, and reduce administrative burden.
 
 This guide describes the technical feasibility and implementation considerations for using EHR data to support pilot medical certification, with particular focus on the Form 8500-8 application process.
 
 ### Current Process
 
-The FAA uses a network of Aviation Medical Examiners (AMEs) who administer pilot examinations at specified intervals. The MedXPress digital platform facilitates the online submission of Form 8500-8 for medical certification. This form collects comprehensive medical history and examination findings to determine pilot fitness to fly.
+The FAA uses a network of Aviation Medical Examiners (AMEs) who administer pilot examinations at specified intervals. The MedXPress digital platform facilitates the applicant's online submission of Form 8500-8 (Items 1–20), while AMEs record examination findings and certification decisions (Items 21–64) in the Aerospace Medical Certification Subsystem (AMCS) to determine pilot fitness to fly.
 
 The current process faces several challenges:
 
@@ -59,7 +59,7 @@ EHR integration provides several advantages for assessing pilot flight readiness
 
 * **Data Location**: Identifying where specific health data resides across multiple providers
 * **Data Format**: Managing differences between table-based MedXPress data and document-oriented EHR data
-* **Terminology Mapping**: Creating crosswalks between ICD-10 codes used by FAA and SNOMED CT/LOINC codes in EHRs
+* **Terminology Mapping**: Creating crosswalks between FAA internal pathology codes / ICD-10 codes and SNOMED CT/LOINC codes in EHRs
 * **Security and Trust Networks**: Implementing servers that meet NIST Special Publication 800-171 [4], OAuth 2.0, and X.509 security certificates
 
 #### Policy and Legal Considerations
@@ -81,7 +81,7 @@ A phased approach is recommended for implementing EHR integration:
 
 ### Standardized Terminologies
 
-The [FAA Form 8500-8 Questionnaire](Questionnaire-FAA8500Questionnaire.md) uses SNOMED CT for conditions, LOINC for examinations and laboratory tests, and RxNorm for medications, following the conventions of HL7 US Core [8].
+The current [FAA Form 8500-8 Questionnaire](Questionnaire-FAA8500Questionnaire.md) encodes most medical history conditions and examination items with SNOMED CT and captures medication lists as free text. Aligning examination/lab items with LOINC and medication queries with RxNorm (following HL7 US Core [8] and Structured Data Capture `$populate` patterns) is planned to support automated EHR pre-population.
 
 #### Proposed Terminology (not yet defined)
 

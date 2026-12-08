@@ -1,4 +1,4 @@
-# Biomanufacturing - Aerospace Medicine Implementation Guide v0.7.2
+# Biomanufacturing - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **Biomanufacturing**
@@ -38,30 +38,10 @@ Bell et al. (**Space Policy**, 2026) and related extraterrestrial infrastructure
 
 #### Core Profiles
 
-* **[Bioreactor Device](StructureDefinition-bioreactor-device.md)** – Extends `Device` with: 
-* Working volume, temperature control range, agitation parameters
-* Gas exchange (O₂/CO₂), lighting spectrum (for photobioreactors)
-* Sensor suite (pH, dissolved oxygen, biomass density)
-* Sterility status and planetary-protection compliance level
- 
-* **[Biomanufacturing Procedure](StructureDefinition-biomanufacturing-procedure.md)** – Documents in-situ resource utilization (ISRU) bioprocessing, algae cultivation, fermentation, or downstream processing with: 
-* Process parameters (duration, temperature, feedstock input)
-* Strain or cell line used
-* Yield and efficiency metrics
-* Quality control checkpoints
- 
-* **[BLiSS Resource Output](StructureDefinition-bliss-resource-output.md)** – Standardized observation of system-level outputs: 
-* O₂ production rate
-* Food / biomass output
-* Water recycling efficiency
-* CO₂ fixation rate
-* By-product generation (e.g., bioplastics, pharmaceuticals)
- 
-* **[Biological Feedstock](StructureDefinition-biological-feedstock.md)** – Characterizes input or output biological substances: 
-* Feedstock type (CO₂, urine-derived nutrients, recycled biomass)
-* Output bioproduct (single-cell protein, biopolymer, therapeutic compound)
-* Purity, viability, and planetary-protection status
- 
+* **[Bioreactor Device](StructureDefinition-bioreactor-device.md)** – Extends `Device` with bioreactor type, manufacturer/model metadata, generic physical `property` elements (e.g., working volume, operating temperature), mission context, and configuration notes.
+* **[Biomanufacturing Procedure](StructureDefinition-biomanufacturing-procedure.md)** – Documents in-situ resource utilization (ISRU) bioprocessing, algae cultivation, fermentation, or downstream processing with process type (`BiomanufacturingProcessVS`), performed period, bioreactor `usedReference`, outcome, mission/gravity context, and parameter notes.
+* **[BLiSS Resource Output](StructureDefinition-bliss-resource-output.md)** – Standardized observation of system-level outputs (`BLiSSOutputVS`: O₂ production, food/biomass, water recycling, CO₂ fixation, by-products) with `outputQuantity`, `outputRate`, and `energyInput` (`kWh`) component slices.
+* **[Biological Feedstock](StructureDefinition-biological-feedstock.md)** – Characterizes input or output biological substances (`Substance`) with category, code, quantity, and description notes.
 
 #### Proposed Profiles (not yet defined)
 

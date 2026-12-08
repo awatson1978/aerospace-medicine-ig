@@ -12,7 +12,7 @@ Alias: $ucum = http://unitsofmeasure.org
 Instance: SMS-Episode-FD2
 InstanceOf: SpaceMotionSicknessCondition
 Title: "Space Motion Sickness Episode - Flight Day 2"
-Description: "Moderate SMS episode on flight day 2 during ISS expedition"
+Description: "Moderate SMS episode on flight day 2 during Artemis IV mission"
 Usage: #example
 * insert SyntheticExample
 
@@ -21,7 +21,7 @@ Usage: #example
 * code = SpaceMotionSicknessCS#sms "Space Motion Sickness (SMS)"
 * severity = GraybielSeverityCS#grade-2 "Grade II-S - Moderate Malaise"
 * subject = Reference(Patient/ExampleAstronaut)
-* onsetDateTime = "2028-03-16T06:00:00Z"
+* onsetDateTime = "2028-09-02T06:00:00Z"
 * extension[missionContext].valueReference = Reference(Encounter/Artemis-IV-Mission)
 * extension[gravityContext].valueCodeableConcept = GravityContextCS#microgravity "Microgravity"
 * extension[flightDay].valueInteger = 2

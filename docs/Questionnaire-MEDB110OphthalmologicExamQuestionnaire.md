@@ -1,4 +1,4 @@
-# MEDB 1.10 Ophthalmologic Examination - Aerospace Medicine Implementation Guide v0.7.2
+# MEDB 1.10 Ophthalmologic Examination - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-10-ophthalmologic-exam | *Version*:0.7.2 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-10-ophthalmologic-exam | *Version*:0.7.4 |
 | Active as of 2017-06-05 | *Computable Name*:MEDB110OphthalmologicExam |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To assess pre- and postflight ocular status and monitor for Spaceflight Associat
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-10-ophthalmologic-exam",
-  "version" : "0.7.2",
+  "version" : "0.7.4",
   "name" : "MEDB110OphthalmologicExam",
   "title" : "MEDB 1.10 Ophthalmologic Examination",
   "status" : "active",

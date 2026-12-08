@@ -1,4 +1,4 @@
-# Mars Transit Vehicle - Aerospace Medicine Implementation Guide v0.7.2
+# Mars Transit Vehicle - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

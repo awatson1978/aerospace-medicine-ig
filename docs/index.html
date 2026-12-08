@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Space Health Implementation Guide - Aerospace Medicine Implementation Guide v0.7.2</title>
+    <title>Space Health Implementation Guide - Aerospace Medicine Implementation Guide v0.7.4</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.2 - ci-build
+            <span style="display:inline-block;">0.7.4 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.4) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Space Health Implementation Guide</h2>
   
 
@@ -257,7 +257,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td colspan="4"><i>Official URL</i>: <span class="copy-text">https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth<button title="Click to copy URL" class="btn-copy" data-clipboard-text="https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth"/></span>
       </td>
       <td><i>Version</i>:
-      <span class="copy-text">0.7.2<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth|0.7.2"/></span>
+      <span class="copy-text">0.7.4<button title="Click to copy versioned URL" class="btn-copy" data-clipboard-text="https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth|0.7.4"/></span>
       </td>
     </tr>
 
@@ -392,24 +392,21 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h3 id="provenance-and-example-data">Provenance and Example Data</h3>
 
-<p>Every example instance in this guide carries a <code class="language-plaintext highlighter-rouge">meta.source</code> that says where its data came from, so that a consuming system can tell test data from reference data. Synthetic subjects use <code class="language-plaintext highlighter-rouge">https://awatson1978.github.io/aerospace-medicine-ig/provenance/synthetic</code>; fictional characters (the Star Trek-named crew used to make the examples memorable) use <code class="language-plaintext highlighter-rouge">/provenance/fictional</code>; real facilities, agencies, and missions taken from public documents use <code class="language-plaintext highlighter-rouge">/provenance/public-record</code>; and instances transcribed from an external document carry that document's URL (the NASA Medical Requirements Integration Document questionnaires, for example, cite the NASA Life Sciences Portal library). Synthetic and fictional resources additionally carry the <code class="language-plaintext highlighter-rouge">HTEST</code> tag from <code class="language-plaintext highlighter-rouge">http://terminology.hl7.org/CodeSystem/v3-ActReason</code>, which marks them as test health data that must never be treated as a real patient record. <a href="Patient-janeway.html">Catherine Janeway</a> is an example of a fictional patient, and <a href="Patient-ExampleAstronaut.html">ExampleAstronaut</a> is the single synthetic subject used across the guide's clinical examples.</p>
+<p>Every example instance in this guide carries a <code class="language-plaintext highlighter-rouge">meta.source</code> that says where its data came from, so that a consuming system can tell test data from reference data. Synthetic subjects use <code class="language-plaintext highlighter-rouge">https://awatson1978.github.io/aerospace-medicine-ig/provenance/synthetic</code>; fictional characters (the Star Trek-named crew used to make the examples memorable) use <code class="language-plaintext highlighter-rouge">/provenance/fictional</code>; real facilities, agencies, and missions taken from public documents use <code class="language-plaintext highlighter-rouge">/provenance/public-record</code>; and instances transcribed from an external document carry that document's URL (the NASA Medical Requirements Integration Document questionnaires, for example, cite the NASA Life Sciences Portal library). Synthetic and fictional resources additionally carry the <code class="language-plaintext highlighter-rouge">HTEST</code> tag from <code class="language-plaintext highlighter-rouge">http://terminology.hl7.org/CodeSystem/v3-ActReason</code>, which marks them as test health data that must never be treated as a real patient record. <a href="Patient-janeway.html">Kathryn Janeway</a> is an example of a fictional patient, and <a href="Patient-ExampleAstronaut.html">ExampleAstronaut</a> is the primary synthetic subject used across the guide's clinical examples (supplemented by <a href="Patient-MarsCrewMember1.html">MarsCrewMember1</a> and <a href="Patient-MarsCrewMember2.html">MarsCrewMember2</a> in the Mars Direct scenarios).</p>
 
 <h3 id="roadmap">Roadmap</h3>
 
-<p>The following topics are planned but not yet covered by a page or profile set in this guide:</p>
+<p>The following topics are planned for future expansion beyond the current pages and profile sets in this guide:</p>
 
 <ul>
-  <li>Medical imaging</li>
-  <li>Sensor calibration</li>
-  <li>Timekeeping</li>
-  <li>Fungal microbiome</li>
-  <li>Waste and water recycling</li>
-  <li>Lunar base and rover missions</li>
-  <li>Commercial space missions</li>
-  <li>Spacesuit environmental monitoring</li>
-  <li>Distance and location</li>
-  <li>Atmospherics</li>
-  <li>X-ray evaluation</li>
+  <li>Medical imaging (DICOM / orbital ultrasound workflows)</li>
+  <li>Sensor calibration and drift tracking</li>
+  <li>Deep-space timekeeping and relativistic synchronization</li>
+  <li>Fungal microbiome surveillance</li>
+  <li>Closed-loop waste and water recycling telemetry</li>
+  <li>Lunar base and pressurized rover operations</li>
+  <li>Commercial spaceflight mission profiles (beyond current NDJSON registries)</li>
+  <li>X-ray and radiographic evaluation</li>
 </ul>
 
 <h3 id="publication-notice-and-acknowledgements">Publication Notice and Acknowledgements</h3>
@@ -488,7 +485,7 @@ While LLMs significantly enhanced the efficiency and scope of this work, they ar
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 12:58-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.4 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 17:06-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

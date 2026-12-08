@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Space Omics - Aerospace Medicine Implementation Guide v0.7.2</title>
+    <title>Space Omics - Aerospace Medicine Implementation Guide v0.7.4</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.2 - ci-build
+            <span style="display:inline-block;">0.7.4 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.4) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Space Omics</h2>
   
 
@@ -326,8 +326,8 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <h4 id="core-profiles">Core Profiles</h4>
 
 <ul>
-  <li><strong><a href="StructureDefinition-multi-omics-observation.html">Multi-Omics Observation</a></strong> – Captures platform, read counts, quality metrics, and cross-omics correlations for any assay (genomics, proteomics, metabolomics, etc.)</li>
-  <li><strong><a href="StructureDefinition-space-molecular-sequence.html">Space Molecular Sequence</a></strong> – Extends <code class="language-plaintext highlighter-rouge">MolecularSequence</code> with spaceflight context (mission phase, radiation exposure, microgravity duration, telomere dynamics)</li>
+  <li><strong><a href="StructureDefinition-multi-omics-observation.html">Multi-Omics Observation</a></strong> – Captures omics layer (<code class="language-plaintext highlighter-rouge">SpaceOmicsTypeVS</code>), specimen reference, platform/read-count components, and mission-phase/flight-day context for any assay (genomics, proteomics, metabolomics, etc.)</li>
+  <li><strong><a href="StructureDefinition-space-molecular-sequence.html">Space Molecular Sequence</a></strong> – Base <code class="language-plaintext highlighter-rouge">MolecularSequence</code> profile constraining <code class="language-plaintext highlighter-rouge">type</code>, <code class="language-plaintext highlighter-rouge">patient</code>, and <code class="language-plaintext highlighter-rouge">referenceSeq</code> (spaceflight-context extensions such as mission phase and telomere dynamics are planned for a future release)</li>
   <li><strong><a href="StructureDefinition-omics-risk-assessment.html">Omics Risk Assessment</a></strong> – Personalized risk scores derived from multi-omic signatures (telomere, cytokine, immune activation, cell-type shifts)</li>
   <li><strong><a href="StructureDefinition-personalized-countermeasure-plan.html">Personalized Countermeasure Plan</a></strong> – Links omics-derived risks to individualized interventions (exercise, nutrition, pharmacologic, sleep, radiation countermeasures)</li>
   <li><strong><a href="StructureDefinition-biobank-location.html">Biobank Location</a></strong> (extension) – Records where a specimen is banked so that a Specimen can be traced back to CAMbank or another repository</li>
@@ -352,7 +352,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <ul>
   <li><a href="CodeSystem-space-omics-type-cs.html">Space Omics Type Code System</a> and <a href="ValueSet-space-omics-type-vs.html">Value Set</a> – genomics, transcriptomics, proteomics, metabolomics, epigenomics, microbiomics, lipidomics</li>
   <li><a href="CodeSystem-expanded-specimen-type-cs.html">Expanded Specimen Type Code System</a> and <a href="ValueSet-expanded-specimen-type-vs.html">Value Set</a> – dried-blood-spot, extracellular-vesicle, nasal/skin/oral/gut microbiome samples, hair-follicle, exhaled-breath-condensate</li>
-  <li>Mission context for an omics observation uses the shared <a href="CodeSystem-mission-phase-cs.html">Mission Phase</a> and <a href="CodeSystem-gravity-context-cs.html">Gravity Context</a> code systems rather than an omics-specific value set</li>
+  <li>Mission context for an omics observation uses the shared <a href="StructureDefinition-mission-context.html">MissionContext</a>, <a href="StructureDefinition-mission-phase.html">MissionPhase</a> (<a href="CodeSystem-mission-phase-cs.html">MissionPhaseCS</a>), and <a href="StructureDefinition-flight-day.html">FlightDay</a> extensions rather than an omics-specific value set</li>
 </ul>
 
 <h4 id="proposed-terminology-not-yet-defined">Proposed Terminology (not yet defined)</h4>
@@ -406,7 +406,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 12:58-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.4 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 17:06-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

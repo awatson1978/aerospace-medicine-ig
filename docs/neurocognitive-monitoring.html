@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Neurocognitive Monitoring - Aerospace Medicine Implementation Guide v0.7.2</title>
+    <title>Neurocognitive Monitoring - Aerospace Medicine Implementation Guide v0.7.4</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.2 - ci-build
+            <span style="display:inline-block;">0.7.4 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.4) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Neurocognitive Monitoring</h2>
   
 
@@ -294,7 +294,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li>Spaceflight Associated Neuro-Ocular Syndrome (SANS) — severity increases with mission duration</li>
 </ul>
 
-<p>These findings come from Roberts et al. (2019), which compared pre- and post-flight MRI in long-duration crews; the full citation is in the References section below.</p>
+<p>These neuroimaging findings come from Roberts et al. (2019), which compared pre- and post-flight MRI in long-duration crews (blood biomarkers of brain injury were reported separately by zu Eulenburg et al., <em>JAMA Neurology</em>, 2021); see the References section below.</p>
 
 <h3 id="cognition-test-battery">Cognition Test Battery</h3>
 
@@ -448,7 +448,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li><code class="language-plaintext highlighter-rouge">NeurobehavioralOperationalStateVS</code> - readiness states derived from the above.</li>
 </ul>
 
-<p>Mission-phase tagging does not need a new code system: use the existing <a href="CodeSystem-mission-phase-cs.html">MissionPhaseCS</a>, which already carries pre-flight, launch-ascent, transit, orbital-ops, surface-ops, and post-flight phases.</p>
+<p>Mission-phase tagging does not need a new code system: use the existing <a href="CodeSystem-mission-phase-cs.html">MissionPhaseCS</a>, which already carries <code class="language-plaintext highlighter-rouge">pre-flight</code>, <code class="language-plaintext highlighter-rouge">launch-ascent</code>, <code class="language-plaintext highlighter-rouge">transit-outbound</code>, <code class="language-plaintext highlighter-rouge">orbital-ops</code>, <code class="language-plaintext highlighter-rouge">lunar-surface-ops</code>, <code class="language-plaintext highlighter-rouge">mars-surface-ops</code>, <code class="language-plaintext highlighter-rouge">transit-return</code>, <code class="language-plaintext highlighter-rouge">post-flight-acute</code>, and <code class="language-plaintext highlighter-rouge">post-flight-reconditioning</code> phases.</p>
 
 <h4 id="example-use-cases">Example Use Cases</h4>
 
@@ -461,11 +461,11 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>This content extends existing IG patterns for longitudinal physiologic monitoring and operational risk management. It integrates naturally with:</p>
 <ul>
-  <li>Radiation Exposure Tracking</li>
-  <li>Sleep and Fatigue Monitoring</li>
-  <li>Vestibular Adaptation</li>
-  <li>Behavioral Health / Mental Health</li>
-  <li>EVA Workload Assessment</li>
+  <li><a href="radiation-tracking.html">Radiation Tracking</a></li>
+  <li><a href="mentalhealth.html">Mental Health</a> (behavioral health, PVT reaction time, and sleep/circadian monitoring)</li>
+  <li><a href="motion-sickness.html">Motion Sickness</a> and <a href="scuba-training.html">SCUBA Training</a> (vestibular adaptation)</li>
+  <li><a href="metabolic-hibernation.html">Metabolic Hibernation</a> (sleep preservation and circadian profiles)</li>
+  <li><a href="eva-systems.html">EVA Systems</a> (EVA cognitive workload assessment)</li>
 </ul>
 
 <p>It supports the broader <strong>Environmental Exposure + Physiologic Countermeasure</strong> framework and real-time operational readiness analytics.</p>
@@ -502,7 +502,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 12:58-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.4 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 17:06-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

@@ -34,11 +34,11 @@ Description: "Treadmill 2 (T2) on the International Space Station with vibration
 Usage: #example
 * insert SyntheticExample
 
-* deviceName.name = "Treadmill 2 with Vibration Isolation and Stabilization (TVIS)"
+* deviceName.name = "Treadmill 2 (T2 / COLBERT)"
 * deviceName.type = #user-friendly-name
 * type.text = "Treadmill with vibration isolation"
 * manufacturer = "NASA"
-* modelNumber = "T2-TVIS"
+* modelNumber = "T2-COLBERT"
 * status = #active
 
 // =====================================================

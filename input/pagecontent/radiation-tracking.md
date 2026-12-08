@@ -142,10 +142,15 @@ The radiation exposure tracking profiles extend the base FHIR resources to accom
 - **Location**: Spacecraft, space station modules, planetary surfaces
 
 **Space-Specific Extensions:**
-- **[`MissionContext`](StructureDefinition-mission-context.html)**: Links radiation exposure to specific missions
+- **[`MissionContext`](StructureDefinition-mission-context.html)**: Links radiation exposure observations to specific missions
+- **[`DiagnosticReportMissionContext`](StructureDefinition-diagnostic-report-mission-context.html)**: Links `SpaceRadiationSummary` reports to specific missions
 - **[`RadiationType`](StructureDefinition-radiation-type.html)**: Distinguishes between GCR, SPE, and trapped radiation
 - **[`ShieldingMass`](StructureDefinition-shielding-mass.html)**: Accounts for spacecraft or habitat shielding effectiveness
 - **[`RadiationCountermeasures`](StructureDefinition-radiation-countermeasures.html)**: Documents protective actions taken
+
+**Related Radioprotective & Operational Artifacts:**
+- **[`RadioprotectiveMedication`](StructureDefinition-radioprotective-medication.html)**, **[`RadioprotectiveAdministration`](StructureDefinition-radioprotective-administration.html)**, and **[`AntioxidantBiomarkerPanel`](StructureDefinition-antioxidant-biomarker-panel.html)**: Pharmacologic radioprotection (e.g., N-acetylcysteine) and oxidative-stress biomarker monitoring
+- **[NASA Medical Requirements](nasa-medical-requirements.html)**: Operational dosimetry and contingency questionnaires (`MEDB 3.1`, `MR092L`, `MR093L`)
 
 #### Example Radiation Exposure Measurement
 

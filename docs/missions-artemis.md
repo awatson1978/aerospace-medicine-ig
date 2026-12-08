@@ -1,4 +1,4 @@
-# Artemis - Aerospace Medicine Implementation Guide v0.7.2
+# Artemis - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **Artemis**
@@ -9,7 +9,7 @@
 
 On November 16, 2022, at 1:47 AM EST, the Space Launch System rocket lit up the night sky over Kennedy Space Center. Riding atop this most powerful rocket ever built was Orion—an uncrewed capsule bound for lunar orbit. Artemis I had begun. For 25.5 days, Orion flew farther from Earth than any spacecraft designed for humans had ever gone, testing heat shields, life support systems, and navigation in deep space. It splashed down in the Pacific Ocean on December 11, 2022, proving that the hardware worked. **But hardware is only half the story.** The Artemis program is not about sending machines to the Moon—it's about sending people. And people are fragile.
 
-Artemis II (planned for 2026) will be the first crewed lunar flyby since Apollo 17 in 1972. Artemis III (planned for 2027) will be a crewed low-Earth orbit test flight preparing systems for future lunar landings. Artemis IV (planned for 2028) will be the first crewed lunar landing, at the south pole, and Artemis IV and V will also establish the Lunar Gateway space station and begin constructing an Artemis Base Camp on the surface, enabling sustained human presence beyond low-Earth orbit for the first time. These missions will test technologies, countermeasures, and medical protocols for eventual Mars missions—2-3 year journeys where there is no quick abort, no resupply, and no evacuation option.
+Artemis II (scheduled for 2026) is the first crewed lunar flyby since Apollo 17 in 1972. Artemis III (planned for 2027) is a crewed low-Earth orbit test flight preparing systems for future lunar landings. Artemis IV (planned for 2028) is the first crewed lunar landing, at the south pole, and Artemis IV and V will also establish the Lunar Gateway space station and begin constructing an Artemis Base Camp on the surface, enabling sustained human presence beyond low-Earth orbit for the first time. These missions will test technologies, countermeasures, and medical protocols for eventual Mars missions—2-3 year journeys where there is no quick abort, no resupply, and no evacuation option.
 
 The question that keeps mission planners awake at night is not whether the rockets will work or the habitats will seal. It's whether the crew will remain healthy—physically and psychologically—in an environment that evolution never prepared us for. **Artemis astronauts will face radiation exposure far exceeding ISS levels, bone and muscle loss in 1/6th gravity, circadian disruption from extreme lunar day-night cycles, isolation in cramped habitats, and the constant risk of equipment failure with no immediate rescue.** Every heartbeat, every milligram of cortisol, every hour of sleep, every rad of radiation dose must be tracked, correlated, and analyzed to ensure crew safety and mission success.
 
@@ -22,14 +22,14 @@ The images below are the NASA mission maps for Artemis I and II. Mission maps fo
 **Artemis I** - Uncrewed test flight, November 16 - December 11, 2022
  ![](artemis_i_mission_2021.jpg)
 
-**Artemis II** - First crewed lunar flyby since Apollo 17, planned 2026
+**Artemis II** - First crewed lunar flyby since Apollo 17, 2026
  ![](artemis_ii_mission_october_2021.jpeg)
 
 **Artemis III** - Crewed low-Earth orbit test flight, planned 2027
 
 **Artemis IV** - First crewed lunar landing mission at the south pole, planned 2028
 
-**Artemis V** - Expanding Artemis Base Camp and sustained lunar presence, planned 2029
+**Artemis V** - Expanding Artemis Base Camp and sustained lunar presence, planned ~2030
 
 **Artemis VI–XXX** - As of the Artemis IGNITE conference, the program anticipates 28+ lunar landings. Missions VI through XXX are placeholder entries in the CodeSystem for simulation, planning, and forecasting as mission profiles are defined.
 
@@ -149,7 +149,7 @@ The Artemis data model maps the full scope of deep-space mission operations onto
 
 #### Extensions
 
-* [MissionContext](StructureDefinition-mission-context.md) (reused from other modules) — Links all resources to a specific Artemis mission Encounter and phase
+* [MissionContext](StructureDefinition-mission-context.md) (reused from other modules) — Links resources to a specific Artemis mission Encounter (paired with [MissionPhase](StructureDefinition-mission-phase.md) when phase tagging is needed)
 * [LunarCoordinates](StructureDefinition-lunar-coordinates.md) — Selenographic latitude/longitude for Location resources
 * [RadiationShielding](StructureDefinition-radiation-shielding.md) — Shielding mass/composition for habitat or vehicle Device resources
 * [EVANumber](StructureDefinition-eva-number.md) — Sequential EVA identifier within a mission (e.g., "EVA-1", "EVA-2")
@@ -198,7 +198,7 @@ Individual astronauts participating in multiple Artemis missions—career radiat
 
 #### 6. Gateway Long-Duration Habitation
 
-Multi-week stays in Gateway modules—environmental monitoring (air quality, temperature, noise), exercise countermeasures (adapted T2/ARED protocols), nutrition tracking (limited resupply), interpersonal dynamics assessment.
+Multi-week stays in Gateway modules—environmental monitoring (air quality, temperature, noise), compact exploration exercise countermeasures such as E4D and blood flow restriction training (see [Exercise & Fitness](fitness.md) and [Blood Flow Restriction Training](blood-flow-restriction.md)), nutrition tracking (limited resupply), and interpersonal dynamics assessment.
 
 ### Health Investigations
 
@@ -221,7 +221,7 @@ Spaceflight-associated immune dysregulation is monitored through the [ImmuneBiom
 * **Cytokines**: IL-6, TNF-alpha, IFN-gamma
 * **T-cell subsets**: CD4/CD8 ratio
 * **Innate immunity**: NK cell percentage
-* **Viral reactivation**: EBV and CMV PCR
+* **Viral reactivation**: EBV PCR (modeled as a dedicated component slice; CMV PCR is also defined in `ImmuneBiomarkerCS`)
 * **Mucosal immunity**: Salivary IgA
 * **Stress markers**: Cortisol
 

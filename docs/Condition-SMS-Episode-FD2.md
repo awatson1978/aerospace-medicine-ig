@@ -1,4 +1,4 @@
-# Space Motion Sickness Episode - Flight Day 2 - Aerospace Medicine Implementation Guide v0.7.2
+# Space Motion Sickness Episode - Flight Day 2 - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -12,7 +12,7 @@ Profile: [Space Motion Sickness Condition](StructureDefinition-space-motion-sick
 
 Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
-**Mission Context**: [Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2027-09-01 00:00:00+0000 --> (ongoing)](Encounter-Artemis-IV-Mission.md)
+**Mission Context**: [Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2028-09-01 00:00:00+0000 --> (ongoing)](Encounter-Artemis-IV-Mission.md)
 
 **Gravity Context**: Microgravity
 
@@ -28,7 +28,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 **subject**: [Jane Astronaut Female, DoB: 1980-01-01 ( https://awatson1978.github.io/aerospace-medicine-ig/identifier/astronaut-id#AST-001)](Patient-ExampleAstronaut.md)
 
-**onset**: 2028-03-16 06:00:00+0000
+**onset**: 2028-09-02 06:00:00+0000
 
 
 
@@ -112,7 +112,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
   "subject" : {
     "reference" : "Patient/ExampleAstronaut"
   },
-  "onsetDateTime" : "2028-03-16T06:00:00Z"
+  "onsetDateTime" : "2028-09-02T06:00:00Z"
 }
 
 ```

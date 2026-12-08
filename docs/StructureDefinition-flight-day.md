@@ -1,4 +1,4 @@
-# Flight Day - Aerospace Medicine Implementation Guide v0.7.2
+# Flight Day - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,11 +8,11 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day | *Version*:0.7.2 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day | *Version*:0.7.4 |
 | Active as of 2026-12-07 | *Computable Name*:FlightDay |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
-Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)
+Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).
 
 **Context of Use**
 
@@ -44,11 +44,11 @@ Other representations of profile: [CSV](StructureDefinition-flight-day.csv), [Ex
   "resourceType" : "StructureDefinition",
   "id" : "flight-day",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day",
-  "version" : "0.7.2",
+  "version" : "0.7.4",
   "name" : "FlightDay",
   "title" : "Flight Day",
   "status" : "active",
-  "date" : "2026-12-07T12:58:35-07:00",
+  "date" : "2026-12-07T17:06:53-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -61,7 +61,7 @@ Other representations of profile: [CSV](StructureDefinition-flight-day.csv), [Ex
       ]
     }
   ],
-  "description" : "Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)",
+  "description" : "Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).",
   "copyright" : "Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124.",
   "fhirVersion" : "4.0.1",
   "mapping" : [
@@ -104,7 +104,7 @@ Other representations of profile: [CSV](StructureDefinition-flight-day.csv), [Ex
         "id" : "Extension",
         "path" : "Extension",
         "short" : "Flight Day",
-        "definition" : "Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)"
+        "definition" : "Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N)."
       },
       {
         "id" : "Extension.extension",
@@ -119,7 +119,7 @@ Other representations of profile: [CSV](StructureDefinition-flight-day.csv), [Ex
       {
         "id" : "Extension.value[x]",
         "path" : "Extension.value[x]",
-        "short" : "Flight day number (FD+N) or return day (R+N as negative)",
+        "short" : "Day relative to launch (negative = L-N pre-flight, 0 = launch, positive = FD+N)",
         "type" : [
           {
             "code" : "integer"

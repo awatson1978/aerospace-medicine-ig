@@ -1,4 +1,4 @@
-# Body Temperature - Flight Day 30 Morning - Aerospace Medicine Implementation Guide v0.7.2
+# Body Temperature - Flight Day 30 Morning - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -12,7 +12,7 @@ Profile: [Space Body Temperature Observation](StructureDefinition-space-body-tem
 
 Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
-**Mission Context**: [Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2027-09-01 00:00:00+0000 --> (ongoing)](Encounter-Artemis-IV-Mission.md)
+**Mission Context**: [Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2028-09-01 00:00:00+0000 --> (ongoing)](Encounter-Artemis-IV-Mission.md)
 
 **Circadian Phase**: Morning Nadir
 

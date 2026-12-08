@@ -1,4 +1,4 @@
-# References - Aerospace Medicine Implementation Guide v0.7.2
+# References - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **References**

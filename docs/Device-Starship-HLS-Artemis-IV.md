@@ -1,4 +1,4 @@
-# Starship HLS for Artemis IV - Aerospace Medicine Implementation Guide v0.7.2
+# Starship HLS for Artemis IV - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -19,7 +19,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 | | | |
 | :--- | :--- | :--- |
 | - | **Name** | **Type** |
-| * | Starship HLS (Artemis III) | User Friendly name |
+| * | Starship HLS (Artemis IV) | User Friendly name |
 
 **type**: Human Landing System
 
@@ -45,7 +45,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
   "manufacturer" : "SpaceX",
   "deviceName" : [
     {
-      "name" : "Starship HLS (Artemis III)",
+      "name" : "Starship HLS (Artemis IV)",
       "type" : "user-friendly-name"
     }
   ],

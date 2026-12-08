@@ -59,23 +59,20 @@ The profiles and examples in this guide were organized around a set of mission s
 
 ### Provenance and Example Data
 
-Every example instance in this guide carries a `meta.source` that says where its data came from, so that a consuming system can tell test data from reference data. Synthetic subjects use `https://awatson1978.github.io/aerospace-medicine-ig/provenance/synthetic`; fictional characters (the Star Trek-named crew used to make the examples memorable) use `/provenance/fictional`; real facilities, agencies, and missions taken from public documents use `/provenance/public-record`; and instances transcribed from an external document carry that document's URL (the NASA Medical Requirements Integration Document questionnaires, for example, cite the NASA Life Sciences Portal library). Synthetic and fictional resources additionally carry the `HTEST` tag from `http://terminology.hl7.org/CodeSystem/v3-ActReason`, which marks them as test health data that must never be treated as a real patient record. [Catherine Janeway](Patient-janeway.html) is an example of a fictional patient, and [ExampleAstronaut](Patient-ExampleAstronaut.html) is the single synthetic subject used across the guide's clinical examples.
+Every example instance in this guide carries a `meta.source` that says where its data came from, so that a consuming system can tell test data from reference data. Synthetic subjects use `https://awatson1978.github.io/aerospace-medicine-ig/provenance/synthetic`; fictional characters (the Star Trek-named crew used to make the examples memorable) use `/provenance/fictional`; real facilities, agencies, and missions taken from public documents use `/provenance/public-record`; and instances transcribed from an external document carry that document's URL (the NASA Medical Requirements Integration Document questionnaires, for example, cite the NASA Life Sciences Portal library). Synthetic and fictional resources additionally carry the `HTEST` tag from `http://terminology.hl7.org/CodeSystem/v3-ActReason`, which marks them as test health data that must never be treated as a real patient record. [Kathryn Janeway](Patient-janeway.html) is an example of a fictional patient, and [ExampleAstronaut](Patient-ExampleAstronaut.html) is the primary synthetic subject used across the guide's clinical examples (supplemented by [MarsCrewMember1](Patient-MarsCrewMember1.html) and [MarsCrewMember2](Patient-MarsCrewMember2.html) in the Mars Direct scenarios).
 
 ### Roadmap
 
-The following topics are planned but not yet covered by a page or profile set in this guide:
+The following topics are planned for future expansion beyond the current pages and profile sets in this guide:
 
-- Medical imaging
-- Sensor calibration
-- Timekeeping
-- Fungal microbiome
-- Waste and water recycling
-- Lunar base and rover missions
-- Commercial space missions
-- Spacesuit environmental monitoring
-- Distance and location
-- Atmospherics
-- X-ray evaluation
+- Medical imaging (DICOM / orbital ultrasound workflows)
+- Sensor calibration and drift tracking
+- Deep-space timekeeping and relativistic synchronization
+- Fungal microbiome surveillance
+- Closed-loop waste and water recycling telemetry
+- Lunar base and pressurized rover operations
+- Commercial spaceflight mission profiles (beyond current NDJSON registries)
+- X-ray and radiographic evaluation
 
 ### Publication Notice and Acknowledgements
 

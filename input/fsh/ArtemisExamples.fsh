@@ -7,7 +7,7 @@ Alias: $ucum = http://unitsofmeasure.org
 Alias: $obs-cat = http://terminology.hl7.org/CodeSystem/observation-category
 
 // =====================================================
-// ENCOUNTER: Artemis III Mission
+// ENCOUNTER: Artemis IV Mission
 // =====================================================
 
 Instance: Artemis-IV-Mission
@@ -20,7 +20,7 @@ Usage: #example
 * status = #in-progress
 * class = http://terminology.hl7.org/CodeSystem/v3-ActCode#AMB "ambulatory"
 * subject = Reference(Patient/ExampleAstronaut)
-* period.start = "2027-09-01T00:00:00Z"
+* period.start = "2028-09-01T00:00:00Z"
 
 // =====================================================
 // LOCATION: Malapert Massif Landing Site
@@ -102,7 +102,7 @@ Description: "SpaceX Starship Human Landing System variant for Artemis IV lunar 
 Usage: #example
 * insert SyntheticExample
 
-* deviceName.name = "Starship HLS (Artemis III)"
+* deviceName.name = "Starship HLS (Artemis IV)"
 * deviceName.type = #user-friendly-name
 * type = ArtemisCertifiedDevicesCS#starship-hls "Starship Human Landing System"
 * type.text = "Human Landing System"

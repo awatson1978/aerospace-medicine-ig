@@ -1,4 +1,4 @@
-# Nutrition - Aerospace Medicine Implementation Guide v0.7.2
+# Nutrition - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **Nutrition**
@@ -45,7 +45,7 @@ New code systems and value sets:
 
 * **[SpaceNutritionTypeCS](CodeSystem-space-nutrition-type-cs.md)**: freeze-dried meal, thermo-stabilized entrée, fresh produce payload, supplemental electrolyte mix
 * **[SpaceNutritionTypeVS](ValueSet-space-nutrition-type-vs.md)**: ValueSet for space food types
-* **[MacronutrientMetricsCS](CodeSystem-macronutrient-metrics-cs.md)**: kcal, carb-grams, fat-grams, protein-grams
+* **[MacronutrientMetricsCS](CodeSystem-macronutrient-metrics-cs.md)**: `calorie-intake`, `calorie-expenditure`, `calorie-deficit`, `calorie-surplus`, `protein-grams`, `carbohydrate-grams`, `fat-grams`, `fiber-grams`, `protein-per-kg`, `calorie-deficit-risk`
 * **[MacronutrientMetricsVS](ValueSet-macronutrient-metrics-vs.md)**: ValueSet for macronutrient measurements
 * **[HydrationTypeCS](CodeSystem-hydration-type-cs.md)**: potable water, ORS, electrolyte packet, IV saline
 * **[HydrationTypeVS](ValueSet-hydration-type-vs.md)**: ValueSet for hydration types
@@ -136,7 +136,7 @@ FHIR R5 introduces dedicated `NutritionIntake`, `NutritionProduct`, and `Invento
 * [MissionContext](StructureDefinition-mission-context.md) — reference to the mission Encounter (consistent with the radiation and neutral-buoyancy modules)
 * [EnergyExpenditure](StructureDefinition-energy-expenditure.md) — total daily energy expenditure (kcal/day)
 * [HydrationDeficit](StructureDefinition-hydration-deficit.md) — daily fluid deficit (L/day)
-* [InventoryRiskFlag](StructureDefinition-inventory-risk-flag.md) — critical, caution, nominal
+* [InventoryRiskFlag](StructureDefinition-inventory-risk-flag.md) — inventory status bound to [NutritionInventoryStatusVS](ValueSet-nutrition-inventory-status-vs.md) (`adequate`, `low`, `critical`, `depleted`, `expired`, `quarantined`, `recalled`)
 * [RehydrationRequirement](StructureDefinition-rehydration-requirement.md) and [ShelfLifeDecay](StructureDefinition-shelf-life-decay.md) — water needed to prepare a product, and its degradation rate in space conditions
 
 ### Use Cases
@@ -157,7 +157,7 @@ Automated detection of chronic underfeeding; feedback to training regimens and E
 
 #### 4. Post-Mission Metabolic Assessment
 
-Bone markers, endocrine recovery, lean mass changes, comparison to analog missions (NEEMO, NBL).
+Bone markers, endocrine recovery, lean mass changes, comparison to analog missions (NEEMO, NBL; see [SCUBA Training](scuba-training.md)).
 
 #### 5. Career Nutrition Profile Management
 
@@ -206,7 +206,7 @@ Advanced parameters enable deeper physiologic monitoring and risk assessment:
 #### Organ-Specific Nutritional Considerations
 
 * **Bone metabolism**: Ca²⁺, PTH, vitamin D, collagen breakdown markers
-* **Ocular health**: Vitamin A tracking for risk of SANS analogs
+* **Ocular health**: One-carbon metabolism nutrients (folate, vitamin B12, vitamin B6) and dietary sodium intake associated with SANS risk
 * **Cognitive load**: Omega-3, B12, folate sufficiency
 
 ### Integration with Existing Systems
@@ -228,7 +228,7 @@ Advanced parameters enable deeper physiologic monitoring and risk assessment:
 
 #### Space Logistics and Supply Chain Systems
 
-* FHIR InventoryItem records synchronize with manifest systems for lunar/Mars surface caches
+* [SpaceNutritionInventoryItem](StructureDefinition-space-nutrition-inventory-item.md) (`Basic` in R4; target `InventoryItem` in R5) records synchronize with manifest systems for lunar/Mars surface caches (complementing crop production tracking on [Space Agriculture](space-agriculture.md))
 
 ### Examples
 

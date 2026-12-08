@@ -1,4 +1,4 @@
-# Biospheres - Aerospace Medicine Implementation Guide v0.7.2
+# Biospheres - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **Biospheres**

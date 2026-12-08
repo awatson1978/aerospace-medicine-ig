@@ -1,4 +1,4 @@
-# Rapid Depressurization Event - Aerospace Medicine Implementation Guide v0.7.2
+# Rapid Depressurization Event - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -24,7 +24,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 **subject**: [Jane Astronaut Female, DoB: 1980-01-01 ( https://awatson1978.github.io/aerospace-medicine-ig/identifier/astronaut-id#AST-001)](Patient-ExampleAstronaut.md)
 
-**onset**: 2028-07-15 14:30:00+0000
+**onset**: 2025-07-15 14:30:00+0000
 
 **note**: 
 
@@ -105,7 +105,7 @@ Pressure drop detected in Node 2, crew immediately donned masks and initiated is
   "subject" : {
     "reference" : "Patient/ExampleAstronaut"
   },
-  "onsetDateTime" : "2028-07-15T14:30:00Z",
+  "onsetDateTime" : "2025-07-15T14:30:00Z",
   "note" : [
     {
       "text" : "Pressure drop detected in Node 2, crew immediately donned masks and initiated isolation protocol"

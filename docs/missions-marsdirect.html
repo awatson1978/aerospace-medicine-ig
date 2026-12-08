@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Mars Direct - Aerospace Medicine Implementation Guide v0.7.2</title>
+    <title>Mars Direct - Aerospace Medicine Implementation Guide v0.7.4</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.2 - ci-build
+            <span style="display:inline-block;">0.7.4 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.4) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Mars Direct</h2>
   
 
@@ -334,7 +334,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p><strong>Mars Surface (18 months, 0.38 g)</strong>: Partial gravity insufficient to prevent bone and muscle loss (long-term effects unknown); Martian dust (perchlorates, silica-like particles leading to respiratory irritation and equipment degradation); thermal extremes (about -125 °C near the winter poles to about +20 °C at the equator at midday; NASA Mars Facts); EVA workloads; habitat confinement; psychological isolation.</p>
 
-<p><strong>Return Transit (6 months, microgravity)</strong>: Cumulative bone loss over 12-24 months of unloading; radiation approaching career limits; crew fatigue; aging equipment.</p>
+<p><strong>Return Transit (6 months, microgravity)</strong>: Cumulative bone loss over 24–30 months of combined microgravity and partial-gravity unloading; radiation approaching career limits; crew fatigue; aging equipment.</p>
 
 <p><strong>Total radiation</strong>: On the order of 600-1,000 mSv over 2.5 years, versus roughly 50-200 mSv per year on the ISS. The Mars Science Laboratory's RAD instrument measured about 1.8 mSv/day dose equivalent during interplanetary cruise (Zeitlin et al. 2013) and about 0.6-0.7 mSv/day on the Martian surface (Hassler et al. 2014); a 360-day round-trip transit alone accounts for roughly 660 mSv. Beyond Earth's magnetosphere, continuous <strong>galactic cosmic rays (GCR)</strong>—high-energy protons and heavy ions from distant supernovae—are joined by unpredictable <strong>solar particle events (SPEs)</strong> that can deliver lethal doses in hours without shielding. NASA frames its exposure standard around a 3% risk of exposure-induced death from cancer; projected lifetime cancer risk for a Mars mission is of that order, with wide uncertainty bounds (Cucinotta &amp; Durante 2006).</p>
 
@@ -344,7 +344,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p><strong>EVAs</strong>: Unlike zero-g spacewalks, Mars EVAs involve walking and climbing in 0.38 g, in suits at roughly 4 psi of oxygen (with pre-breathe to avoid decompression sickness). Hundreds of EVAs over 500 sols lead to repetitive orthopedic strain (shoulder injuries are common on ISS), chronic fatigue, and cumulative dust exposure. Biomedical telemetry: heart rate, suit pressure, O₂, thermal regulation.</p>
 
-<p><strong>Habitat life support</strong>: 21% O₂, roughly 8-14.7 psi pressure, temperature and humidity control. O₂ generation (water electrolysis), CO₂ scrubbing (solid amine/Sabatier), trace contaminant removal, dust monitoring. Power (solar, batteries, possibly a Kilopower fission reactor) sustains life support; a power failure means rapid CO₂ buildup or hypoxia. Water recycling (urine to potable water, humidity recovery) runs closed-loop with minimal resupply.</p>
+<p><strong>Habitat life support</strong>: Either an Earth-normal atmosphere (14.7 psi / 101 kPa at 21% O₂) or an exploration atmosphere (~8.2 psi / 56.5 kPa at ~34% O₂ to maintain physiological ppO₂ while reducing EVA prebreathe), with temperature and humidity control. O₂ generation (water electrolysis), CO₂ scrubbing (solid amine/Sabatier), trace contaminant removal, dust monitoring. Power (solar, batteries, possibly a Kilopower fission reactor) sustains life support; a power failure means rapid CO₂ buildup or hypoxia. Water recycling (urine to potable water, humidity recovery) runs closed-loop with minimal resupply.</p>
 
 <h4 id="autonomous-medical-operations">Autonomous Medical Operations</h4>
 
@@ -403,7 +403,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h4 id="4-autonomous-emergency-surgery-appendicitis">4. Autonomous Emergency Surgery: Appendicitis</h4>
 
-<p>This is an illustrative scenario, not an event that has occurred. A crew member develops right-lower-quadrant pain, fever, and an elevated white cell count. Ultrasound confirms appendicitis. With a 12-minute one-way delay, the CMO consults the digital protocol while the ground sends guidance (24-minute round trip). The crew administers anesthesia (ketamine), performs an appendectomy in 0.38 g, and starts post-operative antibiotics. The Encounter captures pre-operative vitals and imaging, the Procedure (steps), Medications, post-operative wound healing, and the resolved Condition. See the <a href="Encounter-Emergency-Appendicitis-Sol189.html">Autonomous Medical Encounter - Appendicitis Sol 189</a> example.</p>
+<p>This is an illustrative scenario, not an event that has occurred. A crew member develops right-lower-quadrant pain, fever, and an elevated white cell count. Ultrasound confirms appendicitis. With a ~15-minute one-way delay (~30-minute round trip), the CMO consults the digital protocol while the ground sends guidance. The crew administers anesthesia (ketamine), performs an appendectomy in 0.38 g, and starts post-operative antibiotics. In a full clinical workflow, the Encounter links pre-operative vitals and imaging, the Procedure, Medications, post-operative wound healing, and the resolved Condition; see the <a href="Encounter-Emergency-Appendicitis-Sol189.html">Autonomous Medical Encounter - Appendicitis Sol 189</a> Encounter example.</p>
 
 <h4 id="5-isru-failure-and-crew-stress">5. ISRU Failure and Crew Stress</h4>
 
@@ -433,7 +433,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <h4 id="extensions">Extensions</h4>
 
 <ul>
-  <li><a href="StructureDefinition-mission-context.html">MissionContext</a> — Links a resource to a specific Mars mission Encounter and phase</li>
+  <li><a href="StructureDefinition-mission-context.html">MissionContext</a> — Links a resource to a specific Mars mission Encounter (paired with <a href="StructureDefinition-mission-phase.html">MissionPhase</a> for phase tagging)</li>
   <li><a href="StructureDefinition-areographic-coordinates.html">AreographicCoordinates</a> — Mars latitude and longitude for Location resources</li>
   <li><a href="StructureDefinition-isru-status.html">ISRUStatus</a> — Links to ISRU production status</li>
   <li><a href="StructureDefinition-eva-number.html">EVANumber</a> — Sequential EVA identifier (shared with the Artemis module)</li>
@@ -446,7 +446,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li><a href="StructureDefinition-mars-eva-procedure.html">MarsEVAProcedure</a>: Surface EVAs—duration, location, participants, suit, metabolic data, dust exposure, post-EVA health check</li>
   <li><a href="StructureDefinition-habitat-environmental-observation.html">HabitatEnvironmentalObservation</a>: Atmospheric monitoring—O₂ %, CO₂, pressure, temperature, humidity, dust; subject is the habitat Location</li>
   <li><a href="StructureDefinition-isru-production-log.html">ISRUProductionLog</a>: ISRU output—propellant mass (kg CH₄, O₂), reactor status, power; links to the ISRU plant Device</li>
-  <li><a href="StructureDefinition-mars-crew-member.html">MarsCrewMemberProfile</a>: Patient—radiation career dose, flight certification, bone baseline, resilience score</li>
+  <li><a href="StructureDefinition-mars-crew-member.html">MarsCrewMemberProfile</a>: Base crew-member <code class="language-plaintext highlighter-rouge">Patient</code> profile (planned extensions include career radiation dose, flight certification, bone baseline, and resilience score)</li>
   <li><a href="StructureDefinition-mission-timeline-plan.html">MissionTimelinePlan</a>: PlanDefinition—phases (launch, transit, operations, return), medical protocols, EVA schedules</li>
   <li><a href="StructureDefinition-mars-radiation-risk-assessment.html">MarsRadiationRiskAssessment</a>: Long-duration exposure—basis is cumulative dose; prediction is cancer/CNS risk</li>
   <li><a href="StructureDefinition-autonomous-medical-encounter.html">AutonomousMedicalEncounter</a>: Crew-led events with no real-time ground support; groups Observations, Procedures, Conditions, and Medications with communication-delay context</li>
@@ -460,7 +460,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li><a href="Encounter-MarsDirectMission2040.html">Mars Direct Mission 2040</a> — Encounter spanning the whole mission</li>
   <li><a href="PlanDefinition-MarsDirectMissionPlan2040.html">Mars Direct Mission Plan 2040</a> — MissionTimelinePlan with phases and EVA schedule</li>
   <li><a href="Patient-MarsCrewMember1.html">Mars Crew Member - Commander Chen</a> and <a href="Patient-MarsCrewMember2.html">Mission Specialist Okafor</a> — crew Patient records</li>
-  <li><a href="Location-MarsHabitat-Jezero.html">Mars Surface Habitat - Jezero Crater</a> — habitat Location with areographic coordinates</li>
+  <li><a href="Location-MarsHabitat-Jezero.html">Mars Surface Habitat - Jezero Crater</a> — habitat Location positioned at Jezero Crater (18.38°N, 77.58°E)</li>
   <li><a href="Device-ISRU-Plant-Jezero-1.html">ISRU Propellant Production Plant</a> — ISRU plant Device</li>
   <li><a href="Observation-HabitatEnvironment-Sol125.html">Habitat Environmental Conditions - Sol 125</a> — HabitatEnvironmentalObservation</li>
   <li><a href="Observation-ISRU-Production-Sol210.html">ISRU Production Log - Sol 210</a> — ISRUProductionLog</li>
@@ -481,7 +481,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li><a href="CodeSystem-mars-certified-devices-cs.html">MarsCertifiedDevicesCS</a> / <a href="ValueSet-mars-certified-devices-vs.html">MarsCertifiedDevicesVS</a>: Flight-qualified hardware (Orion, Crew Dragon, ISS ECLSS, EMU, Bio-Monitor)</li>
   <li><a href="CodeSystem-mars-prototype-devices-cs.html">MarsPrototypeDevicesCS</a> / <a href="ValueSet-mars-prototype-devices-vs.html">MarsPrototypeDevicesVS</a>: Developmental hardware (Starship, Mars Habitat, xEMU, ISRU Plant, Kilopower, rovers)</li>
   <li><a href="ValueSet-mars-all-devices-vs.html">MarsAllDevicesVS</a>: Combined certified and prototype devices</li>
-  <li><a href="CodeSystem-aerospace-observation-category-cs.html">AerospaceObservationCategoryCS</a>: Observation categories used by the habitat and ISRU profiles (environmental, ISRU)</li>
+  <li><a href="CodeSystem-aerospace-observation-category-cs.html">AerospaceObservationCategoryCS</a>: Observation categories used by the habitat and ISRU profiles (<code class="language-plaintext highlighter-rouge">operational</code>, <code class="language-plaintext highlighter-rouge">environmental</code>, <code class="language-plaintext highlighter-rouge">life-support</code>)</li>
   <li><a href="CodeSystem-isru-metrics-cs.html">ISRUMetricsCS</a>: Component codes for ISRU production logs (propellant mass, reactor status, power)</li>
 </ul>
 
@@ -584,7 +584,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 12:58-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.4 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 17:06-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

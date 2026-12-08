@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>EVA Systems - Aerospace Medicine Implementation Guide v0.7.2</title>
+    <title>EVA Systems - Aerospace Medicine Implementation Guide v0.7.4</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.2 - ci-build
+            <span style="display:inline-block;">0.7.4 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.4) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>EVA Systems</h2>
   
 
@@ -287,38 +287,30 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h4 id="recommended-resources">Recommended Resources</h4>
 <ul>
-  <li><code class="language-plaintext highlighter-rouge">Device</code> – spacesuit hardware</li>
-  <li><code class="language-plaintext highlighter-rouge">SupplyDelivery</code> / <code class="language-plaintext highlighter-rouge">Inventory</code> – provisioning and logistics</li>
-  <li><code class="language-plaintext highlighter-rouge">Observation</code> / <code class="language-plaintext highlighter-rouge">RiskAssessment</code> – redundancy and status tracking</li>
+  <li><code class="language-plaintext highlighter-rouge">Device</code> / <code class="language-plaintext highlighter-rouge">DeviceDefinition</code> – spacesuit hardware and model specifications</li>
+  <li><code class="language-plaintext highlighter-rouge">SupplyDelivery</code> – provisioning and logistics</li>
+  <li><code class="language-plaintext highlighter-rouge">Observation</code> / <code class="language-plaintext highlighter-rouge">RiskAssessment</code> – redundancy, status, and DCS risk tracking</li>
   <li><code class="language-plaintext highlighter-rouge">Procedure</code> – EVA operations and maintenance</li>
 </ul>
 
 <h4 id="core-profiles">Core Profiles</h4>
 
 <ul>
-  <li><strong><a href="StructureDefinition-xevas-suit-definition.html">xEVAS Suit Definition</a></strong> – Standardized description of a specific xEVAS suit model with:
-    <ul>
-      <li>Model / configuration (xEMU, AxEMU, etc.)</li>
-      <li>Capabilities (mobility, life support duration, thermal control)</li>
-      <li>Operational parameters (maximum EVA duration, pressure, consumable capacities)</li>
-      <li>Current configuration, via the <a href="StructureDefinition-suit-operational-state.html">Suit Operational State</a> extension</li>
-    </ul>
+  <li>
+    <p><strong><a href="StructureDefinition-xevas-suit-definition.html">xEVAS Suit Definition</a></strong> – Standardized <code class="language-plaintext highlighter-rouge">DeviceDefinition</code> for a spacesuit model capturing model name, manufacturer, physical/operational properties (such as maximum operating pressure and EVA duration), and gravity context. Individual suit <code class="language-plaintext highlighter-rouge">Device</code> instances can record their current configuration via the <a href="StructureDefinition-suit-operational-state.html">Suit Operational State</a> extension.</p>
   </li>
-  <li><strong><a href="StructureDefinition-eva-suit-provisioning-record.html">EVA Suit Provisioning Record</a></strong> – Tracks logistics and delivery of suits and components:
-    <ul>
-      <li>Delivery status, serial numbers, and configuration</li>
-      <li>Assigned crewmember and mission manifest</li>
-      <li>Chain-of-custody and planetary-protection compliance</li>
-    </ul>
+  <li>
+    <p><strong><a href="StructureDefinition-eva-suit-provisioning-record.html">EVA Suit Provisioning Record</a></strong> – <code class="language-plaintext highlighter-rouge">SupplyDelivery</code> profile tracking suit provisioning status, supplied suit quantity/device reference, occurrence date, and destination.</p>
   </li>
-  <li><strong><a href="StructureDefinition-suit-redundancy-assessment.html">Suit Redundancy Assessment</a></strong> – Captures current redundancy status for EVA operations:
-    <ul>
-      <li>Number of operational suits vs. required spares</li>
-      <li>Consumables status (oxygen, battery, water, CO₂ scrubber)</li>
-      <li>Maintenance history and remaining life</li>
-      <li>Risk flags for mission-critical shortfalls</li>
-    </ul>
+  <li>
+    <p><strong><a href="StructureDefinition-suit-redundancy-assessment.html">Suit Redundancy Assessment</a></strong> – <code class="language-plaintext highlighter-rouge">Observation</code> profile capturing primary suit status, backup suit status, aggregate consumables remaining (hours), and next maintenance due date.</p>
   </li>
+</ul>
+
+<h4 id="related-eva-clinical--operational-profiles">Related EVA Clinical &amp; Operational Profiles</h4>
+<ul>
+  <li><strong><a href="StructureDefinition-dcs-risk-assessment.html">DCS Risk Assessment</a></strong> – Individualized EVA decompression sickness susceptibility assessment</li>
+  <li><strong><a href="StructureDefinition-eva-procedure.html">EVA Procedure</a></strong> and <strong><a href="StructureDefinition-mars-eva-procedure.html">Mars EVA Procedure</a></strong> – Lunar and Martian extravehicular activity procedure profiles</li>
 </ul>
 
 <h4 id="proposed-profiles-not-yet-defined">Proposed Profiles (not yet defined)</h4>
@@ -354,7 +346,9 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>This content integrates with:</p>
 <ul>
-  <li>Crew Health Monitoring (EVA physiological data)</li>
+  <li><a href="missions-artemis.html">Artemis</a> and <a href="missions-marsdirect.html">Mars Direct</a> (lunar and Mars EVA operations)</li>
+  <li><a href="hyperbaric-medicine.html">Hyperbaric Medicine</a> and <a href="scuba-training.html">SCUBA Training</a> (EVA prebreathe, DCS risk, and neutral buoyancy training)</li>
+  <li><a href="nasa-medical-requirements.html">NASA Medical Requirements</a> (<code class="language-plaintext highlighter-rouge">MEDB 6.1</code> EVA Medical Requirements and <code class="language-plaintext highlighter-rouge">MR087S</code> Prebreathe Protocol)</li>
   <li><a href="space-telemedicine.html">Space Telemedicine</a> (real-time suit telemetry consults)</li>
   <li><a href="crew-rescue.html">Crew Evacuation and Emergency Response</a> (EVA abort scenarios)</li>
   <li><a href="planetary-protection.html">Planetary Protection</a> (suit decontamination)</li>
@@ -399,7 +393,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 12:58-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.4 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 17:06-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

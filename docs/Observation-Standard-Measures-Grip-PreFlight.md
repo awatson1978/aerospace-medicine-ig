@@ -1,4 +1,4 @@
-# Standard Measures Grip Strength - Pre-flight - Aerospace Medicine Implementation Guide v0.7.2
+# Standard Measures Grip Strength - Pre-flight - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -12,7 +12,7 @@ Profile: [NASA Standard Measures Observation](StructureDefinition-standard-measu
 
 Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
-**Mission Context**: [Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2027-09-01 00:00:00+0000 --> (ongoing)](Encounter-Artemis-IV-Mission.md)
+**Mission Context**: [Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2028-09-01 00:00:00+0000 --> (ongoing)](Encounter-Artemis-IV-Mission.md)
 
 **Mission Phase**: Pre-flight
 
@@ -26,7 +26,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 **subject**: [Jane Astronaut Female, DoB: 1980-01-01 ( https://awatson1978.github.io/aerospace-medicine-ig/identifier/astronaut-id#AST-001)](Patient-ExampleAstronaut.md)
 
-**effective**: 2028-02-15 14:00:00+0000
+**effective**: 2028-08-02 14:00:00+0000
 
 **value**: 45.2 kg(Details: UCUM codekg = 'kg')
 
@@ -99,7 +99,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
   "subject" : {
     "reference" : "Patient/ExampleAstronaut"
   },
-  "effectiveDateTime" : "2028-02-15T14:00:00Z",
+  "effectiveDateTime" : "2028-08-02T14:00:00Z",
   "valueQuantity" : {
     "value" : 45.2,
     "unit" : "kg",

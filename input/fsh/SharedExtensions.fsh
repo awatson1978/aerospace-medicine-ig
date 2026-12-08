@@ -91,11 +91,11 @@ Context: Observation, Procedure, Condition, MedicationAdministration, CarePlan, 
 Extension: FlightDay
 Id: flight-day
 Title: "Flight Day"
-Description: "Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)"
+Description: "Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N)."
 Context: Observation, Procedure, Condition, AdverseEvent, MedicationAdministration
 * ^status = #active
 * value[x] only integer
-* valueInteger ^short = "Flight day number (FD+N) or return day (R+N as negative)"
+* valueInteger ^short = "Day relative to launch (negative = L-N pre-flight, 0 = launch, positive = FD+N)"
 
 Extension: EvidenceSource
 Id: evidence-source

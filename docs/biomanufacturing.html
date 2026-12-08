@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Biomanufacturing - Aerospace Medicine Implementation Guide v0.7.2</title>
+    <title>Biomanufacturing - Aerospace Medicine Implementation Guide v0.7.4</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.2 - ci-build
+            <span style="display:inline-block;">0.7.4 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.4) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Biomanufacturing</h2>
   
 
@@ -307,37 +307,17 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <h4 id="core-profiles">Core Profiles</h4>
 
 <ul>
-  <li><strong><a href="StructureDefinition-bioreactor-device.html">Bioreactor Device</a></strong> – Extends <code class="language-plaintext highlighter-rouge">Device</code> with:
-    <ul>
-      <li>Working volume, temperature control range, agitation parameters</li>
-      <li>Gas exchange (O₂/CO₂), lighting spectrum (for photobioreactors)</li>
-      <li>Sensor suite (pH, dissolved oxygen, biomass density)</li>
-      <li>Sterility status and planetary-protection compliance level</li>
-    </ul>
+  <li>
+    <p><strong><a href="StructureDefinition-bioreactor-device.html">Bioreactor Device</a></strong> – Extends <code class="language-plaintext highlighter-rouge">Device</code> with bioreactor type, manufacturer/model metadata, generic physical <code class="language-plaintext highlighter-rouge">property</code> elements (e.g., working volume, operating temperature), mission context, and configuration notes.</p>
   </li>
-  <li><strong><a href="StructureDefinition-biomanufacturing-procedure.html">Biomanufacturing Procedure</a></strong> – Documents in-situ resource utilization (ISRU) bioprocessing, algae cultivation, fermentation, or downstream processing with:
-    <ul>
-      <li>Process parameters (duration, temperature, feedstock input)</li>
-      <li>Strain or cell line used</li>
-      <li>Yield and efficiency metrics</li>
-      <li>Quality control checkpoints</li>
-    </ul>
+  <li>
+    <p><strong><a href="StructureDefinition-biomanufacturing-procedure.html">Biomanufacturing Procedure</a></strong> – Documents in-situ resource utilization (ISRU) bioprocessing, algae cultivation, fermentation, or downstream processing with process type (<code class="language-plaintext highlighter-rouge">BiomanufacturingProcessVS</code>), performed period, bioreactor <code class="language-plaintext highlighter-rouge">usedReference</code>, outcome, mission/gravity context, and parameter notes.</p>
   </li>
-  <li><strong><a href="StructureDefinition-bliss-resource-output.html">BLiSS Resource Output</a></strong> – Standardized observation of system-level outputs:
-    <ul>
-      <li>O₂ production rate</li>
-      <li>Food / biomass output</li>
-      <li>Water recycling efficiency</li>
-      <li>CO₂ fixation rate</li>
-      <li>By-product generation (e.g., bioplastics, pharmaceuticals)</li>
-    </ul>
+  <li>
+    <p><strong><a href="StructureDefinition-bliss-resource-output.html">BLiSS Resource Output</a></strong> – Standardized observation of system-level outputs (<code class="language-plaintext highlighter-rouge">BLiSSOutputVS</code>: O₂ production, food/biomass, water recycling, CO₂ fixation, by-products) with <code class="language-plaintext highlighter-rouge">outputQuantity</code>, <code class="language-plaintext highlighter-rouge">outputRate</code>, and <code class="language-plaintext highlighter-rouge">energyInput</code> (<code class="language-plaintext highlighter-rouge">kWh</code>) component slices.</p>
   </li>
-  <li><strong><a href="StructureDefinition-biological-feedstock.html">Biological Feedstock</a></strong> – Characterizes input or output biological substances:
-    <ul>
-      <li>Feedstock type (CO₂, urine-derived nutrients, recycled biomass)</li>
-      <li>Output bioproduct (single-cell protein, biopolymer, therapeutic compound)</li>
-      <li>Purity, viability, and planetary-protection status</li>
-    </ul>
+  <li>
+    <p><strong><a href="StructureDefinition-biological-feedstock.html">Biological Feedstock</a></strong> – Characterizes input or output biological substances (<code class="language-plaintext highlighter-rouge">Substance</code>) with category, code, quantity, and description notes.</p>
   </li>
 </ul>
 
@@ -398,7 +378,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 12:58-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.4 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 17:06-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

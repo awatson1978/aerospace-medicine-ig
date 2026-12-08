@@ -1,4 +1,4 @@
-# Urinary Retention After Promethazine - Aerospace Medicine Implementation Guide v0.7.2
+# Urinary Retention After Promethazine - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -12,7 +12,7 @@ Profile: [Space Adverse Event](StructureDefinition-space-adverse-event.md)
 
 Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
-**Mission Context**: [Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2027-09-01 00:00:00+0000 --> (ongoing)](Encounter-Artemis-IV-Mission.md)
+**Mission Context**: [Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2028-09-01 00:00:00+0000 --> (ongoing)](Encounter-Artemis-IV-Mission.md)
 
 **Flight Day**: 2
 
@@ -33,7 +33,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 | | |
 | :--- | :--- |
 | - | **Instance** |
-| * | [MedicationAdministration: extension = ->Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2027-09-01 00:00:00+0000 --> (ongoing),Microgravity; status = completed; medication[x] = Promethazine (Intramuscular); effective[x] = 2028-03-16 07:30:00+0000](MedicationAdministration-Promethazine-IM-Rescue.md) |
+| * | [MedicationAdministration: extension = ->Encounter: status = in-progress; class = ambulatory (ActCode#AMB); period = 2028-09-01 00:00:00+0000 --> (ongoing),Microgravity; status = completed; medication[x] = Promethazine (Intramuscular); effective[x] = 2028-03-16 07:30:00+0000](MedicationAdministration-Promethazine-IM-Rescue.md) |
 
 
 

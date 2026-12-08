@@ -1,4 +1,4 @@
-# ISS T2 Treadmill Session - Procedure - Aerospace Medicine Implementation Guide v0.7.2
+# ISS T2 Treadmill Session - Procedure - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -24,7 +24,7 @@ Tag: test health data (Details: ActReason code HTEST = 'test health data')
 
 **performed**: 2025-06-01 13:00:00+0000 --> 2025-06-01 13:30:00+0000
 
-**usedReference**: [Device: status = active; manufacturer = NASA; modelNumber = T2-TVIS; type =](Device-ISS-T2-Treadmill.md)
+**usedReference**: [Device: status = active; manufacturer = NASA; modelNumber = T2-COLBERT; type =](Device-ISS-T2-Treadmill.md)
 
 
 

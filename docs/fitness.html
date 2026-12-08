@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Fitness - Aerospace Medicine Implementation Guide v0.7.2</title>
+    <title>Fitness - Aerospace Medicine Implementation Guide v0.7.4</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.2 - ci-build
+            <span style="display:inline-block;">0.7.4 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.4) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Fitness</h2>
   
 
@@ -378,7 +378,7 @@ E4D multifunction exercise system:</p>
   <li><code class="language-plaintext highlighter-rouge">SpaceflightFitnessAssessment</code> - a periodic fitness-test panel (VO₂peak, isokinetic strength, IMTP) distinct from the routine session measures.</li>
 </ul>
 
-<p>Venous flow and hemostasis profiles are the concern of the <a href="cardiovascular-countermeasures.html">Cardiovascular Countermeasures</a> page, which defines the IJV flow, pressure, area and Flow Directionality Index profiles.</p>
+<p>Venous flow and hemostasis profiles are the concern of the <a href="cardiovascular-countermeasures.html">Cardiovascular Countermeasures</a> page, which defines the IJV flow, pressure, area and Flow Directionality Index profiles. For low-load exploration resistance training, see <a href="blood-flow-restriction.html">Blood Flow Restriction Training</a>. Related musculoskeletal and NASA operational profiles include <a href="StructureDefinition-bone-density-observation.html">Bone Density Observation</a>, <a href="StructureDefinition-space-joint-health-assessment.html">Space Joint Health Assessment</a>, and the <code class="language-plaintext highlighter-rouge">MEDB 5.1–5.3</code> fitness questionnaires on <a href="nasa-medical-requirements.html">NASA Medical Requirements</a>.</p>
 
 <h4 id="data-architecture">Data Architecture</h4>
 
@@ -400,9 +400,9 @@ E4D multifunction exercise system:</p>
 <p>New code systems and value sets:</p>
 
 <ul>
-  <li><strong><a href="CodeSystem-space-exercise-modality-cs.html">SpaceExerciseModalityCS</a></strong>: treadmill, cycle-ergometer, ARED-resistive, resistive-squat, resistive-deadlift, ag-centrifuge</li>
+  <li><strong><a href="CodeSystem-space-exercise-modality-cs.html">SpaceExerciseModalityCS</a></strong>: <code class="language-plaintext highlighter-rouge">treadmill</code>, <code class="language-plaintext highlighter-rouge">cycle-ergometer</code>, <code class="language-plaintext highlighter-rouge">ared-resistive</code>, <code class="language-plaintext highlighter-rouge">resistive-squat</code>, <code class="language-plaintext highlighter-rouge">resistive-deadlift</code>, <code class="language-plaintext highlighter-rouge">resistive-calfraise</code>, <code class="language-plaintext highlighter-rouge">elastic-band</code>, <code class="language-plaintext highlighter-rouge">body-weight-sim</code>, <code class="language-plaintext highlighter-rouge">ag-centrifuge</code></li>
   <li><strong><a href="ValueSet-space-exercise-modality-vs.html">SpaceExerciseModalityVS</a></strong>: ValueSet for space exercise modalities</li>
-  <li><strong><a href="CodeSystem-space-performance-metric-cs.html">SpacePerformanceMetricCS</a></strong>: mean-power, peak-power, simulated-bw, total-work, vo2-surrogate, recovery-hr</li>
+  <li><strong><a href="CodeSystem-space-performance-metric-cs.html">SpacePerformanceMetricCS</a></strong>: <code class="language-plaintext highlighter-rouge">mean-power</code>, <code class="language-plaintext highlighter-rouge">peak-power</code>, <code class="language-plaintext highlighter-rouge">simulated-bw</code>, <code class="language-plaintext highlighter-rouge">total-work</code>, <code class="language-plaintext highlighter-rouge">vo2-surrogate</code>, <code class="language-plaintext highlighter-rouge">recovery-hr</code>, <code class="language-plaintext highlighter-rouge">hr-reserve-percent</code>, <code class="language-plaintext highlighter-rouge">ground-reaction-force</code>, <code class="language-plaintext highlighter-rouge">resistance-level</code>, <code class="language-plaintext highlighter-rouge">cadence</code></li>
   <li><strong><a href="ValueSet-space-performance-metric-vs.html">SpacePerformanceMetricVS</a></strong>: ValueSet for exercise performance metrics</li>
   <li><strong><a href="ValueSet-evs-units-vs.html">EVSUnitsVS</a></strong>: Exercise Vital Sign (EVS) unit measurements</li>
 </ul>
@@ -890,12 +890,12 @@ E4D multifunction exercise system:</p>
 
 <h3 id="architectural-alignment">Architectural Alignment</h3>
 
-<p>This content extends the existing <strong>Fitness</strong> / <strong>Exercise Countermeasures</strong> section of the Aerospace Medicine IG and integrates tightly with:</p>
+<p>This module integrates with:</p>
 <ul>
-  <li>Cardiovascular Countermeasures (LBNP, IJV hemodynamics, cephalad fluid shift)</li>
-  <li>Neutral Buoyancy and EVA simulation</li>
-  <li>Radiation Tracking</li>
-  <li>Longitudinal astronaut health surveillance</li>
+  <li><a href="cardiovascular-countermeasures.html">Cardiovascular Countermeasures</a> (LBNP, IJV hemodynamics, cephalad fluid shift)</li>
+  <li><a href="blood-flow-restriction.html">Blood Flow Restriction Training</a> (low-mass exploration resistance countermeasures)</li>
+  <li><a href="scuba-training.html">SCUBA Training</a> and <a href="eva-systems.html">EVA Systems</a> (neutral buoyancy and EVA workload)</li>
+  <li><a href="radiation-tracking.html">Radiation Tracking</a> and <a href="nasa-medical-requirements.html">NASA Medical Requirements</a> (<code class="language-plaintext highlighter-rouge">MEDB 5.1–5.3</code>)</li>
 </ul>
 
 <p>It supports a unified <strong>Physiologic Countermeasure + Hemostasis Monitoring</strong> framework for exploration missions.</p>
@@ -977,7 +977,7 @@ E4D multifunction exercise system:</p>
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 12:58-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.4 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 17:06-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

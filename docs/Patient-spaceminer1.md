@@ -1,4 +1,4 @@
-# Patient - Space Miner 1 - Aerospace Medicine Implementation Guide v0.7.2
+# Patient - Space Miner 1 - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

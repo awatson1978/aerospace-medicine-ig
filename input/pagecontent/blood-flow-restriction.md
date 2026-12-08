@@ -27,28 +27,15 @@ A 2025 review in *npj Microgravity* (Hu et al.) and related Human Research Progr
 
 #### Core Profiles
 
-- **[BFRT Device](StructureDefinition-bfrt-device.html)** – Extends `Device` with:
-  - Cuff type (pneumatic, intelligent, elastic wrap)
-  - Limb (upper/lower), target occlusion pressure, safety limits
-  - Integrated sensors (pressure, heart rate, EMG)
+- **[BFRT Device](StructureDefinition-bfrt-device.html)** – Extends `Device` with cuff type (`BFRTCuffTypeVS`: pneumatic, intelligent, elastic wrap), manufacturer/model/serial metadata, patient assignment, and mission context.
 
-- **[BFRT Procedure](StructureDefinition-bfrt-procedure.html)** – Documents a single BFRT session with:
-  - Occlusion pressure (via the [Occlusion Pressure](StructureDefinition-occlusion-pressure.html) extension), inflation/deflation timing, exercise modality
-  - Gravity context (microgravity, lunar, Martian)
-  - Real-time monitoring and adverse event flags
+- **[BFRT Procedure](StructureDefinition-bfrt-procedure.html)** – Documents a single BFRT session with protocol code, target `bodySite`, cuff `usedReference`, occlusion pressure (via the [Occlusion Pressure](StructureDefinition-occlusion-pressure.html) extension), gravity context, and session notes.
 
-- **[BFRT Activity Definition](StructureDefinition-bfrt-activity-definition.html)** – Prescribed protocol template with:
-  - Sex-specific adaptations (via the [Sex-Specific Protocol](StructureDefinition-sex-specific-protocol.html) extension: cuff pressure, load, volume)
-  - Session frequency, duration, progression rules
-  - Integration with traditional resistance or aerobic exercise
+- **[BFRT Activity Definition](StructureDefinition-bfrt-activity-definition.html)** – Prescribed protocol template carrying protocol code, [Sex-Specific Protocol](StructureDefinition-sex-specific-protocol.html) extension, and regimen parameters.
 
-- **[BFRT Outcome Observation](StructureDefinition-bfrt-outcome-observation.html)** – Standardized results including:
-  - Muscle cross-sectional area (CSA)
-  - Bone biomarkers (P1NP, CTX)
-  - Muscle thickness (ultrasound)
-  - Strength/endurance metrics
+- **[BFRT Outcome Observation](StructureDefinition-bfrt-outcome-observation.html)** – Standardized results including muscle cross-sectional area (CSA), bone turnover biomarkers (P1NP, CTX), and muscle thickness.
 
-- **[BFRT Care Plan](StructureDefinition-bfrt-care-plan.html)** – Links BFRT activities into a comprehensive countermeasure plan addressing muscle atrophy and bone loss, with goals, monitoring schedule, and contingency rules
+- **[BFRT Care Plan](StructureDefinition-bfrt-care-plan.html)** – Links BFRT activities into a countermeasure plan addressing muscle atrophy and bone loss.
 
 #### Proposed Profiles (not yet defined)
 - `BFRTSessionBundle` – Composite of procedure, outcomes, and device data for a single session

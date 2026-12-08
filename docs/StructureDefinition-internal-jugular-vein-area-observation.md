@@ -1,4 +1,4 @@
-# Internal Jugular Vein Area Observation - Aerospace Medicine Implementation Guide v0.7.2
+# Internal Jugular Vein Area Observation - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/internal-jugular-vein-area-observation | *Version*:0.7.2 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/internal-jugular-vein-area-observation | *Version*:0.7.4 |
 | Active as of 2026-12-07 | *Computable Name*:InternalJugularVeinAreaObservation |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-internal-jugular-vei
   "resourceType" : "StructureDefinition",
   "id" : "internal-jugular-vein-area-observation",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/internal-jugular-vein-area-observation",
-  "version" : "0.7.2",
+  "version" : "0.7.4",
   "name" : "InternalJugularVeinAreaObservation",
   "title" : "Internal Jugular Vein Area Observation",
   "status" : "active",
-  "date" : "2026-12-07T12:58:35-07:00",
+  "date" : "2026-12-07T17:06:53-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

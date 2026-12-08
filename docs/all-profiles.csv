@@ -420,7 +420,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "actigraphy-observation","Observation.extension:flightDay","Observation.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "actigraphy-observation","Observation.modifierExtension","Observation.modifierExtension","","extensions
@@ -5679,7 +5679,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "bfrt-outcome-observation","Observation.extension:flightDay","Observation.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "bfrt-outcome-observation","Observation.modifierExtension","Observation.modifierExtension","","extensions
@@ -8031,7 +8031,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "circadian-rhythm-assessment","Observation.extension:flightDay","Observation.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "circadian-rhythm-assessment","Observation.modifierExtension","Observation.modifierExtension","","extensions
@@ -13264,7 +13264,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","Exercise equipment device","Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://hl7.org/fhir/R4/extensibility.html) for a list).","","","","","","","","","",,,,,"",,,,"Extension.value[x]",0,1,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 "
 "flight-day","Extension","Extension","","","",0,*,"","","","null {[]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"Extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"Extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "flight-day","Extension.id","Extension.id","","","",0,1,"","","","string {[]} {[]}
@@ -13276,7 +13276,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 "flight-day","Extension.url","Extension.url","","","",1,1,"","","","uri {[]} {[]}
 ","identifies the meaning of the extension","Source of the definition for the extension code - a logical name or a URL.","The definition may point directly to a computable or human-readable definition of the extensibility codes, or it may be a logical URI as declared in some other specification. The definition SHALL be a URI for the Structure Definition defining the extension.","","","","<valueUri xmlns=""http://hl7.org/fhir"" value=""https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day""/>","","","","",,,,,"",,,,"Extension.url",1,1,"",""
 "flight-day","Extension.value[x]","Extension.value[x]","","","",0,1,"","","","integer {[]} {[]}
-","Flight day number (FD+N) or return day (R+N as negative)","Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://hl7.org/fhir/R4/extensibility.html) for a list).","","","","","","","","","",,,,,"",,,,"Extension.value[x]",0,1,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+","Day relative to launch (negative = L-N pre-flight, 0 = launch, positive = FD+N)","Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://hl7.org/fhir/R4/extensibility.html) for a list).","","","","","","","","","",,,,,"",,,,"Extension.value[x]",0,1,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 "
 "flow-directionality-index-observation","Observation","Observation","","Vital Signs
 MeasurementResultsTests","",0,*,"","","","null {[]} {[]}
@@ -13313,7 +13313,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "flow-directionality-index-observation","Observation.extension:flightDay","Observation.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "flow-directionality-index-observation","Observation.modifierExtension","Observation.modifierExtension","","extensions
@@ -16231,7 +16231,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "internal-jugular-vein-area-observation","Observation.extension:flightDay","Observation.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "internal-jugular-vein-area-observation","Observation.modifierExtension","Observation.modifierExtension","","extensions
@@ -16445,7 +16445,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "internal-jugular-vein-flow-observation","Observation.extension:flightDay","Observation.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "internal-jugular-vein-flow-observation","Observation.extension:lbnpPressureLevel","Observation.extension","lbnpPressureLevel","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/lbnp-pressure-level]]} {[]}
@@ -16704,7 +16704,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "internal-jugular-vein-pressure-observation","Observation.extension:flightDay","Observation.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "internal-jugular-vein-pressure-observation","Observation.modifierExtension","Observation.modifierExtension","","extensions
@@ -20429,7 +20429,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "multi-omics-observation","Observation.extension:flightDay","Observation.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "multi-omics-observation","Observation.modifierExtension","Observation.modifierExtension","","extensions
@@ -23395,7 +23395,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "sans-assessment","Observation.extension:flightDay","Observation.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "sans-assessment","Observation.modifierExtension","Observation.modifierExtension","","extensions
@@ -23981,7 +23981,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "space-adverse-event","AdverseEvent.extension:flightDay","AdverseEvent.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "space-adverse-event","AdverseEvent.modifierExtension","AdverseEvent.modifierExtension","","extensions
@@ -24281,7 +24281,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "space-body-temperature","Observation.extension:flightDay","Observation.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "space-body-temperature","Observation.modifierExtension","Observation.modifierExtension","","extensions
@@ -24923,7 +24923,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "space-cgm-observation","Observation.extension:flightDay","Observation.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "space-cgm-observation","Observation.modifierExtension","Observation.modifierExtension","","extensions
@@ -25667,7 +25667,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "space-ecg-observation","Observation.extension:flightDay","Observation.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "space-ecg-observation","Observation.extension:gravityContext","Observation.extension","gravityContext","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/gravity-context]]} {[]}
@@ -28433,7 +28433,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "space-joint-health-assessment","Observation.extension:flightDay","Observation.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "space-joint-health-assessment","Observation.modifierExtension","Observation.modifierExtension","","extensions
@@ -29235,7 +29235,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "space-motion-sickness-condition","Condition.extension:flightDay","Condition.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "space-motion-sickness-condition","Condition.modifierExtension","Condition.modifierExtension","","extensions
@@ -31206,7 +31206,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "space-sleep-study","Observation.extension:flightDay","Observation.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "space-sleep-study","Observation.extension:gravityContext","Observation.extension","gravityContext","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/gravity-context]]} {[]}
@@ -33411,7 +33411,7 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "standard-measures-observation","Observation.extension:flightDay","Observation.extension","flightDay","","",0,1,"Y","","","Extension {[CanonicalType[https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day]]} {[]}
-","Flight Day","Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N)","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
+","Flight Day","Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"ele-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "standard-measures-observation","Observation.modifierExtension","Observation.modifierExtension","","extensions

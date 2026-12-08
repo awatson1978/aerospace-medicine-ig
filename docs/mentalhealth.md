@@ -1,4 +1,4 @@
-# Mental Health - Aerospace Medicine Implementation Guide v0.7.2
+# Mental Health - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **Mental Health**
@@ -22,6 +22,11 @@ Unlike radiation exposure or bone loss—which accumulate predictably and can be
 | [PsychologicalCountermeasureActivity](StructureDefinition-psychological-countermeasure-activity.md) | Mental health interventions | CBT sessions, meditation, bright light therapy, pharmacologic support |
 
 These profiles follow the same architectural patterns as radiation dosimetry and nutrition tracking—separating individual measurements, cumulative burden, and intervention documentation while linking all to mission context.
+
+##### Related Existing Profiles
+
+* **[Space Sleep Study](StructureDefinition-space-sleep-study.md)**, **[Actigraphy Observation](StructureDefinition-actigraphy-observation.md)**, and **[Circadian Rhythm Assessment](StructureDefinition-circadian-rhythm-assessment.md)**: Sleep architecture and circadian rhythm profiles (complementing behavioral mood/stress tracking)
+* **[Neurocognitive Monitoring](neurocognitive-monitoring.md)** and **[NASA Medical Requirements](nasa-medical-requirements.md)** (`MEDB 7.1`, `MEDB 7.4`, `MEDB 7.5`): Cognitive performance testing and NASA behavioral health MRID questionnaires
 
 ##### Proposed Profiles (not yet defined)
 

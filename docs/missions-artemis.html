@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Artemis - Aerospace Medicine Implementation Guide v0.7.2</title>
+    <title>Artemis - Aerospace Medicine Implementation Guide v0.7.4</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.2 - ci-build
+            <span style="display:inline-block;">0.7.4 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.4) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Artemis</h2>
   
 
@@ -280,7 +280,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <p>On November 16, 2022, at 1:47 AM EST, the Space Launch System rocket lit up the night sky over Kennedy Space Center. Riding atop this most powerful rocket ever built was Orion—an uncrewed capsule bound for lunar orbit. Artemis I had begun. For 25.5 days, Orion flew farther from Earth than any spacecraft designed for humans had ever gone, testing heat shields, life support systems, and navigation in deep space. It splashed down in the Pacific Ocean on December 11, 2022, proving that the hardware worked. <strong>But hardware is only half the story.</strong> The Artemis program is not about sending machines to the Moon—it's about sending people. And people are fragile.</p>
 
-<p>Artemis II (planned for 2026) will be the first crewed lunar flyby since Apollo 17 in 1972. Artemis III (planned for 2027) will be a crewed low-Earth orbit test flight preparing systems for future lunar landings. Artemis IV (planned for 2028) will be the first crewed lunar landing, at the south pole, and Artemis IV and V will also establish the Lunar Gateway space station and begin constructing an Artemis Base Camp on the surface, enabling sustained human presence beyond low-Earth orbit for the first time. These missions will test technologies, countermeasures, and medical protocols for eventual Mars missions—2-3 year journeys where there is no quick abort, no resupply, and no evacuation option.</p>
+<p>Artemis II (scheduled for 2026) is the first crewed lunar flyby since Apollo 17 in 1972. Artemis III (planned for 2027) is a crewed low-Earth orbit test flight preparing systems for future lunar landings. Artemis IV (planned for 2028) is the first crewed lunar landing, at the south pole, and Artemis IV and V will also establish the Lunar Gateway space station and begin constructing an Artemis Base Camp on the surface, enabling sustained human presence beyond low-Earth orbit for the first time. These missions will test technologies, countermeasures, and medical protocols for eventual Mars missions—2-3 year journeys where there is no quick abort, no resupply, and no evacuation option.</p>
 
 <p>The question that keeps mission planners awake at night is not whether the rockets will work or the habitats will seal. It's whether the crew will remain healthy—physically and psychologically—in an environment that evolution never prepared us for. <strong>Artemis astronauts will face radiation exposure far exceeding ISS levels, bone and muscle loss in 1/6th gravity, circadian disruption from extreme lunar day-night cycles, isolation in cramped habitats, and the constant risk of equipment failure with no immediate rescue.</strong> Every heartbeat, every milligram of cortisol, every hour of sleep, every rad of radiation dose must be tracked, correlated, and analyzed to ensure crew safety and mission success.</p>
 
@@ -293,14 +293,14 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <p><strong>Artemis I</strong> - Uncrewed test flight, November 16 - December 11, 2022<br />
 <img src="artemis_i_mission_2021.jpg" alt="Artemis I Mission" width="100%" /></p>
 
-<p><strong>Artemis II</strong> - First crewed lunar flyby since Apollo 17, planned 2026<br />
+<p><strong>Artemis II</strong> - First crewed lunar flyby since Apollo 17, 2026<br />
 <img src="artemis_ii_mission_october_2021.jpeg" alt="Artemis II Mission" width="100%" /></p>
 
 <p><strong>Artemis III</strong> - Crewed low-Earth orbit test flight, planned 2027</p>
 
 <p><strong>Artemis IV</strong> - First crewed lunar landing mission at the south pole, planned 2028</p>
 
-<p><strong>Artemis V</strong> - Expanding Artemis Base Camp and sustained lunar presence, planned 2029</p>
+<p><strong>Artemis V</strong> - Expanding Artemis Base Camp and sustained lunar presence, planned ~2030</p>
 
 <p><strong>Artemis VI–XXX</strong> - As of the Artemis IGNITE conference, the program anticipates 28+ lunar landings. Missions VI through XXX are placeholder entries in the CodeSystem for simulation, planning, and forecasting as mission profiles are defined.</p>
 
@@ -469,7 +469,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <h4 id="extensions">Extensions</h4>
 
 <ul>
-  <li><a href="StructureDefinition-mission-context.html">MissionContext</a> (reused from other modules) — Links all resources to a specific Artemis mission Encounter and phase</li>
+  <li><a href="StructureDefinition-mission-context.html">MissionContext</a> (reused from other modules) — Links resources to a specific Artemis mission Encounter (paired with <a href="StructureDefinition-mission-phase.html">MissionPhase</a> when phase tagging is needed)</li>
   <li><a href="StructureDefinition-lunar-coordinates.html">LunarCoordinates</a> — Selenographic latitude/longitude for Location resources</li>
   <li><a href="StructureDefinition-radiation-shielding.html">RadiationShielding</a> — Shielding mass/composition for habitat or vehicle Device resources</li>
   <li><a href="StructureDefinition-eva-number.html">EVANumber</a> — Sequential EVA identifier within a mission (e.g., "EVA-1", "EVA-2")</li>
@@ -523,7 +523,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h4 id="6-gateway-long-duration-habitation">6. Gateway Long-Duration Habitation</h4>
 
-<p>Multi-week stays in Gateway modules—environmental monitoring (air quality, temperature, noise), exercise countermeasures (adapted T2/ARED protocols), nutrition tracking (limited resupply), interpersonal dynamics assessment.</p>
+<p>Multi-week stays in Gateway modules—environmental monitoring (air quality, temperature, noise), compact exploration exercise countermeasures such as E4D and blood flow restriction training (see <a href="fitness.md">Exercise &amp; Fitness</a> and <a href="blood-flow-restriction.md">Blood Flow Restriction Training</a>), nutrition tracking (limited resupply), and interpersonal dynamics assessment.</p>
 
 <h3 id="health-investigations">Health Investigations</h3>
 
@@ -549,7 +549,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li><strong>Cytokines</strong>: IL-6, TNF-alpha, IFN-gamma</li>
   <li><strong>T-cell subsets</strong>: CD4/CD8 ratio</li>
   <li><strong>Innate immunity</strong>: NK cell percentage</li>
-  <li><strong>Viral reactivation</strong>: EBV and CMV PCR</li>
+  <li><strong>Viral reactivation</strong>: EBV PCR (modeled as a dedicated component slice; CMV PCR is also defined in <code class="language-plaintext highlighter-rouge">ImmuneBiomarkerCS</code>)</li>
   <li><strong>Mucosal immunity</strong>: Salivary IgA</li>
   <li><strong>Stress markers</strong>: Cortisol</li>
 </ul>
@@ -858,7 +858,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 12:58-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.4 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 17:06-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

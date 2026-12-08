@@ -1,4 +1,4 @@
-# DHMR Sterilization at 112C/30hr - Aerospace Medicine Implementation Guide v0.7.2
+# DHMR Sterilization at 112C/30hr - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

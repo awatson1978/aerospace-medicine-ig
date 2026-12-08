@@ -309,5 +309,3 @@ Description: "Standardized decompression procedures and protocols"
 * ^status = #active
 * ^experimental = true
 * include codes from system DecompressionProtocolCS
-* include $sct#37347000 "Caisson disease"
-* include $sct#182813001 "Training activity"

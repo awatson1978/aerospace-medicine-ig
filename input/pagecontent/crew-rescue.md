@@ -67,10 +67,14 @@ Standardized, concise communication is critical under stress:
 
 #### Core Profiles
 
-- **[Space Emergency Condition](StructureDefinition-space-emergency-condition.html)** – Standardized coding of emergency diagnosis (depressurization, fire, toxic atmosphere, medical) with severity, onset time, and affected modules/vehicles
-- **[Emergency Evacuation Procedure](StructureDefinition-emergency-evacuation-procedure.html)** – Documents the specific evacuation or abort action taken (Dragon return, Soyuz undock, safe-haven relocation) including timestamps, crew roles, and outcome
-- **[Emergency Risk Assessment](StructureDefinition-emergency-risk-assessment.html)** – Captures mission-phase and vehicle-specific risk context (e.g., probability categories for planning purposes) without performing statistical modeling
-- **[Emergency Care Plan](StructureDefinition-emergency-care-plan.html)** – Links identified conditions to the full contingency plan, muster point, egress path, and post-evacuation medical follow-up
+- **[Space Emergency Condition](StructureDefinition-space-emergency-condition.html)** – Standardized coding of emergency diagnosis (depressurization, fire, toxic atmosphere, medical) with severity, onset time, and free-text location/vehicle notes
+- **[Emergency Evacuation Procedure](StructureDefinition-emergency-evacuation-procedure.html)** – Documents the specific evacuation or abort action taken (Dragon return, Soyuz undock, safe-haven relocation) including timestamps, outcome, and mission context
+- **[Emergency Risk Assessment](StructureDefinition-emergency-risk-assessment.html)** – Captures mission-phase and vehicle-specific risk context with decimal probability (`0.0–1.0`) and mitigation notes
+- **[Emergency Care Plan](StructureDefinition-emergency-care-plan.html)** – Links identified conditions to contingency activities (muster, egress, and post-evacuation follow-up recorded in `activity.detail.description`)
+
+#### Related Acute-Care & Austere Medicine Profiles
+- **[Space Surgical Procedure](StructureDefinition-space-surgical-procedure.html)** and **[Space POCUS](StructureDefinition-space-pocus.html)** – Austere surgical and ultrasound procedures for in-flight emergencies
+- **[Space Blood Product](StructureDefinition-space-blood-product.html)**, **[Space Transfusion Procedure](StructureDefinition-space-transfusion-procedure.html)**, and **[Space Specimen Collection](StructureDefinition-space-specimen-collection.html)** – Spaceflight transfusion and blood-banking support
 
 #### Proposed Profiles (not yet defined)
 - `EmergencyMusterLog` – Crew accountability and location tracking during the Gather phase

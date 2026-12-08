@@ -217,7 +217,7 @@ Usage: #example
 * severity = $sct#24484000 "Severe"
 * code = SpaceEmergencyTypeCS#rapid-depress "Rapid Depressurization"
 * subject = Reference(Patient/ExampleAstronaut)
-* onsetDateTime = "2028-07-15T14:30:00Z"
+* onsetDateTime = "2025-07-15T14:30:00Z"
 * note.text = "Pressure drop detected in Node 2, crew immediately donned masks and initiated isolation protocol"
 * extension[missionPhase].valueCodeableConcept = MissionPhaseCS#orbital-ops "Orbital Operations"
 
@@ -231,8 +231,8 @@ Usage: #example
 * status = #completed
 * code = EmergencyResponseCS#crew-dragon-return "Crew Dragon Return"
 * subject = Reference(Patient/ExampleAstronaut)
-* performedPeriod.start = "2028-07-15T15:00:00Z"
-* performedPeriod.end = "2028-07-16T03:45:00Z"
+* performedPeriod.start = "2025-07-15T15:00:00Z"
+* performedPeriod.end = "2025-07-16T03:45:00Z"
 * reasonReference = Reference(Condition/Emergency-RapidDepress-001)
 * outcome = $sct#385669000 "Successful"
 * note.text = "Crew evacuated via Crew Dragon-8, undocking at T+30 min, splashdown at T+12.75 hr"

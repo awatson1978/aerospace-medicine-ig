@@ -1,4 +1,4 @@
-# Artifacts Summary - Aerospace Medicine Implementation Guide v0.7.2
+# Artifacts Summary - Aerospace Medicine Implementation Guide v0.7.4
 
 * [**Table of Contents**](toc.md)
 * **Artifacts Summary**
@@ -120,7 +120,7 @@ These define constraints on FHIR resources for systems conforming to this implem
 | [Internal Jugular Vein Pressure Observation](StructureDefinition-internal-jugular-vein-pressure-observation.md) | IJV pressure measurement using ultrasound vessel wall near-closure method |
 | [LBNP Countermeasure System](StructureDefinition-lbnp-countermeasure-system.md) | Lower Body Negative Pressure device with configurable pressure range |
 | [Lower Body Negative Pressure Procedure](StructureDefinition-lower-body-negative-pressure-procedure.md) | LBNP session applying sub-atmospheric pressure to the lower body as a countermeasure for cephalad fluid shift |
-| [MRID Questionnaire Profile](StructureDefinition-mrid-questionnaire.md) | Profile for NASA Medical Requirements Integration Document (MRID) questionnaires. This profile standardizes the structure and metadata for MEDB (Medical Evaluation Document Baseline) and MR (Medical Requirements) documents translated to FHIR Questionnaire resources for structured data capture.All MRID questionnaires follow a standard structure with groups for:* Medical Requirements Overview (MRID metadata)
+| [MRID Questionnaire Profile](StructureDefinition-mrid-questionnaire.md) | Profile for NASA Medical Requirements Integration Document (MRID) questionnaires. This profile standardizes the structure and metadata for MEDB (Medical Evaluation Documents, Volume B) and MR (Medical Requirements) documents translated to FHIR Questionnaire resources for structured data capture.All MRID questionnaires follow a standard structure with groups for:* Medical Requirements Overview (MRID metadata)
 * Preflight Training
 * Preflight Activities
 * In-Flight Activities
@@ -227,7 +227,7 @@ These define constraints on FHIR data types for systems conforming to this imple
 | [Environmental Factors](StructureDefinition-environmental-factors.md) | Environmental conditions affecting decompression requirements |
 | [Evidence Source](StructureDefinition-evidence-source.md) | Links clinical data to research evidence sources such as SHARED database entries or PubMed references |
 | [Exercise Device](StructureDefinition-exercise-device.md) | Reference to the exercise equipment used (e.g., T2 Treadmill, ARED, CEVIS) |
-| [Flight Day](StructureDefinition-flight-day.md) | Flight day number relative to launch. Positive values indicate flight days (FD+N), negative values indicate return days (R+N) |
+| [Flight Day](StructureDefinition-flight-day.md) | Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N). |
 | [Gravity Context](StructureDefinition-gravity-context.md) | Gravitational environment in which the observation, condition, or procedure occurred |
 | [Harness Load](StructureDefinition-harness-load.md) | Percentage of body weight applied by harness during treadmill exercise |
 | [Hydration Deficit](StructureDefinition-hydration-deficit.md) | Daily hydration deficit in liters per day |
@@ -665,7 +665,7 @@ These are example instances that show what data produced and consumed by systems
 | [ISS T2 Treadmill Session - Procedure](Procedure-ISS-Exercise-Session-Proc-001.md) | Procedure resource representing a single ISS T2 treadmill session linked to PA artifacts and the SpaceExerciseActivityGroup panel. |
 | [ISS Unity Node](Location-InternationalSpaceStationUnity.md) | International Space Station Unity connecting node |
 | [ISS Zvezda Service Module](Location-InternationalSpaceStationZvezda.md) | International Space Station Russian service module with enhanced shielding |
-| [Immune Biomarker Panel - Pre-flight Baseline](Observation-Immune-Panel-PreFlight.md) | Pre-flight baseline immune biomarker panel for Artemis II crew member |
+| [Immune Biomarker Panel - Pre-flight Baseline](Observation-Immune-Panel-PreFlight.md) | Pre-flight baseline immune biomarker panel for Artemis IV crew member |
 | [Insurance - Contract](Contract-SpaceTourismTravelInsuranceContract.md) | STUB - Space tourist insurance coverage. |
 | [Insurance - Plan](InsurancePlan-SpaceTourismTravelInsurance.md) | Space tourist insurance plan. |
 | [JAXA Space Biomedical Research Office](Location-JAXASpaceBiomedicalResearch.md) | Japan Aerospace Exploration Agency medical research |
@@ -777,7 +777,7 @@ These are example instances that show what data produced and consumed by systems
 | [SMS Prophylaxis Protocol](CarePlan-SMS-Prophylaxis-Protocol.md) | Antiemetic care plan for SMS prophylaxis covering pre-flight through post-flight phases |
 | [Shackleton Crater Base](Location-ShackletonCraterBase.md) | Research station at Shackleton Crater rim |
 | [Soyuz MS Spacecraft](Location-SoyuzMS.md) | Russian Soyuz MS crew vehicle |
-| [Space Motion Sickness Episode - Flight Day 2](Condition-SMS-Episode-FD2.md) | Moderate SMS episode on flight day 2 during ISS expedition |
+| [Space Motion Sickness Episode - Flight Day 2](Condition-SMS-Episode-FD2.md) | Moderate SMS episode on flight day 2 during Artemis IV mission |
 | [SpaceX Hawthorne Factory](Location-SpaceXHawthorneFactory.md) | SpaceX manufacturing and mission control facility |
 | [SpaceX Starbase](Location-SpaceXBocaChica.md) | SpaceX Starship development and launch facility |
 | [Spaceport America](Location-VirginGalacticSpaceport.md) | Virgin Galactic commercial spaceport |

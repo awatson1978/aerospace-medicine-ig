@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.7.4 (2026-12-07) — Wave 2 prose-vs-FSH & cross-page reconciliation
+
+Second remediation wave following the diagnostic audit (see `.neon/diagnostic_audit_report.md` and `.neon/wave2_changelog.md`). Reconciles prose-vs-FSH drift, mission timelines, shared extensions, and wires orphaned clinical profiles into their home domain pages.
+
+### Fixed
+
+- **Timelines & shared conventions**:
+  - Reconciled Artemis III→IV dates/labels (`ArtemisExamples.fsh`, `ArtemisHealthExamples.fsh`, `MotionSicknessExamples.fsh`), Expedition 75 dates (`CrewRescue.fsh`), and `FlightDay` sign convention (`SharedExtensions.fsh`).
+- **Orphaned profiles & cross-page reconciliation**:
+  - Unified `MEDB` expansion (*Medical Evaluation Documents, Volume B*), accurately documented `MRIDQuestionnaire` conformance status, and linked `ConceptMap-MissionPhaseToNASAMissionPhase` and NASA MRID terminology on `nasa-medical-requirements.md`.
+  - Fixed `asma-2026-abstracts.md` shared-extensions claim, added omitted profiles, and wired 16 orphaned clinical profiles (`SleepMonitoring`, `TemperatureMonitoring`, `RadioprotectiveCountermeasures`, `CardiacMonitoring`, `MusculoskeletalMonitoring`, `AustereProcedures`, `TransfusionMedicine`, `DCSRiskAssessment`) into their home clinical pages.
+- **Prose-vs-FSH alignment**:
+  - Tightened prose-vs-FSH alignment across `flight-readiness-pilots.md`, `screening-astronaut.md`, `screening-analog.md`, `fitness.md`, `cardiovascular-countermeasures.md`, `hyperbaric-medicine.md` (+ `NeutralBuoyancyTerminology.fsh`), `motion-sickness.md`, `nutrition.md` (excluding Artemis II menu table pending simulator check), `neurocognitive-monitoring.md`, `blood-flow-restriction.md`, `space-omics.md`, `space-telemedicine.md`, `crew-rescue.md`, `eva-systems.md`, `planetary-protection.md`, `biomanufacturing.md`, `index.md`, and `downloads.md`.
+- **Build scripts**:
+  - Updated `_build.sh` and `_genonce.sh` to move build output directly to `docs/` (preserving `docs/package-list.json` and ensuring `docs/.nojekyll`).
+
 ## 0.7.2 (2026-12-07) — Wave 1 quality-control & integrity fixes
 
 First remediation wave following the full 31-page / 737-artifact diagnostic audit (see `.neon/diagnostic_audit_report.md`). Focuses on FHIR R4 validity defects, clinical/physics/math errors, NDJSON bulk-import hygiene, prompt-leakage removal, and broken links.

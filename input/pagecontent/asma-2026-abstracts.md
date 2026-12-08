@@ -8,11 +8,11 @@ The table below lists each poster, its topic, and the profile or profiles in thi
 |------|--------|-------|---------------|
 | [1] | 47 | Cardiac arrhythmia risk | [SpaceECGObservation](StructureDefinition-space-ecg-observation.html) |
 | [2] | 49 | Ultrasound joint health | [SpaceJointHealthAssessment](StructureDefinition-space-joint-health-assessment.html) |
-| [3] | 50 | N-Acetylcysteine radioprotection | [RadioprotectiveMedication](StructureDefinition-radioprotective-medication.html), [AntioxidantBiomarkerPanel](StructureDefinition-antioxidant-biomarker-panel.html) |
+| [3] | 50 | N-Acetylcysteine radioprotection | [RadioprotectiveMedication](StructureDefinition-radioprotective-medication.html), [RadioprotectiveAdministration](StructureDefinition-radioprotective-administration.html), [AntioxidantBiomarkerPanel](StructureDefinition-antioxidant-biomarker-panel.html) |
 | [4] | 51 | Oral body temperature | [SpaceBodyTemperature](StructureDefinition-space-body-temperature.html) |
-| [5] | 52 | CGM in spaceflight | [SpaceCGMDevice](StructureDefinition-space-cgm-device.html), [SpaceCGMObservation](StructureDefinition-space-cgm-observation.html) |
-| [6] | 53 | Torpor and sleep | [SpaceSleepStudy](StructureDefinition-space-sleep-study.html), [CircadianRhythmAssessment](StructureDefinition-circadian-rhythm-assessment.html) |
-| [7] | 54 | RBC rehydration | [SpaceBloodProduct](StructureDefinition-space-blood-product.html), [SpaceTransfusionProcedure](StructureDefinition-space-transfusion-procedure.html) |
+| [5] | 52 | CGM in spaceflight | [SpaceCGMDevice](StructureDefinition-space-cgm-device.html), [SpaceCGMObservation](StructureDefinition-space-cgm-observation.html), [SpaceCGMSummary](StructureDefinition-space-cgm-summary.html) |
+| [6] | 53 | Torpor and sleep | [SpaceSleepStudy](StructureDefinition-space-sleep-study.html), [ActigraphyObservation](StructureDefinition-actigraphy-observation.html), [CircadianRhythmAssessment](StructureDefinition-circadian-rhythm-assessment.html) |
+| [7] | 54 | RBC rehydration | [SpaceBloodProduct](StructureDefinition-space-blood-product.html), [SpaceTransfusionProcedure](StructureDefinition-space-transfusion-procedure.html), [SpaceSpecimenCollection](StructureDefinition-space-specimen-collection.html) |
 | [8] | 57 | Austere blood banking | [SpaceBloodProduct](StructureDefinition-space-blood-product.html) |
 | [9] | 68 | UWF OCT-A for SANS | [SANSAssessment](StructureDefinition-sans-assessment.html) |
 | [10] | 108 | Postpartum recovery after spaceflight | [BoneDensityObservation](StructureDefinition-bone-density-observation.html) |
@@ -27,7 +27,6 @@ The table below lists each poster, its topic, and the profile or profiles in thi
 
 The abstracts span the following clinical domains, each with dedicated FHIR profiles in this guide:
 
-- **Motion Sickness** - SMS/TRMS diagnosis, antiemetic medications, adverse events, care plans
 - **Temperature Monitoring** - Oral body temperature with circadian context
 - **Continuous Glucose Monitoring** - CGM device, observations, summary reports
 - **Sleep and Circadian Rhythms** - Sleep architecture, actigraphy, circadian assessment
@@ -42,13 +41,13 @@ The abstracts span the following clinical domains, each with dedicated FHIR prof
 
 ### Shared Infrastructure
 
-All of these profiles use the shared extensions for mission context described on the profile pages:
+Most of the clinical observation and procedure profiles above reuse a subset of the guide's shared mission-context extensions (product/medication definitions such as `RadioprotectiveMedication` and `SpaceBloodProduct` do not carry mission-context extensions):
 
 - [MissionContext](StructureDefinition-mission-context.html) - Links to mission encounter
 - [GravityContext](StructureDefinition-gravity-context.html) - Gravitational environment
 - [MissionPhase](StructureDefinition-mission-phase.html) - Mission phase timing
 - [FlightDay](StructureDefinition-flight-day.html) - Flight day number
-- [EvidenceSource](StructureDefinition-evidence-source.html) - Research evidence links
+- [EvidenceSource](StructureDefinition-evidence-source.html) - Optional research-evidence citation extension (defined in `SharedExtensions.fsh` for future binding)
 
 ### References
 
