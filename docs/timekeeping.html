@@ -1,0 +1,754 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Timekeeping - Aerospace Medicine Implementation Guide v0.8.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="apple-touch-icon-precomposed" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"31"}
+    h3,h4,h5,h6{--heading-prefix:"31"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">0.8.0 - ci-build
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Missions
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="missions-artemis.html">Artemis</a>
+      </li>
+      <li>
+        <a href="missions-marsdirect.html">Mars Direct</a>
+      </li>
+      <li>
+        <a href="timekeeping.html">Timekeeping</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Flight Readiness
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="flight-readiness-pilots.html">FAA Pilot Certification (Form 8500-8)</a>
+      </li>
+      <li>
+        <a href="screening-astronaut.html">Astronaut Training</a>
+      </li>
+      <li>
+        <a href="screening-gimbal.html">Gimbal Training</a>
+      </li>
+      <li>
+        <a href="screening-analog.html">Analog Missions</a>
+      </li>
+      <li>
+        <a href="scuba-training.html">SCUBA Training</a>
+      </li>
+      <li>
+        <a href="nasa-medical-requirements.html">NASA Medical Requirements</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Astronaut Health
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="hyperbaric-medicine.html">Hyperbaric Medicine</a>
+      </li>
+      <li>
+        <a href="radiation-tracking.html">Radiation Tracking</a>
+      </li>
+      <li>
+        <a href="motion-sickness.html">Motion Sickness</a>
+      </li>
+      <li>
+        <a href="nutrition.html">Nutrition</a>
+      </li>
+      <li>
+        <a href="fitness.html">Exercise &amp; Fitness</a>
+      </li>
+      <li>
+        <a href="space-omics.html">Space Omics</a>
+      </li>
+      <li>
+        <a href="mentalhealth.html">Mental Health</a>
+      </li>
+      <li>
+        <a href="neurocognitive-monitoring.html">Neurocognitive Monitoring</a>
+      </li>
+      <li>
+        <a href="metabolic-hibernation.html">Metabolic Hibernation</a>
+      </li>
+      <li>
+        <a href="space-telemedicine.html">Space Telemedicine</a>
+      </li>
+      <li>
+        <a href="crew-rescue.html">Crew Evacuation and Emergency Response</a>
+      </li>
+      <li>
+        <a href="cardiovascular-countermeasures.html">Cardiovascular Countermeasures</a>
+      </li>
+      <li>
+        <a href="blood-flow-restriction.html">Blood Flow Restriction Training</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Environmental Monitoring
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="eclss.html">Life Support Systems (ECLSS)</a>
+      </li>
+      <li>
+        <a href="biomes.html">Biospheres</a>
+      </li>
+      <li>
+        <a href="space-agriculture.html">Space Agriculture</a>
+      </li>
+      <li>
+        <a href="planetary-protection.html">Planetary Protection</a>
+      </li>
+      <li>
+        <a href="biomanufacturing.html">Biomanufacturing</a>
+      </li>
+      <li>
+        <a href="eva-systems.html">EVA Systems</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">References
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="references.html">Articles &amp; Whitepapers</a>
+      </li>
+      <li>
+        <a href="asma-2026-abstracts.html">AsMA 2026 Abstracts</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Timekeeping</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.8.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Timekeeping</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#overview" id="markdown-toc-overview">Overview</a></li>
+  <li><a href="#rules" id="markdown-toc-rules">Rules</a></li>
+  <li><a href="#mars-time" id="markdown-toc-mars-time">Mars Time</a></li>
+  <li><a href="#clinical-semantics" id="markdown-toc-clinical-semantics">Clinical Semantics</a></li>
+  <li><a href="#artifacts" id="markdown-toc-artifacts">Artifacts</a></li>
+  <li><a href="#conformance-test-vectors" id="markdown-toc-conformance-test-vectors">Conformance Test Vectors</a></li>
+  <li><a href="#lunar-time" id="markdown-toc-lunar-time">Lunar Time</a></li>
+  <li><a href="#clock-synchronisation-and-calendars" id="markdown-toc-clock-synchronisation-and-calendars">Clock Synchronisation and Calendars</a></li>
+  <li><a href="#references" id="markdown-toc-references">References</a></li>
+</ul>
+
+</div>
+<h3 id="overview">Overview</h3>
+
+<p>A clinical record is a timeline. On Earth the timeline is easy to take for granted: every system agrees on UTC, a day is 86,400 SI seconds, and a calendar date has twelve months. Away from Earth none of that holds. A Mars sol is about 39 minutes 35 seconds longer than a day, local clocks depend on longitude, and no Mars calendar is official. Clocks on the Moon run at a different rate from clocks on Earth.</p>
+
+<p>This page defines how this guide carries off-Earth time in FHIR. Mars time is modelled now. Lunar time, clock synchronisation and lunar calendars are planned and have placeholder sections below.</p>
+
+<p>The word <em>time</em> hides at least four different things:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Meaning</th>
+      <th>Example</th>
+      <th>Carried by</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Absolute physical instant</td>
+      <td><code class="language-plaintext highlighter-rouge">2041-09-11T05:54:00Z</code></td>
+      <td>Native FHIR <code class="language-plaintext highlighter-rouge">instant</code>, <code class="language-plaintext highlighter-rouge">dateTime</code>, <code class="language-plaintext highlighter-rouge">Period</code>, <code class="language-plaintext highlighter-rouge">Timing</code></td>
+    </tr>
+    <tr>
+      <td>Continuous planetary coordinate</td>
+      <td>Mars Sol Date 59612.91024</td>
+      <td><a href="StructureDefinition-mars-time-coordinate.html">Mars Time Coordinate</a></td>
+    </tr>
+    <tr>
+      <td>Local or coordinated clock readout</td>
+      <td>03:00:44 LMST at Jezero</td>
+      <td><code class="language-plaintext highlighter-rouge">display</code> and <code class="language-plaintext highlighter-rouge">displayScale</code> in the Mars Time Coordinate</td>
+    </tr>
+    <tr>
+      <td>Human or mission calendar</td>
+      <td>Wednesday, M-December 17, 1085 MCE; Sol 189</td>
+      <td><a href="StructureDefinition-mce-calendar-date.html">MCE Calendar Date</a>, <a href="StructureDefinition-mission-sol.html">Mission Sol</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Collapsing these into one FHIR <code class="language-plaintext highlighter-rouge">dateTime</code> creates ambiguity exactly where medicine cannot afford it. The model used here is layered instead:</p>
+
+<p><strong>FHIR absolute instant → Mars continuous coordinate → one or more projections</strong> (MTC, MXT, LMST, LTST, an MCE calendar date, a mission sol).</p>
+
+<p>The clinical fact stays fixed even when its human representation changes, and a FHIR server that has never heard of Mars time can still sort, search and exchange the record.</p>
+
+<h3 id="rules">Rules</h3>
+
+<ol>
+  <li>A Mars calendar or local-time representation <strong>SHALL NOT</strong> replace a FHIR-required absolute timestamp when the physical instant is known.</li>
+  <li>Mars time representations <strong>SHALL</strong> be treated as alternate representations of the same clinical event time, unless they are explicitly mission-relative scheduling constructs such as a mission sol.</li>
+  <li>Durations <strong>SHALL</strong> be expressed in SI units. A stretched Mars hour, minute or second <strong>SHALL NOT</strong> be encoded as UCUM <code class="language-plaintext highlighter-rouge">h</code>, <code class="language-plaintext highlighter-rouge">min</code> or <code class="language-plaintext highlighter-rouge">s</code>.</li>
+  <li>The Martian Common Era calendar <strong>SHALL</strong> be identified explicitly as a calendar system and <strong>SHALL NOT</strong> be assumed to be the civil calendar of Mars.</li>
+  <li>LMST and LTST values <strong>SHALL</strong> include or resolve to the Mars surface location whose longitude was used to compute them.</li>
+  <li>Every machine-generated Mars representation <strong>SHALL</strong> identify the conversion algorithm and version used.</li>
+</ol>
+
+<h3 id="mars-time">Mars Time</h3>
+
+<h4 id="mars-sol-date-and-clock-readouts">Mars Sol Date and clock readouts</h4>
+
+<p>The <strong>Mars Sol Date (MSD)</strong> is a continuous count of mean solar sols, the Mars analogue of a Julian Date. Its fractional part is the fraction of the sol elapsed since mean solar midnight at the prime meridian (the crater Airy-0). MSD is the one value the <a href="StructureDefinition-mars-time-coordinate.html">Mars Time Coordinate</a> extension requires. Every clock readout is derived from it, so two readouts of the same instant cannot drift apart.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Scale</th>
+      <th>Meaning</th>
+      <th>Needs a location</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>MTC</strong> (Coordinated Mars Time)</td>
+      <td>Mean solar time at the prime meridian, shown as 24 stretched hours per sol. NASA's Mars24 calls the same quantity Mean Solar Time or Airy Mean Time. It is a convention, not a ratified standard.</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td><strong>MXT</strong> (Mars Extended Time)</td>
+      <td>The same elapsed part of the sol, counted in SI hours, minutes and seconds, so the readout runs to about 24:39:35.</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td><strong>LMST</strong> (Local Mean Solar Time)</td>
+      <td>Mean solar time at a stated longitude. Progresses uniformly; the usual basis for a settlement or mission clock.</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td><strong>LTST</strong> (Local True Solar Time)</td>
+      <td>Apparent solar time at a stated longitude: LMST plus the Mars equation of time. Follows the actual Sun and can differ from LMST by about 50 minutes.</td>
+      <td>Yes</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The codes are defined in <a href="CodeSystem-time-scale-cs.html">TimeScaleCS</a>, which also holds <code class="language-plaintext highlighter-rouge">UTC</code>, <code class="language-plaintext highlighter-rouge">TAI</code> and <code class="language-plaintext highlighter-rouge">TT</code> and is shared across planetary bodies. <a href="ValueSet-mars-time-scale-vs.html">MarsTimeScaleVS</a> selects the four Mars readouts.</p>
+
+<p>A Mars clock readout is a display string, not a FHIR <code class="language-plaintext highlighter-rouge">time</code>. FHIR <code class="language-plaintext highlighter-rouge">time</code> and <code class="language-plaintext highlighter-rouge">dateTime</code> reject hour 24, which MXT reaches every sol, and an MTC "second" is about 2.7% longer than an SI second.</p>
+
+<h4 id="longitude-convention">Longitude convention</h4>
+
+<p>Local solar time depends on longitude, so the direction of longitude must be unambiguous. The <a href="StructureDefinition-areographic-coordinates.html">Areographic Coordinates</a> extension uses planetocentric latitude and <strong>east-positive longitude, 0 ≤ λ &lt; 360</strong>, the IAU convention used for modern Mars mapping. NASA's Mars24 publishes its local-time formulas with west-positive longitude. Convert before using them:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>longitudeWest = (360 - longitudeEast) mod 360
+LMST = MTC + longitudeEast / 15        (hours, modulo 24)
+LTST = LMST + equationOfTime / 15      (equation of time in degrees)
+</code></pre></div></div>
+
+<p>Confusing the two directions at 135°E displaces a local clock by nine hours.</p>
+
+<h4 id="the-martian-common-era-calendar">The Martian Common Era calendar</h4>
+
+<p>The Martian Common Era (MCE) calendar was created by Hal E. Fulton in 2008. It is one of dozens of proposed Mars calendars and is recognised by no space agency or government. This guide carries it as an optional human-readable projection through the <a href="StructureDefinition-mce-calendar-date.html">MCE Calendar Date</a> extension, and names it with a code from <a href="CodeSystem-mars-calendar-system-cs.html">MarsCalendarSystemCS</a> so that another calendar can be added later without changing clinical resources.</p>
+
+<ul>
+  <li><strong>24 months.</strong> Terrestrial month names alternate with zodiac names: M-January, Gemini, M-February, Cancer, M-March, Leo, M-April, Virgo, M-May, Libra, M-June, Scorpio, M-July, Sagittarius, M-August, Capricorn, M-September, Aquarius, M-October, Pisces, M-November, Aries, M-December, Taurus.</li>
+  <li><strong>Month length.</strong> Months 1 to 23 have 28 sols. Month 24 (Taurus) has 24 sols in a short year and 25 in a long year.</li>
+  <li><strong>Year length.</strong> A short year has 668 sols and a long year 669. Odd years are long and even years short, except that multiples of 10 are long, multiples of 100 are short, and multiples of 1000 are long.</li>
+  <li><strong>Week.</strong> A continuous seven-sol week (<a href="CodeSystem-mce-weekday-cs.html">MCEWeekdayCS</a>) that is not reset at year boundaries. 1/1/1 MCE is a Sunday.</li>
+  <li><strong>Epoch.</strong> 1/1/1 MCE is the sol containing the northern vernal equinox nearest the start of the terrestrial Common Era, beginning at prime-meridian mean midnight: integer MSD −665773 in MarsDate 2.0.1. The solar-longitude series behind that constant is fitted for roughly 1874 to 2127, so year 1 is an extrapolation and the epoch is a frozen convention, not a measurement. This is why rule 6 requires the algorithm and version.</li>
+</ul>
+
+<p>An MCE date names a sol at the prime meridian, not an instant and not a local date. A site east of the prime meridian reaches local midnight before the MCE date changes. In the <a href="Encounter-Emergency-Appendicitis-Sol189.html">appendicitis example</a> the encounter starts at 03:00 local time at Jezero while it is still 21:50 MTC on the previous MCE sol.</p>
+
+<p>An MCE date such as <code class="language-plaintext highlighter-rouge">1085-23-17</code> cannot be written as a FHIR <code class="language-plaintext highlighter-rouge">date</code>, which permits only months 01 to 12.</p>
+
+<h4 id="mission-sol">Mission Sol</h4>
+
+<p>"Sol 189" is an ordinal relative to a mission event. It is not an MCE day number and not an MSD. The <a href="StructureDefinition-mission-sol.html">Mission Sol</a> extension carries the number together with what makes it computable: an anchor instant, a reference to the mission encounter, or both.</p>
+
+<p>Unless the mission's own definition says otherwise, this guide counts as follows: <strong>Sol 0 is the sol containing the anchor instant, and the number increases at each local mean solar midnight at the mission site.</strong></p>
+
+<p>These terms look interchangeable and are not:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Term</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="StructureDefinition-flight-day.html">Flight Day</a> 189</td>
+      <td>Earth days relative to launch</td>
+    </tr>
+    <tr>
+      <td>Mission Sol 189</td>
+      <td>Mars sols relative to a mission-defined surface epoch</td>
+    </tr>
+    <tr>
+      <td>MCE date</td>
+      <td>A civil calendar date at the prime meridian</td>
+    </tr>
+    <tr>
+      <td>MSD</td>
+      <td>A continuous global Mars time coordinate</td>
+    </tr>
+    <tr>
+      <td>LMST</td>
+      <td>A local mean solar clock</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="clinical-semantics">Clinical Semantics</h3>
+
+<h4 id="which-elements-to-annotate">Which elements to annotate</h4>
+
+<p>The Mars Time Coordinate and MCE Calendar Date extensions attach to the temporal primitive, not to the resource. Typical carriers are <code class="language-plaintext highlighter-rouge">Observation.effective[x]</code>, <code class="language-plaintext highlighter-rouge">Procedure.performed[x]</code>, <code class="language-plaintext highlighter-rouge">Encounter.period.start</code> and <code class="language-plaintext highlighter-rouge">.end</code>, <code class="language-plaintext highlighter-rouge">MedicationAdministration.effective[x]</code>, <code class="language-plaintext highlighter-rouge">Specimen.collection.collected[x]</code>, and <code class="language-plaintext highlighter-rouge">Communication.sent</code> and <code class="language-plaintext highlighter-rouge">.received</code>.</p>
+
+<p>Annotate the <code class="language-plaintext highlighter-rouge">start</code> and <code class="language-plaintext highlighter-rouge">end</code> of a <code class="language-plaintext highlighter-rouge">Period</code> independently. The two ends can fall on different sols.</p>
+
+<h4 id="durations-stay-si">Durations stay SI</h4>
+
+<p>A dose interval of 8 h, an infusion over 30 min and an exercise session of 45 min are SI durations on Mars as on Earth. One sol is 1.0274912517 Earth days (88,775.244 SI seconds), so a quarter of a sol is not 6 h. If a protocol means "once every quarter-sol", model that planetary schedule explicitly.</p>
+
+<p>FHIR <code class="language-plaintext highlighter-rouge">Timing.repeat.periodUnit = d</code> means a 24-hour day. It <strong>SHALL NOT</strong> be read as a sol.</p>
+
+<h4 id="circadian-observations-need-both-clocks">Circadian observations need both clocks</h4>
+
+<p>Sleep and circadian data are where UTC alone is insufficient. "At what physical instant did melatonin onset occur?" and "at what local solar phase did it occur?" are different questions. An observation that carries the <a href="StructureDefinition-circadian-phase.html">Circadian Phase</a> extension can carry the absolute instant, the MSD, and an LMST or LTST readout with the subject's location. LTST follows actual sunlight and suits light-exposure analysis; LMST progresses uniformly and suits scheduling.</p>
+
+<h4 id="event-time-is-not-receipt-time">Event time is not receipt time</h4>
+
+<p>With a one-way light time of 3 to 22 minutes, a measurement has several legitimate timestamps: when the crew took it, when it was transmitted, when Earth received it and when the record system ingested it. <code class="language-plaintext highlighter-rouge">Observation.effective[x]</code> remains the event time. Transmission and receipt belong in communication resources and provenance, and the <a href="StructureDefinition-communication-delay.html">Communication Delay</a> and <a href="StructureDefinition-communication-latency.html">Communication Latency</a> extensions describe the link without touching the clinical timestamp.</p>
+
+<h3 id="artifacts">Artifacts</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Artifact</th>
+      <th>Role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="StructureDefinition-mars-time-coordinate.html">Mars Time Coordinate</a></td>
+      <td>Mars Sol Date for an existing FHIR timestamp, with an optional clock readout</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mce-calendar-date.html">MCE Calendar Date</a></td>
+      <td>Optional MCE civil-calendar projection</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mission-sol.html">Mission Sol</a></td>
+      <td>Mission-relative sol number with explicit epoch</td>
+    </tr>
+    <tr>
+      <td><a href="CodeSystem-time-scale-cs.html">TimeScaleCS</a>, <a href="ValueSet-mars-time-scale-vs.html">MarsTimeScaleVS</a></td>
+      <td>UTC, TAI, TT, MTC, MXT, LMST, LTST</td>
+    </tr>
+    <tr>
+      <td><a href="CodeSystem-mars-calendar-system-cs.html">MarsCalendarSystemCS</a>, <a href="ValueSet-mars-calendar-system-vs.html">MarsCalendarSystemVS</a></td>
+      <td>Calendar systems, starting with MCE</td>
+    </tr>
+    <tr>
+      <td><a href="CodeSystem-mce-weekday-cs.html">MCEWeekdayCS</a>, <a href="ValueSet-mce-weekday-vs.html">MCEWeekdayVS</a></td>
+      <td>Days of the MCE week</td>
+    </tr>
+    <tr>
+      <td><a href="SearchParameter-mars-msd.html">mars-msd</a></td>
+      <td>Number search on the Mars Sol Date</td>
+    </tr>
+    <tr>
+      <td><a href="SearchParameter-mission-sol.html">mission-sol</a></td>
+      <td>Number search on the mission sol</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-areographic-coordinates.html">Areographic Coordinates</a></td>
+      <td>Now states planetocentric, east-positive longitude</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Examples:</p>
+
+<ul>
+  <li><a href="Observation-Timekeeping-Fixture-2010-01-01.html">Timekeeping Fixture - 2010-01-01</a>: an observation time annotated with MSD, MTC and an MCE date.</li>
+  <li><a href="Encounter-Emergency-Appendicitis-Sol189.html">Autonomous Medical Encounter - Appendicitis Sol 189</a>: mission sol on the encounter, and MSD, LMST at the <a href="Location-MarsHabitat-Jezero.html">Jezero habitat</a> and MCE date on each end of the period.</li>
+</ul>
+
+<p>An annotated timestamp looks like this:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Observation"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"final"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Timekeeping conformance fixture (no clinical content)"</span><span class="w"> </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"effectiveDateTime"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2010-01-01T00:00:00Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"_effectiveDateTime"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"extension"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mars-time-coordinate"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"extension"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="p">{</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"marsSolDate"</span><span class="p">,</span><span class="w"> </span><span class="nl">"valueDecimal"</span><span class="p">:</span><span class="w"> </span><span class="mf">48346.39498</span><span class="w"> </span><span class="p">},</span><span class="w">
+          </span><span class="p">{</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"displayScale"</span><span class="p">,</span><span class="w"> </span><span class="nl">"valueCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MTC"</span><span class="w"> </span><span class="p">},</span><span class="w">
+          </span><span class="p">{</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"display"</span><span class="p">,</span><span class="w"> </span><span class="nl">"valueString"</span><span class="p">:</span><span class="w"> </span><span class="s2">"09:28:45 MTC"</span><span class="w"> </span><span class="p">},</span><span class="w">
+          </span><span class="p">{</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"algorithm"</span><span class="p">,</span><span class="w"> </span><span class="nl">"valueUri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://www.giss.nasa.gov/tools/mars24/help/algorithm.html"</span><span class="w"> </span><span class="p">},</span><span class="w">
+          </span><span class="p">{</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"algorithmVersion"</span><span class="p">,</span><span class="w"> </span><span class="nl">"valueString"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AM2000"</span><span class="w"> </span><span class="p">}</span><span class="w">
+        </span><span class="p">]</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mce-calendar-date"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"extension"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="p">{</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"calendar"</span><span class="p">,</span><span class="w"> </span><span class="nl">"valueCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mce"</span><span class="w"> </span><span class="p">},</span><span class="w">
+          </span><span class="p">{</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"year"</span><span class="p">,</span><span class="w"> </span><span class="nl">"valuePositiveInt"</span><span class="p">:</span><span class="w"> </span><span class="mi">1069</span><span class="w"> </span><span class="p">},</span><span class="w">
+          </span><span class="p">{</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"month"</span><span class="p">,</span><span class="w"> </span><span class="nl">"valuePositiveInt"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">},</span><span class="w">
+          </span><span class="p">{</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sol"</span><span class="p">,</span><span class="w"> </span><span class="nl">"valuePositiveInt"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="p">},</span><span class="w">
+          </span><span class="p">{</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"weekday"</span><span class="p">,</span><span class="w"> </span><span class="nl">"valueCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sun"</span><span class="w"> </span><span class="p">},</span><span class="w">
+          </span><span class="p">{</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"display"</span><span class="p">,</span><span class="w"> </span><span class="nl">"valueString"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sunday, M-February 9, 1069 MCE"</span><span class="w"> </span><span class="p">},</span><span class="w">
+          </span><span class="p">{</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"algorithm"</span><span class="p">,</span><span class="w"> </span><span class="nl">"valueUri"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/Hal9000/MarsDate"</span><span class="w"> </span><span class="p">},</span><span class="w">
+          </span><span class="p">{</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"algorithmVersion"</span><span class="p">,</span><span class="w"> </span><span class="nl">"valueString"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0.1"</span><span class="w"> </span><span class="p">}</span><span class="w">
+        </span><span class="p">]</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="searching">Searching</h4>
+
+<p>The Mars Sol Date is a plain number, so ordered comparison works without stretching FHIR's ISO <code class="language-plaintext highlighter-rouge">date</code> search syntax. To retrieve the observations of one sol:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET [base]/Observation?mars-msd=ge59612&amp;mars-msd=lt59613
+</code></pre></div></div>
+
+<p>Mission sols are comparable only within one mission, so combine the parameter with a patient or mission filter:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET [base]/Encounter?mission-sol=189&amp;subject=Patient/MarsCrewMember2
+</code></pre></div></div>
+
+<p>The ordinary date search stays authoritative for clinical chronology:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET [base]/Observation?date=ge2041-09-11T00:00:00Z
+</code></pre></div></div>
+
+<h3 id="conformance-test-vectors">Conformance Test Vectors</h3>
+
+<p>Two implementations should compute the same Mars values and reject the same invalid data. The vectors below are published by their sources and are reproduced by <code class="language-plaintext highlighter-rouge">scripts/mars_time.py --self-test</code> in this guide's repository, which generated every Mars value in the examples.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Earth UTC</th>
+      <th>Expected</th>
+      <th>Source</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">2000-01-06T00:00:00Z</code></td>
+      <td>MSD 44795.99976; MTC 23:59:39; Ls 277.19°</td>
+      <td>NASA Mars24 worked example</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">2010-01-01T00:00:00Z</code></td>
+      <td>Sunday, M-February 9, 1069 MCE; MTC 09:28:45; MXT 09:44:24</td>
+      <td>MarsDate</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">2026-08-12T00:25:08Z</code></td>
+      <td>MSD 54251.08514</td>
+      <td>MarsDate test suite</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>MSD values are given to five decimal places (about one second). The underlying solar-longitude model does not justify finer agreement.</p>
+
+<p>Boundary cases:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Case</th>
+      <th>Expected</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Month 24, short year, sol 24</td>
+      <td>valid</td>
+    </tr>
+    <tr>
+      <td>Month 24, short year, sol 25</td>
+      <td>invalid</td>
+    </tr>
+    <tr>
+      <td>Month 24, long year, sol 25</td>
+      <td>valid</td>
+    </tr>
+    <tr>
+      <td>Any month, sol 29</td>
+      <td>invalid</td>
+    </tr>
+    <tr>
+      <td>MCE month 25</td>
+      <td>invalid</td>
+    </tr>
+    <tr>
+      <td>MXT readout between 24:00 and 24:39</td>
+      <td>valid as a Mars display string; invalid as a FHIR <code class="language-plaintext highlighter-rouge">time</code></td>
+    </tr>
+    <tr>
+      <td>FHIR <code class="language-plaintext highlighter-rouge">dateTime</code> with hour 24</td>
+      <td>invalid</td>
+    </tr>
+    <tr>
+      <td>LMST or LTST display without a location</td>
+      <td>invalid</td>
+    </tr>
+    <tr>
+      <td>East-positive versus west-positive conversion</td>
+      <td>same local time</td>
+    </tr>
+    <tr>
+      <td>MTC and MXT readouts of one MSD</td>
+      <td>same instant</td>
+    </tr>
+    <tr>
+      <td>An instant just before and just after Mars midnight</td>
+      <td>exactly one MCE sol each</td>
+    </tr>
+    <tr>
+      <td>UTC → MSD → UTC</td>
+      <td>round trip within one second</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The extensions enforce the calendar and location rules as invariants (<code class="language-plaintext highlighter-rouge">mce-1</code> to <code class="language-plaintext highlighter-rouge">mce-3</code>, <code class="language-plaintext highlighter-rouge">mtc-1</code>, <code class="language-plaintext highlighter-rouge">msol-1</code>).</p>
+
+<h3 id="lunar-time">Lunar Time</h3>
+
+<p><em>Planned. No lunar time artifacts are defined yet.</em></p>
+
+<p>Lunar time is a different problem from Mars time, which is why it will get its own extensions next to the Mars ones and not a shared abstraction.</p>
+
+<ul>
+  <li><strong>Clock rate.</strong> A clock on the lunar surface runs faster than one on Earth by roughly 56 to 59 microseconds per Earth day, with smaller periodic variations. The effect is negligible for a clinical record and decisive for navigation and network synchronisation.</li>
+  <li><strong>Coordinated Lunar Time (LTC).</strong> In April 2024 the White House Office of Science and Technology Policy directed NASA to work with other agencies and international partners on a lunar time standard, and in August 2024 the International Astronomical Union adopted resolutions on a lunar reference system and Lunar Coordinate Time. The standard is not yet final.</li>
+  <li><strong>Solar day.</strong> A lunar solar day lasts about 29.5 Earth days, so local solar time is an illumination and thermal parameter, not a civil clock. Crews are expected to keep a 24-hour schedule tied to a coordinated scale.</li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">TimeScaleCS</code> is shared so that lunar scales can be added as codes when they are defined. See the <a href="missions-artemis.html">Artemis</a> page for the mission context.</p>
+
+<h3 id="clock-synchronisation-and-calendars">Clock Synchronisation and Calendars</h3>
+
+<p><em>Planned.</em> Future sections will cover network time distribution (NTP and its delay-tolerant successors), atomic clocks and time transfer for cislunar and deep-space assets, the provenance of a device clock (which scale it kept and when it was last synchronised), and lunar calendars.</p>
+
+<h3 id="references">References</h3>
+
+<ul>
+  <li><a href="https://doi.org/10.1016/S0032-0633(99)00092-6">Allison M, McEwen M. A post-Pathfinder evaluation of areocentric solar coordinates with improved timing recipes for Mars seasonal/diurnal climate studies. Planetary and Space Science 48:215-235, 2000</a></li>
+  <li><a href="https://www.giss.nasa.gov/tools/mars24/help/algorithm.html">NASA GISS. Mars24 Sunclock: Algorithm and Worked Examples</a></li>
+  <li><a href="https://marscalendar.org/">Fulton HE. The Martian Common Era calendar (marscalendar.org)</a></li>
+  <li><a href="https://github.com/Hal9000/MarsDate">MarsDate: a date-time library for a Martian calendar (GitHub)</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Timekeeping_on_Mars">Timekeeping on Mars (Wikipedia)</a></li>
+  <li><a href="https://doi.org/10.3847/1538-3881/ad643a">Ashby N, Patla BR. A Relativistic Framework to Estimate Clock Rates on the Moon. The Astronomical Journal 168:112, 2024</a></li>
+  <li><a href="https://hl7.org/fhir/R4/datatypes.html">FHIR R4 Datatypes</a></li>
+  <li><a href="https://hl7.org/fhir/R4/extensibility.html">FHIR R4 Extensibility</a></li>
+  <li><a href="https://hl7.org/fhir/R4/search.html">FHIR R4 Search</a></li>
+</ul>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.8.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 21:40-0700">2026-12-07</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

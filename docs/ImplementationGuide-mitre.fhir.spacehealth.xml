@@ -7,12 +7,12 @@
 </div></div>
   </text>
   <url value="https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth"/>
-  <version value="0.7.9"/>
+  <version value="0.8.0"/>
   <name value="AerospaceMedicineIG"/>
   <title value="Aerospace Medicine Implementation Guide"/>
   <status value="draft"/>
   <experimental value="true"/>
-  <date value="2026-12-07T20:40:42-07:00"/>
+  <date value="2026-12-07T21:40:38-07:00"/>
   <publisher value="MITRE"/>
   <contact>
     <name value="MITRE"/>
@@ -861,7 +861,7 @@
         <reference value="StructureDefinition/areographic-coordinates"/>
       </reference>
       <name value="Areographic Coordinates"/>
-      <description value="Mars latitude and longitude for surface locations"/>
+      <description value="Mars latitude and longitude for surface locations. Latitude is planetocentric. Longitude is planetocentric and east-positive, 0 &lt;= longitude &lt; 360 (the IAU convention used for modern Mars mapping). Software that uses formulas published with west-positive longitude, such as NASA's Mars24 local solar time equations, converts with longitudeWest = (360 - longitudeEast) mod 360."/>
       <exampleBoolean value="false"/>
       <groupingId value="MissionsMars"/>
     </resource>
@@ -4966,6 +4966,28 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/mars-calendar-system-cs"/>
+      </reference>
+      <name value="Mars Calendar System Code System"/>
+      <description value="Civil calendar systems proposed for Mars. No Mars calendar is official; this code system names the ones this guide can carry so that others can be added without changing clinical resources."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/mars-calendar-system-vs"/>
+      </reference>
+      <name value="Mars Calendar System Value Set"/>
+      <description value="Mars civil calendar systems"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="Patient"/>
       </extension>
       <reference>
@@ -5164,6 +5186,17 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="SearchParameter"/>
+      </extension>
+      <reference>
+        <reference value="SearchParameter/mars-msd"/>
+      </reference>
+      <name value="Mars Sol Date search parameter"/>
+      <description value="Search by the Mars Sol Date carried in the Mars Time Coordinate extension on the resource's clinical time (the start, for a period). Ordered comparisons select a range of sols, for example mars-msd=ge59612&amp;mars-msd=lt59613."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="Location"/>
       </extension>
       <reference>
@@ -5175,6 +5208,28 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:extension"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/mars-time-coordinate"/>
+      </reference>
+      <name value="Mars Time Coordinate"/>
+      <description value="The Mars Sol Date of the instant recorded in the FHIR dateTime or instant that carries this extension, with an optional clock readout. An alternate representation of the same physical instant; it never replaces the native FHIR value. Clock readouts are derived from marsSolDate and are for display only."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/mars-time-scale-vs"/>
+      </reference>
+      <name value="Mars Time Scale Value Set"/>
+      <description value="Time-of-sol readouts in which a Mars time coordinate can be displayed"/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="Location"/>
       </extension>
       <reference>
@@ -5183,6 +5238,17 @@
       <name value="Mars Transit Vehicle"/>
       <description value="Deep space transport for Mars missions"/>
       <exampleCanonical value="https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-vehicle"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:extension"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/mce-calendar-date"/>
+      </reference>
+      <name value="Martian Common Era Calendar Date"/>
+      <description value="Martian Common Era (MCE) civil date of the sol, at the Mars prime meridian, that contains the instant recorded in the FHIR dateTime or instant carrying this extension. A calendar projection for people: MCE is unofficial, the date names a sol and not an instant, and the native FHIR value and the Mars Time Coordinate establish the instant."/>
+      <exampleBoolean value="false"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5230,6 +5296,28 @@
       <name value="Mayo Clinic Aerospace Medicine"/>
       <description value="Mayo Clinic aerospace medicine and altitude research"/>
       <exampleBoolean value="true"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/mce-weekday-cs"/>
+      </reference>
+      <name value="MCE Weekday Code System"/>
+      <description value="Days of the continuous seven-sol week of the Martian Common Era calendar. The cycle is not reset at year boundaries; 1/1/1 MCE is a Sunday."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="ValueSet"/>
+      </extension>
+      <reference>
+        <reference value="ValueSet/mce-weekday-vs"/>
+      </reference>
+      <name value="MCE Weekday Value Set"/>
+      <description value="Days of the Martian Common Era week"/>
+      <exampleBoolean value="false"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -5661,6 +5749,28 @@
       <description value="Risk assessment for space missions, covering mission-level, oncologic, musculoskeletal and other spaceflight risks."/>
       <exampleBoolean value="false"/>
       <groupingId value="CoreShared"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:extension"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/mission-sol"/>
+      </reference>
+      <name value="Mission Sol"/>
+      <description value="Ordinal Mars sol relative to a mission-defined epoch, such as landing. Sol 0 is the sol containing the anchor instant and the count increases at each local mean solar midnight at the mission site, unless the definition states another convention. Distinct from Flight Day (days since launch), from an MCE calendar date and from the Mars Sol Date."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="SearchParameter"/>
+      </extension>
+      <reference>
+        <reference value="SearchParameter/mission-sol"/>
+      </reference>
+      <name value="Mission Sol search parameter"/>
+      <description value="Search by the mission sol number carried in the Mission Sol extension. Sol numbers are only comparable within one mission, so combine this parameter with a mission or patient filter."/>
+      <exampleBoolean value="false"/>
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
@@ -8730,6 +8840,28 @@
     </resource>
     <resource>
       <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/time-scale-cs"/>
+      </reference>
+      <name value="Time Scale Code System"/>
+      <description value="Time scales and clock readouts used in space operations. Shared across planetary bodies: the Mars scales are defined now, and lunar and further atomic scales are added as new codes."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Observation"/>
+      </extension>
+      <reference>
+        <reference value="Observation/Timekeeping-Fixture-2010-01-01"/>
+      </reference>
+      <name value="Timekeeping Fixture - 2010-01-01 UTC as Mars time"/>
+      <description value="Conformance fixture for Mars time conversion. The observation time 2010-01-01T00:00:00Z is annotated with its Mars Sol Date, MTC readout and MCE calendar date (Sunday, M-February 9, 1069 MCE; 09:28:45 MTC), the worked example published with MarsDate 2.0. It carries no clinical content."/>
+      <exampleBoolean value="true"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
         <valueString value="StructureDefinition:extension"/>
       </extension>
       <reference>
@@ -9353,6 +9485,14 @@
         </extension>
         <nameUrl value="missions-marsdirect.html"/>
         <title value="Mars Direct"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-page-name">
+          <valueUrl value="timekeeping.html"/>
+        </extension>
+        <nameUrl value="timekeeping.html"/>
+        <title value="Timekeeping"/>
         <generation value="markdown"/>
       </page>
       <page>

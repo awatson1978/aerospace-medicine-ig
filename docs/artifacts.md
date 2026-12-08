@@ -1,4 +1,4 @@
-# Artifacts Summary - Aerospace Medicine Implementation Guide v0.7.9
+# Artifacts Summary - Aerospace Medicine Implementation Guide v0.8.0
 
 * [**Table of Contents**](toc.md)
 * **Artifacts Summary**
@@ -93,7 +93,7 @@ Mars Direct and crewed Mars mission profiles, landing sites, devices, ISRU logs,
 | :--- | :--- |
 | [Aerospace Observation Category](CodeSystem-aerospace-observation-category-cs.md) | Observation categories for spacecraft and habitat telemetry that are not covered by the HL7 observation-category code system (operational, environmental, life-support) |
 | [All Mars Mission Devices](ValueSet-mars-all-devices-vs.md) | Both certified and prototype Mars devices |
-| [Areographic Coordinates](StructureDefinition-areographic-coordinates.md) | Mars latitude and longitude for surface locations |
+| [Areographic Coordinates](StructureDefinition-areographic-coordinates.md) | Mars latitude and longitude for surface locations. Latitude is planetocentric. Longitude is planetocentric and east-positive, 0 <= longitude < 360 (the IAU convention used for modern Mars mapping). Software that uses formulas published with west-positive longitude, such as NASA's Mars24 local solar time equations, converts with longitudeWest = (360 - longitudeEast) mod 360. |
 | [Autonomous Medical Encounter](StructureDefinition-autonomous-medical-encounter.md) | Encounter profile for crew-led medical events with no real-time ground support due to communication delays |
 | [Communication Delay](StructureDefinition-communication-delay.md) | Earth-Mars light-time delay for data transmission context |
 | [Habitat Environmental Monitoring](StructureDefinition-habitat-environmental-observation.md) | Observation of environmental conditions inside Mars habitat (pressure, O2, CO2, temperature, humidity, dust) |
@@ -551,6 +551,45 @@ Telemedicine encounters/consults, crew evacuation/emergency response, austere su
 | [Telemedicine Modality Code System](CodeSystem-telemedicine-modality-cs.md) | Telemedicine modalities for spaceflight medical operations |
 | [Telemedicine Modality Value Set](ValueSet-telemedicine-modality-vs.md) | Telemedicine modalities |
 
+### Behavior: Search Parameters 
+
+These define the properties by which a RESTful server can be searched. They can also be used for sorting and including related resources.
+
+| | |
+| :--- | :--- |
+| [Mars Sol Date search parameter](SearchParameter-mars-msd.md) | Search by the Mars Sol Date carried in the Mars Time Coordinate extension on the resource's clinical time (the start, for a period). Ordered comparisons select a range of sols, for example mars-msd=ge59612&mars-msd=lt59613. |
+| [Mission Sol search parameter](SearchParameter-mission-sol.md) | Search by the mission sol number carried in the Mission Sol extension. Sol numbers are only comparable within one mission, so combine this parameter with a mission or patient filter. |
+
+### Structures: Extension Definitions 
+
+These define constraints on FHIR data types for systems conforming to this implementation guide.
+
+| | |
+| :--- | :--- |
+| [Mars Time Coordinate](StructureDefinition-mars-time-coordinate.md) | The Mars Sol Date of the instant recorded in the FHIR dateTime or instant that carries this extension, with an optional clock readout. An alternate representation of the same physical instant; it never replaces the native FHIR value. Clock readouts are derived from marsSolDate and are for display only. |
+| [Martian Common Era Calendar Date](StructureDefinition-mce-calendar-date.md) | Martian Common Era (MCE) civil date of the sol, at the Mars prime meridian, that contains the instant recorded in the FHIR dateTime or instant carrying this extension. A calendar projection for people: MCE is unofficial, the date names a sol and not an instant, and the native FHIR value and the Mars Time Coordinate establish the instant. |
+| [Mission Sol](StructureDefinition-mission-sol.md) | Ordinal Mars sol relative to a mission-defined epoch, such as landing. Sol 0 is the sol containing the anchor instant and the count increases at each local mean solar midnight at the mission site, unless the definition states another convention. Distinct from Flight Day (days since launch), from an MCE calendar date and from the Mars Sol Date. |
+
+### Terminology: Value Sets 
+
+These define sets of codes used by systems conforming to this implementation guide.
+
+| | |
+| :--- | :--- |
+| [MCE Weekday Value Set](ValueSet-mce-weekday-vs.md) | Days of the Martian Common Era week |
+| [Mars Calendar System Value Set](ValueSet-mars-calendar-system-vs.md) | Mars civil calendar systems |
+| [Mars Time Scale Value Set](ValueSet-mars-time-scale-vs.md) | Time-of-sol readouts in which a Mars time coordinate can be displayed |
+
+### Terminology: Code Systems 
+
+These define new code systems used by systems conforming to this implementation guide.
+
+| | |
+| :--- | :--- |
+| [MCE Weekday Code System](CodeSystem-mce-weekday-cs.md) | Days of the continuous seven-sol week of the Martian Common Era calendar. The cycle is not reset at year boundaries; 1/1/1 MCE is a Sunday. |
+| [Mars Calendar System Code System](CodeSystem-mars-calendar-system-cs.md) | Civil calendar systems proposed for Mars. No Mars calendar is official; this code system names the ones this guide can carry so that others can be added without changing clinical resources. |
+| [Time Scale Code System](CodeSystem-time-scale-cs.md) | Time scales and clock readouts used in space operations. Shared across planetary bodies: the Mars scales are defined now, and lunar and further atomic scales are added as new codes. |
+
 ### Example: Example Instances 
 
 These are example instances that show what data produced and consumed by systems conforming with this implementation guide might look like.
@@ -819,6 +858,7 @@ These are example instances that show what data produced and consumed by systems
 | [Strawberry jam](Binary-artemis-033.md) |  |
 | [Sun-Earth L1 Observatory](Location-SunEarthL1Station.md) | Space weather monitoring station at L1 |
 | [Surface Swab CFU Assay](Observation-MicrobialAssay-SurfaceSwab-001.md) | Post-sterilization surface swab colony-forming unit assay of Mars lander deck panel |
+| [Timekeeping Fixture - 2010-01-01 UTC as Mars time](Observation-Timekeeping-Fixture-2010-01-01.md) | Conformance fixture for Mars time conversion. The observation time 2010-01-01T00:00:00Z is annotated with its Mars Sol Date, MTC readout and MCE calendar date (Sunday, M-February 9, 1069 MCE; 09:28:45 MTC), the worked example published with MarsDate 2.0. It carries no clinical content. |
 | [Tortillas](Binary-artemis-011.md) |  |
 | [Tropical fruit salad](Binary-artemis-022.md) |  |
 | [TsPK Centrifuge Complex](Location-NASCOMRussianCentrifuge.md) | Russian cosmonaut centrifuge training facility |

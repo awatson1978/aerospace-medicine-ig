@@ -1,4 +1,4 @@
-# MEDB 1.8 Audiometry - Aerospace Medicine Implementation Guide v0.7.9
+# MEDB 1.8 Audiometry - Aerospace Medicine Implementation Guide v0.8.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-8-audiometry | *Version*:0.7.9 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-8-audiometry | *Version*:0.8.0 |
 | Active as of 2017-06-05 | *Computable Name*:MEDB18Audiometry |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-8-audiometry",
-  "version" : "0.7.9",
+  "version" : "0.8.0",
   "name" : "MEDB18Audiometry",
   "title" : "MEDB 1.8 Audiometry",
   "status" : "active",

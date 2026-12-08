@@ -1,0 +1,52 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/mars-calendar-system-cs> a fhir:CodeSystem ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:id [ fhir:v "mars-calendar-system-cs"] ; # 
+  fhir:text [
+     fhir:status [ fhir:v "generated" ] ;
+     fhir:div [ fhir:v "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem mars-calendar-system-cs</b></p><a name=\"mars-calendar-system-cs\"> </a><a name=\"hcmars-calendar-system-cs\"> </a><p>This case-sensitive code system <code>https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/mars-calendar-system-cs</code> defines the following code:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td style=\"white-space:nowrap\">mce<a name=\"mars-calendar-system-cs-mce\"> </a></td><td>Martian Common Era</td><td>The Martian Common Era calendar (Fulton, 2008; marscalendar.org): 24 months, 668 or 669 sols per year, year 1 beginning at the northern vernal equinox nearest the start of the terrestrial Common Era. Unofficial and recognised by no space agency or government.</td></tr></table></div>"^^rdf:XMLLiteral ]
+  ] ; # 
+  fhir:url [
+     fhir:v "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/mars-calendar-system-cs"^^xsd:anyURI ;
+     fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/mars-calendar-system-cs>
+  ] ; # 
+  fhir:version [ fhir:v "0.8.0"] ; # 
+  fhir:name [ fhir:v "MarsCalendarSystemCS"] ; # 
+  fhir:title [ fhir:v "Mars Calendar System Code System"] ; # 
+  fhir:status [ fhir:v "active"] ; # 
+  fhir:experimental [ fhir:v true] ; # 
+  fhir:date [ fhir:v "2026-12-07T21:40:38-07:00"^^xsd:dateTime] ; # 
+  fhir:publisher [ fhir:v "MITRE"] ; # 
+  fhir:contact ( [
+     fhir:name [ fhir:v "MITRE" ] ;
+     fhir:telecom ( [
+       fhir:system [ fhir:v "url" ] ;
+       fhir:value [ fhir:v "https://www.mitre.org/" ]
+     ] )
+  ] [
+     fhir:name [ fhir:v "Aerospace Medicine IG Maintainers" ] ;
+     fhir:telecom ( [
+       fhir:system [ fhir:v "url" ] ;
+       fhir:value [ fhir:v "https://github.com/awatson1978/aerospace-medicine-ig" ]
+     ] )
+  ] ) ; # 
+  fhir:description [ fhir:v "Civil calendar systems proposed for Mars. No Mars calendar is official; this code system names the ones this guide can carry so that others can be added without changing clinical resources."] ; # 
+  fhir:copyright [ fhir:v "Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124."] ; # 
+  fhir:caseSensitive [ fhir:v true] ; # 
+  fhir:content [ fhir:v "complete"] ; # 
+  fhir:count [ fhir:v "1"^^xsd:nonNegativeInteger] ; # 
+  fhir:concept ( [
+     fhir:code [ fhir:v "mce" ] ;
+     fhir:display [ fhir:v "Martian Common Era" ] ;
+     fhir:definition [ fhir:v "The Martian Common Era calendar (Fulton, 2008; marscalendar.org): 24 months, 668 or 669 sols per year, year 1 beginning at the northern vernal equinox nearest the start of the terrestrial Common Era. Unofficial and recognised by no space agency or government." ]
+  ] ) . # 
+
+# -------------------------------------------------------------------------------------
+

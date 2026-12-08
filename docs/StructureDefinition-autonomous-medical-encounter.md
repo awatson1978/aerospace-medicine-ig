@@ -1,4 +1,4 @@
-# Autonomous Medical Encounter - Aerospace Medicine Implementation Guide v0.7.9
+# Autonomous Medical Encounter - Aerospace Medicine Implementation Guide v0.8.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/autonomous-medical-encounter | *Version*:0.7.9 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/autonomous-medical-encounter | *Version*:0.8.0 |
 | Active as of 2026-12-07 | *Computable Name*:AutonomousMedicalEncounter |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-autonomous-medical-e
   "resourceType" : "StructureDefinition",
   "id" : "autonomous-medical-encounter",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/autonomous-medical-encounter",
-  "version" : "0.7.9",
+  "version" : "0.8.0",
   "name" : "AutonomousMedicalEncounter",
   "title" : "Autonomous Medical Encounter",
   "status" : "active",
-  "date" : "2026-12-07T20:40:42-07:00",
+  "date" : "2026-12-07T21:40:38-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -143,6 +143,22 @@ Other representations of profile: [CSV](StructureDefinition-autonomous-medical-e
             "code" : "Extension",
             "profile" : [
               "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mission-context"
+            ]
+          }
+        ],
+        "mustSupport" : true
+      },
+      {
+        "id" : "Encounter.extension:missionSol",
+        "path" : "Encounter.extension",
+        "sliceName" : "missionSol",
+        "min" : 0,
+        "max" : "1",
+        "type" : [
+          {
+            "code" : "Extension",
+            "profile" : [
+              "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mission-sol"
             ]
           }
         ],

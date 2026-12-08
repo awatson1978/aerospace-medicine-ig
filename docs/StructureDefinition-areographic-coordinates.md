@@ -1,4 +1,4 @@
-# Areographic Coordinates - Aerospace Medicine Implementation Guide v0.7.9
+# Areographic Coordinates - Aerospace Medicine Implementation Guide v0.8.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,11 +8,11 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/areographic-coordinates | *Version*:0.7.9 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/areographic-coordinates | *Version*:0.8.0 |
 | Active as of 2026-12-07 | *Computable Name*:AreographicCoordinates |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
-Mars latitude and longitude for surface locations
+Mars latitude and longitude for surface locations. Latitude is planetocentric. Longitude is planetocentric and east-positive, 0 <= longitude < 360 (the IAU convention used for modern Mars mapping). Software that uses formulas published with west-positive longitude, such as NASA's Mars24 local solar time equations, converts with longitudeWest = (360 - longitudeEast) mod 360.
 
 **Context of Use**
 
@@ -43,11 +43,11 @@ Other representations of profile: [CSV](StructureDefinition-areographic-coordina
   "resourceType" : "StructureDefinition",
   "id" : "areographic-coordinates",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/areographic-coordinates",
-  "version" : "0.7.9",
+  "version" : "0.8.0",
   "name" : "AreographicCoordinates",
   "title" : "Areographic Coordinates",
   "status" : "active",
-  "date" : "2026-12-07T20:40:42-07:00",
+  "date" : "2026-12-07T21:40:38-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -69,7 +69,7 @@ Other representations of profile: [CSV](StructureDefinition-areographic-coordina
       ]
     }
   ],
-  "description" : "Mars latitude and longitude for surface locations",
+  "description" : "Mars latitude and longitude for surface locations. Latitude is planetocentric. Longitude is planetocentric and east-positive, 0 <= longitude < 360 (the IAU convention used for modern Mars mapping). Software that uses formulas published with west-positive longitude, such as NASA's Mars24 local solar time equations, converts with longitudeWest = (360 - longitudeEast) mod 360.",
   "copyright" : "Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124.",
   "fhirVersion" : "4.0.1",
   "mapping" : [
@@ -96,7 +96,7 @@ Other representations of profile: [CSV](StructureDefinition-areographic-coordina
         "id" : "Extension",
         "path" : "Extension",
         "short" : "Areographic Coordinates",
-        "definition" : "Mars latitude and longitude for surface locations"
+        "definition" : "Mars latitude and longitude for surface locations. Latitude is planetocentric. Longitude is planetocentric and east-positive, 0 <= longitude < 360 (the IAU convention used for modern Mars mapping). Software that uses formulas published with west-positive longitude, such as NASA's Mars24 local solar time equations, converts with longitudeWest = (360 - longitudeEast) mod 360."
       },
       {
         "id" : "Extension.extension",
@@ -107,7 +107,7 @@ Other representations of profile: [CSV](StructureDefinition-areographic-coordina
         "id" : "Extension.extension:latitude",
         "path" : "Extension.extension",
         "sliceName" : "latitude",
-        "short" : "Areographic latitude (degrees, -90 to +90)",
+        "short" : "Planetocentric latitude (degrees, -90 to +90, north positive)",
         "min" : 1,
         "max" : "1",
         "mustSupport" : true
@@ -135,7 +135,7 @@ Other representations of profile: [CSV](StructureDefinition-areographic-coordina
         "id" : "Extension.extension:longitude",
         "path" : "Extension.extension",
         "sliceName" : "longitude",
-        "short" : "Areographic longitude (degrees, 0 to 360)",
+        "short" : "Planetocentric longitude (degrees, east-positive, 0 <= longitude < 360)",
         "min" : 1,
         "max" : "1",
         "mustSupport" : true

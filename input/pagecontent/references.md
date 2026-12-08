@@ -207,6 +207,7 @@ Curated reference library for the Aerospace Medicine Implementation Guide, organ
 - [Lunar regolith simulant milling under lunar gravity conditions](https://doi.org/10.1038/s44453-026-00057-6)
 - [Lunar link: Vermeer to build Moon site prep tool with Interlune](https://www.miningmagazine.com/surface/news-analysis/4534949/lunar-link-vermeer-build-moon-site-prep-tool-interlune)
 - [How the First Mine on the Moon Could Work (video)](https://www.youtube.com/watch?v=z8bUuX56_cU)
+- [A Relativistic Framework to Estimate Clock Rates on the Moon](https://doi.org/10.3847/1538-3881/ad643a)
 
 ### Mars Exploration & Planetary Operations
 
@@ -218,6 +219,11 @@ Curated reference library for the Aerospace Medicine Implementation Guide, organ
 - [The man who inspired Elon Musk to shoot for Mars](https://www.economist.com/interactive/1843/2026/10/09/the-man-who-inspired-elon-musk-to-shoot-for-mars)
 - [NASA's Perseverance Mars Rover Sets Off-World Record for Total Distance](https://www.friendsofnasa.org/2026/10/nasas-perseverance-mars-rover-sets-off.html)
 - [The Mars Society](https://www.marssociety.org/)
+- [A post-Pathfinder evaluation of areocentric solar coordinates with improved timing recipes for Mars seasonal/diurnal climate studies](https://doi.org/10.1016/S0032-0633(99)00092-6)
+- [Mars24 Sunclock: Algorithm and Worked Examples (NASA GISS)](https://www.giss.nasa.gov/tools/mars24/help/algorithm.html)
+- [The Martian Common Era calendar (marscalendar.org)](https://marscalendar.org/)
+- [MarsDate: a date-time library for a Martian calendar (GitHub)](https://github.com/Hal9000/MarsDate)
+- [Timekeeping on Mars (Wikipedia)](https://en.wikipedia.org/wiki/Timekeeping_on_Mars)
 
 ### Habitats, Life Support & Spacesuits
 

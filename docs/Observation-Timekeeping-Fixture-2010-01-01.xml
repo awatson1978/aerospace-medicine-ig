@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Observation xmlns="http://hl7.org/fhir">
+  <id value="Timekeeping-Fixture-2010-01-01"/>
+  <meta>
+    <source value="https://awatson1978.github.io/aerospace-medicine-ig/provenance/synthetic"/>
+    <tag>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ActReason"/>
+      <code value="HTEST"/>
+      <display value="test health data"/>
+    </tag>
+  </meta>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: Observation Timekeeping-Fixture-2010-01-01</b></p><a name="Timekeeping-Fixture-2010-01-01"> </a><a name="hcTimekeeping-Fixture-2010-01-01"> </a><div style="display: inline-block; background-color: #d9e0e7; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Information Source: <a href="https://awatson1978.github.io/aerospace-medicine-ig/provenance/synthetic">https://awatson1978.github.io/aerospace-medicine-ig/provenance/synthetic</a></p><p style="margin-bottom: 0px">Tag: test health data (Details: ActReason code HTEST = 'test health data')</p></div><p><b>status</b>: Final</p><p><b>code</b>: <span title="Codes:">Timekeeping conformance fixture (no clinical content)</span></p><p><b>effective</b>: 2010-01-01 00:00:00+0000</p><p><b>value</b>: No clinical value; see the annotated effective time</p></div>
+  </text>
+  <status value="final"/>
+  <code>
+    <text value="Timekeeping conformance fixture (no clinical content)"/>
+  </code>
+  <effectiveDateTime value="2010-01-01T00:00:00Z">
+    <extension url="https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mars-time-coordinate">
+      <extension url="marsSolDate">
+        <valueDecimal value="48346.39498"/>
+      </extension>
+      <extension url="algorithm">
+        <valueUri value="https://www.giss.nasa.gov/tools/mars24/help/algorithm.html"/>
+      </extension>
+      <extension url="algorithmVersion">
+        <valueString value="AM2000"/>
+      </extension>
+      <extension url="displayScale">
+        <valueCode value="MTC"/>
+      </extension>
+      <extension url="display">
+        <valueString value="09:28:45 MTC"/>
+      </extension>
+      <extension url="solarLongitude">
+        <valueQuantity>
+          <value value="31.61"/>
+          <unit value="deg"/>
+          <system value="http://unitsofmeasure.org"/>
+          <code value="deg"/>
+        </valueQuantity>
+      </extension>
+    </extension>
+    <extension url="https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mce-calendar-date">
+      <extension url="calendar">
+        <valueCode value="mce"/>
+      </extension>
+      <extension url="year">
+        <valuePositiveInt value="1069"/>
+      </extension>
+      <extension url="month">
+        <valuePositiveInt value="3"/>
+      </extension>
+      <extension url="sol">
+        <valuePositiveInt value="9"/>
+      </extension>
+      <extension url="algorithm">
+        <valueUri value="https://github.com/Hal9000/MarsDate"/>
+      </extension>
+      <extension url="algorithmVersion">
+        <valueString value="2.0.1"/>
+      </extension>
+      <extension url="solOfYear">
+        <valuePositiveInt value="65"/>
+      </extension>
+      <extension url="weekday">
+        <valueCode value="sun"/>
+      </extension>
+      <extension url="display">
+        <valueString value="Sunday, M-February 9, 1069 MCE"/>
+      </extension>
+    </extension>
+  </effectiveDateTime>
+  <valueString value="No clinical value; see the annotated effective time"/>
+</Observation>

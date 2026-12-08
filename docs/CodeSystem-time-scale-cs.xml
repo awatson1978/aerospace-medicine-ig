@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="time-scale-cs"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Generated Narrative: CodeSystem time-scale-cs</b></p><a name="time-scale-cs"> </a><a name="hctime-scale-cs"> </a><p>This case-sensitive code system <code>https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/time-scale-cs</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td style="white-space:nowrap">UTC<a name="time-scale-cs-UTC"> </a></td><td>Coordinated Universal Time</td><td>The terrestrial civil time scale, kept within 0.9 s of UT1 by leap seconds. The time scale of FHIR instant and dateTime values that carry a Z or numeric offset.</td></tr><tr><td style="white-space:nowrap">TAI<a name="time-scale-cs-TAI"> </a></td><td>International Atomic Time</td><td>Continuous atomic time scale with no leap seconds. TAI - UTC has been 37 s since 2017-01-01.</td></tr><tr><td style="white-space:nowrap">TT<a name="time-scale-cs-TT"> </a></td><td>Terrestrial Time</td><td>Uniform time scale used for ephemerides. TT = TAI + 32.184 s. The input time scale of the Mars24 algorithm.</td></tr><tr><td style="white-space:nowrap">MTC<a name="time-scale-cs-MTC"> </a></td><td>Coordinated Mars Time</td><td>Mean solar time at the Mars prime meridian (Airy-0), shown as 24 stretched hours per sol. NASA's Mars24 calls the same quantity Mean Solar Time (MST) or Airy Mean Time. MTC is a convention, not a standard ratified by the IAU or ISO.</td></tr><tr><td style="white-space:nowrap">MXT<a name="time-scale-cs-MXT"> </a></td><td>Mars Extended Time</td><td>The same elapsed fraction of a sol as MTC, shown in SI hours, minutes and seconds counted from Airy-0 mean midnight, so the readout runs to about 24:39:35. A MarsDate convention.</td></tr><tr><td style="white-space:nowrap">LMST<a name="time-scale-cs-LMST"> </a></td><td>Local Mean Solar Time</td><td>Mean solar time at a stated Mars longitude: MTC plus the east-positive longitude divided by 15 degrees per hour. Requires a location.</td></tr><tr><td style="white-space:nowrap">LTST<a name="time-scale-cs-LTST"> </a></td><td>Local True Solar Time</td><td>Apparent solar time at a stated Mars longitude: LMST plus the Mars equation of time. Follows the actual Sun and can differ from LMST by about 50 minutes. Requires a location.</td></tr></table></div>
+  </text>
+  <url value="https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/time-scale-cs"/>
+  <version value="0.8.0"/>
+  <name value="TimeScaleCS"/>
+  <title value="Time Scale Code System"/>
+  <status value="active"/>
+  <experimental value="true"/>
+  <date value="2026-12-07T21:40:38-07:00"/>
+  <publisher value="MITRE"/>
+  <contact>
+    <name value="MITRE"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.mitre.org/"/>
+    </telecom>
+  </contact>
+  <contact>
+    <name value="Aerospace Medicine IG Maintainers"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://github.com/awatson1978/aerospace-medicine-ig"/>
+    </telecom>
+  </contact>
+  <description value="Time scales and clock readouts used in space operations. Shared across planetary bodies: the Mars scales are defined now, and lunar and further atomic scales are added as new codes."/>
+  <copyright value="Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124."/>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="7"/>
+  <concept>
+    <code value="UTC"/>
+    <display value="Coordinated Universal Time"/>
+    <definition value="The terrestrial civil time scale, kept within 0.9 s of UT1 by leap seconds. The time scale of FHIR instant and dateTime values that carry a Z or numeric offset."/>
+  </concept>
+  <concept>
+    <code value="TAI"/>
+    <display value="International Atomic Time"/>
+    <definition value="Continuous atomic time scale with no leap seconds. TAI - UTC has been 37 s since 2017-01-01."/>
+  </concept>
+  <concept>
+    <code value="TT"/>
+    <display value="Terrestrial Time"/>
+    <definition value="Uniform time scale used for ephemerides. TT = TAI + 32.184 s. The input time scale of the Mars24 algorithm."/>
+  </concept>
+  <concept>
+    <code value="MTC"/>
+    <display value="Coordinated Mars Time"/>
+    <definition value="Mean solar time at the Mars prime meridian (Airy-0), shown as 24 stretched hours per sol. NASA's Mars24 calls the same quantity Mean Solar Time (MST) or Airy Mean Time. MTC is a convention, not a standard ratified by the IAU or ISO."/>
+  </concept>
+  <concept>
+    <code value="MXT"/>
+    <display value="Mars Extended Time"/>
+    <definition value="The same elapsed fraction of a sol as MTC, shown in SI hours, minutes and seconds counted from Airy-0 mean midnight, so the readout runs to about 24:39:35. A MarsDate convention."/>
+  </concept>
+  <concept>
+    <code value="LMST"/>
+    <display value="Local Mean Solar Time"/>
+    <definition value="Mean solar time at a stated Mars longitude: MTC plus the east-positive longitude divided by 15 degrees per hour. Requires a location."/>
+  </concept>
+  <concept>
+    <code value="LTST"/>
+    <display value="Local True Solar Time"/>
+    <definition value="Apparent solar time at a stated Mars longitude: LMST plus the Mars equation of time. Follows the actual Sun and can differ from LMST by about 50 minutes. Requires a location."/>
+  </concept>
+</CodeSystem>

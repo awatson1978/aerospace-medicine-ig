@@ -1,0 +1,47 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://awatson1978.github.io/aerospace-medicine-ig/SearchParameter/mission-sol> a fhir:SearchParameter ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:id [ fhir:v "mission-sol"] ; # 
+  fhir:text [
+     fhir:status [ fhir:v "generated" ] ;
+     fhir:div [ fhir:v "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: SearchParameter mission-sol</b></p><a name=\"mission-sol\"> </a><a name=\"hcmission-sol\"> </a><h2>MissionSol</h2><p>Parameter <code>mission-sol</code>:<code>number</code></p><div><p>Search by the mission sol number carried in the Mission Sol extension. Sol numbers are only comparable within one mission, so combine this parameter with a mission or patient filter.</p>\n</div><table class=\"grid\"><tr><td>Resources</td><td><a href=\"http://hl7.org/fhir/R4/encounter.html\">Encounter</a>, <a href=\"http://hl7.org/fhir/R4/observation.html\">Observation</a>, <a href=\"http://hl7.org/fhir/R4/procedure.html\">Procedure</a>, <a href=\"http://hl7.org/fhir/R4/condition.html\">Condition</a>, <a href=\"http://hl7.org/fhir/R4/adverseevent.html\">AdverseEvent</a>, <a href=\"http://hl7.org/fhir/R4/medicationadministration.html\">MedicationAdministration</a></td></tr><tr><td>Expression</td><td><code>(Encounter | Observation | Procedure | Condition | AdverseEvent | MedicationAdministration).extension('https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mission-sol').extension('number').value</code></td></tr><tr><td>Multiples</td><td><ul><li>multipleAnd: It's up to the server whether the parameter may repeat in order to specify multiple values that must all be true</li><li>multipleOr: It's up to the server whether the parameter can have multiple values (separated by comma) where at least one must be true</li></ul></td></tr><tr><td>Comparators</td><td>Allowed: eq, gt, lt, ge, le</td></tr></table></div>"^^rdf:XMLLiteral ]
+  ] ; # 
+  fhir:url [
+     fhir:v "https://awatson1978.github.io/aerospace-medicine-ig/SearchParameter/mission-sol"^^xsd:anyURI ;
+     fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/SearchParameter/mission-sol>
+  ] ; # 
+  fhir:version [ fhir:v "0.8.0"] ; # 
+  fhir:name [ fhir:v "MissionSol"] ; # 
+  fhir:status [ fhir:v "active"] ; # 
+  fhir:experimental [ fhir:v true] ; # 
+  fhir:date [ fhir:v "2026-12-07T21:40:38-07:00"^^xsd:dateTime] ; # 
+  fhir:publisher [ fhir:v "MITRE"] ; # 
+  fhir:contact ( [
+     fhir:name [ fhir:v "MITRE" ] ;
+     fhir:telecom ( [
+       fhir:system [ fhir:v "url" ] ;
+       fhir:value [ fhir:v "https://www.mitre.org/" ]
+     ] )
+  ] [
+     fhir:name [ fhir:v "Aerospace Medicine IG Maintainers" ] ;
+     fhir:telecom ( [
+       fhir:system [ fhir:v "url" ] ;
+       fhir:value [ fhir:v "https://github.com/awatson1978/aerospace-medicine-ig" ]
+     ] )
+  ] ) ; # 
+  fhir:description [ fhir:v "Search by the mission sol number carried in the Mission Sol extension. Sol numbers are only comparable within one mission, so combine this parameter with a mission or patient filter."] ; # 
+  fhir:code [ fhir:v "mission-sol"] ; # 
+  fhir:base ( [ fhir:v "Encounter"] [ fhir:v "Observation"] [ fhir:v "Procedure"] [ fhir:v "Condition"] [ fhir:v "AdverseEvent"] [ fhir:v "MedicationAdministration"] ) ; # 
+  fhir:type [ fhir:v "number"] ; # 
+  fhir:expression [ fhir:v "(Encounter | Observation | Procedure | Condition | AdverseEvent | MedicationAdministration).extension('https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mission-sol').extension('number').value"] ; # 
+  fhir:comparator ( [ fhir:v "eq"] [ fhir:v "gt"] [ fhir:v "lt"] [ fhir:v "ge"] [ fhir:v "le"] ) . # 
+
+# -------------------------------------------------------------------------------------
+

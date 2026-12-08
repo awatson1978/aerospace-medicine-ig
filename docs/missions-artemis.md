@@ -1,4 +1,4 @@
-# Artemis - Aerospace Medicine Implementation Guide v0.7.9
+# Artemis - Aerospace Medicine Implementation Guide v0.8.0
 
 * [**Table of Contents**](toc.md)
 * **Artemis**
@@ -153,6 +153,8 @@ The Artemis data model maps the full scope of deep-space mission operations onto
 * [LunarCoordinates](StructureDefinition-lunar-coordinates.md) — Selenographic latitude/longitude for Location resources
 * [RadiationShielding](StructureDefinition-radiation-shielding.md) — Shielding mass/composition for habitat or vehicle Device resources
 * [EVANumber](StructureDefinition-eva-number.md) — Sequential EVA identifier within a mission (e.g., "EVA-1", "EVA-2")
+
+Lunar time (Coordinated Lunar Time and lunar clock rates) is planned; see [Timekeeping](timekeeping.md).
 
 #### Profiles
 

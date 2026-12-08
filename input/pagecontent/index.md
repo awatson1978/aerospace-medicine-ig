@@ -67,7 +67,7 @@ The following topics are planned for future expansion beyond the current pages a
 
 - Medical imaging (DICOM / orbital ultrasound workflows)
 - Sensor calibration and drift tracking
-- Deep-space timekeeping and relativistic synchronization
+- Lunar time, clock synchronization and relativistic timekeeping (Mars time is covered on the [Timekeeping](timekeeping.html) page)
 - Fungal microbiome surveillance
 - Closed-loop waste and water recycling telemetry
 - Lunar base and pressurized rover operations

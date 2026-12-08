@@ -1,4 +1,4 @@
-# Decompression Sickness - Aerospace Medicine Implementation Guide v0.7.9
+# Decompression Sickness - Aerospace Medicine Implementation Guide v0.8.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/decompression-sickness | *Version*:0.7.9 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/decompression-sickness | *Version*:0.8.0 |
 | Draft as of 2026-12-07 | *Computable Name*:DecompressionSickness |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-decompression-sickne
   "resourceType" : "StructureDefinition",
   "id" : "decompression-sickness",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/decompression-sickness",
-  "version" : "0.7.9",
+  "version" : "0.8.0",
   "name" : "DecompressionSickness",
   "title" : "Decompression Sickness",
   "status" : "draft",
-  "date" : "2026-12-07T20:40:42-07:00",
+  "date" : "2026-12-07T21:40:38-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

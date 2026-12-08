@@ -1,4 +1,4 @@
-# Crew Evacuation and Emergency Response - Aerospace Medicine Implementation Guide v0.7.9
+# Crew Evacuation and Emergency Response - Aerospace Medicine Implementation Guide v0.8.0
 
 * [**Table of Contents**](toc.md)
 * **Crew Evacuation and Emergency Response**

@@ -1,4 +1,4 @@
-# MRID Launch Context Type - Aerospace Medicine Implementation Guide v0.7.9
+# MRID Launch Context Type - Aerospace Medicine Implementation Guide v0.8.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/mrid-launch-context-type-vs | *Version*:0.7.9 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/mrid-launch-context-type-vs | *Version*:0.8.0 |
 | Active as of 2026-12-07 | *Computable Name*:MRIDLaunchContextTypeVS |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -47,11 +47,11 @@ FHIR resource types for launch context in MRID questionnaires
   "resourceType" : "ValueSet",
   "id" : "mrid-launch-context-type-vs",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/mrid-launch-context-type-vs",
-  "version" : "0.7.9",
+  "version" : "0.8.0",
   "name" : "MRIDLaunchContextTypeVS",
   "title" : "MRID Launch Context Type",
   "status" : "active",
-  "date" : "2026-12-07T20:40:42-07:00",
+  "date" : "2026-12-07T21:40:38-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

@@ -1,4 +1,4 @@
-# Chocolate breakfast drink - Aerospace Medicine Implementation Guide v0.7.9
+# Chocolate breakfast drink - Aerospace Medicine Implementation Guide v0.8.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

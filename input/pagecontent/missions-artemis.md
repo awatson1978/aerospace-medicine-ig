@@ -156,6 +156,8 @@ The Artemis data model maps the full scope of deep-space mission operations onto
 - [RadiationShielding](StructureDefinition-radiation-shielding.html) — Shielding mass/composition for habitat or vehicle Device resources
 - [EVANumber](StructureDefinition-eva-number.html) — Sequential EVA identifier within a mission (e.g., "EVA-1", "EVA-2")
 
+Lunar time (Coordinated Lunar Time and lunar clock rates) is planned; see [Timekeeping](timekeeping.html).
+
 #### Profiles
 
 - [EVAProcedure](StructureDefinition-eva-procedure.html): Procedure profile for extravehicular activities with fields for duration, location, participants, suit device, and metabolic data

@@ -2,7 +2,7 @@
 
 Proposed by Robert Zubrin and David Baker in 1990, **Mars Direct** offered a split-mission architecture for crewed Mars exploration using two heavy-lift launches per mission and **in-situ resource utilization (ISRU)** to manufacture return propellant on the Martian surface, sharply reducing launch mass relative to NASA's 1989 Space Exploration Initiative "90-Day Study" (Zubrin & Baker 1991).
 
-In the Mars Direct baseline, an uncrewed Earth Return Vehicle (ERV) lands first with a small nuclear reactor and chemical plant. Over ~10 months, it reacts Martian atmospheric CO₂ with Earth-supplied hydrogen via the Sabatier reaction to produce ~100 tonnes of methane/oxygen propellant. Once propellant production is confirmed, a second launch sends a four-person crew in a Mars Habitat Unit for an **18-month (~500-sol) conjunction-class surface stay** before returning in the fueled ERV. The baseline also proposed a tethered artificial-gravity transit stage and a water-shielded solar-storm shelter.
+In the Mars Direct baseline, an uncrewed Earth Return Vehicle (ERV) lands first with a small nuclear reactor and chemical plant. Over ~10 months, it reacts Martian atmospheric CO₂ with Earth-supplied hydrogen via the Sabatier reaction to produce ~100 tonnes of methane/oxygen propellant (a reusable single-stage-to-orbit variant requires ~332 tonnes from 20 tonnes of H₂ due to heavier reusable structure). Once propellant production is confirmed, a second launch sends a four-person crew in a two-deck Mars Habitat Unit (~101 m² / 1,083 ft² with private quarters) for an **18-month (~500–600-sol) conjunction-class surface stay** before returning in the fueled ERV. The baseline also proposed tethering the Hab to its spent upper stage to spin for **0.38 g Martian artificial gravity** (`F = 0.0011 W² R`, e.g., 1 rpm at a 345 m spin arm or 2 rpm at 86 m—staying well within 1960s NASA human tolerance up to 6 rpm while minimizing head-to-foot gravity gradients) and a water-shielded solar-storm shelter.
 
 Later architectures retained this split-mission and ISRU core while varying launch and propulsion designs: NASA's Design Reference Mission 1.0 ("Mars Semi-Direct", 1993) and Design Reference Architecture 5.0 (DRA 5.0, 2009) introduced Mars orbit rendezvous and nuclear thermal propulsion; SpaceX's Starship Mars plan proposes fully reusable heavy lift, orbital refueling (~10 tanker flights), and surface ISRU at a scale of hundreds of tonnes of CH₄/O₂; and Project Athena / Olympus (a 2025 proposal originally targeting uncrewed infrastructure demos by 2026) emphasized nuclear-electric propulsion and commercial heavy-lift partnerships.
 
@@ -25,9 +25,9 @@ The table below places Mars Direct alongside the three architectures that follow
 
 **Outbound Transit (6 months, microgravity)**: Bone mineral density loss of about 1-1.5% per month in weight-bearing bones (LeBlanc et al. 2000), muscle atrophy, cardiovascular deconditioning, fluid shift leading to Spaceflight-Associated Neuro-ocular Syndrome (SANS; vision changes), immune dysregulation, circadian disruption.
 
-**Mars Surface (18 months, 0.38 g)**: Partial gravity insufficient to prevent bone and muscle loss (long-term effects unknown); Martian dust (perchlorates, silica-like particles leading to respiratory irritation and equipment degradation); thermal extremes (about -125 °C near the winter poles to about +20 °C at the equator at midday; NASA Mars Facts); EVA workloads; habitat confinement; psychological isolation.
+**Mars Surface (18 months, 0.38 g)**: Partial gravity insufficient to prevent bone and muscle loss (long-term effects unknown); Martian dust (perchlorates, silica-like particles leading to respiratory irritation and equipment degradation); thermal extremes (about -125 °C near the winter poles to about +20 °C at the equator at midday; NASA Mars Facts); circadian entrainment to the **24 h 39.6 min Martian sol** (`1.0275×` terrestrial time units); EVA workloads; habitat confinement (~101 m² two-deck Hab supplemented by the ERV cabin and pressurized rover); psychological isolation.
 
-**Return Transit (6 months, microgravity)**: Cumulative bone loss over 24–30 months of combined microgravity and partial-gravity unloading; radiation approaching career limits; crew fatigue; aging equipment.
+**Return Transit (6 months, microgravity)**: Cumulative bone loss over 24–30 months of combined microgravity and partial-gravity unloading; tighter confinement in the ERV cabin (~half the Hab's living space); radiation approaching career limits; crew fatigue; aging equipment.
 
 **Total radiation**: On the order of 600-1,000 mSv over 2.5 years, versus roughly 50-200 mSv per year on the ISS. The Mars Science Laboratory's RAD instrument measured about 1.8 mSv/day dose equivalent during interplanetary cruise (Zeitlin et al. 2013) and about 0.6-0.7 mSv/day on the Martian surface (Hassler et al. 2014); a 360-day round-trip transit alone accounts for roughly 660 mSv. Beyond Earth's magnetosphere, continuous **galactic cosmic rays (GCR)**—high-energy protons and heavy ions from distant supernovae—are joined by unpredictable **solar particle events (SPEs)** that can deliver lethal doses in hours without shielding. NASA frames its exposure standard around a 3% risk of exposure-induced death from cancer; projected lifetime cancer risk for a Mars mission is of that order, with wide uncertainty bounds (Cucinotta & Durante 2006).
 
@@ -35,13 +35,13 @@ The table below places Mars Direct alongside the three architectures that follow
 
 **Martian dust**: Jagged, electrostatically charged, containing roughly 0.5% perchlorate (ClO₄⁻) by mass at the Phoenix landing site (Hecht et al. 2009)—toxic oxidizing compounds. Clings to suits, infiltrates habitats. Inhalation leads to lung irritation (analogous to silicosis) and potential bloodstream entry. Equipment degradation (seal wear, optics scratching). EVA decontamination protocols are mission-critical.
 
-**EVAs**: Unlike zero-g spacewalks, Mars EVAs involve walking and climbing in 0.38 g, in suits at roughly 4 psi of oxygen (with pre-breathe to avoid decompression sickness). Hundreds of EVAs over 500 sols lead to repetitive orthopedic strain (shoulder injuries are common on ISS), chronic fatigue, and cumulative dust exposure. Biomedical telemetry: heart rate, suit pressure, O₂, thermal regulation.
+**EVAs**: Unlike zero-g spacewalks, Mars EVAs involve walking and climbing in 0.38 g in low-pressure oxygen suits (~3.8–4.3 psi O₂). Under a nitrogen-containing habitat atmosphere, EVA requires pre-breathe protocols to prevent decompression sickness; *The Case for Mars* alternatively proposes pairing **3.8 psi pure-O₂ suits** (Apollo precedent) with a **5 psi pure-O₂ pressurized rover** (no airlock and no pre-breathe), enabling hundreds to thousands of EVAs over a 500–600-sol stay (at ~12 kg O₂/day for two crew conducting two EVAs each, or ~7 tonnes O₂ total). High EVA tempo introduces repetitive orthopedic strain (shoulder injuries are common on ISS), chronic fatigue, and cumulative dust exposure. Biomedical telemetry: heart rate, suit pressure, O₂, thermal regulation.
 
-**Habitat life support**: Either an Earth-normal atmosphere (14.7 psi / 101 kPa at 21% O₂) or an exploration atmosphere (~8.2 psi / 56.5 kPa at ~34% O₂ to maintain physiological ppO₂ while reducing EVA prebreathe), with temperature and humidity control. O₂ generation (water electrolysis), CO₂ scrubbing (solid amine/Sabatier), trace contaminant removal, dust monitoring. Power (solar, batteries, possibly a Kilopower fission reactor) sustains life support; a power failure means rapid CO₂ buildup or hypoxia. Water recycling (urine to potable water, humidity recovery) runs closed-loop with minimal resupply.
+**Habitat life support**: Modern NASA exploration baselines use either an Earth-normal atmosphere (14.7 psi / 101 kPa at 21% O₂) or an exploration atmosphere (~8.2 psi / 56.5 kPa at ~34% O₂ to maintain physiological ppO₂ while reducing EVA prebreathe). Because Martian air is 95% CO₂ (toxic to humans above 1% and unusable as a buffer gas) and only ~4.3% N₂/Ar, *The Case for Mars* recommends a low-pressure **5 psi habitat** (`3.5 psi O₂ / 1.5 psi N₂`, Skylab precedent). All designs require O₂ generation (water electrolysis or ISRU), CO₂ scrubbing (solid amine/Sabatier), trace contaminant removal, dust monitoring, reliable power (solar, batteries, or fission such as Kilopower), and closed-loop water recycling.
 
 #### Autonomous Medical Operations
 
-**5-20 minute communication delays** mean the crew must diagnose and treat themselves. A Crew Medical Officer (CMO) leads, and all crew are trained in basic trauma response. Medical kit: portable ultrasound, handheld lab analyzers, vital signs monitors, medications (antibiotics, analgesics, sedatives), surgical instruments, defibrillator, airway management, limited blood products.
+**3–22 minute one-way communication delays** (round-trip reply delays up to ~40+ minutes) mean the crew must diagnose and treat themselves. A Crew Medical Officer (CMO) leads, and all crew are trained in basic trauma response. Medical kit: portable ultrasound, handheld lab analyzers, vital signs monitors, medications (antibiotics, analgesics, sedatives), surgical instruments, defibrillator, airway management, limited blood products.
 
 **Worst-case scenarios**: appendicitis requiring surgery in 0.38 g without a sterile operating room or anesthesiologist; kidney stones (elevated risk from bone calcium loss); traumatic injury; acute radiation sickness from a solar storm. NASA is developing AI-driven diagnostic aids and structured digital checklists.
 
@@ -60,7 +60,7 @@ The table below places Mars Direct alongside the three architectures that follow
 #### Core Concepts
 
 - **Mission Duration**: 2.5 years vs. 6-month ISS rotations — longitudinal health tracking, career dose limits, cumulative bone loss trends
-- **Communication Latency**: 5-20 minute delays — asynchronous data exchange, offline decision support, batch transmission
+- **Communication Latency**: 3–22 minute one-way delays — asynchronous data exchange, offline decision support, batch transmission
 - **Autonomous Medicine**: Crew-led diagnosis and treatment — structured protocols, decision trees, comprehensive local FHIR repositories
 - **Mars Environment**: 0.38 g, dust, thermal and radiation extremes — new Observation profiles
 - **ISRU Dependency**: Production success tied to mission viability and crew psychology — ISRU status as an operational health indicator
@@ -126,6 +126,7 @@ After 18 months on the surface (roughly 24 months of combined microgravity and p
 - [ISRUStatus](StructureDefinition-isru-status.html) — Links to ISRU production status
 - [EVANumber](StructureDefinition-eva-number.html) — Sequential EVA identifier (shared with the Artemis module)
 - [CommunicationDelay](StructureDefinition-communication-delay.html) — One-way light-time lag for transmissions
+- [MissionSol](StructureDefinition-mission-sol.html), [MarsTimeCoordinate](StructureDefinition-mars-time-coordinate.html), [MCECalendarDate](StructureDefinition-mce-calendar-date.html) — Mission sols, Mars Sol Date and clock readouts, and Mars calendar dates; see [Timekeeping](timekeeping.html)
 
 #### Profiles
 
@@ -182,6 +183,7 @@ Integration with existing terminologies:
 
 #### Mars Direct Mission Architecture
 
+- Zubrin R, Wagner R. *The Case for Mars: The Plan to Settle the Red Planet and Why We Must.* Free Press, 1996 (revised edition 2011). Source for the Mars Direct artificial gravity (`0.38 g`, `F = 0.0011 W² R`), Hab/ERV living volume, 5 psi / 3.8 psi atmosphere, EVA oxygen budget, and Martian sol timekeeping figures above.
 - [Zubrin RM, Baker DA. Mars Direct: A Simple, Robust, and Cost Effective Architecture for the Space Exploration Initiative. AIAA 91-0328, 1991](https://marspapers.org/paper/Zubrin_1991.pdf)
 - [Mars Direct - The Mars Society](https://www.marssociety.org/concepts/mars-direct/)
 - [Mars Society Founder Makes Case for 'Mars Direct' Path to the Red Planet](https://www.space.com/crewed-mars-direct-missions-robert-zubrin-iac-2019.html)

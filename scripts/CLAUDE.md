@@ -47,6 +47,27 @@ python3 scripts/check_links.py --all      # every URL
 
 Needs outbound network access; run it from a workstation.
 
+## Mars time
+
+### mars_time.py
+
+Converts UTC instants to Mars time: Mars Sol Date, MTC, MXT, solar longitude, LMST and
+LTST at an east-positive longitude, the Martian Common Era (MCE) calendar date, and a
+mission sol relative to an anchor instant. Implements the NASA Mars24 algorithm and the
+MCE epoch and leap rule frozen in MarsDate 2.0.1.
+
+```
+python3 scripts/mars_time.py --self-test
+python3 scripts/mars_time.py 2041-09-11T05:54:00Z --lon-east 77.5 --anchor 2041-03-01T00:00:00Z
+```
+
+Every Mars value in the FSH examples (`Timekeeping.fsh`, the Sol 189 encounter in
+`MarsDirectExamples.fsh`) and on the Timekeeping page comes from this script. Do not
+hand-edit those values: change the instant, rerun the script, and copy the output. Run
+`--self-test` after any change to the script; it checks the published Mars24, MarsDate
+and Wikipedia vectors. The leap-second table ends at 2017 (TAI-UTC = 37 s) and needs a
+new row if a leap second is ever announced.
+
 ## NDJSON downloads
 
 The downloads in `input/images/*.ndjson` are newline-delimited JSON: one minified FHIR

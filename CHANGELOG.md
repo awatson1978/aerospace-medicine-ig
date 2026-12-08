@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.8.0 (2026-12-07) — Timekeeping and Mars time
+
+Adds a Timekeeping page (Missions > Timekeeping) and the first off-Earth time artifacts. The native FHIR timestamp stays the clinical timeline; Mars time is carried as typed alternate representations on the timestamp.
+
+### Added
+
+- **Page** `timekeeping.md`: the layered time model, six conformance rules, Mars time scales, the Martian Common Era calendar, mission sols, clinical semantics, search, and conformance test vectors. Lunar time and clock synchronisation are placeholder sections.
+- **Extensions**: `mars-time-coordinate` (Mars Sol Date with optional MTC/MXT/LMST/LTST readout), `mce-calendar-date` (Martian Common Era date), `mission-sol` (mission-relative sol with explicit epoch). Invariants `mtc-1`, `mce-1` to `mce-3`, `msol-1`.
+- **Terminology**: `time-scale-cs` (UTC, TAI, TT, MTC, MXT, LMST, LTST; shared across planetary bodies), `mars-time-scale-vs`, `mars-calendar-system-cs`/`-vs`, `mce-weekday-cs`/`-vs`.
+- **SearchParameters**: `mars-msd`, `mission-sol` (the first in this guide).
+- **Example** `Timekeeping-Fixture-2010-01-01` (Observation).
+- **Script** `scripts/mars_time.py`: NASA Mars24 and MCE conversions with a self-test against the published Mars24, MarsDate and Wikipedia vectors. Generates every Mars value in the examples.
+
+### Changed
+
+- `areographic-coordinates`: description and element text now state planetocentric latitude and east-positive longitude, 0 <= longitude < 360. No structural change; existing coordinates in this guide were already east-positive.
+- `autonomous-medical-encounter`: adds the optional `missionSol` extension.
+- `Emergency-Appendicitis-Sol189`: `period` moved from 2041-05-18/19 to 2041-09-11T05:54Z – 2041-09-12T10:54Z. Counted from the 2041-03-01 landing at Jezero, the old dates fell on Sol 76, not Sol 189. The example now carries `missionSol` and Mars time annotations on both ends of the period.
+
+## 0.7.10 (2026-12-07) — *The Case for Mars* fact-check & Mars Direct updates
+
+Cross-checked `missions-marsdirect.md` against *The Case for Mars* (Zubrin & Wagner) key facts and figures.
+
+### Changed
+
+- **Mars Direct page (`missions-marsdirect.md`)**:
+  - Specified `0.38 g` tethered artificial-gravity target (`F = 0.0011 W² R`, 1 rpm at 345 m / 2 rpm at 86 m, 6 rpm human tolerance) and noted the reusable SSTO propellant requirement (~332 t from 20 t H₂) alongside the standard two-stage ERV (~100 t).
+  - Added ~101 m² (1,083 ft²) Hab volume, tighter ERV return-cabin confinement (~half Hab living space), and the 24 h 39.6 min Martian sol (`1.0275×` terrestrial time) circadian factor.
+  - Contrasted NASA-STD-3001 exploration atmospheres with *The Case for Mars*'s nitrogen-minimized 5 psi habitat (`3.5 psi O₂ / 1.5 psi N₂`), 5 psi pure-O₂ rover (no airlock/pre-breathe), and 3.8 psi pure-O₂ suits (~12 kg O₂/day, ~7 t total), noting 95% CO₂ (>1% toxicity) vs. ~4.3% N₂/Ar scarcity.
+  - Unified communication latency to `3–22 minute one-way delays` and added *The Case for Mars* (Zubrin & Wagner, 1996 / revised ed. 2011) to References.
+
 ## 0.7.9 (2026-12-07) — Artemis II NutritionProducts sync & Nutrition Facts enrichment
 
 Reconciles the 41 Artemis II crew menu `NutritionProduct` resources across `NutritionProducts.fsh`, `Artemis.NutritionProducts.ndjson`, and `nutrition.md`, adding per-serving Nutrition Facts and product characteristics.

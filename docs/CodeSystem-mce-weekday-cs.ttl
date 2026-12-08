@@ -1,0 +1,69 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/mce-weekday-cs> a fhir:CodeSystem ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:id [ fhir:v "mce-weekday-cs"] ; # 
+  fhir:text [
+     fhir:status [ fhir:v "generated" ] ;
+     fhir:div [ fhir:v "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem mce-weekday-cs</b></p><a name=\"mce-weekday-cs\"> </a><a name=\"hcmce-weekday-cs\"> </a><p>This case-sensitive code system <code>https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/mce-weekday-cs</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td></tr><tr><td style=\"white-space:nowrap\">sun<a name=\"mce-weekday-cs-sun\"> </a></td><td>Sunday</td></tr><tr><td style=\"white-space:nowrap\">mon<a name=\"mce-weekday-cs-mon\"> </a></td><td>Monday</td></tr><tr><td style=\"white-space:nowrap\">tue<a name=\"mce-weekday-cs-tue\"> </a></td><td>Tuesday</td></tr><tr><td style=\"white-space:nowrap\">wed<a name=\"mce-weekday-cs-wed\"> </a></td><td>Wednesday</td></tr><tr><td style=\"white-space:nowrap\">thu<a name=\"mce-weekday-cs-thu\"> </a></td><td>Thursday</td></tr><tr><td style=\"white-space:nowrap\">fri<a name=\"mce-weekday-cs-fri\"> </a></td><td>Friday</td></tr><tr><td style=\"white-space:nowrap\">sat<a name=\"mce-weekday-cs-sat\"> </a></td><td>Saturday</td></tr></table></div>"^^rdf:XMLLiteral ]
+  ] ; # 
+  fhir:url [
+     fhir:v "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/mce-weekday-cs"^^xsd:anyURI ;
+     fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/mce-weekday-cs>
+  ] ; # 
+  fhir:version [ fhir:v "0.8.0"] ; # 
+  fhir:name [ fhir:v "MCEWeekdayCS"] ; # 
+  fhir:title [ fhir:v "MCE Weekday Code System"] ; # 
+  fhir:status [ fhir:v "active"] ; # 
+  fhir:experimental [ fhir:v true] ; # 
+  fhir:date [ fhir:v "2026-12-07T21:40:38-07:00"^^xsd:dateTime] ; # 
+  fhir:publisher [ fhir:v "MITRE"] ; # 
+  fhir:contact ( [
+     fhir:name [ fhir:v "MITRE" ] ;
+     fhir:telecom ( [
+       fhir:system [ fhir:v "url" ] ;
+       fhir:value [ fhir:v "https://www.mitre.org/" ]
+     ] )
+  ] [
+     fhir:name [ fhir:v "Aerospace Medicine IG Maintainers" ] ;
+     fhir:telecom ( [
+       fhir:system [ fhir:v "url" ] ;
+       fhir:value [ fhir:v "https://github.com/awatson1978/aerospace-medicine-ig" ]
+     ] )
+  ] ) ; # 
+  fhir:description [ fhir:v "Days of the continuous seven-sol week of the Martian Common Era calendar. The cycle is not reset at year boundaries; 1/1/1 MCE is a Sunday."] ; # 
+  fhir:copyright [ fhir:v "Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124."] ; # 
+  fhir:caseSensitive [ fhir:v true] ; # 
+  fhir:content [ fhir:v "complete"] ; # 
+  fhir:count [ fhir:v "7"^^xsd:nonNegativeInteger] ; # 
+  fhir:concept ( [
+     fhir:code [ fhir:v "sun" ] ;
+     fhir:display [ fhir:v "Sunday" ]
+  ] [
+     fhir:code [ fhir:v "mon" ] ;
+     fhir:display [ fhir:v "Monday" ]
+  ] [
+     fhir:code [ fhir:v "tue" ] ;
+     fhir:display [ fhir:v "Tuesday" ]
+  ] [
+     fhir:code [ fhir:v "wed" ] ;
+     fhir:display [ fhir:v "Wednesday" ]
+  ] [
+     fhir:code [ fhir:v "thu" ] ;
+     fhir:display [ fhir:v "Thursday" ]
+  ] [
+     fhir:code [ fhir:v "fri" ] ;
+     fhir:display [ fhir:v "Friday" ]
+  ] [
+     fhir:code [ fhir:v "sat" ] ;
+     fhir:display [ fhir:v "Saturday" ]
+  ] ) . # 
+
+# -------------------------------------------------------------------------------------
+

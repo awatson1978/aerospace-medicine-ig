@@ -1,4 +1,4 @@
-# MEDB 2.3 Tuberculosis Testing - Aerospace Medicine Implementation Guide v0.7.9
+# MEDB 2.3 Tuberculosis Testing - Aerospace Medicine Implementation Guide v0.8.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-3-tb-testing | *Version*:0.7.9 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-3-tb-testing | *Version*:0.8.0 |
 | Active as of 2017-06-05 | *Computable Name*:MEDB23TBTesting |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To screen crew members for tuberculosis infection prior to spaceflight
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-3-tb-testing",
-  "version" : "0.7.9",
+  "version" : "0.8.0",
   "name" : "MEDB23TBTesting",
   "title" : "MEDB 2.3 Tuberculosis Testing",
   "status" : "active",

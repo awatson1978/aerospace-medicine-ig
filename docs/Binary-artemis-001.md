@@ -1,4 +1,4 @@
-# Coffee - Aerospace Medicine Implementation Guide v0.7.9
+# Coffee - Aerospace Medicine Implementation Guide v0.8.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

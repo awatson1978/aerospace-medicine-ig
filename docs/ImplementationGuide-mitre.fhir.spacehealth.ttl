@@ -17,12 +17,12 @@
      fhir:v "https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth"^^xsd:anyURI ;
      fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth>
   ] ; # 
-  fhir:version [ fhir:v "0.7.9"] ; # 
+  fhir:version [ fhir:v "0.8.0"] ; # 
   fhir:name [ fhir:v "AerospaceMedicineIG"] ; # 
   fhir:title [ fhir:v "Aerospace Medicine Implementation Guide"] ; # 
   fhir:status [ fhir:v "draft"] ; # 
   fhir:experimental [ fhir:v true] ; # 
-  fhir:date [ fhir:v "2026-12-07T20:40:42-07:00"^^xsd:dateTime] ; # 
+  fhir:date [ fhir:v "2026-12-07T21:40:38-07:00"^^xsd:dateTime] ; # 
   fhir:publisher [ fhir:v "MITRE"] ; # 
   fhir:contact ( [
      fhir:name [ fhir:v "MITRE" ] ;
@@ -2028,7 +2028,7 @@
          fhir:reference [ fhir:v "StructureDefinition/areographic-coordinates" ]
        ] ;
        fhir:name [ fhir:v "Areographic Coordinates" ] ;
-       fhir:description [ fhir:v "Mars latitude and longitude for surface locations" ] ;
+       fhir:description [ fhir:v "Mars latitude and longitude for surface locations. Latitude is planetocentric. Longitude is planetocentric and east-positive, 0 <= longitude < 360 (the IAU convention used for modern Mars mapping). Software that uses formulas published with west-positive longitude, such as NASA's Mars24 local solar time equations, converts with longitudeWest = (360 - longitudeEast) mod 360." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -9959,6 +9959,48 @@
          ] ;
          fhir:value [
            a fhir:String ;
+           fhir:v "CodeSystem"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/mars-calendar-system-cs> ;
+         fhir:reference [ fhir:v "CodeSystem/mars-calendar-system-cs" ]
+       ] ;
+       fhir:name [ fhir:v "Mars Calendar System Code System" ] ;
+       fhir:description [ fhir:v "Civil calendar systems proposed for Mars. No Mars calendar is official; this code system names the ones this guide can carry so that others can be added without changing clinical resources." ] ;
+       fhir:example [
+         a fhir:Boolean ;
+         fhir:v false
+       ]
+     ] [
+       fhir:extension ( [
+         fhir:url [
+           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
+           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
+         ] ;
+         fhir:value [
+           a fhir:String ;
+           fhir:v "ValueSet"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/mars-calendar-system-vs> ;
+         fhir:reference [ fhir:v "ValueSet/mars-calendar-system-vs" ]
+       ] ;
+       fhir:name [ fhir:v "Mars Calendar System Value Set" ] ;
+       fhir:description [ fhir:v "Mars civil calendar systems" ] ;
+       fhir:example [
+         a fhir:Boolean ;
+         fhir:v false
+       ]
+     ] [
+       fhir:extension ( [
+         fhir:url [
+           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
+           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
+         ] ;
+         fhir:value [
+           a fhir:String ;
            fhir:v "Patient"
          ]
        ] ) ;
@@ -10332,6 +10374,27 @@
          ] ;
          fhir:value [
            a fhir:String ;
+           fhir:v "SearchParameter"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/SearchParameter/mars-msd> ;
+         fhir:reference [ fhir:v "SearchParameter/mars-msd" ]
+       ] ;
+       fhir:name [ fhir:v "Mars Sol Date search parameter" ] ;
+       fhir:description [ fhir:v "Search by the Mars Sol Date carried in the Mars Time Coordinate extension on the resource's clinical time (the start, for a period). Ordered comparisons select a range of sols, for example mars-msd=ge59612&mars-msd=lt59613." ] ;
+       fhir:example [
+         a fhir:Boolean ;
+         fhir:v false
+       ]
+     ] [
+       fhir:extension ( [
+         fhir:url [
+           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
+           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
+         ] ;
+         fhir:value [
+           a fhir:String ;
            fhir:v "Location"
          ]
        ] ) ;
@@ -10344,6 +10407,48 @@
        fhir:example [
          a fhir:Boolean ;
          fhir:v true
+       ]
+     ] [
+       fhir:extension ( [
+         fhir:url [
+           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
+           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
+         ] ;
+         fhir:value [
+           a fhir:String ;
+           fhir:v "StructureDefinition:extension"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mars-time-coordinate> ;
+         fhir:reference [ fhir:v "StructureDefinition/mars-time-coordinate" ]
+       ] ;
+       fhir:name [ fhir:v "Mars Time Coordinate" ] ;
+       fhir:description [ fhir:v "The Mars Sol Date of the instant recorded in the FHIR dateTime or instant that carries this extension, with an optional clock readout. An alternate representation of the same physical instant; it never replaces the native FHIR value. Clock readouts are derived from marsSolDate and are for display only." ] ;
+       fhir:example [
+         a fhir:Boolean ;
+         fhir:v false
+       ]
+     ] [
+       fhir:extension ( [
+         fhir:url [
+           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
+           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
+         ] ;
+         fhir:value [
+           a fhir:String ;
+           fhir:v "ValueSet"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/mars-time-scale-vs> ;
+         fhir:reference [ fhir:v "ValueSet/mars-time-scale-vs" ]
+       ] ;
+       fhir:name [ fhir:v "Mars Time Scale Value Set" ] ;
+       fhir:description [ fhir:v "Time-of-sol readouts in which a Mars time coordinate can be displayed" ] ;
+       fhir:example [
+         a fhir:Boolean ;
+         fhir:v false
        ]
      ] [
        fhir:extension ( [
@@ -10366,6 +10471,27 @@
          a fhir:Canonical ;
          fhir:v "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-vehicle"^^xsd:anyURI ;
          fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-vehicle>
+       ]
+     ] [
+       fhir:extension ( [
+         fhir:url [
+           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
+           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
+         ] ;
+         fhir:value [
+           a fhir:String ;
+           fhir:v "StructureDefinition:extension"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mce-calendar-date> ;
+         fhir:reference [ fhir:v "StructureDefinition/mce-calendar-date" ]
+       ] ;
+       fhir:name [ fhir:v "Martian Common Era Calendar Date" ] ;
+       fhir:description [ fhir:v "Martian Common Era (MCE) civil date of the sol, at the Mars prime meridian, that contains the instant recorded in the FHIR dateTime or instant carrying this extension. A calendar projection for people: MCE is unofficial, the date names a sol and not an instant, and the native FHIR value and the Mars Time Coordinate establish the instant." ] ;
+       fhir:example [
+         a fhir:Boolean ;
+         fhir:v false
        ]
      ] [
        fhir:extension ( [
@@ -10453,6 +10579,48 @@
        fhir:example [
          a fhir:Boolean ;
          fhir:v true
+       ]
+     ] [
+       fhir:extension ( [
+         fhir:url [
+           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
+           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
+         ] ;
+         fhir:value [
+           a fhir:String ;
+           fhir:v "CodeSystem"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/mce-weekday-cs> ;
+         fhir:reference [ fhir:v "CodeSystem/mce-weekday-cs" ]
+       ] ;
+       fhir:name [ fhir:v "MCE Weekday Code System" ] ;
+       fhir:description [ fhir:v "Days of the continuous seven-sol week of the Martian Common Era calendar. The cycle is not reset at year boundaries; 1/1/1 MCE is a Sunday." ] ;
+       fhir:example [
+         a fhir:Boolean ;
+         fhir:v false
+       ]
+     ] [
+       fhir:extension ( [
+         fhir:url [
+           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
+           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
+         ] ;
+         fhir:value [
+           a fhir:String ;
+           fhir:v "ValueSet"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/mce-weekday-vs> ;
+         fhir:reference [ fhir:v "ValueSet/mce-weekday-vs" ]
+       ] ;
+       fhir:name [ fhir:v "MCE Weekday Value Set" ] ;
+       fhir:description [ fhir:v "Days of the Martian Common Era week" ] ;
+       fhir:example [
+         a fhir:Boolean ;
+         fhir:v false
        ]
      ] [
        fhir:extension ( [
@@ -11246,6 +11414,48 @@
          fhir:v false
        ] ;
        fhir:groupingId [ fhir:v "CoreShared" ]
+     ] [
+       fhir:extension ( [
+         fhir:url [
+           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
+           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
+         ] ;
+         fhir:value [
+           a fhir:String ;
+           fhir:v "StructureDefinition:extension"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mission-sol> ;
+         fhir:reference [ fhir:v "StructureDefinition/mission-sol" ]
+       ] ;
+       fhir:name [ fhir:v "Mission Sol" ] ;
+       fhir:description [ fhir:v "Ordinal Mars sol relative to a mission-defined epoch, such as landing. Sol 0 is the sol containing the anchor instant and the count increases at each local mean solar midnight at the mission site, unless the definition states another convention. Distinct from Flight Day (days since launch), from an MCE calendar date and from the Mars Sol Date." ] ;
+       fhir:example [
+         a fhir:Boolean ;
+         fhir:v false
+       ]
+     ] [
+       fhir:extension ( [
+         fhir:url [
+           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
+           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
+         ] ;
+         fhir:value [
+           a fhir:String ;
+           fhir:v "SearchParameter"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/SearchParameter/mission-sol> ;
+         fhir:reference [ fhir:v "SearchParameter/mission-sol" ]
+       ] ;
+       fhir:name [ fhir:v "Mission Sol search parameter" ] ;
+       fhir:description [ fhir:v "Search by the mission sol number carried in the Mission Sol extension. Sol numbers are only comparable within one mission, so combine this parameter with a mission or patient filter." ] ;
+       fhir:example [
+         a fhir:Boolean ;
+         fhir:v false
+       ]
      ] [
        fhir:extension ( [
          fhir:url [
@@ -17010,6 +17220,48 @@
          ] ;
          fhir:value [
            a fhir:String ;
+           fhir:v "CodeSystem"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/time-scale-cs> ;
+         fhir:reference [ fhir:v "CodeSystem/time-scale-cs" ]
+       ] ;
+       fhir:name [ fhir:v "Time Scale Code System" ] ;
+       fhir:description [ fhir:v "Time scales and clock readouts used in space operations. Shared across planetary bodies: the Mars scales are defined now, and lunar and further atomic scales are added as new codes." ] ;
+       fhir:example [
+         a fhir:Boolean ;
+         fhir:v false
+       ]
+     ] [
+       fhir:extension ( [
+         fhir:url [
+           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
+           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
+         ] ;
+         fhir:value [
+           a fhir:String ;
+           fhir:v "Observation"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Observation/Timekeeping-Fixture-2010-01-01> ;
+         fhir:reference [ fhir:v "Observation/Timekeeping-Fixture-2010-01-01" ]
+       ] ;
+       fhir:name [ fhir:v "Timekeeping Fixture - 2010-01-01 UTC as Mars time" ] ;
+       fhir:description [ fhir:v "Conformance fixture for Mars time conversion. The observation time 2010-01-01T00:00:00Z is annotated with its Mars Sol Date, MTC readout and MCE calendar date (Sunday, M-February 9, 1069 MCE; 09:28:45 MTC), the worked example published with MarsDate 2.0. It carries no clinical content." ] ;
+       fhir:example [
+         a fhir:Boolean ;
+         fhir:v true
+       ]
+     ] [
+       fhir:extension ( [
+         fhir:url [
+           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
+           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
+         ] ;
+         fhir:value [
+           a fhir:String ;
            fhir:v "StructureDefinition:extension"
          ]
        ] ) ;
@@ -18329,6 +18581,25 @@
            fhir:l fhir:missions-marsdirect.html
          ] ;
          fhir:title [ fhir:v "Mars Direct" ] ;
+         fhir:generation [ fhir:v "markdown" ]
+       ] [
+         fhir:extension ( [
+           fhir:url [
+             fhir:v "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name"^^xsd:anyURI ;
+             fhir:l <http://hl7.org/fhir/tools/StructureDefinition/ig-page-name>
+           ] ;
+           fhir:value [
+             a fhir:Url ;
+             fhir:v "timekeeping.html"^^xsd:anyURI ;
+             fhir:l fhir:timekeeping.html
+           ]
+         ] ) ;
+         fhir:name [
+           a fhir:Url ;
+           fhir:v "timekeeping.html"^^xsd:anyURI ;
+           fhir:l fhir:timekeeping.html
+         ] ;
+         fhir:title [ fhir:v "Timekeeping" ] ;
          fhir:generation [ fhir:v "markdown" ]
        ] [
          fhir:extension ( [

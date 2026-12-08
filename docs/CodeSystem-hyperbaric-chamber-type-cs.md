@@ -1,4 +1,4 @@
-# Hyperbaric Chamber Types - Aerospace Medicine Implementation Guide v0.7.9
+# Hyperbaric Chamber Types - Aerospace Medicine Implementation Guide v0.8.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/hyperbaric-chamber-type-cs | *Version*:0.7.9 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/hyperbaric-chamber-type-cs | *Version*:0.8.0 |
 | Active as of 2026-12-07 | *Computable Name*:HyperbaricChamberTypeCS |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -28,12 +28,12 @@ Types of hyperbaric chambers
   "resourceType" : "CodeSystem",
   "id" : "hyperbaric-chamber-type-cs",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/hyperbaric-chamber-type-cs",
-  "version" : "0.7.9",
+  "version" : "0.8.0",
   "name" : "HyperbaricChamberTypeCS",
   "title" : "Hyperbaric Chamber Types",
   "status" : "active",
   "experimental" : true,
-  "date" : "2026-12-07T20:40:42-07:00",
+  "date" : "2026-12-07T21:40:38-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

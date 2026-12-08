@@ -1,4 +1,4 @@
-# MEDB 3.1 Radiation Monitoring/Crew Personal Dosimetry - Aerospace Medicine Implementation Guide v0.7.9
+# MEDB 3.1 Radiation Monitoring/Crew Personal Dosimetry - Aerospace Medicine Implementation Guide v0.8.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-3-1-radiation-monitoring | *Version*:0.7.9 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-3-1-radiation-monitoring | *Version*:0.8.0 |
 | Active as of 2017-06-05 | *Computable Name*:MEDB31RadiationMonitoring |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To monitor and document crew exposure to radiation and to maintain crew exposure
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-3-1-radiation-monitoring",
-  "version" : "0.7.9",
+  "version" : "0.8.0",
   "name" : "MEDB31RadiationMonitoring",
   "title" : "MEDB 3.1 Radiation Monitoring/Crew Personal Dosimetry",
   "status" : "active",

@@ -50,7 +50,7 @@ Description: "Measurement codes for in-situ resource utilization (ISRU) propella
 Extension: AreographicCoordinates
 Id: areographic-coordinates
 Title: "Areographic Coordinates"
-Description: "Mars latitude and longitude for surface locations"
+Description: "Mars latitude and longitude for surface locations. Latitude is planetocentric. Longitude is planetocentric and east-positive, 0 <= longitude < 360 (the IAU convention used for modern Mars mapping). Software that uses formulas published with west-positive longitude, such as NASA's Mars24 local solar time equations, converts with longitudeWest = (360 - longitudeEast) mod 360."
 * ^status = #active
 * ^context[0].type = #element
 * ^context[0].expression = "Location"
@@ -58,9 +58,9 @@ Description: "Mars latitude and longitude for surface locations"
 * extension contains
     latitude 1..1 MS and
     longitude 1..1 MS
-* extension[latitude] ^short = "Areographic latitude (degrees, -90 to +90)"
+* extension[latitude] ^short = "Planetocentric latitude (degrees, -90 to +90, north positive)"
 * extension[latitude].value[x] only decimal
-* extension[longitude] ^short = "Areographic longitude (degrees, 0 to 360)"
+* extension[longitude] ^short = "Planetocentric longitude (degrees, east-positive, 0 <= longitude < 360)"
 * extension[longitude].value[x] only decimal
 
 Extension: ISRUStatus
@@ -344,7 +344,8 @@ Description: "Encounter profile for crew-led medical events with no real-time gr
 // Extensions
 * extension contains
     CommunicationDelay named communicationDelay 0..1 MS and
-    MissionContext named missionContext 0..1 MS
+    MissionContext named missionContext 0..1 MS and
+    MissionSol named missionSol 0..1 MS
 
 * extension[communicationDelay] ^short = "Earth-Mars delay at time of event"
 * extension[missionContext] ^short = "Links to specific Mars mission"

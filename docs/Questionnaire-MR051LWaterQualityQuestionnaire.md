@@ -1,4 +1,4 @@
-# MR051L Water Quality Assessment - Aerospace Medicine Implementation Guide v0.7.9
+# MR051L Water Quality Assessment - Aerospace Medicine Implementation Guide v0.8.0
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr051l-water-quality | *Version*:0.7.9 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr051l-water-quality | *Version*:0.8.0 |
 | Active as of 2017-06-05 | *Computable Name*:MR051LWaterQuality |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To monitor water quality aboard ISS to ensure crew health and safety. Includes p
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr051l-water-quality",
-  "version" : "0.7.9",
+  "version" : "0.8.0",
   "name" : "MR051LWaterQuality",
   "title" : "MR051L Water Quality Assessment",
   "status" : "active",
