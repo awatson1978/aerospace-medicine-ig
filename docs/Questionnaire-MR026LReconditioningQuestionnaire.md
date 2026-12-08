@@ -1,4 +1,4 @@
-# MR026L Reconditioning Assessment - Aerospace Medicine Implementation Guide v0.7.8
+# MR026L Reconditioning Assessment - Aerospace Medicine Implementation Guide v0.7.9
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr026l-reconditioning | *Version*:0.7.8 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr026l-reconditioning | *Version*:0.7.9 |
 | Active as of 2017-06-05 | *Computable Name*:MR026LReconditioning |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To document and track crew reconditioning progress after long-duration spaceflig
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr026l-reconditioning",
-  "version" : "0.7.8",
+  "version" : "0.7.9",
   "name" : "MR026LReconditioning",
   "title" : "MR026L Reconditioning Assessment",
   "status" : "active",

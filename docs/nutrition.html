@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Nutrition - Aerospace Medicine Implementation Guide v0.7.8</title>
+    <title>Nutrition - Aerospace Medicine Implementation Guide v0.7.9</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.7.8 - ci-build
+            <span style="display:inline-block;">0.7.9 - ci-build
 
 
             </span>
@@ -242,7 +242,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.8) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.7.9) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Nutrition</h2>
   
 
@@ -496,54 +496,54 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <thead>
     <tr>
       <th>Category</th>
-      <th>Items</th>
+      <th>Items (with kcal per serving)</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><strong>Beverage</strong></td>
-      <td>Coffee (black), Green tea, Berry smoothie, Orange juice, Apple cider, Grape drink, Orange-mango smoothie, Orange-pineapple drink, Hot chocolate, Cocoa</td>
+      <td>Coffee (4), Green tea (2), Mango-peach smoothie (120), Chocolate breakfast drink (130), Vanilla breakfast drink (130), Strawberry breakfast drink (130), Lemonade (103), Apple cider (90), Pineapple drink (90), Cocoa (151)</td>
     </tr>
     <tr>
       <td><strong>Grain</strong></td>
-      <td>Flour tortillas, Wheat flat bread</td>
+      <td>Tortillas (150), Wheat flat bread (172)</td>
     </tr>
     <tr>
       <td><strong>Entrée</strong></td>
-      <td>Vegetable quiche, Couscous with nuts and raisins, Macaroni and cheese</td>
+      <td>Vegetable quiche (386), Couscous with nuts (280), Macaroni &amp; cheese (328)</td>
     </tr>
     <tr>
       <td><strong>Protein</strong></td>
-      <td>Breakfast sausage patty, Barbecued beef brisket</td>
+      <td>Breakfast sausage (198), Barbecued beef brisket (500)</td>
     </tr>
     <tr>
       <td><strong>Fruit</strong></td>
-      <td>Mango salad, Tropical fruit salad</td>
+      <td>Mango salad (78), Tropical fruit salad (60)</td>
     </tr>
     <tr>
       <td><strong>Breakfast</strong></td>
-      <td>Granola with blueberries</td>
+      <td>Granola with blueberries (270)</td>
     </tr>
     <tr>
       <td><strong>Vegetable</strong></td>
-      <td>Broccoli au gratin, Spicy green beans, Butternut squash, Cauliflower au gratin</td>
+      <td>Broccoli au gratin (190), Spicy green beans (75), Butternut squash (72), Cauliflower au gratin (165)</td>
     </tr>
     <tr>
       <td><strong>Snack</strong></td>
-      <td>Almonds, Cashews</td>
+      <td>Almonds (164), Cashews (157)</td>
     </tr>
     <tr>
       <td><strong>Condiment</strong></td>
-      <td>Maple syrup, Chocolate hazelnut spread, Peanut butter, Almond butter, Hot sauce, Spicy mustard, Strawberry jam, Honey, Cinnamon sugar</td>
+      <td>Maple syrup (52), Chocolate spread (80), Peanut butter (88), Almond butter (92), Hot sauce (1), Spicy mustard (5), Strawberry jam (37), Honey (43), Cinnamon (5)</td>
     </tr>
     <tr>
       <td><strong>Dessert</strong></td>
-      <td>Shortbread cookies, Chocolate, Lemon cake, Chocolate candy-coated almonds, Cherry-blueberry cobbler, Chocolate pudding</td>
+      <td>Cookies (148), Chocolate (214), Cake (257), Candy-coated almonds (190), Cobbler (299), Pudding (126)</td>
     </tr>
   </tbody>
 </table>
 
-<p>These resources are available for bulk download as <a href="Artemis.NutritionProducts.ndjson">Artemis.NutritionProducts.ndjson</a> on the <a href="downloads.html">Downloads</a> page.</p>
+<p>These resources are available for bulk download as <a href="Artemis.NutritionProducts.ndjson">Artemis.NutritionProducts.ndjson</a> on the <a href="downloads.html">Downloads</a> page. Each <code class="language-plaintext highlighter-rouge">NutritionProduct</code> instance carries per-serving nutrition facts coded as SNOMED CT substance/nutrient concepts (<code class="language-plaintext highlighter-rouge">Energy</code> <code class="language-plaintext highlighter-rouge">226887002</code>, <code class="language-plaintext highlighter-rouge">Protein</code> <code class="language-plaintext highlighter-rouge">88878007</code>, <code class="language-plaintext highlighter-rouge">Carbohydrate</code> <code class="language-plaintext highlighter-rouge">2331003</code>, <code class="language-plaintext highlighter-rouge">Fat</code> <code class="language-plaintext highlighter-rouge">256674009</code>, <code class="language-plaintext highlighter-rouge">Dietary fiber</code> <code class="language-plaintext highlighter-rouge">116272000</code>, and <code class="language-plaintext highlighter-rouge">Sodium</code> <code class="language-plaintext highlighter-rouge">39972003</code>) along with <code class="language-plaintext highlighter-rouge">Serving Size</code> and <code class="language-plaintext highlighter-rouge">Preparation Method</code> characteristics (<code class="language-plaintext highlighter-rouge">rehydratable</code>, <code class="language-plaintext highlighter-rouge">thermostabilized</code>, <code class="language-plaintext highlighter-rouge">irradiated</code>, or <code class="language-plaintext highlighter-rouge">ready-to-eat</code>). Serving sizes and macronutrient values are representative USDA/NASA spaceflight estimates for simulation.</p>
 
 <p>The menu items and categories are taken from NASA's published Artemis II menu material, cited in the References section below.</p>
 
@@ -908,7 +908,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.8 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 19:11-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.7.9 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 20:40-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

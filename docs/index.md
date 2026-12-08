@@ -1,4 +1,4 @@
-# Aerospace Medicine Implementation Guide - Aerospace Medicine Implementation Guide v0.7.8
+# Aerospace Medicine Implementation Guide - Aerospace Medicine Implementation Guide v0.7.9
 
 * [**Table of Contents**](toc.md)
 * **Aerospace Medicine Implementation Guide**
@@ -7,7 +7,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth | *Version*:0.7.8 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth | *Version*:0.7.9 |
 | Draft as of 2026-12-07 | *Computable Name*:AerospaceMedicineIG |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -139,12 +139,12 @@ Significant portions of this Implementation Guide were developed with the assist
   "resourceType" : "ImplementationGuide",
   "id" : "mitre.fhir.spacehealth",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth",
-  "version" : "0.7.8",
+  "version" : "0.7.9",
   "name" : "AerospaceMedicineIG",
   "title" : "Aerospace Medicine Implementation Guide",
   "status" : "draft",
   "experimental" : true,
-  "date" : "2026-12-07T19:11:03-07:00",
+  "date" : "2026-12-07T20:40:42-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -2540,7 +2540,7 @@ Significant portions of this Implementation Guide were developed with the assist
         "reference" : {
           "reference" : "Binary/artemis-024"
         },
-        "name" : "Cauliflower",
+        "name" : "Cauliflower au gratin",
         "exampleCanonical" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/NutritionProduct"
       },
       {
@@ -8337,7 +8337,7 @@ Significant portions of this Implementation Guide were developed with the assist
           "reference" : "StructureDefinition/NutritionProduct"
         },
         "name" : "Nutrition Product (logical model)",
-        "description" : "A product used for nutritional purposes. Logical model mirroring the FHIR R5 NutritionProduct resource so that R4 implementations can exchange space food-item catalogues; instances carry resourceType NutritionProduct.",
+        "description" : "A product used for nutritional purposes. Logical model mirroring the FHIR R5 NutritionProduct resource so that R4 implementations can exchange space food-item catalogues with nutrition facts; instances carry resourceType NutritionProduct.",
         "exampleBoolean" : false,
         "groupingId" : "NutritionMetabolic"
       },

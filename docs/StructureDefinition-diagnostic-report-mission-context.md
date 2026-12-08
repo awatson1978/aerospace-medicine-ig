@@ -1,4 +1,4 @@
-# Mission Context for Diagnostic Reports - Aerospace Medicine Implementation Guide v0.7.8
+# Mission Context for Diagnostic Reports - Aerospace Medicine Implementation Guide v0.7.9
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/diagnostic-report-mission-context | *Version*:0.7.8 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/diagnostic-report-mission-context | *Version*:0.7.9 |
 | Draft as of 2026-12-07 | *Computable Name*:DiagnosticReportMissionContext |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -44,11 +44,11 @@ Other representations of profile: [CSV](StructureDefinition-diagnostic-report-mi
   "resourceType" : "StructureDefinition",
   "id" : "diagnostic-report-mission-context",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/diagnostic-report-mission-context",
-  "version" : "0.7.8",
+  "version" : "0.7.9",
   "name" : "DiagnosticReportMissionContext",
   "title" : "Mission Context for Diagnostic Reports",
   "status" : "draft",
-  "date" : "2026-12-07T19:11:03-07:00",
+  "date" : "2026-12-07T20:40:42-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

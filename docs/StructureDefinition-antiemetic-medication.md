@@ -1,4 +1,4 @@
-# Antiemetic Medication - Aerospace Medicine Implementation Guide v0.7.8
+# Antiemetic Medication - Aerospace Medicine Implementation Guide v0.7.9
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/antiemetic-medication | *Version*:0.7.8 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/antiemetic-medication | *Version*:0.7.9 |
 | Active as of 2026-12-07 | *Computable Name*:AntiemeticMedication |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-antiemetic-medicatio
   "resourceType" : "StructureDefinition",
   "id" : "antiemetic-medication",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/antiemetic-medication",
-  "version" : "0.7.8",
+  "version" : "0.7.9",
   "name" : "AntiemeticMedication",
   "title" : "Antiemetic Medication",
   "status" : "active",
-  "date" : "2026-12-07T19:11:03-07:00",
+  "date" : "2026-12-07T20:40:42-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

@@ -1,4 +1,4 @@
-# ISS T2 Treadmill Session - Activity Group - Aerospace Medicine Implementation Guide v0.7.8
+# ISS T2 Treadmill Session - Activity Group - Aerospace Medicine Implementation Guide v0.7.9
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

@@ -1,4 +1,4 @@
-# Artifacts Summary - Aerospace Medicine Implementation Guide v0.7.8
+# Artifacts Summary - Aerospace Medicine Implementation Guide v0.7.9
 
 * [**Table of Contents**](toc.md)
 * **Artifacts Summary**
@@ -322,7 +322,7 @@ Space nutrition intake, products, inventory, hydration, continuous glucose monit
 | [Metabolic Risk Summary](StructureDefinition-metabolic-risk-summary.md) | Evaluates risk from prolonged caloric deficits and metabolic stress |
 | [Nutrition Inventory Status](ValueSet-nutrition-inventory-status-vs.md) | Status levels for nutrition inventory management |
 | [Nutrition Inventory Status](CodeSystem-nutrition-inventory-status-cs.md) | Status levels for nutrition inventory management |
-| [Nutrition Product (logical model)](StructureDefinition-NutritionProduct.md) | A product used for nutritional purposes. Logical model mirroring the FHIR R5 NutritionProduct resource so that R4 implementations can exchange space food-item catalogues; instances carry resourceType NutritionProduct. |
+| [Nutrition Product (logical model)](StructureDefinition-NutritionProduct.md) | A product used for nutritional purposes. Logical model mirroring the FHIR R5 NutritionProduct resource so that R4 implementations can exchange space food-item catalogues with nutrition facts; instances carry resourceType NutritionProduct. |
 | [Rehydration Requirement](StructureDefinition-rehydration-requirement.md) | Amount of water required to prepare space food |
 | [Shelf Life Decay](StructureDefinition-shelf-life-decay.md) | Degradation of nutritional value over time in space conditions |
 | [Space Anemia Code System](CodeSystem-space-anemia-cs.md) | Parameters for spaceflight-associated anemia assessment |
@@ -594,7 +594,7 @@ These are example instances that show what data produced and consumed by systems
 | [Cake](Binary-artemis-038.md) |  |
 | [Candy-coated almonds](Binary-artemis-039.md) |  |
 | [Cashews](Binary-artemis-026.md) |  |
-| [Cauliflower](Binary-artemis-024.md) |  |
+| [Cauliflower au gratin](Binary-artemis-024.md) |  |
 | [Chocolate](Binary-artemis-037.md) |  |
 | [Chocolate breakfast drink](Binary-artemis-004.md) |  |
 | [Chocolate spread](Binary-artemis-028.md) |  |

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.9 (2026-12-07) — Artemis II NutritionProducts sync & Nutrition Facts enrichment
+
+Reconciles the 41 Artemis II crew menu `NutritionProduct` resources across `NutritionProducts.fsh`, `Artemis.NutritionProducts.ndjson`, and `nutrition.md`, adding per-serving Nutrition Facts and product characteristics.
+
+### Changed
+
+- **Artemis II `NutritionProduct` logical model & instances** (`NutritionProducts.fsh`, `Artemis.NutritionProducts.ndjson`, `nutrition.md`):
+  - Populated `code`, `category`, `instance`, and `note` fields in `Artemis.NutritionProducts.ndjson` (replacing previously empty `{}` objects) and added `meta.source` + `HTEST` provenance tags.
+  - Added `nutrient` (`item.concept` + `amount` Ratio per 1 serving) and `characteristic` (`Serving Size`, `Preparation Method`) to the `NutritionProduct` logical model and all 41 instances.
+  - Encoded per-serving Nutrition Facts using SNOMED CT substance/nutrient concepts (`Energy` `226887002`, `Protein` `88878007`, `Carbohydrate` `2331003`, `Fat` `256674009`, `Dietary fiber` `116272000`, `Sodium` `39972003`) with Atwater-consistent USDA/NASA spaceflight simulation estimates.
+  - Reconciled preparation methods (`rehydratable` for vegetable quiche, breakfast sausage, and spicy green beans), consistent light salting for almonds and cashews, and `Cauliflower au gratin` (`artemis-024`, 165 kcal), and synced the `nutrition.md` menu table 1:1.
+
 ## 0.7.8 (2026-12-07) — Wave 4 reference curation & IG packaging
 
 Fourth and final remediation wave following the diagnostic audit (see `.neon/diagnostic_audit_report.md` and `.neon/wave4_changelog.md`). Curates the reference library, cleans up FSH typos/stubs/dead files, and organizes the IG Artifacts page into clinical and mission domains.

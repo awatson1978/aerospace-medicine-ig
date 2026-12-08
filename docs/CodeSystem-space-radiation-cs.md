@@ -1,4 +1,4 @@
-# Space Radiation Code System - Aerospace Medicine Implementation Guide v0.7.8
+# Space Radiation Code System - Aerospace Medicine Implementation Guide v0.7.9
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/space-radiation-cs | *Version*:0.7.8 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/space-radiation-cs | *Version*:0.7.9 |
 | Active as of 2026-12-07 | *Computable Name*:SpaceRadiationCS |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -29,12 +29,12 @@ Measurement, dose-accumulation, organ-dose, detector-property and reporting conc
   "resourceType" : "CodeSystem",
   "id" : "space-radiation-cs",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/space-radiation-cs",
-  "version" : "0.7.8",
+  "version" : "0.7.9",
   "name" : "SpaceRadiationCS",
   "title" : "Space Radiation Code System",
   "status" : "active",
   "experimental" : true,
-  "date" : "2026-12-07T19:11:03-07:00",
+  "date" : "2026-12-07T20:40:42-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

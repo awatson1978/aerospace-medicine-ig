@@ -1,4 +1,4 @@
-# MR036L Medical Kit Inventory - Aerospace Medicine Implementation Guide v0.7.8
+# MR036L Medical Kit Inventory - Aerospace Medicine Implementation Guide v0.7.9
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr036l-medical-kit-inventory | *Version*:0.7.8 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr036l-medical-kit-inventory | *Version*:0.7.9 |
 | Active as of 2017-06-05 | *Computable Name*:MR036LMedicalKitInventory |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To maintain accurate inventory of medical supplies and equipment aboard ISS, tra
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr036l-medical-kit-inventory",
-  "version" : "0.7.8",
+  "version" : "0.7.9",
   "name" : "MR036LMedicalKitInventory",
   "title" : "MR036L Medical Kit Inventory",
   "status" : "active",

@@ -1,4 +1,4 @@
-# MR032L Telemedicine Setup - Aerospace Medicine Implementation Guide v0.7.8
+# MR032L Telemedicine Setup - Aerospace Medicine Implementation Guide v0.7.9
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr032l-telemedicine-setup | *Version*:0.7.8 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr032l-telemedicine-setup | *Version*:0.7.9 |
 | Active as of 2017-06-05 | *Computable Name*:MR032LTelemedicineSetup |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ Configure telemedicine systems, verify communication links, and ensure readiness
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr032l-telemedicine-setup",
-  "version" : "0.7.8",
+  "version" : "0.7.9",
   "name" : "MR032LTelemedicineSetup",
   "title" : "MR032L Telemedicine Setup",
   "status" : "active",

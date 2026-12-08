@@ -1,10 +1,10 @@
-# Cauliflower - Aerospace Medicine Implementation Guide v0.7.8
+# Cauliflower au gratin - Aerospace Medicine Implementation Guide v0.7.9
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **Cauliflower**
+* **Cauliflower au gratin**
 
-## Example Binary: Cauliflower
+## Example Binary: Cauliflower au gratin
 
 This content is an example of the [Nutrition Product (logical model)](StructureDefinition-NutritionProduct.md) Logical Model and is not a FHIR Resource
 
@@ -25,7 +25,7 @@ This content is an example of the [Nutrition Product (logical model)](StructureD
   },
   "status": "active",
   "code": {
-    "text": "Cauliflower"
+    "text": "Cauliflower au gratin"
   },
   "category": [
     {
@@ -34,12 +34,196 @@ This content is an example of the [Nutrition Product (logical model)](StructureD
   ],
   "instance": [
     {
-      "name": "Cauliflower"
+      "name": "Cauliflower au gratin"
     }
   ],
   "note": [
     {
-      "text": "Published Artemis II example menu item"
+      "text": "Published Artemis II example menu item; serving size and macronutrient values are representative USDA/NASA spaceflight estimates for simulation."
+    }
+  ],
+  "nutrient": [
+    {
+      "item": {
+        "concept": {
+          "coding": [
+            {
+              "code": "226887002",
+              "system": "http://snomed.info/sct",
+              "display": "Energy (observable entity)"
+            }
+          ],
+          "text": "Energy (calories)"
+        }
+      },
+      "amount": [
+        {
+          "numerator": {
+            "value": 165,
+            "unit": "kcal",
+            "system": "http://unitsofmeasure.org",
+            "code": "kcal"
+          },
+          "denominator": {
+            "value": 1,
+            "unit": "serving"
+          }
+        }
+      ]
+    },
+    {
+      "item": {
+        "concept": {
+          "coding": [
+            {
+              "code": "88878007",
+              "system": "http://snomed.info/sct",
+              "display": "Protein (substance)"
+            }
+          ],
+          "text": "Protein"
+        }
+      },
+      "amount": [
+        {
+          "numerator": {
+            "value": 7,
+            "unit": "g",
+            "system": "http://unitsofmeasure.org",
+            "code": "g"
+          },
+          "denominator": {
+            "value": 1,
+            "unit": "serving"
+          }
+        }
+      ]
+    },
+    {
+      "item": {
+        "concept": {
+          "coding": [
+            {
+              "code": "2331003",
+              "system": "http://snomed.info/sct",
+              "display": "Carbohydrate (substance)"
+            }
+          ],
+          "text": "Total Carbohydrate"
+        }
+      },
+      "amount": [
+        {
+          "numerator": {
+            "value": 12,
+            "unit": "g",
+            "system": "http://unitsofmeasure.org",
+            "code": "g"
+          },
+          "denominator": {
+            "value": 1,
+            "unit": "serving"
+          }
+        }
+      ]
+    },
+    {
+      "item": {
+        "concept": {
+          "coding": [
+            {
+              "code": "256674009",
+              "system": "http://snomed.info/sct",
+              "display": "Fat (substance)"
+            }
+          ],
+          "text": "Total Fat"
+        }
+      },
+      "amount": [
+        {
+          "numerator": {
+            "value": 10,
+            "unit": "g",
+            "system": "http://unitsofmeasure.org",
+            "code": "g"
+          },
+          "denominator": {
+            "value": 1,
+            "unit": "serving"
+          }
+        }
+      ]
+    },
+    {
+      "item": {
+        "concept": {
+          "coding": [
+            {
+              "code": "116272000",
+              "system": "http://snomed.info/sct",
+              "display": "Dietary fiber (substance)"
+            }
+          ],
+          "text": "Dietary Fiber"
+        }
+      },
+      "amount": [
+        {
+          "numerator": {
+            "value": 2.5,
+            "unit": "g",
+            "system": "http://unitsofmeasure.org",
+            "code": "g"
+          },
+          "denominator": {
+            "value": 1,
+            "unit": "serving"
+          }
+        }
+      ]
+    },
+    {
+      "item": {
+        "concept": {
+          "coding": [
+            {
+              "code": "39972003",
+              "system": "http://snomed.info/sct",
+              "display": "Sodium (substance)"
+            }
+          ],
+          "text": "Sodium"
+        }
+      },
+      "amount": [
+        {
+          "numerator": {
+            "value": 390,
+            "unit": "mg",
+            "system": "http://unitsofmeasure.org",
+            "code": "mg"
+          },
+          "denominator": {
+            "value": 1,
+            "unit": "serving"
+          }
+        }
+      ]
+    }
+  ],
+  "characteristic": [
+    {
+      "type": {
+        "text": "Serving Size"
+      },
+      "valueString": "1 pouch (135 g)"
+    },
+    {
+      "type": {
+        "text": "Preparation Method"
+      },
+      "valueString": "rehydratable"
     }
   ]
 }

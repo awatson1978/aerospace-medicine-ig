@@ -1,4 +1,4 @@
-# Space Agriculture - Aerospace Medicine Implementation Guide v0.7.8
+# Space Agriculture - Aerospace Medicine Implementation Guide v0.7.9
 
 * [**Table of Contents**](toc.md)
 * **Space Agriculture**

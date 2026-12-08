@@ -1,4 +1,4 @@
-# Analog Mission Training - Aerospace Medicine Implementation Guide v0.7.8
+# Analog Mission Training - Aerospace Medicine Implementation Guide v0.7.9
 
 * [**Table of Contents**](toc.md)
 * **Analog Mission Training**

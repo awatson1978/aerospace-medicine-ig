@@ -1,4 +1,4 @@
-# Dive Medical Clearance - Aerospace Medicine Implementation Guide v0.7.8
+# Dive Medical Clearance - Aerospace Medicine Implementation Guide v0.7.9
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/dive-medical-clearance | *Version*:0.7.8 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/dive-medical-clearance | *Version*:0.7.9 |
 | Draft as of 2026-12-07 | *Computable Name*:DiveMedicalClearance |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-dive-medical-clearan
   "resourceType" : "StructureDefinition",
   "id" : "dive-medical-clearance",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/dive-medical-clearance",
-  "version" : "0.7.8",
+  "version" : "0.7.9",
   "name" : "DiveMedicalClearance",
   "title" : "Dive Medical Clearance",
   "status" : "draft",
-  "date" : "2026-12-07T19:11:03-07:00",
+  "date" : "2026-12-07T20:40:42-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

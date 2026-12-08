@@ -162,20 +162,20 @@ Study effects of long-term calorie deficit, nutrient timing, circadian misalignm
 
 NASA published the crew menu for the **Artemis II** mission, providing a concrete example of mission menu planning (Use Case #2 above). The menu includes 41 items across 10 categories. Each is modeled as an instance of this guide's [NutritionProduct logical model](StructureDefinition-NutritionProduct.html); the resource is native to [FHIR R5](https://hl7.org/fhir/R5/nutritionproduct.html) and does not exist in R4, so the guide carries a logical model of it rather than referencing the R5 resource directly.
 
-| Category | Items |
-|----------|-------|
-| **Beverage** | Coffee (black), Green tea, Berry smoothie, Orange juice, Apple cider, Grape drink, Orange-mango smoothie, Orange-pineapple drink, Hot chocolate, Cocoa |
-| **Grain** | Flour tortillas, Wheat flat bread |
-| **Entrée** | Vegetable quiche, Couscous with nuts and raisins, Macaroni and cheese |
-| **Protein** | Breakfast sausage patty, Barbecued beef brisket |
-| **Fruit** | Mango salad, Tropical fruit salad |
-| **Breakfast** | Granola with blueberries |
-| **Vegetable** | Broccoli au gratin, Spicy green beans, Butternut squash, Cauliflower au gratin |
-| **Snack** | Almonds, Cashews |
-| **Condiment** | Maple syrup, Chocolate hazelnut spread, Peanut butter, Almond butter, Hot sauce, Spicy mustard, Strawberry jam, Honey, Cinnamon sugar |
-| **Dessert** | Shortbread cookies, Chocolate, Lemon cake, Chocolate candy-coated almonds, Cherry-blueberry cobbler, Chocolate pudding |
+| Category | Items (with kcal per serving) |
+|----------|-------------------------------|
+| **Beverage** | Coffee (4), Green tea (2), Mango-peach smoothie (120), Chocolate breakfast drink (130), Vanilla breakfast drink (130), Strawberry breakfast drink (130), Lemonade (103), Apple cider (90), Pineapple drink (90), Cocoa (151) |
+| **Grain** | Tortillas (150), Wheat flat bread (172) |
+| **Entrée** | Vegetable quiche (386), Couscous with nuts (280), Macaroni & cheese (328) |
+| **Protein** | Breakfast sausage (198), Barbecued beef brisket (500) |
+| **Fruit** | Mango salad (78), Tropical fruit salad (60) |
+| **Breakfast** | Granola with blueberries (270) |
+| **Vegetable** | Broccoli au gratin (190), Spicy green beans (75), Butternut squash (72), Cauliflower au gratin (165) |
+| **Snack** | Almonds (164), Cashews (157) |
+| **Condiment** | Maple syrup (52), Chocolate spread (80), Peanut butter (88), Almond butter (92), Hot sauce (1), Spicy mustard (5), Strawberry jam (37), Honey (43), Cinnamon (5) |
+| **Dessert** | Cookies (148), Chocolate (214), Cake (257), Candy-coated almonds (190), Cobbler (299), Pudding (126) |
 
-These resources are available for bulk download as [Artemis.NutritionProducts.ndjson](Artemis.NutritionProducts.ndjson) on the [Downloads](downloads.html) page.
+These resources are available for bulk download as [Artemis.NutritionProducts.ndjson](Artemis.NutritionProducts.ndjson) on the [Downloads](downloads.html) page. Each `NutritionProduct` instance carries per-serving nutrition facts coded as SNOMED CT substance/nutrient concepts (`Energy` `226887002`, `Protein` `88878007`, `Carbohydrate` `2331003`, `Fat` `256674009`, `Dietary fiber` `116272000`, and `Sodium` `39972003`) along with `Serving Size` and `Preparation Method` characteristics (`rehydratable`, `thermostabilized`, `irradiated`, or `ready-to-eat`). Serving sizes and macronutrient values are representative USDA/NASA spaceflight estimates for simulation.
 
 The menu items and categories are taken from NASA's published Artemis II menu material, cited in the References section below.
 

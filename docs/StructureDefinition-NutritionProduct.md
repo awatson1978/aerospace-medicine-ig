@@ -1,4 +1,4 @@
-# Nutrition Product (logical model) - Aerospace Medicine Implementation Guide v0.7.8
+# Nutrition Product (logical model) - Aerospace Medicine Implementation Guide v0.7.9
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,12 +8,12 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/NutritionProduct | *Version*:0.7.8 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/NutritionProduct | *Version*:0.7.9 |
 | Active as of 2026-12-07 | *Computable Name*:NutritionProduct |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
-A product used for nutritional purposes. Logical model mirroring the FHIR R5 NutritionProduct resource so that R4 implementations can exchange space food-item catalogues; instances carry resourceType NutritionProduct. 
+A product used for nutritional purposes. Logical model mirroring the FHIR R5 NutritionProduct resource so that R4 implementations can exchange space food-item catalogues with nutrition facts; instances carry resourceType NutritionProduct. 
 
 **Usages:**
 
@@ -44,11 +44,11 @@ Other representations of profile: [CSV](StructureDefinition-NutritionProduct.csv
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/NutritionProduct",
-  "version" : "0.7.8",
+  "version" : "0.7.9",
   "name" : "NutritionProduct",
   "title" : "Nutrition Product (logical model)",
   "status" : "active",
-  "date" : "2026-12-07T19:11:03-07:00",
+  "date" : "2026-12-07T20:40:42-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -70,7 +70,7 @@ Other representations of profile: [CSV](StructureDefinition-NutritionProduct.csv
       ]
     }
   ],
-  "description" : "A product used for nutritional purposes. Logical model mirroring the FHIR R5 NutritionProduct resource so that R4 implementations can exchange space food-item catalogues; instances carry resourceType NutritionProduct.",
+  "description" : "A product used for nutritional purposes. Logical model mirroring the FHIR R5 NutritionProduct resource so that R4 implementations can exchange space food-item catalogues with nutrition facts; instances carry resourceType NutritionProduct.",
   "copyright" : "Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124.",
   "fhirVersion" : "4.0.1",
   "kind" : "logical",
@@ -84,7 +84,7 @@ Other representations of profile: [CSV](StructureDefinition-NutritionProduct.csv
         "id" : "NutritionProduct",
         "path" : "NutritionProduct",
         "short" : "Nutrition Product (logical model)",
-        "definition" : "A product used for nutritional purposes. Logical model mirroring the FHIR R5 NutritionProduct resource so that R4 implementations can exchange space food-item catalogues; instances carry resourceType NutritionProduct."
+        "definition" : "A product used for nutritional purposes. Logical model mirroring the FHIR R5 NutritionProduct resource so that R4 implementations can exchange space food-item catalogues with nutrition facts; instances carry resourceType NutritionProduct."
       },
       {
         "id" : "NutritionProduct.id",
@@ -182,6 +182,97 @@ Other representations of profile: [CSV](StructureDefinition-NutritionProduct.csv
         "path" : "NutritionProduct.instance.name",
         "short" : "The name for the specific product",
         "definition" : "The name for the specific product",
+        "min" : 0,
+        "max" : "1",
+        "type" : [
+          {
+            "code" : "string"
+          }
+        ]
+      },
+      {
+        "id" : "NutritionProduct.nutrient",
+        "path" : "NutritionProduct.nutrient",
+        "short" : "The product's nutritional information expressed by the nutrients",
+        "definition" : "The product's nutritional information expressed by the nutrients",
+        "min" : 0,
+        "max" : "*",
+        "type" : [
+          {
+            "code" : "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id" : "NutritionProduct.nutrient.item",
+        "path" : "NutritionProduct.nutrient.item",
+        "short" : "The (relevant) nutrients in the product (R5 CodeableReference shape)",
+        "definition" : "The (relevant) nutrients in the product (R5 CodeableReference shape)",
+        "min" : 0,
+        "max" : "1",
+        "type" : [
+          {
+            "code" : "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id" : "NutritionProduct.nutrient.item.concept",
+        "path" : "NutritionProduct.nutrient.item.concept",
+        "short" : "Coded SNOMED CT substance/nutrient concept identifying the nutrient",
+        "definition" : "Coded SNOMED CT substance/nutrient concept identifying the nutrient",
+        "min" : 0,
+        "max" : "1",
+        "type" : [
+          {
+            "code" : "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id" : "NutritionProduct.nutrient.amount",
+        "path" : "NutritionProduct.nutrient.amount",
+        "short" : "The amount of nutrient expressed per serving (numerator = Quantity, denominator = 1 serving)",
+        "definition" : "The amount of nutrient expressed per serving (numerator = Quantity, denominator = 1 serving)",
+        "min" : 0,
+        "max" : "*",
+        "type" : [
+          {
+            "code" : "Ratio"
+          }
+        ]
+      },
+      {
+        "id" : "NutritionProduct.characteristic",
+        "path" : "NutritionProduct.characteristic",
+        "short" : "Specifies descriptive properties of the nutrition product (serving size, preparation method)",
+        "definition" : "Specifies descriptive properties of the nutrition product (serving size, preparation method)",
+        "min" : 0,
+        "max" : "*",
+        "type" : [
+          {
+            "code" : "BackboneElement"
+          }
+        ]
+      },
+      {
+        "id" : "NutritionProduct.characteristic.type",
+        "path" : "NutritionProduct.characteristic.type",
+        "short" : "Code specifying the type of characteristic",
+        "definition" : "Code specifying the type of characteristic",
+        "min" : 1,
+        "max" : "1",
+        "type" : [
+          {
+            "code" : "CodeableConcept"
+          }
+        ]
+      },
+      {
+        "id" : "NutritionProduct.characteristic.valueString",
+        "path" : "NutritionProduct.characteristic.valueString",
+        "short" : "The value of the characteristic",
+        "definition" : "The value of the characteristic",
         "min" : 0,
         "max" : "1",
         "type" : [

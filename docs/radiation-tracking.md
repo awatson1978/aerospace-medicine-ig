@@ -1,4 +1,4 @@
-# Radiation Tracking - Aerospace Medicine Implementation Guide v0.7.8
+# Radiation Tracking - Aerospace Medicine Implementation Guide v0.7.9
 
 * [**Table of Contents**](toc.md)
 * **Radiation Tracking**
