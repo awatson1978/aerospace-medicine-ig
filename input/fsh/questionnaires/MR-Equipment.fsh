@@ -1,258 +1,19 @@
 // ============================================================================
-// MR Medical Equipment Questionnaires
+// MR - Environmental Toxicology, Microbiology, PFC & Reconditioning (JSC 28913)
 // ============================================================================
-// This file contains questionnaires for medical equipment and kit management
-// ============================================================================
-
-Alias: $nasa-sponsor = https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs
-Alias: $nasa-discipline = https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-discipline-cs
-Alias: $nasa-phase = https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mission-phase-cs
-Alias: $nasa-offset = https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-schedule-offset-cs
-Alias: $nasa-hardware = https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-medical-hardware-cs
-Alias: $nasa-facility = https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-medical-facility-cs
-Alias: $nasa-archive = https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-data-archive-cs
-Alias: $nasa-roles = https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-medical-roles-cs
-Alias: $loinc = http://loinc.org
-Alias: $sct = http://snomed.info/sct
-Alias: $ucum = http://unitsofmeasure.org
-
-
-// ============================================================================
-// MR036L Medical Kit Inventory Questionnaire
-// ============================================================================
-// Source: MR036L Medical Kit Inventory
-// Purpose: Track medical kit contents and expiration dates
+// Aligned to primary NASA MRID PDFs:
+//   - MR008L Toxicological Assessment Using CSA-CP
+//   - MR026L Postflight Reconditioning
+//   - MR032L ISS Private Family Conferences (PFCs)
+//   - MR036L Toxicological Assessment Using Grab Sample Container (GSC)
+//   - MR050L Microbial Analysis of ISS Surfaces Using Surface Sampler Kit (SSK)
 // ============================================================================
 
-Instance: MR036LMedicalKitInventoryQuestionnaire
-InstanceOf: Questionnaire
-Title: "MR036L Medical Kit Inventory"
-Description: "NASA Medical Requirements Integration Document for medical kit inventory management. Tracks medical supplies, equipment status, and expiration dates aboard ISS."
-Usage: #definition
-* insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
-
-* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr036l-medical-kit-inventory"
-* version = "1.0.0"
-* name = "MR036LMedicalKitInventory"
-* status = #active
-* date = "2017-06-05"
-* publisher = "NASA Medical Operations"
-* contact.name = "Medical Operations"
-
-* jurisdiction = urn:iso:std:iso:3166#US "United States of America"
-* purpose = "To maintain accurate inventory of medical supplies and equipment aboard ISS, track expiration dates, and ensure adequate supplies for crew health."
-* copyright = "NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913"
-
-// SDC Extensions
-* extension[+].url = "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext"
-* extension[=].extension[+].url = "name"
-* extension[=].extension[=].valueCoding = http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext#patient
-* extension[=].extension[+].url = "type"
-* extension[=].extension[=].valueCode = #Patient
-* extension[=].extension[+].url = "description"
-* extension[=].extension[=].valueString = "The astronaut/crewmember subject of this medical requirement"
-
-// GROUP 1: OVERVIEW
-* item[0].linkId = "overview"
-* item[0].text = "Medical Requirements Overview"
-* item[0].type = #group
-
-* item[0].item[0].linkId = "overview.mrid-number"
-* item[0].item[0].text = "MRID Number and Title"
-* item[0].item[0].type = #string
-* item[0].item[0].readOnly = true
-* item[0].item[0].initial.valueString = "MR036L Medical Kit Inventory"
-
-* item[0].item[1].linkId = "overview.sponsor"
-* item[0].item[1].text = "Sponsor"
-* item[0].item[1].type = #choice
-* item[0].item[1].required = true
-* item[0].item[1].readOnly = true
-* item[0].item[1].initial.valueCoding = $nasa-sponsor#medical-operations "Medical Operations"
-* item[0].item[1].answerOption[0].valueCoding = $nasa-sponsor#medical-operations "Medical Operations"
-
-* item[0].item[2].linkId = "overview.purpose"
-* item[0].item[2].text = "Purpose/Objectives"
-* item[0].item[2].type = #text
-* item[0].item[2].initial.valueString = "To maintain accurate inventory of medical supplies, track expiration dates, and ensure crew has adequate medical resources."
-
-// GROUP 2: INVENTORY CHECK
-* item[1].linkId = "inventory-check"
-* item[1].text = "Inventory Check Details"
-* item[1].type = #group
-
-* item[1].item[0].linkId = "inventory-check.date"
-* item[1].item[0].text = "Inventory Date"
-* item[1].item[0].type = #date
-
-* item[1].item[1].linkId = "inventory-check.performed-by"
-* item[1].item[1].text = "Performed By (CMO)"
-* item[1].item[1].type = #string
-
-* item[1].item[2].linkId = "inventory-check.kit-type"
-* item[1].item[2].text = "Kit Type"
-* item[1].item[2].type = #choice
-* item[1].item[2].answerOption[0].valueString = "Crew Medical Restraint System (CMRS)"
-* item[1].item[2].answerOption[1].valueString = "Ambulatory Medical Pack (AMP)"
-* item[1].item[2].answerOption[2].valueString = "Crew Health Care System (CHeCS)"
-* item[1].item[2].answerOption[3].valueString = "Advanced Life Support Pack (ALSP)"
-* item[1].item[2].answerOption[4].valueString = "Dental Kit"
-* item[1].item[2].answerOption[5].valueString = "Eye Kit"
-* item[1].item[2].answerOption[6].valueString = "IV Kit"
-* item[1].item[2].answerOption[7].valueString = "Minor Surgery Kit"
-
-// GROUP 3: MEDICATIONS INVENTORY
-* item[2].linkId = "medications"
-* item[2].text = "Medications Inventory"
-* item[2].type = #group
-
-* item[2].item[0].linkId = "medications.antibiotics-adequate"
-* item[2].item[0].text = "Antibiotics Adequate"
-* item[2].item[0].type = #boolean
-
-* item[2].item[1].linkId = "medications.pain-management-adequate"
-* item[2].item[1].text = "Pain Management Adequate"
-* item[2].item[1].type = #boolean
-
-* item[2].item[2].linkId = "medications.cardiovascular-adequate"
-* item[2].item[2].text = "Cardiovascular Medications Adequate"
-* item[2].item[2].type = #boolean
-
-* item[2].item[3].linkId = "medications.gi-medications-adequate"
-* item[2].item[3].text = "GI Medications Adequate"
-* item[2].item[3].type = #boolean
-
-* item[2].item[4].linkId = "medications.allergy-medications-adequate"
-* item[2].item[4].text = "Allergy/Respiratory Medications Adequate"
-* item[2].item[4].type = #boolean
-
-* item[2].item[5].linkId = "medications.eye-ear-medications-adequate"
-* item[2].item[5].text = "Eye/Ear Medications Adequate"
-* item[2].item[5].type = #boolean
-
-* item[2].item[6].linkId = "medications.topicals-adequate"
-* item[2].item[6].text = "Topical Medications Adequate"
-* item[2].item[6].type = #boolean
-
-* item[2].item[7].linkId = "medications.emergency-drugs-adequate"
-* item[2].item[7].text = "Emergency Drugs Adequate"
-* item[2].item[7].type = #boolean
-
-* item[2].item[8].linkId = "medications.expired-items"
-* item[2].item[8].text = "Expired Medications Found"
-* item[2].item[8].type = #boolean
-
-* item[2].item[9].linkId = "medications.expired-list"
-* item[2].item[9].text = "List Expired Medications"
-* item[2].item[9].type = #text
-* item[2].item[9].enableWhen.question = "medications.expired-items"
-* item[2].item[9].enableWhen.operator = #=
-* item[2].item[9].enableWhen.answerBoolean = true
-
-* item[2].item[10].linkId = "medications.soon-to-expire"
-* item[2].item[10].text = "Medications Expiring Within 90 Days"
-* item[2].item[10].type = #text
-
-// GROUP 4: EQUIPMENT INVENTORY
-* item[3].linkId = "equipment"
-* item[3].text = "Equipment Inventory"
-* item[3].type = #group
-
-* item[3].item[0].linkId = "equipment.diagnostic-equipment-functional"
-* item[3].item[0].text = "Diagnostic Equipment Functional"
-* item[3].item[0].type = #boolean
-
-* item[3].item[1].linkId = "equipment.defibrillator-status"
-* item[3].item[1].text = "Defibrillator Status"
-* item[3].item[1].type = #choice
-* item[3].item[1].answerOption[0].valueString = "Functional - tested"
-* item[3].item[1].answerOption[1].valueString = "Needs maintenance"
-* item[3].item[1].answerOption[2].valueString = "Non-functional"
-* item[3].item[1].answerOption[3].valueString = "N/A"
-
-* item[3].item[2].linkId = "equipment.defibrillator-last-test"
-* item[3].item[2].text = "Defibrillator Last Test Date"
-* item[3].item[2].type = #date
-
-* item[3].item[3].linkId = "equipment.iv-supplies-adequate"
-* item[3].item[3].text = "IV Supplies Adequate"
-* item[3].item[3].type = #boolean
-
-* item[3].item[4].linkId = "equipment.bandages-adequate"
-* item[3].item[4].text = "Bandages/Wound Care Adequate"
-* item[3].item[4].type = #boolean
-
-* item[3].item[5].linkId = "equipment.suture-supplies-adequate"
-* item[3].item[5].text = "Suture Supplies Adequate"
-* item[3].item[5].type = #boolean
-
-* item[3].item[6].linkId = "equipment.splinting-adequate"
-* item[3].item[6].text = "Splinting Materials Adequate"
-* item[3].item[6].type = #boolean
-
-* item[3].item[7].linkId = "equipment.airway-equipment-adequate"
-* item[3].item[7].text = "Airway Equipment Adequate"
-* item[3].item[7].type = #boolean
-
-* item[3].item[8].linkId = "equipment.equipment-issues"
-* item[3].item[8].text = "Equipment Issues Noted"
-* item[3].item[8].type = #text
-
-// GROUP 5: RESUPPLY NEEDS
-* item[4].linkId = "resupply"
-* item[4].text = "Resupply Requirements"
-* item[4].type = #group
-
-* item[4].item[0].linkId = "resupply.needed"
-* item[4].item[0].text = "Resupply Required"
-* item[4].item[0].type = #boolean
-
-* item[4].item[1].linkId = "resupply.priority"
-* item[4].item[1].text = "Resupply Priority"
-* item[4].item[1].type = #choice
-* item[4].item[1].answerOption[0].valueString = "Urgent - next available vehicle"
-* item[4].item[1].answerOption[1].valueString = "High - within 60 days"
-* item[4].item[1].answerOption[2].valueString = "Normal - next planned resupply"
-* item[4].item[1].answerOption[3].valueString = "Low - can wait"
-* item[4].item[1].enableWhen.question = "resupply.needed"
-* item[4].item[1].enableWhen.operator = #=
-* item[4].item[1].enableWhen.answerBoolean = true
-
-* item[4].item[2].linkId = "resupply.items-list"
-* item[4].item[2].text = "Items Needed for Resupply"
-* item[4].item[2].type = #text
-* item[4].item[2].enableWhen.question = "resupply.needed"
-* item[4].item[2].enableWhen.operator = #=
-* item[4].item[2].enableWhen.answerBoolean = true
-
-// GROUP 6: SUMMARY
-* item[5].linkId = "summary"
-* item[5].text = "Inventory Summary"
-* item[5].type = #group
-
-* item[5].item[0].linkId = "summary.overall-status"
-* item[5].item[0].text = "Overall Inventory Status"
-* item[5].item[0].type = #choice
-* item[5].item[0].answerOption[0].valueString = "Adequate - no action needed"
-* item[5].item[0].answerOption[1].valueString = "Minor shortages - monitor"
-* item[5].item[0].answerOption[2].valueString = "Significant gaps - resupply needed"
-* item[5].item[0].answerOption[3].valueString = "Critical - immediate action required"
-
-* item[5].item[1].linkId = "summary.notes"
-* item[5].item[1].text = "Additional Notes"
-* item[5].item[1].type = #text
-
-// GROUP 7: DATA DELIVERY
-* item[6].linkId = "data-delivery"
-* item[6].text = "Data Delivery"
-* item[6].type = #group
-
-* item[6].item[0].linkId = "data-delivery.archive"
-* item[6].item[0].text = "Data Archive System"
-* item[6].item[0].type = #choice
-* item[6].item[0].answerOption[0].valueCoding = $nasa-archive#mmis "Medical Mission Information System"
-* item[6].item[0].initial.valueCoding = $nasa-archive#mmis "Medical Mission Information System"
-
+Alias: -sponsor = https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs
+Alias: -discipline = https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-discipline-cs
+Alias: -hardware = https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-medical-hardware-cs
+Alias: -archive = https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-data-archive-cs
+Alias: -offset = https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-schedule-offset-cs
 
 // ============================================================================
 // MR026L Reconditioning Assessment Questionnaire
@@ -262,17 +23,18 @@ Usage: #definition
 // ============================================================================
 
 Instance: MR026LReconditioningQuestionnaire
-InstanceOf: Questionnaire
-Title: "MR026L Reconditioning Assessment"
+InstanceOf: MRIDQuestionnaire
+Title: "MR026L Postflight Reconditioning"
 Description: "NASA Medical Requirements Integration Document for postflight reconditioning. Tracks crew recovery and rehabilitation progress after long-duration spaceflight."
 Usage: #definition
+* insert MRIDMetadata("MR026L", medical-operations, reconditioning)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
 * url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr026l-reconditioning"
 * version = "1.0.0"
 * name = "MR026LReconditioning"
 * status = #active
-* date = "2017-06-05"
+* date = "2018-10-01"
 * publisher = "NASA Exercise Physiology"
 * contact.name = "Astronaut Strength, Conditioning, and Rehabilitation"
 
@@ -305,8 +67,8 @@ Usage: #definition
 * item[0].item[1].type = #choice
 * item[0].item[1].required = true
 * item[0].item[1].readOnly = true
-* item[0].item[1].initial.valueCoding = $nasa-sponsor#ascr "Astronaut Strength Conditioning and Rehabilitation"
-* item[0].item[1].answerOption[0].valueCoding = $nasa-sponsor#ascr "Astronaut Strength Conditioning and Rehabilitation"
+* item[0].item[1].initial.valueCoding = $nasa-sponsor#medical-operations "Medical Operations"
+* item[0].item[1].answerOption[0].valueCoding = $nasa-sponsor#medical-operations "Medical Operations"
 
 * item[0].item[2].linkId = "overview.discipline"
 * item[0].item[2].text = "Discipline"
@@ -462,41 +224,42 @@ Usage: #definition
 
 
 // ============================================================================
-// MR050L Pharmaceutical Management Questionnaire
+
+
 // ============================================================================
-// Source: MR050L Pharmaceutical Management
-// Purpose: Track medications, storage conditions, and dispensing
+// MR008L Toxicological Assessment Using CSA-CP Questionnaire
+// ============================================================================
+// Source: MR008L_CSA-CP_08_15_16_Project_07_58_14.pdf (JSC28913)
 // ============================================================================
 
-Instance: MR050LPharmaceuticalManagementQuestionnaire
-InstanceOf: Questionnaire
-Title: "MR050L Pharmaceutical Management"
-Description: "NASA Medical Requirements Integration Document for pharmaceutical management aboard ISS. Tracks medication inventory, storage conditions, dispensing, and stability monitoring."
+Instance: MR008LCSACPQuestionnaire
+InstanceOf: MRIDQuestionnaire
+Title: "MR008L Toxicological Assessment Using CSA-CP"
+Description: "NASA Medical Requirements Integration Document for Toxicological Assessment Using Compound Specific Analyzer-Combustion Products (CSA-CP) aboard ISS (JSC 28913). Detects and quantifies CO, HCl, and HCN following suspected/confirmed pyrolysis events and guides PPE donning/doffing."
 Usage: #definition
+* insert MRIDMetadata("MR008L", medical-operations, environmental)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
-* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr050l-pharmaceutical-management"
+* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr008l-csa-cp"
 * version = "1.0.0"
-* name = "MR050LPharmaceuticalManagement"
+* name = "MR008LCSACP"
 * status = #active
-* date = "2017-06-05"
+* date = "2016-08-15"
 * publisher = "NASA Medical Operations"
-* contact.name = "Medical Operations"
+* contact.name = "Environmental Health System (EHS)"
 
 * jurisdiction = urn:iso:std:iso:3166#US "United States of America"
-* purpose = "Manage pharmaceutical inventory, track storage conditions, monitor medication stability, and document dispensing aboard ISS."
+* purpose = "Detect and quantify combustion products (CO, HCl, HCN) in ISS air following suspected or confirmed pyrolysis events and guide crew PPE donning and doffing."
 * copyright = "NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913"
 
-// SDC Extensions
 * extension[+].url = "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext"
 * extension[=].extension[+].url = "name"
 * extension[=].extension[=].valueCoding = http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext#patient
 * extension[=].extension[+].url = "type"
 * extension[=].extension[=].valueCode = #Patient
 * extension[=].extension[+].url = "description"
-* extension[=].extension[=].valueString = "The astronaut/crewmember subject of this medical requirement"
+* extension[=].extension[=].valueString = "EHS crewmember operating the CSA-CP"
 
-// GROUP 1: OVERVIEW
 * item[0].linkId = "overview"
 * item[0].text = "Medical Requirements Overview"
 * item[0].type = #group
@@ -505,188 +268,90 @@ Usage: #definition
 * item[0].item[0].text = "MRID Number and Title"
 * item[0].item[0].type = #string
 * item[0].item[0].readOnly = true
-* item[0].item[0].initial.valueString = "MR050L Pharmaceutical Management"
+* item[0].item[0].initial.valueString = "MR008L Toxicological Assessment Using Compound Specific Analyzer-Combustion Products (CSA-CP)"
 
 * item[0].item[1].linkId = "overview.sponsor"
 * item[0].item[1].text = "Sponsor"
 * item[0].item[1].type = #choice
 * item[0].item[1].required = true
 * item[0].item[1].readOnly = true
-* item[0].item[1].initial.valueCoding = $nasa-sponsor#medical-operations "Medical Operations"
-* item[0].item[1].answerOption[0].valueCoding = $nasa-sponsor#medical-operations "Medical Operations"
+* item[0].item[1].initial.valueCoding = -sponsor#medical-operations "Medical Operations"
+* item[0].item[1].answerOption[0].valueCoding = -sponsor#medical-operations "Medical Operations"
 
-* item[0].item[2].linkId = "overview.purpose"
-* item[0].item[2].text = "Purpose/Objectives"
-* item[0].item[2].type = #text
-* item[0].item[2].initial.valueString = "Manage pharmaceutical inventory, storage conditions, and medication dispensing."
+* item[0].item[2].linkId = "overview.discipline"
+* item[0].item[2].text = "Discipline"
+* item[0].item[2].type = #choice
+* item[0].item[2].required = true
+* item[0].item[2].readOnly = true
+* item[0].item[2].initial.valueCoding = -discipline#environmental "Environmental Health"
+* item[0].item[2].answerOption[0].valueCoding = -discipline#environmental "Environmental Health"
 
-// GROUP 2: MEDICATION INVENTORY
-* item[1].linkId = "medication-inventory"
-* item[1].text = "Medication Inventory"
+* item[1].linkId = "csa-cp-measurements"
+* item[1].text = "CSA-CP Combustion Product Measurements"
 * item[1].type = #group
 
-* item[1].item[0].linkId = "medication-inventory.check-date"
-* item[1].item[0].text = "Inventory Check Date"
-* item[1].item[0].type = #date
-* item[1].item[0].required = true
+* item[1].item[0].linkId = "csa-cp-measurements.hardware"
+* item[1].item[0].text = "Analyzer Hardware"
+* item[1].item[0].type = #choice
+* item[1].item[0].initial.valueCoding = -hardware#csa-cp "Compound Specific Analyzer - Combustion Products"
+* item[1].item[0].answerOption[0].valueCoding = -hardware#csa-cp "Compound Specific Analyzer - Combustion Products"
 
-* item[1].item[1].linkId = "medication-inventory.performed-by"
-* item[1].item[1].text = "Performed By (CMO)"
+* item[1].item[1].linkId = "csa-cp-measurements.module"
+* item[1].item[1].text = "ISS Module Sampled"
 * item[1].item[1].type = #string
 * item[1].item[1].required = true
 
-* item[1].item[2].linkId = "medication-inventory.total-medications"
-* item[1].item[2].text = "Total Medications On Board"
-* item[1].item[2].type = #integer
+* item[1].item[2].linkId = "csa-cp-measurements.co-ppm"
+* item[1].item[2].text = "Carbon Monoxide (CO) Concentration (ppm)"
+* item[1].item[2].type = #decimal
 
-* item[1].item[3].linkId = "medication-inventory.controlled-count"
-* item[1].item[3].text = "Controlled Substances Count"
-* item[1].item[3].type = #integer
+* item[1].item[3].linkId = "csa-cp-measurements.hcl-ppm"
+* item[1].item[3].text = "Hydrogen Chloride (HCl) Concentration (ppm)"
+* item[1].item[3].type = #decimal
 
-* item[1].item[4].linkId = "medication-inventory.controlled-verified"
-* item[1].item[4].text = "Controlled Substances Verified"
-* item[1].item[4].type = #boolean
-* item[1].item[4].required = true
+* item[1].item[4].linkId = "csa-cp-measurements.hcn-ppm"
+* item[1].item[4].text = "Hydrogen Cyanide (HCN) Concentration (ppm)"
+* item[1].item[4].type = #decimal
 
-// GROUP 3: EXPIRATION TRACKING
-* item[2].linkId = "expiration-tracking"
-* item[2].text = "Expiration Date Tracking"
-* item[2].type = #group
-
-* item[2].item[0].linkId = "expiration-tracking.expiring-30"
-* item[2].item[0].text = "Medications Expiring in 30 Days"
-* item[2].item[0].type = #integer
-
-* item[2].item[1].linkId = "expiration-tracking.expiring-90"
-* item[2].item[1].text = "Medications Expiring in 90 Days"
-* item[2].item[1].type = #integer
-
-* item[2].item[2].linkId = "expiration-tracking.expired-removed"
-* item[2].item[2].text = "Expired Medications Removed"
-* item[2].item[2].type = #integer
-
-* item[2].item[3].linkId = "expiration-tracking.extension-approved"
-* item[2].item[3].text = "Medications with Stability Extension Approval"
-* item[2].item[3].type = #integer
-
-* item[2].item[4].linkId = "expiration-tracking.resupply-requested"
-* item[2].item[4].text = "Resupply Requested"
-* item[2].item[4].type = #boolean
-
-// GROUP 4: STORAGE CONDITIONS
-* item[3].linkId = "storage-conditions"
-* item[3].text = "Storage Conditions Monitoring"
-* item[3].type = #group
-
-* item[3].item[0].linkId = "storage-conditions.ambient-temp"
-* item[3].item[0].text = "Ambient Storage Temperature (°C)"
-* item[3].item[0].type = #decimal
-* item[3].item[0].code = $loinc#60834-9 "Room temperature"
-
-* item[3].item[1].linkId = "storage-conditions.ambient-range"
-* item[3].item[1].text = "Ambient Temp Within Range (15-25°C)"
-* item[3].item[1].type = #boolean
-
-* item[3].item[2].linkId = "storage-conditions.refrigerated-temp"
-* item[3].item[2].text = "Refrigerated Storage Temperature (°C)"
-* item[3].item[2].type = #decimal
-
-* item[3].item[3].linkId = "storage-conditions.refrigerated-range"
-* item[3].item[3].text = "Refrigerated Temp Within Range (2-8°C)"
-* item[3].item[3].type = #boolean
-
-* item[3].item[4].linkId = "storage-conditions.humidity"
-* item[3].item[4].text = "Storage Area Humidity (%)"
-* item[3].item[4].type = #decimal
-
-* item[3].item[5].linkId = "storage-conditions.excursions"
-* item[3].item[5].text = "Temperature Excursions Since Last Check"
-* item[3].item[5].type = #boolean
-
-* item[3].item[6].linkId = "storage-conditions.excursion-details"
-* item[3].item[6].text = "Excursion Details"
-* item[3].item[6].type = #text
-* item[3].item[6].enableWhen.question = "storage-conditions.excursions"
-* item[3].item[6].enableWhen.operator = #=
-* item[3].item[6].enableWhen.answerBoolean = true
-
-// GROUP 5: DISPENSING LOG
-* item[4].linkId = "dispensing-log"
-* item[4].text = "Dispensing Log Entry"
-* item[4].type = #group
-
-* item[4].item[0].linkId = "dispensing-log.dispensing-date"
-* item[4].item[0].text = "Dispensing Date"
-* item[4].item[0].type = #date
-
-* item[4].item[1].linkId = "dispensing-log.medication-name"
-* item[4].item[1].text = "Medication Name"
-* item[4].item[1].type = #string
-
-* item[4].item[2].linkId = "dispensing-log.dose"
-* item[4].item[2].text = "Dose"
-* item[4].item[2].type = #string
-
-* item[4].item[3].linkId = "dispensing-log.quantity"
-* item[4].item[3].text = "Quantity Dispensed"
-* item[4].item[3].type = #integer
-
-* item[4].item[4].linkId = "dispensing-log.indication"
-* item[4].item[4].text = "Indication"
-* item[4].item[4].type = #string
-
-* item[4].item[5].linkId = "dispensing-log.ground-consult"
-* item[4].item[5].text = "Ground Consultation Performed"
-* item[4].item[5].type = #boolean
-
-// GROUP 6: DATA DELIVERY
-* item[5].linkId = "data-delivery"
-* item[5].text = "Data Delivery"
-* item[5].type = #group
-
-* item[5].item[0].linkId = "data-delivery.archive"
-* item[5].item[0].text = "Data Archive System"
-* item[5].item[0].type = #choice
-* item[5].item[0].answerOption[0].valueCoding = $nasa-archive#meme "Medical Equipment Management Environment"
-* item[5].item[0].initial.valueCoding = $nasa-archive#meme "Medical Equipment Management Environment"
+* item[1].item[5].linkId = "csa-cp-measurements.ppe-guidance"
+* item[1].item[5].text = "PPE Donning/Doffing Guidance Issued"
+* item[1].item[5].type = #boolean
 
 
 // ============================================================================
-// MR032L Telemedicine Setup Questionnaire
+// MR032L ISS Private Family Conferences (PFCs) Questionnaire
 // ============================================================================
-// Source: MR032L Telemedicine Setup and Operations
-// Purpose: Configure and verify telemedicine capabilities
+// Source: MR032L_PFC_06_25_18_Project_12_58_56.pdf (JSC28913)
 // ============================================================================
 
-Instance: MR032LTelemedicineSetupQuestionnaire
-InstanceOf: Questionnaire
-Title: "MR032L Telemedicine Setup"
-Description: "NASA Medical Requirements Integration Document for telemedicine setup and operations. Configures communication links, verifies equipment, and ensures readiness for remote medical support."
+Instance: MR032LPrivateFamilyConferenceQuestionnaire
+InstanceOf: MRIDQuestionnaire
+Title: "MR032L ISS Private Family Conferences (PFCs)"
+Description: "NASA Medical Requirements Integration Document for ISS Private Family Conferences (JSC 28913). Tracks weekly (>= 15 min) private, unmonitored two-way voice and video conferences between crewmembers and families, friends, or colleagues."
 Usage: #definition
+* insert MRIDMetadata("MR032L", medical-operations, behavioral)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
-* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr032l-telemedicine-setup"
+* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr032l-private-family-conferences"
 * version = "1.0.0"
-* name = "MR032LTelemedicineSetup"
+* name = "MR032LPrivateFamilyConferences"
 * status = #active
-* date = "2017-06-05"
+* date = "2018-06-25"
 * publisher = "NASA Medical Operations"
-* contact.name = "Medical Operations"
+* contact.name = "Behavioral Health and Performance"
 
 * jurisdiction = urn:iso:std:iso:3166#US "United States of America"
-* purpose = "Configure telemedicine systems, verify communication links, and ensure readiness for remote medical consultations and support."
+* purpose = "Provide weekly (>= 15 min) private, unmonitored two-way voice and video conferences between ISS crewmembers and their families, friends, and colleagues, including holidays and special events."
 * copyright = "NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913"
 
-// SDC Extensions
 * extension[+].url = "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext"
 * extension[=].extension[+].url = "name"
 * extension[=].extension[=].valueCoding = http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext#patient
 * extension[=].extension[+].url = "type"
 * extension[=].extension[=].valueCode = #Patient
 * extension[=].extension[+].url = "description"
-* extension[=].extension[=].valueString = "The astronaut/crewmember subject of this medical requirement"
+* extension[=].extension[=].valueString = "The ISS crewmember participating in the Private Family Conference"
 
-// GROUP 1: OVERVIEW
 * item[0].linkId = "overview"
 * item[0].text = "Medical Requirements Overview"
 * item[0].type = #group
@@ -695,185 +360,173 @@ Usage: #definition
 * item[0].item[0].text = "MRID Number and Title"
 * item[0].item[0].type = #string
 * item[0].item[0].readOnly = true
-* item[0].item[0].initial.valueString = "MR032L Telemedicine Setup and Operations"
+* item[0].item[0].initial.valueString = "MR032L ISS Private Family Conferences (PFCs)"
 
 * item[0].item[1].linkId = "overview.sponsor"
 * item[0].item[1].text = "Sponsor"
 * item[0].item[1].type = #choice
 * item[0].item[1].required = true
 * item[0].item[1].readOnly = true
-* item[0].item[1].initial.valueCoding = $nasa-sponsor#medical-operations "Medical Operations"
-* item[0].item[1].answerOption[0].valueCoding = $nasa-sponsor#medical-operations "Medical Operations"
+* item[0].item[1].initial.valueCoding = -sponsor#medical-operations "Medical Operations"
+* item[0].item[1].answerOption[0].valueCoding = -sponsor#medical-operations "Medical Operations"
 
-* item[0].item[2].linkId = "overview.purpose"
-* item[0].item[2].text = "Purpose/Objectives"
-* item[0].item[2].type = #text
-* item[0].item[2].initial.valueString = "Configure and verify telemedicine capabilities for remote medical support."
+* item[0].item[2].linkId = "overview.discipline"
+* item[0].item[2].text = "Discipline"
+* item[0].item[2].type = #choice
+* item[0].item[2].required = true
+* item[0].item[2].readOnly = true
+* item[0].item[2].initial.valueCoding = -discipline#behavioral "Behavior and Performance"
+* item[0].item[2].answerOption[0].valueCoding = -discipline#behavioral "Behavior and Performance"
 
-// GROUP 2: PREFLIGHT CONFIGURATION
-* item[1].linkId = "preflight-configuration"
-* item[1].text = "Preflight Configuration"
+* item[1].linkId = "pfc-session"
+* item[1].text = "Private Family Conference Verification"
 * item[1].type = #group
 
-* item[1].item[0].linkId = "preflight-configuration.training-completed"
-* item[1].item[0].text = "Telemedicine Training Completed"
-* item[1].item[0].type = #boolean
+* item[1].item[0].linkId = "pfc-session.date"
+* item[1].item[0].text = "Conference Date"
+* item[1].item[0].type = #date
 * item[1].item[0].required = true
 
-* item[1].item[1].linkId = "preflight-configuration.training-date"
-* item[1].item[1].text = "Training Completion Date"
-* item[1].item[1].type = #date
+* item[1].item[1].linkId = "pfc-session.duration-min"
+* item[1].item[1].text = "Scheduled Duration (minutes, minimum 15)"
+* item[1].item[1].type = #integer
+* item[1].item[1].required = true
 
-* item[1].item[2].linkId = "preflight-configuration.primary-surgeon"
-* item[1].item[2].text = "Primary Flight Surgeon Assigned"
+* item[1].item[2].linkId = "pfc-session.two-way-av"
+* item[1].item[2].text = "Two-Way Voice and Two-Way Video Link Established"
+* item[1].item[2].type = #boolean
+* item[1].item[2].required = true
+
+* item[1].item[3].linkId = "pfc-session.privacy-verified"
+* item[1].item[3].text = "Communication Loops Unmonitored / Privacy Confirmed"
+* item[1].item[3].type = #boolean
+* item[1].item[3].required = true
+
+
+// ============================================================================
+// MR036L Toxicological Assessment Using Grab Sample Container (GSC)
+// ============================================================================
+// Source: MR036L_GSC_08_15_16_Project_07_47_45.pdf (JSC28913)
+// ============================================================================
+
+Instance: MR036LGrabSampleContainerQuestionnaire
+InstanceOf: MRIDQuestionnaire
+Title: "MR036L Toxicological Assessment Using Grab Sample Container (GSC)"
+Description: "NASA Medical Requirements Integration Document for Toxicological Assessment Using Grab Sample Containers (JSC 28913). Assesses volatile organic compound (VOC) accumulation in preflight modules/visiting vehicles and in-flight ISS atmosphere via archive GSC samples."
+Usage: #definition
+* insert MRIDMetadata("MR036L", medical-operations, environmental)
+* insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
+
+* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr036l-grab-sample-container"
+* version = "1.0.0"
+* name = "MR036LGrabSampleContainer"
+* status = #active
+* date = "2016-08-15"
+* publisher = "NASA Medical Operations"
+* contact.name = "Environmental Health System (EHS)"
+
+* jurisdiction = urn:iso:std:iso:3166#US "United States of America"
+* purpose = "Determine and assess crew exposure to airborne volatile organic contaminants (VOCs) in visiting vehicles and the ISS atmosphere via evacuated Grab Sample Containers (GSCs)."
+* copyright = "NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913"
+
+* extension[+].url = "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext"
+* extension[=].extension[+].url = "name"
+* extension[=].extension[=].valueCoding = http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext#patient
+* extension[=].extension[+].url = "type"
+* extension[=].extension[=].valueCode = #Patient
+* extension[=].extension[+].url = "description"
+* extension[=].extension[=].valueString = "EHS crewmember collecting the Grab Sample Container sample"
+
+* item[0].linkId = "overview"
+* item[0].text = "Medical Requirements Overview"
+* item[0].type = #group
+
+* item[0].item[0].linkId = "overview.mrid-number"
+* item[0].item[0].text = "MRID Number and Title"
+* item[0].item[0].type = #string
+* item[0].item[0].readOnly = true
+* item[0].item[0].initial.valueString = "MR036L Toxicological Assessment Using Grab Sample Container (GSC)"
+
+* item[0].item[1].linkId = "overview.sponsor"
+* item[0].item[1].text = "Sponsor"
+* item[0].item[1].type = #choice
+* item[0].item[1].required = true
+* item[0].item[1].readOnly = true
+* item[0].item[1].initial.valueCoding = -sponsor#medical-operations "Medical Operations"
+* item[0].item[1].answerOption[0].valueCoding = -sponsor#medical-operations "Medical Operations"
+
+* item[0].item[2].linkId = "overview.discipline"
+* item[0].item[2].text = "Discipline"
+* item[0].item[2].type = #choice
+* item[0].item[2].required = true
+* item[0].item[2].readOnly = true
+* item[0].item[2].initial.valueCoding = -discipline#environmental "Environmental Health"
+* item[0].item[2].answerOption[0].valueCoding = -discipline#environmental "Environmental Health"
+
+* item[1].linkId = "gsc-sampling"
+* item[1].text = "Grab Sample Container Air Collection"
+* item[1].type = #group
+
+* item[1].item[0].linkId = "gsc-sampling.hardware"
+* item[1].item[0].text = "Sampling Hardware"
+* item[1].item[0].type = #choice
+* item[1].item[0].initial.valueCoding = -hardware#gsc "Grab Sample Container"
+* item[1].item[0].answerOption[0].valueCoding = -hardware#gsc "Grab Sample Container"
+
+* item[1].item[1].linkId = "gsc-sampling.container-serial"
+* item[1].item[1].text = "GSC Serial Number"
+* item[1].item[1].type = #string
+* item[1].item[1].required = true
+
+* item[1].item[2].linkId = "gsc-sampling.location"
+* item[1].item[2].text = "ISS Module / Visiting Vehicle Sampled"
 * item[1].item[2].type = #string
 * item[1].item[2].required = true
 
-* item[1].item[3].linkId = "preflight-configuration.backup-surgeon"
-* item[1].item[3].text = "Backup Flight Surgeon Assigned"
-* item[1].item[3].type = #string
+* item[1].item[3].linkId = "gsc-sampling.sample-date"
+* item[1].item[3].text = "Collection Date"
+* item[1].item[3].type = #date
 * item[1].item[3].required = true
 
-* item[1].item[4].linkId = "preflight-configuration.communication-test"
-* item[1].item[4].text = "Communication System Test Completed"
+* item[1].item[4].linkId = "gsc-sampling.smac-compliant"
+* item[1].item[4].text = "Postflight VOC Analysis Within Spacecraft Maximum Allowable Concentrations (SMACs)"
 * item[1].item[4].type = #boolean
-* item[1].item[4].required = true
-
-// GROUP 3: IN-FLIGHT EQUIPMENT CHECK
-* item[2].linkId = "equipment-check"
-* item[2].text = "In-Flight Equipment Verification"
-* item[2].type = #group
-
-* item[2].item[0].linkId = "equipment-check.date"
-* item[2].item[0].text = "Check Date"
-* item[2].item[0].type = #date
-* item[2].item[0].required = true
-
-* item[2].item[1].linkId = "equipment-check.video-operational"
-* item[2].item[1].text = "Video System Operational"
-* item[2].item[1].type = #boolean
-* item[2].item[1].required = true
-
-* item[2].item[2].linkId = "equipment-check.audio-operational"
-* item[2].item[2].text = "Audio System Operational"
-* item[2].item[2].type = #boolean
-* item[2].item[2].required = true
-
-* item[2].item[3].linkId = "equipment-check.data-link"
-* item[2].item[3].text = "Medical Data Link Verified"
-* item[2].item[3].type = #boolean
-* item[2].item[3].required = true
-
-* item[2].item[4].linkId = "equipment-check.bandwidth"
-* item[2].item[4].text = "Available Bandwidth (Kbps)"
-* item[2].item[4].type = #integer
-
-* item[2].item[5].linkId = "equipment-check.latency"
-* item[2].item[5].text = "Communication Latency (ms)"
-* item[2].item[5].type = #integer
-
-* item[2].item[6].linkId = "equipment-check.diagnostic-devices"
-* item[2].item[6].text = "Diagnostic Devices Verified"
-* item[2].item[6].type = #choice
-* item[2].item[6].repeats = true
-* item[2].item[6].answerOption[0].valueString = "Ultrasound"
-* item[2].item[6].answerOption[1].valueString = "ECG Monitor"
-* item[2].item[6].answerOption[2].valueString = "Blood Pressure Monitor"
-* item[2].item[6].answerOption[3].valueString = "Pulse Oximeter"
-* item[2].item[6].answerOption[4].valueString = "Ophthalmoscope"
-* item[2].item[6].answerOption[5].valueString = "Otoscope"
-
-// GROUP 4: CONSULTATION LOG
-* item[3].linkId = "consultation-log"
-* item[3].text = "Telemedicine Consultation Log"
-* item[3].type = #group
-
-* item[3].item[0].linkId = "consultation-log.date"
-* item[3].item[0].text = "Consultation Date"
-* item[3].item[0].type = #dateTime
-
-* item[3].item[1].linkId = "consultation-log.type"
-* item[3].item[1].text = "Consultation Type"
-* item[3].item[1].type = #choice
-* item[3].item[1].answerOption[0].valueString = "Scheduled PMC"
-* item[3].item[1].answerOption[1].valueString = "Urgent Medical"
-* item[3].item[1].answerOption[2].valueString = "Emergency"
-* item[3].item[1].answerOption[3].valueString = "Specialist Referral"
-* item[3].item[1].answerOption[4].valueString = "Follow-up"
-
-* item[3].item[2].linkId = "consultation-log.duration"
-* item[3].item[2].text = "Duration (minutes)"
-* item[3].item[2].type = #integer
-
-* item[3].item[3].linkId = "consultation-log.participants"
-* item[3].item[3].text = "Ground Participants"
-* item[3].item[3].type = #string
-
-* item[3].item[4].linkId = "consultation-log.chief-complaint"
-* item[3].item[4].text = "Chief Complaint/Reason"
-* item[3].item[4].type = #text
-
-* item[3].item[5].linkId = "consultation-log.quality"
-* item[3].item[5].text = "Communication Quality"
-* item[3].item[5].type = #choice
-* item[3].item[5].answerOption[0].valueString = "Excellent"
-* item[3].item[5].answerOption[1].valueString = "Good"
-* item[3].item[5].answerOption[2].valueString = "Acceptable"
-* item[3].item[5].answerOption[3].valueString = "Poor - Limited video"
-* item[3].item[5].answerOption[4].valueString = "Poor - Audio only"
-
-* item[3].item[6].linkId = "consultation-log.outcome"
-* item[3].item[6].text = "Consultation Outcome/Plan"
-* item[3].item[6].type = #text
-
-// GROUP 5: DATA DELIVERY
-* item[4].linkId = "data-delivery"
-* item[4].text = "Data Delivery"
-* item[4].type = #group
-
-* item[4].item[0].linkId = "data-delivery.archive"
-* item[4].item[0].text = "Data Archive System"
-* item[4].item[0].type = #choice
-* item[4].item[0].answerOption[0].valueCoding = $nasa-archive#emr "Electronic Medical Record"
-* item[4].item[0].initial.valueCoding = $nasa-archive#emr "Electronic Medical Record"
 
 
 // ============================================================================
-// MR008L Medical Hardware Maintenance Questionnaire
+// MR050L Microbial Analysis of ISS Surfaces Using Surface Sampler Kit (SSK)
 // ============================================================================
-// Source: MR008L Medical Hardware Maintenance
-// Purpose: Track calibration and maintenance of medical equipment
+// Source: MR050L_SSK_5_23_17_Project_13_59_57.pdf (JSC28913)
 // ============================================================================
 
-Instance: MR008LMedicalHardwareMaintenanceQuestionnaire
-InstanceOf: Questionnaire
-Title: "MR008L Medical Hardware Maintenance"
-Description: "NASA Medical Requirements Integration Document for medical hardware maintenance. Tracks calibration schedules, preventive maintenance, and equipment functionality verification."
+Instance: MR050LSurfaceSamplerKitQuestionnaire
+InstanceOf: MRIDQuestionnaire
+Title: "MR050L Microbial Analysis of ISS Surfaces (Surface Sampler Kit)"
+Description: "NASA Medical Requirements Integration Document for Microbial Analysis of ISS Surfaces Using the Surface Sampler Packet Assembly (JSC 28913). Evaluates interior USOS surfaces for microbial contaminants across preflight, in-flight, and postflight archive samples."
 Usage: #definition
+* insert MRIDMetadata("MR050L", medical-operations, environmental)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
-* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr008l-medical-hardware-maintenance"
+* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr050l-surface-sampler-kit"
 * version = "1.0.0"
-* name = "MR008LMedicalHardwareMaintenance"
+* name = "MR050LSurfaceSamplerKit"
 * status = #active
-* date = "2017-06-05"
+* date = "2017-05-23"
 * publisher = "NASA Medical Operations"
-* contact.name = "Medical Operations"
+* contact.name = "Environmental Health System (EHS)"
 
 * jurisdiction = urn:iso:std:iso:3166#US "United States of America"
-* purpose = "Track calibration and maintenance of medical equipment to ensure proper function and reliability."
+* purpose = "Evaluate interior surfaces within the US On-Orbit Segment (USOS) habitable environment of ISS for microbial contaminants via preflight, in-flight, and postflight archive analyses."
 * copyright = "NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913"
 
-// SDC Extensions
 * extension[+].url = "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext"
 * extension[=].extension[+].url = "name"
 * extension[=].extension[=].valueCoding = http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext#patient
 * extension[=].extension[+].url = "type"
 * extension[=].extension[=].valueCode = #Patient
 * extension[=].extension[+].url = "description"
-* extension[=].extension[=].valueString = "The astronaut/crewmember subject of this medical requirement"
+* extension[=].extension[=].valueString = "USOS EHS crewmember performing surface microbial sampling"
 
-// GROUP 1: OVERVIEW
 * item[0].linkId = "overview"
 * item[0].text = "Medical Requirements Overview"
 * item[0].type = #group
@@ -882,148 +535,47 @@ Usage: #definition
 * item[0].item[0].text = "MRID Number and Title"
 * item[0].item[0].type = #string
 * item[0].item[0].readOnly = true
-* item[0].item[0].initial.valueString = "MR008L Medical Hardware Maintenance"
+* item[0].item[0].initial.valueString = "MR050L Microbial Analysis of ISS Surfaces Using the Surface Sampler Packet Assembly"
 
 * item[0].item[1].linkId = "overview.sponsor"
 * item[0].item[1].text = "Sponsor"
 * item[0].item[1].type = #choice
 * item[0].item[1].required = true
 * item[0].item[1].readOnly = true
-* item[0].item[1].initial.valueCoding = $nasa-sponsor#medical-operations "Medical Operations"
-* item[0].item[1].answerOption[0].valueCoding = $nasa-sponsor#medical-operations "Medical Operations"
+* item[0].item[1].initial.valueCoding = -sponsor#medical-operations "Medical Operations"
+* item[0].item[1].answerOption[0].valueCoding = -sponsor#medical-operations "Medical Operations"
 
-* item[0].item[2].linkId = "overview.purpose"
-* item[0].item[2].text = "Purpose/Objectives"
-* item[0].item[2].type = #text
-* item[0].item[2].initial.valueString = "Track calibration schedules, preventive maintenance, and equipment functionality."
+* item[0].item[2].linkId = "overview.discipline"
+* item[0].item[2].text = "Discipline"
+* item[0].item[2].type = #choice
+* item[0].item[2].required = true
+* item[0].item[2].readOnly = true
+* item[0].item[2].initial.valueCoding = -discipline#environmental "Environmental Health"
+* item[0].item[2].answerOption[0].valueCoding = -discipline#environmental "Environmental Health"
 
-// GROUP 2: EQUIPMENT ITEM
-* item[1].linkId = "equipment-item"
-* item[1].text = "Equipment Item Details"
+* item[1].linkId = "surface-sampling"
+* item[1].text = "ISS Surface Microbial Analysis (SSK)"
 * item[1].type = #group
 
-* item[1].item[0].linkId = "equipment-item.device-name"
-* item[1].item[0].text = "Device Name"
-* item[1].item[0].type = #string
-* item[1].item[0].required = true
+* item[1].item[0].linkId = "surface-sampling.hardware"
+* item[1].item[0].text = "Sampling Hardware"
+* item[1].item[0].type = #choice
+* item[1].item[0].initial.valueCoding = -hardware#surface-swab-kit "Surface Swab Collection Kit"
+* item[1].item[0].answerOption[0].valueCoding = -hardware#surface-swab-kit "Surface Swab Collection Kit"
 
-* item[1].item[1].linkId = "equipment-item.device-type"
-* item[1].item[1].text = "Device Type"
-* item[1].item[1].type = #choice
-* item[1].item[1].answerOption[0].valueCoding = $nasa-hardware#12-lead-ecg "12-Lead ECG Machine"
-* item[1].item[1].answerOption[1].valueCoding = $nasa-hardware#blood-pressure-monitor "Blood Pressure Monitor"
-* item[1].item[1].answerOption[2].valueCoding = $nasa-hardware#dexa "DEXA Scanner"
-* item[1].item[1].answerOption[3].valueCoding = $nasa-hardware#audiometer "Audiometer"
-* item[1].item[1].answerOption[4].valueString = "Ultrasound"
-* item[1].item[1].answerOption[5].valueString = "Defibrillator"
-* item[1].item[1].answerOption[6].valueString = "Pulse Oximeter"
+* item[1].item[1].linkId = "surface-sampling.site"
+* item[1].item[1].text = "USOS Interior Surface Site Sampled"
+* item[1].item[1].type = #string
+* item[1].item[1].required = true
 
-* item[1].item[2].linkId = "equipment-item.serial-number"
-* item[1].item[2].text = "Serial Number"
-* item[1].item[2].type = #string
+* item[1].item[2].linkId = "surface-sampling.bacteria-cfu"
+* item[1].item[2].text = "Surface Bacteria Count (CFU/100cm2)"
+* item[1].item[2].type = #decimal
 
-* item[1].item[3].linkId = "equipment-item.location"
-* item[1].item[3].text = "Location"
-* item[1].item[3].type = #string
+* item[1].item[3].linkId = "surface-sampling.fungi-cfu"
+* item[1].item[3].text = "Surface Fungi Count (CFU/100cm2)"
+* item[1].item[3].type = #decimal
 
-// GROUP 3: CALIBRATION
-* item[2].linkId = "calibration"
-* item[2].text = "Calibration Record"
-* item[2].type = #group
-
-* item[2].item[0].linkId = "calibration.last-date"
-* item[2].item[0].text = "Last Calibration Date"
-* item[2].item[0].type = #date
-
-* item[2].item[1].linkId = "calibration.next-due"
-* item[2].item[1].text = "Next Calibration Due"
-* item[2].item[1].type = #date
-
-* item[2].item[2].linkId = "calibration.interval-days"
-* item[2].item[2].text = "Calibration Interval (days)"
-* item[2].item[2].type = #integer
-
-* item[2].item[3].linkId = "calibration.performed-by"
-* item[2].item[3].text = "Calibration Performed By"
-* item[2].item[3].type = #string
-
-* item[2].item[4].linkId = "calibration.status"
-* item[2].item[4].text = "Calibration Status"
-* item[2].item[4].type = #choice
-* item[2].item[4].answerOption[0].valueString = "Current"
-* item[2].item[4].answerOption[1].valueString = "Due Soon (within 30 days)"
-* item[2].item[4].answerOption[2].valueString = "Overdue"
-* item[2].item[4].answerOption[3].valueString = "Not Applicable"
-
-// GROUP 4: PREVENTIVE MAINTENANCE
-* item[3].linkId = "preventive-maintenance"
-* item[3].text = "Preventive Maintenance"
-* item[3].type = #group
-
-* item[3].item[0].linkId = "preventive-maintenance.last-date"
-* item[3].item[0].text = "Last PM Date"
-* item[3].item[0].type = #date
-
-* item[3].item[1].linkId = "preventive-maintenance.next-due"
-* item[3].item[1].text = "Next PM Due"
-* item[3].item[1].type = #date
-
-* item[3].item[2].linkId = "preventive-maintenance.tasks-completed"
-* item[3].item[2].text = "PM Tasks Completed"
-* item[3].item[2].type = #choice
-* item[3].item[2].repeats = true
-* item[3].item[2].answerOption[0].valueString = "Visual inspection"
-* item[3].item[2].answerOption[1].valueString = "Cleaning"
-* item[3].item[2].answerOption[2].valueString = "Battery check/replacement"
-* item[3].item[2].answerOption[3].valueString = "Consumables replacement"
-* item[3].item[2].answerOption[4].valueString = "Functional verification"
-* item[3].item[2].answerOption[5].valueString = "Software update"
-
-* item[3].item[3].linkId = "preventive-maintenance.issues-found"
-* item[3].item[3].text = "Issues Found During PM"
-* item[3].item[3].type = #boolean
-
-* item[3].item[4].linkId = "preventive-maintenance.issues-details"
-* item[3].item[4].text = "Issue Details"
-* item[3].item[4].type = #text
-* item[3].item[4].enableWhen.question = "preventive-maintenance.issues-found"
-* item[3].item[4].enableWhen.operator = #=
-* item[3].item[4].enableWhen.answerBoolean = true
-
-// GROUP 5: FUNCTIONALITY STATUS
-* item[4].linkId = "functionality-status"
-* item[4].text = "Functionality Status"
-* item[4].type = #group
-
-* item[4].item[0].linkId = "functionality-status.operational"
-* item[4].item[0].text = "Device Operational"
-* item[4].item[0].type = #boolean
-* item[4].item[0].required = true
-
-* item[4].item[1].linkId = "functionality-status.condition"
-* item[4].item[1].text = "Overall Condition"
-* item[4].item[1].type = #choice
-* item[4].item[1].answerOption[0].valueString = "Excellent"
-* item[4].item[1].answerOption[1].valueString = "Good"
-* item[4].item[1].answerOption[2].valueString = "Fair - Minor issues"
-* item[4].item[1].answerOption[3].valueString = "Poor - Needs repair"
-* item[4].item[1].answerOption[4].valueString = "Non-functional"
-
-* item[4].item[2].linkId = "functionality-status.replacement-needed"
-* item[4].item[2].text = "Replacement Needed"
-* item[4].item[2].type = #boolean
-
-* item[4].item[3].linkId = "functionality-status.notes"
-* item[4].item[3].text = "Additional Notes"
-* item[4].item[3].type = #text
-
-// GROUP 6: DATA DELIVERY
-* item[5].linkId = "data-delivery"
-* item[5].text = "Data Delivery"
-* item[5].type = #group
-
-* item[5].item[0].linkId = "data-delivery.archive"
-* item[5].item[0].text = "Data Archive System"
-* item[5].item[0].type = #choice
-* item[5].item[0].answerOption[0].valueCoding = $nasa-archive#meme "Medical Equipment Management Environment"
-* item[5].item[0].initial.valueCoding = $nasa-archive#meme "Medical Equipment Management Environment"
+* item[1].item[4].linkId = "surface-sampling.archive-returned"
+* item[1].item[4].text = "Archive Swab Returned for Postflight Identification"
+* item[1].item[4].type = #boolean

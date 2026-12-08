@@ -107,6 +107,7 @@ Significant portions of this Implementation Guide were developed with the assist
 
 - **ChatGPT Deep Research** (OpenAI) — Supplemental research for source validation, cross-referencing, and domain exploration
 - **Claude Code** (Anthropic) — Primary assistant for FHIR resource development, CodeSystem generation, mission architecture research, and technical documentation
+- **Gemini Neon** (Google) — Critical review, sanity checks, detection of typos and miscodings, consistency checks, and general quality control
 
 **LLM-Assisted Activities:**
 - Literature review and reference discovery (aerospace medicine, space health, mission architectures)

@@ -10,7 +10,7 @@ title: Aerospace Medicine Implementation Guide
 description: FHIR R4 profiles, terminology, questionnaires and examples for aerospace medicine, covering astronaut health monitoring, flight-readiness screening, NASA medical requirements, mission and device registries, and environmental health telemetry for spaceflight and analog missions.
 status: draft # draft | active | retired | unknown
 experimental: true
-version: 0.8.1
+version: 0.8.2
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 dependencies:
   hl7.fhir.us.core: 4.0.0
@@ -370,8 +370,6 @@ groups:
     name: Flight Readiness & NASA Medical Requirements
     description: FAA Form 8500-8, astronaut and analog screening questionnaires, gimbal screening, and NASA MRID questionnaires and terminology.
     resources:
-      - CodeSystem/mrid-launch-context-name-cs
-      - CodeSystem/mrid-launch-context-type-cs
       - CodeSystem/nasa-data-archive-cs
       - CodeSystem/nasa-medical-facility-cs
       - CodeSystem/nasa-medical-hardware-cs
@@ -387,40 +385,39 @@ groups:
       - Questionnaire/HERAAnalogMissionApplication
       - Questionnaire/MEDB110OphthalmologicExamQuestionnaire
       - Questionnaire/MEDB111BodyCompositionQuestionnaire
-      - Questionnaire/MEDB114BodyMassQuestionnaire
+      - Questionnaire/MEDB113BodyMassQuestionnaire
       - Questionnaire/MEDB16RestingECGQuestionnaire
       - Questionnaire/MEDB18AudiometryQuestionnaire
       - Questionnaire/MEDB19DentalExamQuestionnaire
       - Questionnaire/MEDB21RoutineLabPanelQuestionnaire
-      - Questionnaire/MEDB22MRSAScreeningQuestionnaire
+      - Questionnaire/MEDB22HpyloriScreeningQuestionnaire
       - Questionnaire/MEDB23TBTestingQuestionnaire
-      - Questionnaire/MEDB24HpyloriScreeningQuestionnaire
+      - Questionnaire/MEDB24MRSAScreeningQuestionnaire
       - Questionnaire/MEDB31RadiationMonitoringQuestionnaire
-      - Questionnaire/MEDB51AerobicFitnessQuestionnaire
-      - Questionnaire/MEDB52StrengthAssessmentQuestionnaire
-      - Questionnaire/MEDB53ExercisePrescriptionQuestionnaire
+      - Questionnaire/MEDB51FunctionalFitnessQuestionnaire
+      - Questionnaire/MEDB52OnOrbitStrengthConditioningQuestionnaire
+      - Questionnaire/MEDB53IsokineticTestingQuestionnaire
       - Questionnaire/MEDB61EVAMedicalRequirementsQuestionnaire
       - Questionnaire/MEDB71PsychStatusQuestionnaire
-      - Questionnaire/MEDB74CrewDynamicsQuestionnaire
-      - Questionnaire/MEDB75FamilySupportQuestionnaire
-      - Questionnaire/MR008LMedicalHardwareMaintenanceQuestionnaire
-      - Questionnaire/MR022SAirQualityQuestionnaire
+      - Questionnaire/MEDB74CognitiveAssessmentQuestionnaire
+      - Questionnaire/MEDB75BehavioralObservationQuestionnaire
+      - Questionnaire/MR008LCSACPQuestionnaire
+      - Questionnaire/MR022SShuttleMicrobiologyQuestionnaire
       - Questionnaire/MR026LReconditioningQuestionnaire
-      - Questionnaire/MR032LTelemedicineSetupQuestionnaire
-      - Questionnaire/MR036LMedicalKitInventoryQuestionnaire
-      - Questionnaire/MR050LPharmaceuticalManagementQuestionnaire
-      - Questionnaire/MR051LWaterQualityQuestionnaire
-      - Questionnaire/MR054LMicrobialMonitoringQuestionnaire
+      - Questionnaire/MR032LPrivateFamilyConferenceQuestionnaire
+      - Questionnaire/MR036LGrabSampleContainerQuestionnaire
+      - Questionnaire/MR050LSurfaceSamplerKitQuestionnaire
+      - Questionnaire/MR051LWaterMicrobiologyQuestionnaire
+      - Questionnaire/MR054LPotableWaterQualityQuestionnaire
       - Questionnaire/MR087SEVAPrebreathQuestionnaire
-      - Questionnaire/MR092LSPEProtocolQuestionnaire
-      - Questionnaire/MR093LRadiationContingencyQuestionnaire
+      - Questionnaire/MR092LRadDetectorQuestionnaire
+      - Questionnaire/MR093LIVTEPCQuestionnaire
       - Questionnaire/TraumaEFASTQuestionnaire
       - StructureDefinition/gimbal-screening
       - StructureDefinition/mrid-discipline
       - StructureDefinition/mrid-document-number
       - StructureDefinition/mrid-flight-duration
       - StructureDefinition/mrid-frequency
-      - StructureDefinition/mrid-launch-context
       - StructureDefinition/mrid-questionnaire
       - StructureDefinition/mrid-sponsor
       - ValueSet/behavioral-readiness-vs
@@ -428,8 +425,6 @@ groups:
       - ValueSet/fitness-assessment-result-vs
       - ValueSet/gimbal-contraindicated-conditions-vs
       - ValueSet/iss-crewmember-type-vs
-      - ValueSet/mrid-launch-context-name-vs
-      - ValueSet/mrid-launch-context-type-vs
       - ValueSet/nasa-cardiovascular-equipment-vs
       - ValueSet/nasa-data-archive-vs
       - ValueSet/nasa-exercise-equipment-vs

@@ -1,4 +1,4 @@
-# Earth-Moon L4/L5 Stations - Aerospace Medicine Implementation Guide v0.8.1
+# Earth-Moon L4/L5 Stations - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

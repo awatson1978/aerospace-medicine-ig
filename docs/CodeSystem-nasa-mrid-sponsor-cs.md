@@ -1,4 +1,4 @@
-# NASA MRID Sponsor Organizations - Aerospace Medicine Implementation Guide v0.8.1
+# NASA MRID Sponsor Organizations - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs | *Version*:0.8.1 |
-| Active as of 2026-12-07 | *Computable Name*:NASAMRIDSponsorCS |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs | *Version*:0.8.2 |
+| Active as of 2026-12-08 | *Computable Name*:NASAMRIDSponsorCS |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
@@ -28,12 +28,12 @@ Organizations that sponsor medical requirements within NASA's Medical Requiremen
   "resourceType" : "CodeSystem",
   "id" : "nasa-mrid-sponsor-cs",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "NASAMRIDSponsorCS",
   "title" : "NASA MRID Sponsor Organizations",
   "status" : "active",
   "experimental" : true,
-  "date" : "2026-12-07T22:15:53-07:00",
+  "date" : "2026-12-08T08:07:57-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -59,7 +59,7 @@ Organizations that sponsor medical requirements within NASA's Medical Requiremen
   "copyright" : "Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124.",
   "caseSensitive" : true,
   "content" : "complete",
-  "count" : 7,
+  "count" : 8,
   "concept" : [
     {
       "code" : "medical-operations",
@@ -95,6 +95,11 @@ Organizations that sponsor medical requirements within NASA's Medical Requiremen
       "code" : "ascr",
       "display" : "Astronaut Strength Conditioning and Rehabilitation",
       "definition" : "NASA ASCR team responsible for fitness assessment and rehabilitation."
+    },
+    {
+      "code" : "space-medicine",
+      "display" : "Space Medicine",
+      "definition" : "NASA Space Medicine organization sponsoring behavioral and cognitive medical requirements."
     }
   ]
 }

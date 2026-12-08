@@ -1,4 +1,4 @@
-# NASA Medical Personnel Roles - Aerospace Medicine Implementation Guide v0.8.1
+# NASA Medical Personnel Roles - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-medical-roles-cs | *Version*:0.8.1 |
-| Active as of 2026-12-07 | *Computable Name*:NASAMedicalRolesCS |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-medical-roles-cs | *Version*:0.8.2 |
+| Active as of 2026-12-08 | *Computable Name*:NASAMedicalRolesCS |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
@@ -29,12 +29,12 @@ Personnel roles involved in NASA medical requirements.
   "resourceType" : "CodeSystem",
   "id" : "nasa-medical-roles-cs",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-medical-roles-cs",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "NASAMedicalRolesCS",
   "title" : "NASA Medical Personnel Roles",
   "status" : "active",
   "experimental" : true,
-  "date" : "2026-12-07T22:15:53-07:00",
+  "date" : "2026-12-08T08:07:57-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

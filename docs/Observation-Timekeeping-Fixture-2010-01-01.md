@@ -1,4 +1,4 @@
-# Timekeeping Fixture - 2010-01-01 UTC as Mars time - Aerospace Medicine Implementation Guide v0.8.1
+# Timekeeping Fixture - 2010-01-01 UTC as Mars time - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

@@ -1,15 +1,15 @@
-# MEDB 1.10 Ophthalmologic Examination - Aerospace Medicine Implementation Guide v0.8.1
+# MEDB 1.10 Eye Examinations - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **MEDB 1.10 Ophthalmologic Examination**
+* **MEDB 1.10 Eye Examinations**
 
-## Questionnaire: MEDB 1.10 Ophthalmologic Examination 
+## Questionnaire: MEDB 1.10 Eye Examinations 
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-10-ophthalmologic-exam | *Version*:0.8.1 |
-| Active as of 2017-06-05 | *Computable Name*:MEDB110OphthalmologicExam |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-10-ophthalmologic-exam | *Version*:0.8.2 |
+| Active as of 2017-12-11 | *Computable Name*:MEDB110OphthalmologicExam |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
  
@@ -27,9 +27,30 @@ To assess pre- and postflight ocular status and monitor for Spaceflight Associat
   "resourceType" : "Questionnaire",
   "id" : "MEDB110OphthalmologicExamQuestionnaire",
   "meta" : {
-    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12"
+    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12",
+    "profile" : [
+      "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-questionnaire"
+    ]
   },
   "extension" : [
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-sponsor",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs",
+        "code" : "medical-operations"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-discipline",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-discipline-cs",
+        "code" : "ophthalmology"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-document-number",
+      "valueString" : "MEDB 1.10"
+    },
     {
       "extension" : [
         {
@@ -52,11 +73,11 @@ To assess pre- and postflight ocular status and monitor for Spaceflight Associat
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-10-ophthalmologic-exam",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "MEDB110OphthalmologicExam",
-  "title" : "MEDB 1.10 Ophthalmologic Examination",
+  "title" : "MEDB 1.10 Eye Examinations",
   "status" : "active",
-  "date" : "2017-06-05",
+  "date" : "2017-12-11",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -284,8 +305,8 @@ To assess pre- and postflight ocular status and monitor for Spaceflight Associat
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "79880-1",
-                  "display" : "Visual acuity uncorrected Right eye"
+                  "code" : "79882-7",
+                  "display" : "Visual acuity uncorrected Right eye by Snellen eye chart"
                 }
               ],
               "text" : "Right Eye Uncorrected",
@@ -296,8 +317,8 @@ To assess pre- and postflight ocular status and monitor for Spaceflight Associat
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "79881-9",
-                  "display" : "Visual acuity best corrected Right eye"
+                  "code" : "79880-1",
+                  "display" : "Visual acuity best corrected Right eye by Snellen eye chart"
                 }
               ],
               "text" : "Right Eye Best Corrected",
@@ -308,8 +329,8 @@ To assess pre- and postflight ocular status and monitor for Spaceflight Associat
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "79882-7",
-                  "display" : "Visual acuity uncorrected Left eye"
+                  "code" : "79883-5",
+                  "display" : "Visual acuity uncorrected Left eye by Snellen eye chart"
                 }
               ],
               "text" : "Left Eye Uncorrected",
@@ -320,8 +341,8 @@ To assess pre- and postflight ocular status and monitor for Spaceflight Associat
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "79883-5",
-                  "display" : "Visual acuity best corrected Left eye"
+                  "code" : "79881-9",
+                  "display" : "Visual acuity best corrected Left eye by Snellen eye chart"
                 }
               ],
               "text" : "Left Eye Best Corrected",
@@ -376,8 +397,8 @@ To assess pre- and postflight ocular status and monitor for Spaceflight Associat
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "79893-4",
-                  "display" : "Intraocular pressure of Eye - right"
+                  "code" : "79892-6",
+                  "display" : "Right eye Intraocular pressure"
                 }
               ],
               "text" : "Right Eye IOP (mmHg)",
@@ -388,8 +409,8 @@ To assess pre- and postflight ocular status and monitor for Spaceflight Associat
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "79892-6",
-                  "display" : "Intraocular pressure of Eye - left"
+                  "code" : "79893-4",
+                  "display" : "Left eye Intraocular pressure"
                 }
               ],
               "text" : "Left Eye IOP (mmHg)",

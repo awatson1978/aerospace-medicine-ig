@@ -1,4 +1,4 @@
-# Life Support Systems (ECLSS) Telemetry - Aerospace Medicine Implementation Guide v0.8.1
+# Life Support Systems (ECLSS) Telemetry - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * **Life Support Systems (ECLSS) Telemetry**

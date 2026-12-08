@@ -1,4 +1,4 @@
-# Aerospace Medicine Implementation Guide - Aerospace Medicine Implementation Guide v0.8.1
+# Aerospace Medicine Implementation Guide - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * **Aerospace Medicine Implementation Guide**
@@ -7,8 +7,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth | *Version*:0.8.1 |
-| Draft as of 2026-12-07 | *Computable Name*:AerospaceMedicineIG |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth | *Version*:0.8.2 |
+| Draft as of 2026-12-08 | *Computable Name*:AerospaceMedicineIG |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
 ### Overview
@@ -112,6 +112,7 @@ Significant portions of this Implementation Guide were developed with the assist
 
 * **ChatGPT Deep Research** (OpenAI) — Supplemental research for source validation, cross-referencing, and domain exploration
 * **Claude Code** (Anthropic) — Primary assistant for FHIR resource development, CodeSystem generation, mission architecture research, and technical documentation
+* **Gemini Neon** (Google) — Critical review, sanity checks, detection of typos and miscodings, consistency checks, and general quality control
 
 **LLM-Assisted Activities:**
 
@@ -139,12 +140,12 @@ Significant portions of this Implementation Guide were developed with the assist
   "resourceType" : "ImplementationGuide",
   "id" : "mitre.fhir.spacehealth",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "AerospaceMedicineIG",
   "title" : "Aerospace Medicine Implementation Guide",
   "status" : "draft",
   "experimental" : true,
-  "date" : "2026-12-07T22:15:53-07:00",
+  "date" : "2026-12-08T08:07:57-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -7027,7 +7028,7 @@ Significant portions of this Implementation Guide were developed with the assist
         "reference" : {
           "reference" : "Questionnaire/MEDB110OphthalmologicExamQuestionnaire"
         },
-        "name" : "MEDB 1.10 Ophthalmologic Examination",
+        "name" : "MEDB 1.10 Eye Examinations",
         "description" : "NASA Medical Requirements Integration Document for ophthalmologic examination. Captures comprehensive eye examination data for monitoring Spaceflight Associated Neuro-ocular Syndrome (SANS).",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
@@ -7042,7 +7043,7 @@ Significant portions of this Implementation Guide were developed with the assist
         "reference" : {
           "reference" : "Questionnaire/MEDB111BodyCompositionQuestionnaire"
         },
-        "name" : "MEDB 1.11 Body Composition/DEXA",
+        "name" : "MEDB 1.11 Bone Densitometry",
         "description" : "NASA Medical Requirements Integration Document for body composition assessment using DEXA.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
@@ -7055,9 +7056,9 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MEDB114BodyMassQuestionnaire"
+          "reference" : "Questionnaire/MEDB113BodyMassQuestionnaire"
         },
-        "name" : "MEDB 1.14 Body Mass Measurement",
+        "name" : "MEDB 1.13 Body Mass Measurement",
         "description" : "NASA Medical Requirements Integration Document for body mass measurement tracking.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
@@ -7087,7 +7088,7 @@ Significant portions of this Implementation Guide were developed with the assist
         "reference" : {
           "reference" : "Questionnaire/MEDB18AudiometryQuestionnaire"
         },
-        "name" : "MEDB 1.8 Audiometry",
+        "name" : "MEDB 1.8 Hearing Assessment",
         "description" : "NASA Medical Requirements Integration Document for audiometric assessment. Captures pre- and postflight hearing threshold data to monitor crew hearing status.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
@@ -7117,7 +7118,7 @@ Significant portions of this Implementation Guide were developed with the assist
         "reference" : {
           "reference" : "Questionnaire/MEDB21RoutineLabPanelQuestionnaire"
         },
-        "name" : "MEDB 2.1 Routine Laboratory Panel",
+        "name" : "MEDB 2.1 Laboratory Testing",
         "description" : "NASA Medical Requirements Integration Document for routine laboratory panel. Captures comprehensive blood chemistry, hematology, and urinalysis data for spaceflight crew members.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
@@ -7130,10 +7131,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MEDB22MRSAScreeningQuestionnaire"
+          "reference" : "Questionnaire/MEDB22HpyloriScreeningQuestionnaire"
         },
-        "name" : "MEDB 2.2 MRSA Screening",
-        "description" : "NASA Medical Requirements Integration Document for MRSA screening. Screens crew members for Methicillin-resistant Staphylococcus aureus colonization prior to spaceflight.",
+        "name" : "MEDB 2.2 H. Pylori Testing",
+        "description" : "NASA Medical Requirements Integration Document for Helicobacter pylori screening. Screens crew members for H. pylori infection prior to long-duration spaceflight.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },
@@ -7147,7 +7148,7 @@ Significant portions of this Implementation Guide were developed with the assist
         "reference" : {
           "reference" : "Questionnaire/MEDB23TBTestingQuestionnaire"
         },
-        "name" : "MEDB 2.3 Tuberculosis Testing",
+        "name" : "MEDB 2.3 Tuberculosis",
         "description" : "NASA Medical Requirements Integration Document for tuberculosis screening. Screens crew members for TB infection prior to spaceflight.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
@@ -7160,10 +7161,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MEDB24HpyloriScreeningQuestionnaire"
+          "reference" : "Questionnaire/MEDB24MRSAScreeningQuestionnaire"
         },
-        "name" : "MEDB 2.4 H. pylori Screening",
-        "description" : "NASA Medical Requirements Integration Document for Helicobacter pylori screening. Screens crew members for H. pylori infection prior to long-duration spaceflight.",
+        "name" : "MEDB 2.4 MRSA Nasal Screen and Suppression",
+        "description" : "NASA Medical Requirements Integration Document for MRSA screening. Screens crew members for Methicillin-resistant Staphylococcus aureus colonization prior to spaceflight.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },
@@ -7190,10 +7191,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MEDB51AerobicFitnessQuestionnaire"
+          "reference" : "Questionnaire/MEDB51FunctionalFitnessQuestionnaire"
         },
-        "name" : "MEDB 5.1 Aerobic Fitness Assessment",
-        "description" : "NASA Medical Requirements Integration Document for aerobic fitness assessment. Captures VO2max and related cardiovascular fitness data for spaceflight crew members.",
+        "name" : "MEDB 5.1 Functional Fitness Assessments",
+        "description" : "NASA Medical Requirements Integration Document for pre- and postflight Functional Fitness Assessments (JSC 28913 / MR078L). Assesses skeletal muscle strength, endurance, flexibility, agility, balance, and hand grip to guide physical training and evaluate countermeasure response.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },
@@ -7205,10 +7206,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MEDB52StrengthAssessmentQuestionnaire"
+          "reference" : "Questionnaire/MEDB52OnOrbitStrengthConditioningQuestionnaire"
         },
-        "name" : "MEDB 5.2 Strength Assessment",
-        "description" : "NASA Medical Requirements Integration Document for muscle strength assessment. Captures isokinetic and isometric strength data for spaceflight crew members.",
+        "name" : "MEDB 5.2 On-Orbit Strength & Conditioning Monitoring",
+        "description" : "NASA Medical Requirements Integration Document for On-Orbit Strength and Conditioning Monitoring (JSC 28913 / MR082L). Records exercise prescriptions and in-flight adherence across T2, CEVIS, and ARED hardware with biweekly reports to the crew surgeon.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },
@@ -7220,10 +7221,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MEDB53ExercisePrescriptionQuestionnaire"
+          "reference" : "Questionnaire/MEDB53IsokineticTestingQuestionnaire"
         },
-        "name" : "MEDB 5.3 Exercise Prescription",
-        "description" : "NASA Medical Requirements Integration Document for exercise prescription. Documents in-flight exercise countermeasures protocol and adherence.",
+        "name" : "MEDB 5.3 Isokinetic Testing",
+        "description" : "NASA Medical Requirements Integration Document for pre- and postflight Isokinetic Testing (JSC 28913 / MR079L). Measures concentric and eccentric peak torque (strength) and total work (endurance) of knee, ankle, and trunk muscle groups.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },
@@ -7237,7 +7238,7 @@ Significant portions of this Implementation Guide were developed with the assist
         "reference" : {
           "reference" : "Questionnaire/MEDB61EVAMedicalRequirementsQuestionnaire"
         },
-        "name" : "MEDB 6.1 EVA Medical Requirements",
+        "name" : "MEDB 6.1 and 6.2 EVA Medical Monitoring",
         "description" : "NASA Medical Requirements Integration Document for EVA medical requirements. Documents medical clearance, prebreathe protocol, and health monitoring for extravehicular activities.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
@@ -7265,10 +7266,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MEDB74CrewDynamicsQuestionnaire"
+          "reference" : "Questionnaire/MEDB74CognitiveAssessmentQuestionnaire"
         },
-        "name" : "MEDB 7.4 Crew Dynamics Assessment",
-        "description" : "NASA Medical Requirements Integration Document for crew dynamics assessment. Evaluates crew cohesion, interpersonal relationships, team functioning, and conflict management throughout mission phases.",
+        "name" : "MEDB 7.4 Cognitive Assessment",
+        "description" : "NASA Medical Requirements Integration Document for Cognitive Assessment using WinSCAT (JSC 28913). Evaluates memory, attention, reasoning, and spatial processing for routine in-flight baseline and contingency events (head injury, CNS DCS, atmosphere contamination, high CO2).",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },
@@ -7280,10 +7281,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MEDB75FamilySupportQuestionnaire"
+          "reference" : "Questionnaire/MEDB75BehavioralObservationQuestionnaire"
         },
-        "name" : "MEDB 7.5 Family Support Evaluation",
-        "description" : "NASA Medical Requirements Integration Document for family support evaluation. Assesses family support systems, identifies needs, and coordinates support services throughout mission phases.",
+        "name" : "MEDB 7.5 Behavioral Observation of Training",
+        "description" : "NASA Medical Requirements Integration Document for Behavioral Observation of Training (JSC 28913). Documents BHP specialist observations of preflight field training and simulations to optimize individual behavior and team performance and establish in-flight consultation baselines.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },
@@ -7609,10 +7610,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MR008LMedicalHardwareMaintenanceQuestionnaire"
+          "reference" : "Questionnaire/MR008LCSACPQuestionnaire"
         },
-        "name" : "MR008L Medical Hardware Maintenance",
-        "description" : "NASA Medical Requirements Integration Document for medical hardware maintenance. Tracks calibration schedules, preventive maintenance, and equipment functionality verification.",
+        "name" : "MR008L Toxicological Assessment Using CSA-CP",
+        "description" : "NASA Medical Requirements Integration Document for Toxicological Assessment Using Compound Specific Analyzer-Combustion Products (CSA-CP) aboard ISS (JSC 28913). Detects and quantifies CO, HCl, and HCN following suspected/confirmed pyrolysis events and guides PPE donning/doffing.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },
@@ -7624,10 +7625,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MR022SAirQualityQuestionnaire"
+          "reference" : "Questionnaire/MR022SShuttleMicrobiologyQuestionnaire"
         },
-        "name" : "MR022S Air Quality Monitoring",
-        "description" : "NASA Medical Requirements Integration Document for atmospheric monitoring. Tracks air quality parameters to ensure crew health and safety.",
+        "name" : "MR022S Shuttle Environmental Microbiology",
+        "description" : "NASA Medical Requirements Integration Document for Shuttle Environmental Microbiology (JSC 28913 / SM-FI-038, <30 days). Quantifies and identifies bacteria and fungi in Shuttle Orbiter air, surfaces, potable water, and food preflight (L-15 to L-10 d) and postflight.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },
@@ -7641,7 +7642,7 @@ Significant portions of this Implementation Guide were developed with the assist
         "reference" : {
           "reference" : "Questionnaire/MR026LReconditioningQuestionnaire"
         },
-        "name" : "MR026L Reconditioning Assessment",
+        "name" : "MR026L Postflight Reconditioning",
         "description" : "NASA Medical Requirements Integration Document for postflight reconditioning. Tracks crew recovery and rehabilitation progress after long-duration spaceflight.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
@@ -7654,10 +7655,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MR032LTelemedicineSetupQuestionnaire"
+          "reference" : "Questionnaire/MR032LPrivateFamilyConferenceQuestionnaire"
         },
-        "name" : "MR032L Telemedicine Setup",
-        "description" : "NASA Medical Requirements Integration Document for telemedicine setup and operations. Configures communication links, verifies equipment, and ensures readiness for remote medical support.",
+        "name" : "MR032L ISS Private Family Conferences (PFCs)",
+        "description" : "NASA Medical Requirements Integration Document for ISS Private Family Conferences (JSC 28913). Tracks weekly (>= 15 min) private, unmonitored two-way voice and video conferences between crewmembers and families, friends, or colleagues.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },
@@ -7669,10 +7670,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MR036LMedicalKitInventoryQuestionnaire"
+          "reference" : "Questionnaire/MR036LGrabSampleContainerQuestionnaire"
         },
-        "name" : "MR036L Medical Kit Inventory",
-        "description" : "NASA Medical Requirements Integration Document for medical kit inventory management. Tracks medical supplies, equipment status, and expiration dates aboard ISS.",
+        "name" : "MR036L Toxicological Assessment Using Grab Sample Container (GSC)",
+        "description" : "NASA Medical Requirements Integration Document for Toxicological Assessment Using Grab Sample Containers (JSC 28913). Assesses volatile organic compound (VOC) accumulation in preflight modules/visiting vehicles and in-flight ISS atmosphere via archive GSC samples.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },
@@ -7684,10 +7685,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MR050LPharmaceuticalManagementQuestionnaire"
+          "reference" : "Questionnaire/MR050LSurfaceSamplerKitQuestionnaire"
         },
-        "name" : "MR050L Pharmaceutical Management",
-        "description" : "NASA Medical Requirements Integration Document for pharmaceutical management aboard ISS. Tracks medication inventory, storage conditions, dispensing, and stability monitoring.",
+        "name" : "MR050L Microbial Analysis of ISS Surfaces (Surface Sampler Kit)",
+        "description" : "NASA Medical Requirements Integration Document for Microbial Analysis of ISS Surfaces Using the Surface Sampler Packet Assembly (JSC 28913). Evaluates interior USOS surfaces for microbial contaminants across preflight, in-flight, and postflight archive samples.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },
@@ -7699,10 +7700,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MR051LWaterQualityQuestionnaire"
+          "reference" : "Questionnaire/MR051LWaterMicrobiologyQuestionnaire"
         },
-        "name" : "MR051L Water Quality Assessment",
-        "description" : "NASA Medical Requirements Integration Document for water quality monitoring. Tracks potable and technical water quality parameters aboard the International Space Station.",
+        "name" : "MR051L Microbial Analysis of ISS Water (EHS Water Kit)",
+        "description" : "NASA Medical Requirements Integration Document for microbial analysis of ISS USOS potable water using the EHS Water Kit (JSC 28913). Detects coliforms and enumerates viable microorganisms across preflight, in-flight, and postflight archive samples.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },
@@ -7714,10 +7715,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MR054LMicrobialMonitoringQuestionnaire"
+          "reference" : "Questionnaire/MR054LPotableWaterQualityQuestionnaire"
         },
-        "name" : "MR054L Microbial Monitoring",
-        "description" : "NASA Medical Requirements Integration Document for microbial monitoring. Tracks microbial populations in air, water, and surfaces aboard ISS.",
+        "name" : "MR054L ISS Potable Water Quality Monitoring",
+        "description" : "NASA Medical Requirements Integration Document for ISS Potable Water Quality Monitoring (JSC 28913). Assesses crew exposure to chemical contaminants and water chemistry parameters in USOS potable water via in-flight analyses and ground analysis of archive samples.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },
@@ -7731,7 +7732,7 @@ Significant portions of this Implementation Guide were developed with the assist
         "reference" : {
           "reference" : "Questionnaire/MR087SEVAPrebreathQuestionnaire"
         },
-        "name" : "MR087S EVA Prebreathe Protocol",
+        "name" : "MR087S EVA Exercise Prebreathe Protocol (Shuttle)",
         "description" : "NASA Medical Requirements Integration Document for EVA prebreathe protocol. Tracks oxygen prebreathe procedures to prevent decompression sickness.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
@@ -7744,10 +7745,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MR092LSPEProtocolQuestionnaire"
+          "reference" : "Questionnaire/MR092LRadDetectorQuestionnaire"
         },
-        "name" : "MR092L Solar Particle Event Protocol",
-        "description" : "NASA Medical Requirements Integration Document for Solar Particle Event protocol. Monitors SPE alerts, coordinates crew protective actions, and tracks exposure during events.",
+        "name" : "MR092L In-flight Radiation Monitoring with Rad Detector",
+        "description" : "NASA Medical Requirements Integration Document for in-flight radiation monitoring using the Radiation Assessment Detector (Rad Detector) for long duration flights. Measures charged particle and neutron fluxes as a function of time, energy, and direction internal to ISS.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },
@@ -7759,10 +7760,10 @@ Significant portions of this Implementation Guide were developed with the assist
           }
         ],
         "reference" : {
-          "reference" : "Questionnaire/MR093LRadiationContingencyQuestionnaire"
+          "reference" : "Questionnaire/MR093LIVTEPCQuestionnaire"
         },
-        "name" : "MR093L Radiation Contingency",
-        "description" : "NASA Medical Requirements Integration Document for radiation contingency events. Documents unexpected radiation events, crew response, and medical assessment.",
+        "name" : "MR093L In-flight Radiation Monitoring with IV-TEPC",
+        "description" : "NASA Medical Requirements Integration Document for in-flight radiation monitoring using the Intravehicular Tissue Equivalent Proportional Counter (IV-TEPC) for long duration flights. Collects lineal energy (y) spectra converted by SRAG to LET spectra and absorbed dose.",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },
@@ -7823,81 +7824,6 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MRID Frequency",
         "description" : "How often this medical requirement applies (e.g., 'Every ISS Increment', 'Annual', 'Per mission')",
-        "exampleBoolean" : false,
-        "groupingId" : "FlightReadiness"
-      },
-      {
-        "extension" : [
-          {
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-            "valueString" : "StructureDefinition:extension"
-          }
-        ],
-        "reference" : {
-          "reference" : "StructureDefinition/mrid-launch-context"
-        },
-        "name" : "MRID Launch Context",
-        "description" : "Context for pre-populating the questionnaire with astronaut/patient reference. Compatible with SDC launchContext pattern.",
-        "exampleBoolean" : false,
-        "groupingId" : "FlightReadiness"
-      },
-      {
-        "extension" : [
-          {
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-            "valueString" : "ValueSet"
-          }
-        ],
-        "reference" : {
-          "reference" : "ValueSet/mrid-launch-context-name-vs"
-        },
-        "name" : "MRID Launch Context Name",
-        "description" : "Names for launch context variables in MRID questionnaires",
-        "exampleBoolean" : false,
-        "groupingId" : "FlightReadiness"
-      },
-      {
-        "extension" : [
-          {
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-            "valueString" : "CodeSystem"
-          }
-        ],
-        "reference" : {
-          "reference" : "CodeSystem/mrid-launch-context-name-cs"
-        },
-        "name" : "MRID Launch Context Name CodeSystem",
-        "description" : "Names for launch context variables",
-        "exampleBoolean" : false,
-        "groupingId" : "FlightReadiness"
-      },
-      {
-        "extension" : [
-          {
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-            "valueString" : "ValueSet"
-          }
-        ],
-        "reference" : {
-          "reference" : "ValueSet/mrid-launch-context-type-vs"
-        },
-        "name" : "MRID Launch Context Type",
-        "description" : "FHIR resource types for launch context in MRID questionnaires",
-        "exampleBoolean" : false,
-        "groupingId" : "FlightReadiness"
-      },
-      {
-        "extension" : [
-          {
-            "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
-            "valueString" : "CodeSystem"
-          }
-        ],
-        "reference" : {
-          "reference" : "CodeSystem/mrid-launch-context-type-cs"
-        },
-        "name" : "MRID Launch Context Type CodeSystem",
-        "description" : "FHIR resource types for launch context",
         "exampleBoolean" : false,
         "groupingId" : "FlightReadiness"
       },

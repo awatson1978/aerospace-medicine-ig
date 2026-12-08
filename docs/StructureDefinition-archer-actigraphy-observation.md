@@ -1,4 +1,4 @@
-# ARCHeR Actigraphy Observation - Aerospace Medicine Implementation Guide v0.8.1
+# ARCHeR Actigraphy Observation - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/archer-actigraphy-observation | *Version*:0.8.1 |
-| Active as of 2026-12-07 | *Computable Name*:ARCHeRActigraphyObservation |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/archer-actigraphy-observation | *Version*:0.8.2 |
+| Active as of 2026-12-08 | *Computable Name*:ARCHeRActigraphyObservation |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-archer-actigraphy-ob
   "resourceType" : "StructureDefinition",
   "id" : "archer-actigraphy-observation",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/archer-actigraphy-observation",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "ARCHeRActigraphyObservation",
   "title" : "ARCHeR Actigraphy Observation",
   "status" : "active",
-  "date" : "2026-12-07T22:15:53-07:00",
+  "date" : "2026-12-08T08:07:57-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

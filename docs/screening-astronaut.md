@@ -1,4 +1,4 @@
-# Astronaut Training - Aerospace Medicine Implementation Guide v0.8.1
+# Astronaut Training - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * **Astronaut Training**

@@ -1,15 +1,15 @@
-# MEDB 2.1 Routine Laboratory Panel - Aerospace Medicine Implementation Guide v0.8.1
+# MEDB 2.1 Laboratory Testing - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **MEDB 2.1 Routine Laboratory Panel**
+* **MEDB 2.1 Laboratory Testing**
 
-## Questionnaire: MEDB 2.1 Routine Laboratory Panel 
+## Questionnaire: MEDB 2.1 Laboratory Testing 
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-1-routine-lab-panel | *Version*:0.8.1 |
-| Active as of 2017-06-05 | *Computable Name*:MEDB21RoutineLabPanel |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-1-routine-lab-panel | *Version*:0.8.2 |
+| Active as of 2018-04-16 | *Computable Name*:MEDB21RoutineLabPanel |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
  
@@ -27,9 +27,30 @@ To assess pre- and postflight clinical laboratory values for comprehensive healt
   "resourceType" : "Questionnaire",
   "id" : "MEDB21RoutineLabPanelQuestionnaire",
   "meta" : {
-    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12"
+    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12",
+    "profile" : [
+      "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-questionnaire"
+    ]
   },
   "extension" : [
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-sponsor",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs",
+        "code" : "medical-operations"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-discipline",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-discipline-cs",
+        "code" : "laboratory"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-document-number",
+      "valueString" : "MEDB 2.1"
+    },
     {
       "extension" : [
         {
@@ -52,11 +73,11 @@ To assess pre- and postflight clinical laboratory values for comprehensive healt
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-1-routine-lab-panel",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "MEDB21RoutineLabPanel",
-  "title" : "MEDB 2.1 Routine Laboratory Panel",
+  "title" : "MEDB 2.1 Laboratory Testing",
   "status" : "active",
-  "date" : "2017-06-05",
+  "date" : "2018-04-16",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -134,7 +155,7 @@ To assess pre- and postflight clinical laboratory values for comprehensive healt
               "valueCoding" : {
                 "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-discipline-cs",
                 "code" : "laboratory",
-                "display" : "Laboratory"
+                "display" : "Laboratory Medicine"
               }
             }
           ],
@@ -143,7 +164,7 @@ To assess pre- and postflight clinical laboratory values for comprehensive healt
               "valueCoding" : {
                 "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-discipline-cs",
                 "code" : "laboratory",
-                "display" : "Laboratory"
+                "display" : "Laboratory Medicine"
               }
             }
           ]
@@ -339,7 +360,7 @@ To assess pre- and postflight clinical laboratory values for comprehensive healt
             {
               "system" : "http://loinc.org",
               "code" : "787-2",
-              "display" : "MCV [Entitic volume] by Automated count"
+              "display" : "MCV [Entitic mean volume] in Red Blood Cells by Automated count"
             }
           ],
           "text" : "MCV (fL)",
@@ -363,7 +384,7 @@ To assess pre- and postflight clinical laboratory values for comprehensive healt
             {
               "system" : "http://loinc.org",
               "code" : "786-4",
-              "display" : "MCHC [Mass/volume] by Automated count"
+              "display" : "MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count"
             }
           ],
           "text" : "MCHC (g/dL)",

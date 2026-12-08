@@ -1,4 +1,4 @@
-# Dried Blood Spot Specimen with Biobank Metadata - Aerospace Medicine Implementation Guide v0.8.1
+# Dried Blood Spot Specimen with Biobank Metadata - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

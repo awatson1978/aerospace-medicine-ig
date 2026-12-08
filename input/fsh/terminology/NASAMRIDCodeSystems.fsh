@@ -15,7 +15,7 @@ CodeSystem: NASAMRIDSponsorCS
 Id: nasa-mrid-sponsor-cs
 Title: "NASA MRID Sponsor Organizations"
 Description: "Organizations that sponsor medical requirements within NASA's Medical Requirements Integration Documents."
-* ^count = 7
+* ^count = 8
 
 * ^status = #active
 * ^experimental = true
@@ -36,6 +36,8 @@ Description: "Organizations that sponsor medical requirements within NASA's Medi
     "NASA Flight Medicine responsible for clinical care during missions."
 * #ascr "Astronaut Strength Conditioning and Rehabilitation"
     "NASA ASCR team responsible for fitness assessment and rehabilitation."
+* #space-medicine "Space Medicine"
+    "NASA Space Medicine organization sponsoring behavioral and cognitive medical requirements."
 
 
 // ---------------------------------------------------------
@@ -162,7 +164,7 @@ CodeSystem: NASAMedicalHardwareCS
 Id: nasa-medical-hardware-cs
 Title: "NASA Medical Hardware"
 Description: "Medical equipment and hardware used in NASA medical requirements."
-* ^count = 25
+* ^count = 31
 
 * ^status = #active
 * ^experimental = true
@@ -232,6 +234,18 @@ Description: "Medical equipment and hardware used in NASA medical requirements."
     "Kit for collecting potable water samples."
 * #surface-swab-kit "Surface Swab Collection Kit"
     "Kit for collecting surface microbial samples."
+* #csa-cp "Compound Specific Analyzer - Combustion Products"
+    "Portable analyzer measuring CO, HCl, and HCN combustion products aboard ISS (MR008L)."
+* #gsc "Grab Sample Container"
+    "Evacuated canister for archiving ISS cabin air volatile organic compound samples (MR036L)."
+* #rad-detector "Radiation Assessment Detector (Rad Detector)"
+    "Active charged-particle and neutron detector for ISS internal radiation monitoring (MR092L)."
+* #isokinetic-dynamometer "Isokinetic Dynamometer"
+    "Clinical dynamometer for pre- and postflight concentric/eccentric torque and endurance testing (MEDB 5.3)."
+* #winscat "WinSCAT Cognitive Assessment Software"
+    "Windows Spaceflight Cognitive Assessment Tool running on Station Support Computer (MEDB 7.4)."
+* #ehs-water-kit "EHS Water Kit"
+    "Environmental Health System kit for ISS potable water microbial and chemical analysis (MR051L/MR054L)."
 
 
 // ---------------------------------------------------------

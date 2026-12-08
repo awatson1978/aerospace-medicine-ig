@@ -1,15 +1,15 @@
-# MEDB 2.3 Tuberculosis Testing - Aerospace Medicine Implementation Guide v0.8.1
+# MEDB 2.3 Tuberculosis - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **MEDB 2.3 Tuberculosis Testing**
+* **MEDB 2.3 Tuberculosis**
 
-## Questionnaire: MEDB 2.3 Tuberculosis Testing 
+## Questionnaire: MEDB 2.3 Tuberculosis 
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-3-tb-testing | *Version*:0.8.1 |
-| Active as of 2017-06-05 | *Computable Name*:MEDB23TBTesting |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-3-tb-testing | *Version*:0.8.2 |
+| Active as of 2012-09-06 | *Computable Name*:MEDB23TBTesting |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
  
@@ -27,9 +27,30 @@ To screen crew members for tuberculosis infection prior to spaceflight
   "resourceType" : "Questionnaire",
   "id" : "MEDB23TBTestingQuestionnaire",
   "meta" : {
-    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12"
+    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12",
+    "profile" : [
+      "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-questionnaire"
+    ]
   },
   "extension" : [
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-sponsor",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs",
+        "code" : "medical-operations"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-discipline",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-discipline-cs",
+        "code" : "laboratory"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-document-number",
+      "valueString" : "MEDB 2.3"
+    },
     {
       "extension" : [
         {
@@ -52,11 +73,11 @@ To screen crew members for tuberculosis infection prior to spaceflight
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-3-tb-testing",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "MEDB23TBTesting",
-  "title" : "MEDB 2.3 Tuberculosis Testing",
+  "title" : "MEDB 2.3 Tuberculosis",
   "status" : "active",
-  "date" : "2017-06-05",
+  "date" : "2012-09-06",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -139,7 +160,7 @@ To screen crew members for tuberculosis infection prior to spaceflight
           "type" : "string",
           "initial" : [
             {
-              "valueString" : "All flights"
+              "valueString" : ">= 30 days"
             }
           ]
         }
@@ -203,7 +224,7 @@ To screen crew members for tuberculosis infection prior to spaceflight
             {
               "system" : "http://loinc.org",
               "code" : "71773-6",
-              "display" : "Mycobacterium tuberculosis stimulated gamma interferon [Presence] in Blood"
+              "display" : "Mycobacterium tuberculosis stimulated gamma interferon [Interpretation] in Blood Qualitative"
             }
           ],
           "text" : "Test Result",

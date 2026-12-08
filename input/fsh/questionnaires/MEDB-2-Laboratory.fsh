@@ -25,17 +25,18 @@ Alias: $ucum = http://unitsofmeasure.org
 // ============================================================================
 
 Instance: MEDB21RoutineLabPanelQuestionnaire
-InstanceOf: Questionnaire
-Title: "MEDB 2.1 Routine Laboratory Panel"
+InstanceOf: MRIDQuestionnaire
+Title: "MEDB 2.1 Laboratory Testing"
 Description: "NASA Medical Requirements Integration Document for routine laboratory panel. Captures comprehensive blood chemistry, hematology, and urinalysis data for spaceflight crew members."
 Usage: #definition
+* insert MRIDMetadata("MEDB 2.1", medical-operations, laboratory)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
 * url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-1-routine-lab-panel"
 * version = "1.0.0"
 * name = "MEDB21RoutineLabPanel"
 * status = #active
-* date = "2017-06-05"
+* date = "2018-04-16"
 * publisher = "NASA Medical Operations"
 * contact.name = "Medical Operations"
 
@@ -76,8 +77,8 @@ Usage: #definition
 * item[0].item[2].type = #choice
 * item[0].item[2].required = true
 * item[0].item[2].readOnly = true
-* item[0].item[2].initial.valueCoding = $nasa-discipline#laboratory "Laboratory"
-* item[0].item[2].answerOption[0].valueCoding = $nasa-discipline#laboratory "Laboratory"
+* item[0].item[2].initial.valueCoding = $nasa-discipline#laboratory "Laboratory Medicine"
+* item[0].item[2].answerOption[0].valueCoding = $nasa-discipline#laboratory "Laboratory Medicine"
 
 * item[0].item[3].linkId = "overview.purpose"
 * item[0].item[3].text = "Purpose/Objectives"
@@ -178,7 +179,7 @@ Usage: #definition
 * item[3].item[4].linkId = "preflight-cbc.mcv"
 * item[3].item[4].text = "MCV (fL)"
 * item[3].item[4].type = #decimal
-* item[3].item[4].code = $loinc#787-2 "MCV [Entitic volume] by Automated count"
+* item[3].item[4].code = $loinc#787-2 "MCV [Entitic mean volume] in Red Blood Cells by Automated count"
 
 * item[3].item[5].linkId = "preflight-cbc.mch"
 * item[3].item[5].text = "MCH (pg)"
@@ -188,7 +189,7 @@ Usage: #definition
 * item[3].item[6].linkId = "preflight-cbc.mchc"
 * item[3].item[6].text = "MCHC (g/dL)"
 * item[3].item[6].type = #decimal
-* item[3].item[6].code = $loinc#786-4 "MCHC [Mass/volume] by Automated count"
+* item[3].item[6].code = $loinc#786-4 "MCHC [Entitic Mass/volume] in Red Blood Cells by Automated count"
 
 * item[3].item[7].linkId = "preflight-cbc.platelets"
 * item[3].item[7].text = "Platelets (10^3/uL)"
@@ -391,24 +392,25 @@ Usage: #definition
 
 
 // ============================================================================
-// MEDB 2.2 MRSA Screening Questionnaire
+// MEDB 2.4 MRSA Nasal Screen and Suppression Questionnaire
 // ============================================================================
-// Source: MEDB 2.2 MRSA Screening
+// Source: MEDB 2.4 MRSA Screening
 // Purpose: Screen for Methicillin-resistant Staphylococcus aureus colonization
 // ============================================================================
 
-Instance: MEDB22MRSAScreeningQuestionnaire
-InstanceOf: Questionnaire
-Title: "MEDB 2.2 MRSA Screening"
+Instance: MEDB24MRSAScreeningQuestionnaire
+InstanceOf: MRIDQuestionnaire
+Title: "MEDB 2.4 MRSA Nasal Screen and Suppression"
 Description: "NASA Medical Requirements Integration Document for MRSA screening. Screens crew members for Methicillin-resistant Staphylococcus aureus colonization prior to spaceflight."
 Usage: #definition
+* insert MRIDMetadata("MEDB 2.4", medical-operations, laboratory)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
-* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-2-mrsa-screening"
+* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-4-mrsa-screening"
 * version = "1.0.0"
-* name = "MEDB22MRSAScreening"
+* name = "MEDB24MRSAScreening"
 * status = #active
-* date = "2017-06-05"
+* date = "2018-04-16"
 * publisher = "NASA Medical Operations"
 * contact.name = "Environmental Health System"
 
@@ -434,23 +436,23 @@ Usage: #definition
 * item[0].item[0].text = "MRID Number and Title"
 * item[0].item[0].type = #string
 * item[0].item[0].readOnly = true
-* item[0].item[0].initial.valueString = "MEDB 2.2 MRSA Screening"
+* item[0].item[0].initial.valueString = "MEDB 2.4 Methicillin Resistant Staphylococcus aureus (MRSA) Nasal Screen and Suppression"
 
 * item[0].item[1].linkId = "overview.sponsor"
 * item[0].item[1].text = "Sponsor"
 * item[0].item[1].type = #choice
 * item[0].item[1].required = true
 * item[0].item[1].readOnly = true
-* item[0].item[1].initial.valueCoding = $nasa-sponsor#environmental-health "Environmental Health System"
-* item[0].item[1].answerOption[0].valueCoding = $nasa-sponsor#environmental-health "Environmental Health System"
+* item[0].item[1].initial.valueCoding = $nasa-sponsor#medical-operations "Medical Operations"
+* item[0].item[1].answerOption[0].valueCoding = $nasa-sponsor#medical-operations "Medical Operations"
 
 * item[0].item[2].linkId = "overview.discipline"
 * item[0].item[2].text = "Discipline"
 * item[0].item[2].type = #choice
 * item[0].item[2].required = true
 * item[0].item[2].readOnly = true
-* item[0].item[2].initial.valueCoding = $nasa-discipline#laboratory "Laboratory"
-* item[0].item[2].answerOption[0].valueCoding = $nasa-discipline#laboratory "Laboratory"
+* item[0].item[2].initial.valueCoding = $nasa-discipline#laboratory "Laboratory Medicine"
+* item[0].item[2].answerOption[0].valueCoding = $nasa-discipline#laboratory "Laboratory Medicine"
 
 * item[0].item[3].linkId = "overview.purpose"
 * item[0].item[3].text = "Purpose/Objectives"
@@ -462,7 +464,7 @@ Usage: #definition
 * item[0].item[4].text = "Flight Duration"
 * item[0].item[4].type = #string
 * item[0].item[4].required = true
-* item[0].item[4].initial.valueString = "All flights"
+* item[0].item[4].initial.valueString = ">= 30 days"
 
 // GROUP 2: PREFLIGHT TRAINING (N/A)
 * item[1].linkId = "preflight-training"
@@ -512,7 +514,7 @@ Usage: #definition
 * item[3].item[1].linkId = "mrsa-results.result"
 * item[3].item[1].text = "MRSA Result"
 * item[3].item[1].type = #choice
-* item[3].item[1].code = $loinc#42720-2 "MRSA DNA [Presence] in Nose by NAA with probe detection"
+* item[3].item[1].code = $loinc#13317-3 "Methicillin resistant Staphylococcus aureus [Presence] in Specimen by Organism specific culture"
 * item[3].item[1].answerOption[0].valueCoding = $sct#260385009 "Negative"
 * item[3].item[1].answerOption[1].valueCoding = $sct#10828004 "Positive"
 * item[3].item[1].answerOption[2].valueCoding = $sct#419984006 "Inconclusive"
@@ -585,17 +587,18 @@ Usage: #definition
 // ============================================================================
 
 Instance: MEDB23TBTestingQuestionnaire
-InstanceOf: Questionnaire
-Title: "MEDB 2.3 Tuberculosis Testing"
+InstanceOf: MRIDQuestionnaire
+Title: "MEDB 2.3 Tuberculosis"
 Description: "NASA Medical Requirements Integration Document for tuberculosis screening. Screens crew members for TB infection prior to spaceflight."
 Usage: #definition
+* insert MRIDMetadata("MEDB 2.3", medical-operations, laboratory)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
 * url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-3-tb-testing"
 * version = "1.0.0"
 * name = "MEDB23TBTesting"
 * status = #active
-* date = "2017-06-05"
+* date = "2012-09-06"
 * publisher = "NASA Medical Operations"
 
 * jurisdiction = urn:iso:std:iso:3166#US "United States of America"
@@ -638,7 +641,7 @@ Usage: #definition
 * item[0].item[3].linkId = "overview.flight-duration"
 * item[0].item[3].text = "Flight Duration"
 * item[0].item[3].type = #string
-* item[0].item[3].initial.valueString = "All flights"
+* item[0].item[3].initial.valueString = ">= 30 days"
 
 // GROUP 2: PREFLIGHT
 * item[1].linkId = "preflight-activities"
@@ -675,7 +678,7 @@ Usage: #definition
 * item[2].item[1].linkId = "tb-results.result"
 * item[2].item[1].text = "Test Result"
 * item[2].item[1].type = #choice
-* item[2].item[1].code = $loinc#71773-6 "Mycobacterium tuberculosis stimulated gamma interferon [Presence] in Blood"
+* item[2].item[1].code = $loinc#71773-6 "Mycobacterium tuberculosis stimulated gamma interferon [Interpretation] in Blood Qualitative"
 * item[2].item[1].answerOption[0].valueCoding = $sct#260385009 "Negative"
 * item[2].item[1].answerOption[1].valueCoding = $sct#10828004 "Positive"
 * item[2].item[1].answerOption[2].valueCoding = $sct#419984006 "Inconclusive"
@@ -724,21 +727,22 @@ Usage: #definition
 
 
 // ============================================================================
-// MEDB 2.4 H. pylori Screening Questionnaire
+// MEDB 2.2 H. Pylori Testing Questionnaire
 // ============================================================================
 
-Instance: MEDB24HpyloriScreeningQuestionnaire
-InstanceOf: Questionnaire
-Title: "MEDB 2.4 H. pylori Screening"
+Instance: MEDB22HpyloriScreeningQuestionnaire
+InstanceOf: MRIDQuestionnaire
+Title: "MEDB 2.2 H. Pylori Testing"
 Description: "NASA Medical Requirements Integration Document for Helicobacter pylori screening. Screens crew members for H. pylori infection prior to long-duration spaceflight."
 Usage: #definition
+* insert MRIDMetadata("MEDB 2.2", medical-operations, laboratory)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
-* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-4-hpylori-screening"
+* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-2-hpylori-screening"
 * version = "1.0.0"
-* name = "MEDB24HpyloriScreening"
+* name = "MEDB22HpyloriScreening"
 * status = #active
-* date = "2017-06-05"
+* date = "2012-09-06"
 * publisher = "NASA Medical Operations"
 
 * jurisdiction = urn:iso:std:iso:3166#US "United States of America"
@@ -763,7 +767,7 @@ Usage: #definition
 * item[0].item[0].text = "MRID Number and Title"
 * item[0].item[0].type = #string
 * item[0].item[0].readOnly = true
-* item[0].item[0].initial.valueString = "MEDB 2.4 H. pylori Screening"
+* item[0].item[0].initial.valueString = "MEDB 2.2 H. Pylori Testing"
 
 * item[0].item[1].linkId = "overview.sponsor"
 * item[0].item[1].text = "Sponsor"
@@ -818,7 +822,6 @@ Usage: #definition
 * item[2].item[1].linkId = "hpylori-results.result"
 * item[2].item[1].text = "Test Result"
 * item[2].item[1].type = #choice
-* item[2].item[1].code = $loinc#17780-8 "Helicobacter pylori Ab [Presence] in Serum"
 * item[2].item[1].answerOption[0].valueCoding = $sct#260385009 "Negative"
 * item[2].item[1].answerOption[1].valueCoding = $sct#10828004 "Positive"
 * item[2].item[1].answerOption[2].valueCoding = $sct#419984006 "Inconclusive"

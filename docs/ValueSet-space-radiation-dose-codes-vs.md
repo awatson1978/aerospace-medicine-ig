@@ -1,4 +1,4 @@
-# Space Radiation Dose Measurement Codes - Aerospace Medicine Implementation Guide v0.8.1
+# Space Radiation Dose Measurement Codes - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/space-radiation-dose-codes-vs | *Version*:0.8.1 |
-| Active as of 2026-12-07 | *Computable Name*:SpaceRadiationDoseCodesVS |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/space-radiation-dose-codes-vs | *Version*:0.8.2 |
+| Active as of 2026-12-08 | *Computable Name*:SpaceRadiationDoseCodesVS |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
@@ -47,12 +47,12 @@ Codes for radiation dose measurements in space environments: LOINC total-dose an
   "resourceType" : "ValueSet",
   "id" : "space-radiation-dose-codes-vs",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/space-radiation-dose-codes-vs",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "SpaceRadiationDoseCodesVS",
   "title" : "Space Radiation Dose Measurement Codes",
   "status" : "active",
   "experimental" : true,
-  "date" : "2026-12-07T22:15:53-07:00",
+  "date" : "2026-12-08T08:07:57-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

@@ -1,4 +1,4 @@
-# Device - Smart Clothing - Aerospace Medicine Implementation Guide v0.8.1
+# Device - Smart Clothing - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

@@ -1,4 +1,4 @@
-# Mars Time Coordinate - Aerospace Medicine Implementation Guide v0.8.1
+# Mars Time Coordinate - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mars-time-coordinate | *Version*:0.8.1 |
-| Active as of 2026-12-07 | *Computable Name*:MarsTimeCoordinate |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mars-time-coordinate | *Version*:0.8.2 |
+| Active as of 2026-12-08 | *Computable Name*:MarsTimeCoordinate |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
 The Mars Sol Date of the instant recorded in the FHIR dateTime or instant that carries this extension, with an optional clock readout. An alternate representation of the same physical instant; it never replaces the native FHIR value. Clock readouts are derived from marsSolDate and are for display only.
@@ -46,11 +46,11 @@ Other representations of profile: [CSV](StructureDefinition-mars-time-coordinate
   "resourceType" : "StructureDefinition",
   "id" : "mars-time-coordinate",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mars-time-coordinate",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "MarsTimeCoordinate",
   "title" : "Mars Time Coordinate",
   "status" : "active",
-  "date" : "2026-12-07T22:15:53-07:00",
+  "date" : "2026-12-08T08:07:57-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

@@ -1,15 +1,15 @@
-# MR087S EVA Prebreathe Protocol - Aerospace Medicine Implementation Guide v0.8.1
+# MR087S EVA Exercise Prebreathe Protocol (Shuttle) - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **MR087S EVA Prebreathe Protocol**
+* **MR087S EVA Exercise Prebreathe Protocol (Shuttle)**
 
-## Questionnaire: MR087S EVA Prebreathe Protocol 
+## Questionnaire: MR087S EVA Exercise Prebreathe Protocol (Shuttle) 
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr087s-eva-prebreathe | *Version*:0.8.1 |
-| Active as of 2017-06-05 | *Computable Name*:MR087SEVAPrebreathe |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr087s-eva-prebreathe | *Version*:0.8.2 |
+| Active as of 1969-12-31 | *Computable Name*:MR087SEVAPrebreathe |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
  
@@ -27,9 +27,30 @@ To document execution of EVA prebreathe protocol for decompression sickness prev
   "resourceType" : "Questionnaire",
   "id" : "MR087SEVAPrebreathQuestionnaire",
   "meta" : {
-    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12"
+    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12",
+    "profile" : [
+      "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-questionnaire"
+    ]
   },
   "extension" : [
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-sponsor",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs",
+        "code" : "medical-operations"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-discipline",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-discipline-cs",
+        "code" : "eva-medical"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-document-number",
+      "valueString" : "MR087S"
+    },
     {
       "extension" : [
         {
@@ -52,11 +73,11 @@ To document execution of EVA prebreathe protocol for decompression sickness prev
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr087s-eva-prebreathe",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "MR087SEVAPrebreathe",
-  "title" : "MR087S EVA Prebreathe Protocol",
+  "title" : "MR087S EVA Exercise Prebreathe Protocol (Shuttle)",
   "status" : "active",
-  "date" : "2017-06-05",
+  "date" : "2002",
   "publisher" : "MITRE",
   "contact" : [
     {

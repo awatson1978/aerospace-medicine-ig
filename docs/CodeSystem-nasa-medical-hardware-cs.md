@@ -1,4 +1,4 @@
-# NASA Medical Hardware - Aerospace Medicine Implementation Guide v0.8.1
+# NASA Medical Hardware - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-medical-hardware-cs | *Version*:0.8.1 |
-| Active as of 2026-12-07 | *Computable Name*:NASAMedicalHardwareCS |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-medical-hardware-cs | *Version*:0.8.2 |
+| Active as of 2026-12-08 | *Computable Name*:NASAMedicalHardwareCS |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
@@ -31,12 +31,12 @@ Medical equipment and hardware used in NASA medical requirements.
   "resourceType" : "CodeSystem",
   "id" : "nasa-medical-hardware-cs",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-medical-hardware-cs",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "NASAMedicalHardwareCS",
   "title" : "NASA Medical Hardware",
   "status" : "active",
   "experimental" : true,
-  "date" : "2026-12-07T22:15:53-07:00",
+  "date" : "2026-12-08T08:07:57-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -62,7 +62,7 @@ Medical equipment and hardware used in NASA medical requirements.
   "copyright" : "Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124.",
   "caseSensitive" : true,
   "content" : "complete",
-  "count" : 25,
+  "count" : 31,
   "concept" : [
     {
       "code" : "cpd",
@@ -188,6 +188,36 @@ Medical equipment and hardware used in NASA medical requirements.
       "code" : "surface-swab-kit",
       "display" : "Surface Swab Collection Kit",
       "definition" : "Kit for collecting surface microbial samples."
+    },
+    {
+      "code" : "csa-cp",
+      "display" : "Compound Specific Analyzer - Combustion Products",
+      "definition" : "Portable analyzer measuring CO, HCl, and HCN combustion products aboard ISS (MR008L)."
+    },
+    {
+      "code" : "gsc",
+      "display" : "Grab Sample Container",
+      "definition" : "Evacuated canister for archiving ISS cabin air volatile organic compound samples (MR036L)."
+    },
+    {
+      "code" : "rad-detector",
+      "display" : "Radiation Assessment Detector (Rad Detector)",
+      "definition" : "Active charged-particle and neutron detector for ISS internal radiation monitoring (MR092L)."
+    },
+    {
+      "code" : "isokinetic-dynamometer",
+      "display" : "Isokinetic Dynamometer",
+      "definition" : "Clinical dynamometer for pre- and postflight concentric/eccentric torque and endurance testing (MEDB 5.3)."
+    },
+    {
+      "code" : "winscat",
+      "display" : "WinSCAT Cognitive Assessment Software",
+      "definition" : "Windows Spaceflight Cognitive Assessment Tool running on Station Support Computer (MEDB 7.4)."
+    },
+    {
+      "code" : "ehs-water-kit",
+      "display" : "EHS Water Kit",
+      "definition" : "Environmental Health System kit for ISS potable water microbial and chemical analysis (MR051L/MR054L)."
     }
   ]
 }

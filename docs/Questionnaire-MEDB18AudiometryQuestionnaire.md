@@ -1,15 +1,15 @@
-# MEDB 1.8 Audiometry - Aerospace Medicine Implementation Guide v0.8.1
+# MEDB 1.8 Hearing Assessment - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **MEDB 1.8 Audiometry**
+* **MEDB 1.8 Hearing Assessment**
 
-## Questionnaire: MEDB 1.8 Audiometry 
+## Questionnaire: MEDB 1.8 Hearing Assessment 
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-8-audiometry | *Version*:0.8.1 |
-| Active as of 2017-06-05 | *Computable Name*:MEDB18Audiometry |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-8-audiometry | *Version*:0.8.2 |
+| Active as of 2021-02-08 | *Computable Name*:MEDB18Audiometry |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
  
@@ -27,9 +27,30 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
   "resourceType" : "Questionnaire",
   "id" : "MEDB18AudiometryQuestionnaire",
   "meta" : {
-    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12"
+    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12",
+    "profile" : [
+      "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-questionnaire"
+    ]
   },
   "extension" : [
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-sponsor",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs",
+        "code" : "medical-operations"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-discipline",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-discipline-cs",
+        "code" : "audiology"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-document-number",
+      "valueString" : "MEDB 1.8"
+    },
     {
       "extension" : [
         {
@@ -52,11 +73,11 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-8-audiometry",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "MEDB18Audiometry",
-  "title" : "MEDB 1.8 Audiometry",
+  "title" : "MEDB 1.8 Hearing Assessment",
   "status" : "active",
-  "date" : "2017-06-05",
+  "date" : "2021-02-08",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -309,7 +330,7 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "89024-4",
+                  "code" : "89025-1",
                   "display" : "Hearing threshold Ear - right --500 Hz"
                 }
               ],
@@ -321,7 +342,7 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "89023-6",
+                  "code" : "89017-8",
                   "display" : "Hearing threshold Ear - right --1000 Hz"
                 }
               ],
@@ -333,7 +354,7 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "89022-8",
+                  "code" : "89019-4",
                   "display" : "Hearing threshold Ear - right --2000 Hz"
                 }
               ],
@@ -357,7 +378,7 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "89020-2",
+                  "code" : "89023-6",
                   "display" : "Hearing threshold Ear - right --4000 Hz"
                 }
               ],
@@ -369,7 +390,7 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "89019-4",
+                  "code" : "89027-7",
                   "display" : "Hearing threshold Ear - right --6000 Hz"
                 }
               ],
@@ -381,7 +402,7 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "89018-6",
+                  "code" : "89029-3",
                   "display" : "Hearing threshold Ear - right --8000 Hz"
                 }
               ],
@@ -400,7 +421,7 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "89017-8",
+                  "code" : "89024-4",
                   "display" : "Hearing threshold Ear - left --500 Hz"
                 }
               ],
@@ -424,7 +445,7 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "89015-2",
+                  "code" : "89018-6",
                   "display" : "Hearing threshold Ear - left --2000 Hz"
                 }
               ],
@@ -436,7 +457,7 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "89014-5",
+                  "code" : "89020-2",
                   "display" : "Hearing threshold Ear - left --3000 Hz"
                 }
               ],
@@ -448,7 +469,7 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "89013-7",
+                  "code" : "89022-8",
                   "display" : "Hearing threshold Ear - left --4000 Hz"
                 }
               ],
@@ -460,7 +481,7 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "89012-9",
+                  "code" : "89026-9",
                   "display" : "Hearing threshold Ear - left --6000 Hz"
                 }
               ],
@@ -472,7 +493,7 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "89011-1",
+                  "code" : "89028-5",
                   "display" : "Hearing threshold Ear - left --8000 Hz"
                 }
               ],
@@ -571,7 +592,7 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
               "code" : [
                 {
                   "system" : "http://loinc.org",
-                  "code" : "89024-4",
+                  "code" : "89025-1",
                   "display" : "Hearing threshold Ear - right --500 Hz"
                 }
               ],
@@ -580,26 +601,61 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
             },
             {
               "linkId" : "postflight-audiometry-results.right-ear.1000hz",
+              "code" : [
+                {
+                  "system" : "http://loinc.org",
+                  "code" : "89017-8",
+                  "display" : "Hearing threshold Ear - right --1000 Hz"
+                }
+              ],
               "text" : "1000 Hz Threshold (dB HL)",
               "type" : "integer"
             },
             {
               "linkId" : "postflight-audiometry-results.right-ear.2000hz",
+              "code" : [
+                {
+                  "system" : "http://loinc.org",
+                  "code" : "89019-4",
+                  "display" : "Hearing threshold Ear - right --2000 Hz"
+                }
+              ],
               "text" : "2000 Hz Threshold (dB HL)",
               "type" : "integer"
             },
             {
               "linkId" : "postflight-audiometry-results.right-ear.4000hz",
+              "code" : [
+                {
+                  "system" : "http://loinc.org",
+                  "code" : "89023-6",
+                  "display" : "Hearing threshold Ear - right --4000 Hz"
+                }
+              ],
               "text" : "4000 Hz Threshold (dB HL)",
               "type" : "integer"
             },
             {
               "linkId" : "postflight-audiometry-results.right-ear.6000hz",
+              "code" : [
+                {
+                  "system" : "http://loinc.org",
+                  "code" : "89027-7",
+                  "display" : "Hearing threshold Ear - right --6000 Hz"
+                }
+              ],
               "text" : "6000 Hz Threshold (dB HL)",
               "type" : "integer"
             },
             {
               "linkId" : "postflight-audiometry-results.right-ear.8000hz",
+              "code" : [
+                {
+                  "system" : "http://loinc.org",
+                  "code" : "89029-3",
+                  "display" : "Hearing threshold Ear - right --8000 Hz"
+                }
+              ],
               "text" : "8000 Hz Threshold (dB HL)",
               "type" : "integer"
             }
@@ -612,31 +668,73 @@ To assess pre- and postflight hearing thresholds on crew members using pure tone
           "item" : [
             {
               "linkId" : "postflight-audiometry-results.left-ear.500hz",
+              "code" : [
+                {
+                  "system" : "http://loinc.org",
+                  "code" : "89024-4",
+                  "display" : "Hearing threshold Ear - left --500 Hz"
+                }
+              ],
               "text" : "500 Hz Threshold (dB HL)",
               "type" : "integer"
             },
             {
               "linkId" : "postflight-audiometry-results.left-ear.1000hz",
+              "code" : [
+                {
+                  "system" : "http://loinc.org",
+                  "code" : "89016-0",
+                  "display" : "Hearing threshold Ear - left --1000 Hz"
+                }
+              ],
               "text" : "1000 Hz Threshold (dB HL)",
               "type" : "integer"
             },
             {
               "linkId" : "postflight-audiometry-results.left-ear.2000hz",
+              "code" : [
+                {
+                  "system" : "http://loinc.org",
+                  "code" : "89018-6",
+                  "display" : "Hearing threshold Ear - left --2000 Hz"
+                }
+              ],
               "text" : "2000 Hz Threshold (dB HL)",
               "type" : "integer"
             },
             {
               "linkId" : "postflight-audiometry-results.left-ear.4000hz",
+              "code" : [
+                {
+                  "system" : "http://loinc.org",
+                  "code" : "89022-8",
+                  "display" : "Hearing threshold Ear - left --4000 Hz"
+                }
+              ],
               "text" : "4000 Hz Threshold (dB HL)",
               "type" : "integer"
             },
             {
               "linkId" : "postflight-audiometry-results.left-ear.6000hz",
+              "code" : [
+                {
+                  "system" : "http://loinc.org",
+                  "code" : "89026-9",
+                  "display" : "Hearing threshold Ear - left --6000 Hz"
+                }
+              ],
               "text" : "6000 Hz Threshold (dB HL)",
               "type" : "integer"
             },
             {
               "linkId" : "postflight-audiometry-results.left-ear.8000hz",
+              "code" : [
+                {
+                  "system" : "http://loinc.org",
+                  "code" : "89028-5",
+                  "display" : "Hearing threshold Ear - left --8000 Hz"
+                }
+              ],
               "text" : "8000 Hz Threshold (dB HL)",
               "type" : "integer"
             }

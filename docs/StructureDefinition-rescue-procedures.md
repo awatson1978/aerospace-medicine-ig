@@ -1,4 +1,4 @@
-# Rescue Procedures Used - Aerospace Medicine Implementation Guide v0.8.1
+# Rescue Procedures Used - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/rescue-procedures | *Version*:0.8.1 |
-| Draft as of 2026-12-07 | *Computable Name*:RescueProcedures |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/rescue-procedures | *Version*:0.8.2 |
+| Draft as of 2026-12-08 | *Computable Name*:RescueProcedures |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
 Specific rescue procedures and techniques employed
@@ -43,11 +43,11 @@ Other representations of profile: [CSV](StructureDefinition-rescue-procedures.cs
   "resourceType" : "StructureDefinition",
   "id" : "rescue-procedures",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/rescue-procedures",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "RescueProcedures",
   "title" : "Rescue Procedures Used",
   "status" : "draft",
-  "date" : "2026-12-07T22:15:53-07:00",
+  "date" : "2026-12-08T08:07:57-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

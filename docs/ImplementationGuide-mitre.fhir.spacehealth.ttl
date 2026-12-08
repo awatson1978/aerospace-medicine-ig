@@ -17,12 +17,12 @@
      fhir:v "https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth"^^xsd:anyURI ;
      fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth>
   ] ; # 
-  fhir:version [ fhir:v "0.8.1"] ; # 
+  fhir:version [ fhir:v "0.8.2"] ; # 
   fhir:name [ fhir:v "AerospaceMedicineIG"] ; # 
   fhir:title [ fhir:v "Aerospace Medicine Implementation Guide"] ; # 
   fhir:status [ fhir:v "draft"] ; # 
   fhir:experimental [ fhir:v true] ; # 
-  fhir:date [ fhir:v "2026-12-07T22:15:53-07:00"^^xsd:dateTime] ; # 
+  fhir:date [ fhir:v "2026-12-08T08:07:57-07:00"^^xsd:dateTime] ; # 
   fhir:publisher [ fhir:v "MITRE"] ; # 
   fhir:contact ( [
      fhir:name [ fhir:v "MITRE" ] ;
@@ -10649,7 +10649,7 @@
          fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB110OphthalmologicExamQuestionnaire> ;
          fhir:reference [ fhir:v "Questionnaire/MEDB110OphthalmologicExamQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MEDB 1.10 Ophthalmologic Examination" ] ;
+       fhir:name [ fhir:v "MEDB 1.10 Eye Examinations" ] ;
        fhir:description [ fhir:v "NASA Medical Requirements Integration Document for ophthalmologic examination. Captures comprehensive eye examination data for monitoring Spaceflight Associated Neuro-ocular Syndrome (SANS)." ] ;
        fhir:example [
          a fhir:Boolean ;
@@ -10671,7 +10671,7 @@
          fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB111BodyCompositionQuestionnaire> ;
          fhir:reference [ fhir:v "Questionnaire/MEDB111BodyCompositionQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MEDB 1.11 Body Composition/DEXA" ] ;
+       fhir:name [ fhir:v "MEDB 1.11 Bone Densitometry" ] ;
        fhir:description [ fhir:v "NASA Medical Requirements Integration Document for body composition assessment using DEXA." ] ;
        fhir:example [
          a fhir:Boolean ;
@@ -10690,10 +10690,10 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB114BodyMassQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MEDB114BodyMassQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB113BodyMassQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MEDB113BodyMassQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MEDB 1.14 Body Mass Measurement" ] ;
+       fhir:name [ fhir:v "MEDB 1.13 Body Mass Measurement" ] ;
        fhir:description [ fhir:v "NASA Medical Requirements Integration Document for body mass measurement tracking." ] ;
        fhir:example [
          a fhir:Boolean ;
@@ -10737,7 +10737,7 @@
          fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB18AudiometryQuestionnaire> ;
          fhir:reference [ fhir:v "Questionnaire/MEDB18AudiometryQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MEDB 1.8 Audiometry" ] ;
+       fhir:name [ fhir:v "MEDB 1.8 Hearing Assessment" ] ;
        fhir:description [ fhir:v "NASA Medical Requirements Integration Document for audiometric assessment. Captures pre- and postflight hearing threshold data to monitor crew hearing status." ] ;
        fhir:example [
          a fhir:Boolean ;
@@ -10781,7 +10781,7 @@
          fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB21RoutineLabPanelQuestionnaire> ;
          fhir:reference [ fhir:v "Questionnaire/MEDB21RoutineLabPanelQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MEDB 2.1 Routine Laboratory Panel" ] ;
+       fhir:name [ fhir:v "MEDB 2.1 Laboratory Testing" ] ;
        fhir:description [ fhir:v "NASA Medical Requirements Integration Document for routine laboratory panel. Captures comprehensive blood chemistry, hematology, and urinalysis data for spaceflight crew members." ] ;
        fhir:example [
          a fhir:Boolean ;
@@ -10800,11 +10800,11 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB22MRSAScreeningQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MEDB22MRSAScreeningQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB22HpyloriScreeningQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MEDB22HpyloriScreeningQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MEDB 2.2 MRSA Screening" ] ;
-       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for MRSA screening. Screens crew members for Methicillin-resistant Staphylococcus aureus colonization prior to spaceflight." ] ;
+       fhir:name [ fhir:v "MEDB 2.2 H. Pylori Testing" ] ;
+       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for Helicobacter pylori screening. Screens crew members for H. pylori infection prior to long-duration spaceflight." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -10825,7 +10825,7 @@
          fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB23TBTestingQuestionnaire> ;
          fhir:reference [ fhir:v "Questionnaire/MEDB23TBTestingQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MEDB 2.3 Tuberculosis Testing" ] ;
+       fhir:name [ fhir:v "MEDB 2.3 Tuberculosis" ] ;
        fhir:description [ fhir:v "NASA Medical Requirements Integration Document for tuberculosis screening. Screens crew members for TB infection prior to spaceflight." ] ;
        fhir:example [
          a fhir:Boolean ;
@@ -10844,11 +10844,11 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB24HpyloriScreeningQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MEDB24HpyloriScreeningQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB24MRSAScreeningQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MEDB24MRSAScreeningQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MEDB 2.4 H. pylori Screening" ] ;
-       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for Helicobacter pylori screening. Screens crew members for H. pylori infection prior to long-duration spaceflight." ] ;
+       fhir:name [ fhir:v "MEDB 2.4 MRSA Nasal Screen and Suppression" ] ;
+       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for MRSA screening. Screens crew members for Methicillin-resistant Staphylococcus aureus colonization prior to spaceflight." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -10888,11 +10888,11 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB51AerobicFitnessQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MEDB51AerobicFitnessQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB51FunctionalFitnessQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MEDB51FunctionalFitnessQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MEDB 5.1 Aerobic Fitness Assessment" ] ;
-       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for aerobic fitness assessment. Captures VO2max and related cardiovascular fitness data for spaceflight crew members." ] ;
+       fhir:name [ fhir:v "MEDB 5.1 Functional Fitness Assessments" ] ;
+       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for pre- and postflight Functional Fitness Assessments (JSC 28913 / MR078L). Assesses skeletal muscle strength, endurance, flexibility, agility, balance, and hand grip to guide physical training and evaluate countermeasure response." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -10910,11 +10910,11 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB52StrengthAssessmentQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MEDB52StrengthAssessmentQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB52OnOrbitStrengthConditioningQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MEDB52OnOrbitStrengthConditioningQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MEDB 5.2 Strength Assessment" ] ;
-       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for muscle strength assessment. Captures isokinetic and isometric strength data for spaceflight crew members." ] ;
+       fhir:name [ fhir:v "MEDB 5.2 On-Orbit Strength & Conditioning Monitoring" ] ;
+       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for On-Orbit Strength and Conditioning Monitoring (JSC 28913 / MR082L). Records exercise prescriptions and in-flight adherence across T2, CEVIS, and ARED hardware with biweekly reports to the crew surgeon." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -10932,11 +10932,11 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB53ExercisePrescriptionQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MEDB53ExercisePrescriptionQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB53IsokineticTestingQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MEDB53IsokineticTestingQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MEDB 5.3 Exercise Prescription" ] ;
-       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for exercise prescription. Documents in-flight exercise countermeasures protocol and adherence." ] ;
+       fhir:name [ fhir:v "MEDB 5.3 Isokinetic Testing" ] ;
+       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for pre- and postflight Isokinetic Testing (JSC 28913 / MR079L). Measures concentric and eccentric peak torque (strength) and total work (endurance) of knee, ankle, and trunk muscle groups." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -10957,7 +10957,7 @@
          fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB61EVAMedicalRequirementsQuestionnaire> ;
          fhir:reference [ fhir:v "Questionnaire/MEDB61EVAMedicalRequirementsQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MEDB 6.1 EVA Medical Requirements" ] ;
+       fhir:name [ fhir:v "MEDB 6.1 and 6.2 EVA Medical Monitoring" ] ;
        fhir:description [ fhir:v "NASA Medical Requirements Integration Document for EVA medical requirements. Documents medical clearance, prebreathe protocol, and health monitoring for extravehicular activities." ] ;
        fhir:example [
          a fhir:Boolean ;
@@ -10998,11 +10998,11 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB74CrewDynamicsQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MEDB74CrewDynamicsQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB74CognitiveAssessmentQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MEDB74CognitiveAssessmentQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MEDB 7.4 Crew Dynamics Assessment" ] ;
-       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for crew dynamics assessment. Evaluates crew cohesion, interpersonal relationships, team functioning, and conflict management throughout mission phases." ] ;
+       fhir:name [ fhir:v "MEDB 7.4 Cognitive Assessment" ] ;
+       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for Cognitive Assessment using WinSCAT (JSC 28913). Evaluates memory, attention, reasoning, and spatial processing for routine in-flight baseline and contingency events (head injury, CNS DCS, atmosphere contamination, high CO2)." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -11020,11 +11020,11 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB75FamilySupportQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MEDB75FamilySupportQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MEDB75BehavioralObservationQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MEDB75BehavioralObservationQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MEDB 7.5 Family Support Evaluation" ] ;
-       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for family support evaluation. Assesses family support systems, identifies needs, and coordinates support services throughout mission phases." ] ;
+       fhir:name [ fhir:v "MEDB 7.5 Behavioral Observation of Training" ] ;
+       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for Behavioral Observation of Training (JSC 28913). Documents BHP specialist observations of preflight field training and simulations to optimize individual behavior and team performance and establish in-flight consultation baselines." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -11504,11 +11504,11 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR008LMedicalHardwareMaintenanceQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MR008LMedicalHardwareMaintenanceQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR008LCSACPQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MR008LCSACPQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MR008L Medical Hardware Maintenance" ] ;
-       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for medical hardware maintenance. Tracks calibration schedules, preventive maintenance, and equipment functionality verification." ] ;
+       fhir:name [ fhir:v "MR008L Toxicological Assessment Using CSA-CP" ] ;
+       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for Toxicological Assessment Using Compound Specific Analyzer-Combustion Products (CSA-CP) aboard ISS (JSC 28913). Detects and quantifies CO, HCl, and HCN following suspected/confirmed pyrolysis events and guides PPE donning/doffing." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -11526,11 +11526,11 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR022SAirQualityQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MR022SAirQualityQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR022SShuttleMicrobiologyQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MR022SShuttleMicrobiologyQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MR022S Air Quality Monitoring" ] ;
-       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for atmospheric monitoring. Tracks air quality parameters to ensure crew health and safety." ] ;
+       fhir:name [ fhir:v "MR022S Shuttle Environmental Microbiology" ] ;
+       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for Shuttle Environmental Microbiology (JSC 28913 / SM-FI-038, <30 days). Quantifies and identifies bacteria and fungi in Shuttle Orbiter air, surfaces, potable water, and food preflight (L-15 to L-10 d) and postflight." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -11551,7 +11551,7 @@
          fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR026LReconditioningQuestionnaire> ;
          fhir:reference [ fhir:v "Questionnaire/MR026LReconditioningQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MR026L Reconditioning Assessment" ] ;
+       fhir:name [ fhir:v "MR026L Postflight Reconditioning" ] ;
        fhir:description [ fhir:v "NASA Medical Requirements Integration Document for postflight reconditioning. Tracks crew recovery and rehabilitation progress after long-duration spaceflight." ] ;
        fhir:example [
          a fhir:Boolean ;
@@ -11570,11 +11570,11 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR032LTelemedicineSetupQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MR032LTelemedicineSetupQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR032LPrivateFamilyConferenceQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MR032LPrivateFamilyConferenceQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MR032L Telemedicine Setup" ] ;
-       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for telemedicine setup and operations. Configures communication links, verifies equipment, and ensures readiness for remote medical support." ] ;
+       fhir:name [ fhir:v "MR032L ISS Private Family Conferences (PFCs)" ] ;
+       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for ISS Private Family Conferences (JSC 28913). Tracks weekly (>= 15 min) private, unmonitored two-way voice and video conferences between crewmembers and families, friends, or colleagues." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -11592,11 +11592,11 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR036LMedicalKitInventoryQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MR036LMedicalKitInventoryQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR036LGrabSampleContainerQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MR036LGrabSampleContainerQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MR036L Medical Kit Inventory" ] ;
-       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for medical kit inventory management. Tracks medical supplies, equipment status, and expiration dates aboard ISS." ] ;
+       fhir:name [ fhir:v "MR036L Toxicological Assessment Using Grab Sample Container (GSC)" ] ;
+       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for Toxicological Assessment Using Grab Sample Containers (JSC 28913). Assesses volatile organic compound (VOC) accumulation in preflight modules/visiting vehicles and in-flight ISS atmosphere via archive GSC samples." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -11614,11 +11614,11 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR050LPharmaceuticalManagementQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MR050LPharmaceuticalManagementQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR050LSurfaceSamplerKitQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MR050LSurfaceSamplerKitQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MR050L Pharmaceutical Management" ] ;
-       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for pharmaceutical management aboard ISS. Tracks medication inventory, storage conditions, dispensing, and stability monitoring." ] ;
+       fhir:name [ fhir:v "MR050L Microbial Analysis of ISS Surfaces (Surface Sampler Kit)" ] ;
+       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for Microbial Analysis of ISS Surfaces Using the Surface Sampler Packet Assembly (JSC 28913). Evaluates interior USOS surfaces for microbial contaminants across preflight, in-flight, and postflight archive samples." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -11636,11 +11636,11 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR051LWaterQualityQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MR051LWaterQualityQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR051LWaterMicrobiologyQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MR051LWaterMicrobiologyQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MR051L Water Quality Assessment" ] ;
-       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for water quality monitoring. Tracks potable and technical water quality parameters aboard the International Space Station." ] ;
+       fhir:name [ fhir:v "MR051L Microbial Analysis of ISS Water (EHS Water Kit)" ] ;
+       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for microbial analysis of ISS USOS potable water using the EHS Water Kit (JSC 28913). Detects coliforms and enumerates viable microorganisms across preflight, in-flight, and postflight archive samples." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -11658,11 +11658,11 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR054LMicrobialMonitoringQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MR054LMicrobialMonitoringQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR054LPotableWaterQualityQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MR054LPotableWaterQualityQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MR054L Microbial Monitoring" ] ;
-       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for microbial monitoring. Tracks microbial populations in air, water, and surfaces aboard ISS." ] ;
+       fhir:name [ fhir:v "MR054L ISS Potable Water Quality Monitoring" ] ;
+       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for ISS Potable Water Quality Monitoring (JSC 28913). Assesses crew exposure to chemical contaminants and water chemistry parameters in USOS potable water via in-flight analyses and ground analysis of archive samples." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -11683,7 +11683,7 @@
          fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR087SEVAPrebreathQuestionnaire> ;
          fhir:reference [ fhir:v "Questionnaire/MR087SEVAPrebreathQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MR087S EVA Prebreathe Protocol" ] ;
+       fhir:name [ fhir:v "MR087S EVA Exercise Prebreathe Protocol (Shuttle)" ] ;
        fhir:description [ fhir:v "NASA Medical Requirements Integration Document for EVA prebreathe protocol. Tracks oxygen prebreathe procedures to prevent decompression sickness." ] ;
        fhir:example [
          a fhir:Boolean ;
@@ -11702,11 +11702,11 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR092LSPEProtocolQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MR092LSPEProtocolQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR092LRadDetectorQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MR092LRadDetectorQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MR092L Solar Particle Event Protocol" ] ;
-       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for Solar Particle Event protocol. Monitors SPE alerts, coordinates crew protective actions, and tracks exposure during events." ] ;
+       fhir:name [ fhir:v "MR092L In-flight Radiation Monitoring with Rad Detector" ] ;
+       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for in-flight radiation monitoring using the Radiation Assessment Detector (Rad Detector) for long duration flights. Measures charged particle and neutron fluxes as a function of time, energy, and direction internal to ISS." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -11724,11 +11724,11 @@
          ]
        ] ) ;
        fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR093LRadiationContingencyQuestionnaire> ;
-         fhir:reference [ fhir:v "Questionnaire/MR093LRadiationContingencyQuestionnaire" ]
+         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/MR093LIVTEPCQuestionnaire> ;
+         fhir:reference [ fhir:v "Questionnaire/MR093LIVTEPCQuestionnaire" ]
        ] ;
-       fhir:name [ fhir:v "MR093L Radiation Contingency" ] ;
-       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for radiation contingency events. Documents unexpected radiation events, crew response, and medical assessment." ] ;
+       fhir:name [ fhir:v "MR093L In-flight Radiation Monitoring with IV-TEPC" ] ;
+       fhir:description [ fhir:v "NASA Medical Requirements Integration Document for in-flight radiation monitoring using the Intravehicular Tissue Equivalent Proportional Counter (IV-TEPC) for long duration flights. Collects lineal energy (y) spectra converted by SRAG to LET spectra and absorbed dose." ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
@@ -11817,116 +11817,6 @@
        ] ;
        fhir:name [ fhir:v "MRID Frequency" ] ;
        fhir:description [ fhir:v "How often this medical requirement applies (e.g., 'Every ISS Increment', 'Annual', 'Per mission')" ] ;
-       fhir:example [
-         a fhir:Boolean ;
-         fhir:v false
-       ] ;
-       fhir:groupingId [ fhir:v "FlightReadiness" ]
-     ] [
-       fhir:extension ( [
-         fhir:url [
-           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
-           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
-         ] ;
-         fhir:value [
-           a fhir:String ;
-           fhir:v "StructureDefinition:extension"
-         ]
-       ] ) ;
-       fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-launch-context> ;
-         fhir:reference [ fhir:v "StructureDefinition/mrid-launch-context" ]
-       ] ;
-       fhir:name [ fhir:v "MRID Launch Context" ] ;
-       fhir:description [ fhir:v "Context for pre-populating the questionnaire with astronaut/patient reference. Compatible with SDC launchContext pattern." ] ;
-       fhir:example [
-         a fhir:Boolean ;
-         fhir:v false
-       ] ;
-       fhir:groupingId [ fhir:v "FlightReadiness" ]
-     ] [
-       fhir:extension ( [
-         fhir:url [
-           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
-           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
-         ] ;
-         fhir:value [
-           a fhir:String ;
-           fhir:v "ValueSet"
-         ]
-       ] ) ;
-       fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/mrid-launch-context-name-vs> ;
-         fhir:reference [ fhir:v "ValueSet/mrid-launch-context-name-vs" ]
-       ] ;
-       fhir:name [ fhir:v "MRID Launch Context Name" ] ;
-       fhir:description [ fhir:v "Names for launch context variables in MRID questionnaires" ] ;
-       fhir:example [
-         a fhir:Boolean ;
-         fhir:v false
-       ] ;
-       fhir:groupingId [ fhir:v "FlightReadiness" ]
-     ] [
-       fhir:extension ( [
-         fhir:url [
-           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
-           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
-         ] ;
-         fhir:value [
-           a fhir:String ;
-           fhir:v "CodeSystem"
-         ]
-       ] ) ;
-       fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/mrid-launch-context-name-cs> ;
-         fhir:reference [ fhir:v "CodeSystem/mrid-launch-context-name-cs" ]
-       ] ;
-       fhir:name [ fhir:v "MRID Launch Context Name CodeSystem" ] ;
-       fhir:description [ fhir:v "Names for launch context variables" ] ;
-       fhir:example [
-         a fhir:Boolean ;
-         fhir:v false
-       ] ;
-       fhir:groupingId [ fhir:v "FlightReadiness" ]
-     ] [
-       fhir:extension ( [
-         fhir:url [
-           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
-           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
-         ] ;
-         fhir:value [
-           a fhir:String ;
-           fhir:v "ValueSet"
-         ]
-       ] ) ;
-       fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/mrid-launch-context-type-vs> ;
-         fhir:reference [ fhir:v "ValueSet/mrid-launch-context-type-vs" ]
-       ] ;
-       fhir:name [ fhir:v "MRID Launch Context Type" ] ;
-       fhir:description [ fhir:v "FHIR resource types for launch context in MRID questionnaires" ] ;
-       fhir:example [
-         a fhir:Boolean ;
-         fhir:v false
-       ] ;
-       fhir:groupingId [ fhir:v "FlightReadiness" ]
-     ] [
-       fhir:extension ( [
-         fhir:url [
-           fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ;
-           fhir:l <http://hl7.org/fhir/tools/StructureDefinition/resource-information>
-         ] ;
-         fhir:value [
-           a fhir:String ;
-           fhir:v "CodeSystem"
-         ]
-       ] ) ;
-       fhir:reference [
-         fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/mrid-launch-context-type-cs> ;
-         fhir:reference [ fhir:v "CodeSystem/mrid-launch-context-type-cs" ]
-       ] ;
-       fhir:name [ fhir:v "MRID Launch Context Type CodeSystem" ] ;
-       fhir:description [ fhir:v "FHIR resource types for launch context" ] ;
        fhir:example [
          a fhir:Boolean ;
          fhir:v false

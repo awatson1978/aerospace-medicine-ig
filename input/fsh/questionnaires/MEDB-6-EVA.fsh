@@ -25,17 +25,18 @@ Alias: $ucum = http://unitsofmeasure.org
 // ============================================================================
 
 Instance: MEDB61EVAMedicalRequirementsQuestionnaire
-InstanceOf: Questionnaire
-Title: "MEDB 6.1 EVA Medical Requirements"
+InstanceOf: MRIDQuestionnaire
+Title: "MEDB 6.1 and 6.2 EVA Medical Monitoring"
 Description: "NASA Medical Requirements Integration Document for EVA medical requirements. Documents medical clearance, prebreathe protocol, and health monitoring for extravehicular activities."
 Usage: #definition
+* insert MRIDMetadata("MEDB 6.1", medical-operations, eva-medical)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
 * url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-6-1-eva-medical"
 * version = "1.0.0"
 * name = "MEDB61EVAMedical"
 * status = #active
-* date = "2017-06-05"
+* date = "2016-07-25"
 * publisher = "NASA Medical Operations"
 * contact.name = "EVA Medical Operations"
 
@@ -277,17 +278,18 @@ Usage: #definition
 // ============================================================================
 
 Instance: MR087SEVAPrebreathQuestionnaire
-InstanceOf: Questionnaire
-Title: "MR087S EVA Prebreathe Protocol"
+InstanceOf: MRIDQuestionnaire
+Title: "MR087S EVA Exercise Prebreathe Protocol (Shuttle)"
 Description: "NASA Medical Requirements Integration Document for EVA prebreathe protocol. Tracks oxygen prebreathe procedures to prevent decompression sickness."
 Usage: #definition
+* insert MRIDMetadata("MR087S", medical-operations, eva-medical)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
 * url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr087s-eva-prebreathe"
 * version = "1.0.0"
 * name = "MR087SEVAPrebreathe"
 * status = #active
-* date = "2017-06-05"
+* date = "2002"
 * publisher = "NASA Medical Operations"
 
 * jurisdiction = urn:iso:std:iso:3166#US "United States of America"

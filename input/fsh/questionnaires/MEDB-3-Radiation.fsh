@@ -20,10 +20,11 @@ Alias: $ucum = http://unitsofmeasure.org
 
 
 Instance: MEDB31RadiationMonitoringQuestionnaire
-InstanceOf: Questionnaire
+InstanceOf: MRIDQuestionnaire
 Title: "MEDB 3.1 Radiation Monitoring/Crew Personal Dosimetry"
 Description: "NASA Medical Requirements Integration Document for radiation monitoring and crew personal dosimetry. Captures crew radiation exposure data for occupational exposure documentation and health risk assessment."
 Usage: #definition
+* insert MRIDMetadata("MEDB 3.1", medical-operations, radiation)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
 * url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-3-1-radiation-monitoring"
@@ -428,7 +429,6 @@ Usage: #definition
 * item[6].item[0].text = "Mission Dose (mSv)"
 * item[6].item[0].type = #decimal
 * item[6].item[0].required = false
-* item[6].item[0].code = $loinc#73536-5 "Radiation dose"
 
 * item[6].item[1].linkId = "dose-results.dose-rate"
 * item[6].item[1].text = "Average Dose Rate (mSv/day)"
@@ -487,42 +487,42 @@ Usage: #definition
 * item[7].item[4].required = false
 
 
+
 // ============================================================================
-// MR092L Solar Particle Event Protocol Questionnaire
+// MR092L In-flight Radiation Monitoring with Rad Detector Questionnaire
 // ============================================================================
-// Source: MR092L Solar Particle Event Protocol
-// Purpose: Monitor SPE alerts and coordinate crew protection
+// Source: MR092L_Rad Detector_06_05_17_Project_10_31_15.pdf (JSC28913)
+// Purpose: Active charged-particle and neutron flux monitoring internal to ISS
 // ============================================================================
 
-Instance: MR092LSPEProtocolQuestionnaire
-InstanceOf: Questionnaire
-Title: "MR092L Solar Particle Event Protocol"
-Description: "NASA Medical Requirements Integration Document for Solar Particle Event protocol. Monitors SPE alerts, coordinates crew protective actions, and tracks exposure during events."
+Instance: MR092LRadDetectorQuestionnaire
+InstanceOf: MRIDQuestionnaire
+Title: "MR092L In-flight Radiation Monitoring with Rad Detector"
+Description: "NASA Medical Requirements Integration Document for in-flight radiation monitoring using the Radiation Assessment Detector (Rad Detector) for long duration flights. Measures charged particle and neutron fluxes as a function of time, energy, and direction internal to ISS."
 Usage: #definition
+* insert MRIDMetadata("MR092L", medical-operations, radiation)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
-* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr092l-spe-protocol"
+* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr092l-rad-detector"
 * version = "1.0.0"
-* name = "MR092LSPEProtocol"
+* name = "MR092LRadDetector"
 * status = #active
 * date = "2017-06-05"
-* publisher = "NASA Space Radiation Analysis Group"
+* publisher = "NASA Medical Operations"
 * contact.name = "Space Radiation Analysis Group"
 
 * jurisdiction = urn:iso:std:iso:3166#US "United States of America"
-* purpose = "Document Solar Particle Event monitoring, crew protective actions, and radiation exposure tracking during SPE events."
+* purpose = "Monitor crew radiation exposure and perform risk assessment by measuring charged particle and neutron fluxes as a function of time, energy, and direction internal to ISS."
 * copyright = "NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913"
 
-// SDC Extensions
 * extension[+].url = "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext"
 * extension[=].extension[+].url = "name"
 * extension[=].extension[=].valueCoding = http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext#patient
 * extension[=].extension[+].url = "type"
 * extension[=].extension[=].valueCode = #Patient
 * extension[=].extension[+].url = "description"
-* extension[=].extension[=].valueString = "The astronaut/crewmember subject of this medical requirement"
+* extension[=].extension[=].valueString = "Designated crewmember operator"
 
-// GROUP 1: OVERVIEW
 * item[0].linkId = "overview"
 * item[0].text = "Medical Requirements Overview"
 * item[0].type = #group
@@ -531,207 +531,124 @@ Usage: #definition
 * item[0].item[0].text = "MRID Number and Title"
 * item[0].item[0].type = #string
 * item[0].item[0].readOnly = true
-* item[0].item[0].initial.valueString = "MR092L Solar Particle Event Protocol"
+* item[0].item[0].initial.valueString = "MR092L In-flight Radiation Monitoring with Radiation Assessment Detector (Rad Detector) for Long Duration Flights"
 
 * item[0].item[1].linkId = "overview.sponsor"
 * item[0].item[1].text = "Sponsor"
 * item[0].item[1].type = #choice
 * item[0].item[1].required = true
 * item[0].item[1].readOnly = true
-* item[0].item[1].initial.valueCoding = $nasa-sponsor#srag "Space Radiation Analysis Group"
-* item[0].item[1].answerOption[0].valueCoding = $nasa-sponsor#srag "Space Radiation Analysis Group"
+* item[0].item[1].initial.valueCoding = -sponsor#medical-operations "Medical Operations"
+* item[0].item[1].answerOption[0].valueCoding = -sponsor#medical-operations "Medical Operations"
 
 * item[0].item[2].linkId = "overview.discipline"
 * item[0].item[2].text = "Discipline"
 * item[0].item[2].type = #choice
 * item[0].item[2].required = true
 * item[0].item[2].readOnly = true
-* item[0].item[2].initial.valueCoding = $nasa-discipline#radiation "Radiation Health"
-* item[0].item[2].answerOption[0].valueCoding = $nasa-discipline#radiation "Radiation Health"
+* item[0].item[2].initial.valueCoding = -discipline#radiation "Radiation"
+* item[0].item[2].answerOption[0].valueCoding = -discipline#radiation "Radiation"
 
-* item[0].item[3].linkId = "overview.purpose"
-* item[0].item[3].text = "Purpose/Objectives"
-* item[0].item[3].type = #text
-* item[0].item[3].initial.valueString = "Monitor SPE alerts, coordinate protective actions, and track crew exposure during solar events."
+* item[0].item[3].linkId = "overview.flight-duration"
+* item[0].item[3].text = "Flight Duration"
+* item[0].item[3].type = #string
+* item[0].item[3].readOnly = true
+* item[0].item[3].initial.valueString = ">= 30 days (Every ISS Increment)"
 
-// GROUP 2: SPE ALERT INFORMATION
-* item[1].linkId = "spe-alert"
-* item[1].text = "SPE Alert Information"
+* item[1].linkId = "preflight-training"
+* item[1].text = "Preflight Training (EHS Radiation Operations)"
 * item[1].type = #group
 
-* item[1].item[0].linkId = "spe-alert.alert-time"
-* item[1].item[0].text = "Alert Time (UTC)"
-* item[1].item[0].type = #dateTime
-* item[1].item[0].required = true
+* item[1].item[0].linkId = "preflight-training.schedule"
+* item[1].item[0].text = "Training Schedule"
+* item[1].item[0].type = #string
+* item[1].item[0].readOnly = true
+* item[1].item[0].initial.valueString = "EHS Radiation Operations (45 min), NLT L-19 months"
 
-* item[1].item[1].linkId = "spe-alert.alert-source"
-* item[1].item[1].text = "Alert Source"
-* item[1].item[1].type = #choice
-* item[1].item[1].answerOption[0].valueString = "NOAA Space Weather Prediction Center"
-* item[1].item[1].answerOption[1].valueString = "NASA SRAG Real-time"
-* item[1].item[1].answerOption[2].valueString = "Partner Agency"
+* item[1].item[1].linkId = "preflight-training.completed"
+* item[1].item[1].text = "EHS Radiation Operations Training Completed"
+* item[1].item[1].type = #boolean
+* item[1].item[1].required = true
 
-* item[1].item[2].linkId = "spe-alert.severity"
-* item[1].item[2].text = "Event Severity"
-* item[1].item[2].type = #choice
-* item[1].item[2].required = true
-* item[1].item[2].answerOption[0].valueString = "S1 - Minor"
-* item[1].item[2].answerOption[1].valueString = "S2 - Moderate"
-* item[1].item[2].answerOption[2].valueString = "S3 - Strong"
-* item[1].item[2].answerOption[3].valueString = "S4 - Severe"
-* item[1].item[2].answerOption[4].valueString = "S5 - Extreme"
-
-* item[1].item[3].linkId = "spe-alert.predicted-duration"
-* item[1].item[3].text = "Predicted Event Duration (hours)"
-* item[1].item[3].type = #integer
-
-* item[1].item[4].linkId = "spe-alert.predicted-peak-flux"
-* item[1].item[4].text = "Predicted Peak Flux (pfu)"
-* item[1].item[4].type = #decimal
-
-// GROUP 3: CREW PROTECTIVE ACTIONS
-* item[2].linkId = "protective-actions"
-* item[2].text = "Crew Protective Actions"
+* item[2].linkId = "inflight-operations"
+* item[2].text = "In-Flight Rad Detector Operations"
 * item[2].type = #group
 
-* item[2].item[0].linkId = "protective-actions.notification-time"
-* item[2].item[0].text = "Crew Notification Time (UTC)"
-* item[2].item[0].type = #dateTime
+* item[2].item[0].linkId = "inflight-operations.hardware"
+* item[2].item[0].text = "Detector Hardware"
+* item[2].item[0].type = #choice
+* item[2].item[0].required = true
+* item[2].item[0].initial.valueCoding = -hardware#rad-detector "Radiation Assessment Detector (Rad Detector)"
+* item[2].item[0].answerOption[0].valueCoding = -hardware#rad-detector "Radiation Assessment Detector (Rad Detector)"
 
-* item[2].item[1].linkId = "protective-actions.shelter-activated"
-* item[2].item[1].text = "Radiation Shelter Activated"
-* item[2].item[1].type = #boolean
+* item[2].item[1].linkId = "inflight-operations.relocation-location"
+* item[2].item[1].text = "ISS Module / Relocation Site"
+* item[2].item[1].type = #string
 * item[2].item[1].required = true
 
-* item[2].item[2].linkId = "protective-actions.shelter-entry-time"
-* item[2].item[2].text = "Shelter Entry Time (UTC)"
-* item[2].item[2].type = #dateTime
-* item[2].item[2].enableWhen.question = "protective-actions.shelter-activated"
-* item[2].item[2].enableWhen.operator = #=
-* item[2].item[2].enableWhen.answerBoolean = true
+* item[2].item[2].linkId = "inflight-operations.relocation-date"
+* item[2].item[2].text = "Monthly Relocation Date"
+* item[2].item[2].type = #date
 
-* item[2].item[3].linkId = "protective-actions.shelter-location"
-* item[2].item[3].text = "Shelter Location"
-* item[2].item[3].type = #choice
-* item[2].item[3].answerOption[0].valueString = "Service Module"
-* item[2].item[3].answerOption[1].valueString = "Node 1 (Unity)"
-* item[2].item[3].answerOption[2].valueString = "Sleep Station"
-* item[2].item[3].answerOption[3].valueString = "Other optimized location"
+* item[2].item[3].linkId = "inflight-operations.dose-rate"
+* item[2].item[3].text = "Measured Dose Equivalent Rate (mSv/day)"
+* item[2].item[3].type = #decimal
 
-* item[2].item[4].linkId = "protective-actions.eva-eva-impact"
-* item[2].item[4].text = "EVA in Progress"
+* item[2].item[4].linkId = "inflight-operations.contingency-alarm"
+* item[2].item[4].text = "Onboard Contingency Radiation Alarm Triggered"
 * item[2].item[4].type = #boolean
+* item[2].item[4].required = true
 
-* item[2].item[5].linkId = "protective-actions.eva-terminated"
-* item[2].item[5].text = "EVA Terminated Early"
-* item[2].item[5].type = #boolean
-* item[2].item[5].enableWhen.question = "protective-actions.eva-eva-impact"
-* item[2].item[5].enableWhen.operator = #=
-* item[2].item[5].enableWhen.answerBoolean = true
-
-// GROUP 4: EXPOSURE TRACKING
-* item[3].linkId = "exposure-tracking"
-* item[3].text = "Exposure Tracking During Event"
+* item[3].linkId = "data-delivery"
+* item[3].text = "Data Delivery & SRAG Archive"
 * item[3].type = #group
 
-* item[3].item[0].linkId = "exposure-tracking.dosimeter-readings"
-* item[3].item[0].text = "Active Dosimeter Readings Available"
-* item[3].item[0].type = #boolean
+* item[3].item[0].linkId = "data-delivery.archive"
+* item[3].item[0].text = "Archive System"
+* item[3].item[0].type = #choice
+* item[3].item[0].initial.valueCoding = -archive#areas "Astronaut Radiation Exposure Assessment System"
+* item[3].item[0].answerOption[0].valueCoding = -archive#areas "Astronaut Radiation Exposure Assessment System"
 
-* item[3].item[1].linkId = "exposure-tracking.pre-event-dose-rate"
-* item[3].item[1].text = "Pre-Event Dose Rate (mSv/hr)"
-* item[3].item[1].type = #decimal
-
-* item[3].item[2].linkId = "exposure-tracking.peak-dose-rate"
-* item[3].item[2].text = "Peak Dose Rate During Event (mSv/hr)"
-* item[3].item[2].type = #decimal
-* item[3].item[2].code = $loinc#73536-5 "Radiation dose"
-
-* item[3].item[3].linkId = "exposure-tracking.total-event-dose"
-* item[3].item[3].text = "Total Event Dose (mSv)"
-* item[3].item[3].type = #decimal
-
-* item[3].item[4].linkId = "exposure-tracking.dose-within-limits"
-* item[3].item[4].text = "Dose Within Permissible Limits"
-* item[3].item[4].type = #boolean
-* item[3].item[4].required = true
-
-// GROUP 5: EVENT CONCLUSION
-* item[4].linkId = "event-conclusion"
-* item[4].text = "Event Conclusion"
-* item[4].type = #group
-
-* item[4].item[0].linkId = "event-conclusion.all-clear-time"
-* item[4].item[0].text = "All Clear Time (UTC)"
-* item[4].item[0].type = #dateTime
-
-* item[4].item[1].linkId = "event-conclusion.shelter-exit-time"
-* item[4].item[1].text = "Shelter Exit Time (UTC)"
-* item[4].item[1].type = #dateTime
-
-* item[4].item[2].linkId = "event-conclusion.total-shelter-duration"
-* item[4].item[2].text = "Total Time in Shelter (hours)"
-* item[4].item[2].type = #decimal
-
-* item[4].item[3].linkId = "event-conclusion.crew-health-status"
-* item[4].item[3].text = "Crew Health Status Post-Event"
-* item[4].item[3].type = #choice
-* item[4].item[3].answerOption[0].valueString = "No symptoms reported"
-* item[4].item[3].answerOption[1].valueString = "Minor symptoms - monitoring"
-* item[4].item[3].answerOption[2].valueString = "Medical evaluation required"
-
-* item[4].item[4].linkId = "event-conclusion.notes"
-* item[4].item[4].text = "Event Notes"
-* item[4].item[4].type = #text
-
-// GROUP 6: DATA DELIVERY
-* item[5].linkId = "data-delivery"
-* item[5].text = "Data Delivery"
-* item[5].type = #group
-
-* item[5].item[0].linkId = "data-delivery.archive"
-* item[5].item[0].text = "Data Archive System"
-* item[5].item[0].type = #choice
-* item[5].item[0].answerOption[0].valueCoding = $nasa-archive#areas "Astronaut Radiation Exposure Assessment System"
-* item[5].item[0].initial.valueCoding = $nasa-archive#areas "Astronaut Radiation Exposure Assessment System"
+* item[3].item[1].linkId = "data-delivery.rho-report-delivered"
+* item[3].item[1].text = "Post-Expedition Comprehensive Report Delivered to RHO"
+* item[3].item[1].type = #boolean
 
 
 // ============================================================================
-// MR093L Radiation Contingency Questionnaire
+// MR093L In-flight Radiation Monitoring with IV-TEPC Questionnaire
 // ============================================================================
-// Source: MR093L Radiation Contingency
-// Purpose: Document radiation contingency events and response
+// Source: MR093L_IV-TEPC_06_05_17_Project_10_36_37.pdf (JSC28913)
+// Purpose: Collect tissue-cell lineal energy (y) spectra for LET & absorbed dose
 // ============================================================================
 
-Instance: MR093LRadiationContingencyQuestionnaire
-InstanceOf: Questionnaire
-Title: "MR093L Radiation Contingency"
-Description: "NASA Medical Requirements Integration Document for radiation contingency events. Documents unexpected radiation events, crew response, and medical assessment."
+Instance: MR093LIVTEPCQuestionnaire
+InstanceOf: MRIDQuestionnaire
+Title: "MR093L In-flight Radiation Monitoring with IV-TEPC"
+Description: "NASA Medical Requirements Integration Document for in-flight radiation monitoring using the Intravehicular Tissue Equivalent Proportional Counter (IV-TEPC) for long duration flights. Collects lineal energy (y) spectra converted by SRAG to LET spectra and absorbed dose."
 Usage: #definition
+* insert MRIDMetadata("MR093L", medical-operations, radiation)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
-* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr093l-radiation-contingency"
+* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr093l-iv-tepc"
 * version = "1.0.0"
-* name = "MR093LRadiationContingency"
+* name = "MR093LIVTEPC"
 * status = #active
 * date = "2017-06-05"
-* publisher = "NASA Space Radiation Analysis Group"
+* publisher = "NASA Medical Operations"
 * contact.name = "Space Radiation Analysis Group"
 
 * jurisdiction = urn:iso:std:iso:3166#US "United States of America"
-* purpose = "Document radiation contingency events, crew protective response, exposure assessment, and medical evaluation."
+* purpose = "Collect tissue-cell level lineal energy (y) spectra and absorbed dose using IV-TEPC to document crew radiation exposure, perform risk assessment, and support radiation contingency operations."
 * copyright = "NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913"
 
-// SDC Extensions
 * extension[+].url = "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext"
 * extension[=].extension[+].url = "name"
 * extension[=].extension[=].valueCoding = http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext#patient
 * extension[=].extension[+].url = "type"
 * extension[=].extension[=].valueCode = #Patient
 * extension[=].extension[+].url = "description"
-* extension[=].extension[=].valueString = "The astronaut/crewmember subject of this medical requirement"
+* extension[=].extension[=].valueString = "Designated crewmember operator"
 
-// GROUP 1: OVERVIEW
 * item[0].linkId = "overview"
 * item[0].text = "Medical Requirements Overview"
 * item[0].type = #group
@@ -740,161 +657,84 @@ Usage: #definition
 * item[0].item[0].text = "MRID Number and Title"
 * item[0].item[0].type = #string
 * item[0].item[0].readOnly = true
-* item[0].item[0].initial.valueString = "MR093L Radiation Contingency"
+* item[0].item[0].initial.valueString = "MR093L In-flight Radiation Monitoring with Intravehicular Tissue Equivalent Proportional Counter (IV-TEPC) for Long Duration Flights"
 
 * item[0].item[1].linkId = "overview.sponsor"
 * item[0].item[1].text = "Sponsor"
 * item[0].item[1].type = #choice
 * item[0].item[1].required = true
 * item[0].item[1].readOnly = true
-* item[0].item[1].initial.valueCoding = $nasa-sponsor#srag "Space Radiation Analysis Group"
-* item[0].item[1].answerOption[0].valueCoding = $nasa-sponsor#srag "Space Radiation Analysis Group"
+* item[0].item[1].initial.valueCoding = -sponsor#medical-operations "Medical Operations"
+* item[0].item[1].answerOption[0].valueCoding = -sponsor#medical-operations "Medical Operations"
 
 * item[0].item[2].linkId = "overview.discipline"
 * item[0].item[2].text = "Discipline"
 * item[0].item[2].type = #choice
 * item[0].item[2].required = true
 * item[0].item[2].readOnly = true
-* item[0].item[2].initial.valueCoding = $nasa-discipline#radiation "Radiation Health"
-* item[0].item[2].answerOption[0].valueCoding = $nasa-discipline#radiation "Radiation Health"
+* item[0].item[2].initial.valueCoding = -discipline#radiation "Radiation"
+* item[0].item[2].answerOption[0].valueCoding = -discipline#radiation "Radiation"
 
-* item[0].item[3].linkId = "overview.purpose"
-* item[0].item[3].text = "Purpose/Objectives"
-* item[0].item[3].type = #text
-* item[0].item[3].initial.valueString = "Document radiation contingencies, crew response, and medical assessment."
+* item[0].item[3].linkId = "overview.flight-duration"
+* item[0].item[3].text = "Flight Duration"
+* item[0].item[3].type = #string
+* item[0].item[3].readOnly = true
+* item[0].item[3].initial.valueString = ">= 30 days (Every ISS Increment)"
 
-// GROUP 2: CONTINGENCY EVENT
-* item[1].linkId = "contingency-event"
-* item[1].text = "Contingency Event Details"
+* item[1].linkId = "preflight-training"
+* item[1].text = "Preflight Training (EHS Radiation Operations)"
 * item[1].type = #group
 
-* item[1].item[0].linkId = "contingency-event.datetime"
-* item[1].item[0].text = "Event Date/Time (UTC)"
-* item[1].item[0].type = #dateTime
-* item[1].item[0].required = true
+* item[1].item[0].linkId = "preflight-training.schedule"
+* item[1].item[0].text = "Training Schedule"
+* item[1].item[0].type = #string
+* item[1].item[0].readOnly = true
+* item[1].item[0].initial.valueString = "EHS Radiation Operations (45 min), NLT L-19 months"
 
-* item[1].item[1].linkId = "contingency-event.type"
-* item[1].item[1].text = "Contingency Type"
-* item[1].item[1].type = #choice
+* item[1].item[1].linkId = "preflight-training.completed"
+* item[1].item[1].text = "EHS Radiation Operations Training Completed"
+* item[1].item[1].type = #boolean
 * item[1].item[1].required = true
-* item[1].item[1].answerOption[0].valueString = "Equipment malfunction - elevated readings"
-* item[1].item[1].answerOption[1].valueString = "Shielding breach/damage"
-* item[1].item[1].answerOption[2].valueString = "Unexpected exposure during EVA"
-* item[1].item[1].answerOption[3].valueString = "Dosimeter alarm"
-* item[1].item[1].answerOption[4].valueString = "Radioactive source incident"
-* item[1].item[1].answerOption[5].valueString = "Other"
 
-* item[1].item[2].linkId = "contingency-event.description"
-* item[1].item[2].text = "Event Description"
-* item[1].item[2].type = #text
-* item[1].item[2].required = true
-
-* item[1].item[3].linkId = "contingency-event.crew-affected"
-* item[1].item[3].text = "Number of Crew Affected"
-* item[1].item[3].type = #integer
-
-* item[1].item[4].linkId = "contingency-event.location"
-* item[1].item[4].text = "Location of Event"
-* item[1].item[4].type = #string
-
-// GROUP 3: EXPOSURE ASSESSMENT
-* item[2].linkId = "exposure-assessment"
-* item[2].text = "Exposure Assessment"
+* item[2].linkId = "inflight-operations"
+* item[2].text = "In-Flight IV-TEPC Telemetry & Spectra"
 * item[2].type = #group
 
-* item[2].item[0].linkId = "exposure-assessment.estimated-dose"
-* item[2].item[0].text = "Estimated Additional Dose (mSv)"
-* item[2].item[0].type = #decimal
-* item[2].item[0].code = $loinc#73536-5 "Radiation dose"
+* item[2].item[0].linkId = "inflight-operations.hardware"
+* item[2].item[0].text = "Detector Hardware"
+* item[2].item[0].type = #choice
+* item[2].item[0].required = true
+* item[2].item[0].initial.valueCoding = -hardware#iv-tepc "Intravehicular TEPC"
+* item[2].item[0].answerOption[0].valueCoding = -hardware#iv-tepc "Intravehicular TEPC"
 
-* item[2].item[1].linkId = "exposure-assessment.dose-type"
-* item[2].item[1].text = "Exposure Type"
-* item[2].item[1].type = #choice
-* item[2].item[1].answerOption[0].valueString = "Whole body"
-* item[2].item[1].answerOption[1].valueString = "Skin/extremity"
-* item[2].item[1].answerOption[2].valueString = "Eye lens"
-* item[2].item[1].answerOption[3].valueString = "Mixed/uncertain"
+* item[2].item[1].linkId = "inflight-operations.module-location"
+* item[2].item[1].text = "ISS Module Location"
+* item[2].item[1].type = #string
+* item[2].item[1].required = true
 
-* item[2].item[2].linkId = "exposure-assessment.exposure-duration"
-* item[2].item[2].text = "Exposure Duration (minutes)"
-* item[2].item[2].type = #integer
+* item[2].item[2].linkId = "inflight-operations.absorbed-dose"
+* item[2].item[2].text = "Absorbed Dose (mGy)"
+* item[2].item[2].type = #decimal
 
-* item[2].item[3].linkId = "exposure-assessment.limits-exceeded"
-* item[2].item[3].text = "Any Limits Exceeded"
+* item[2].item[3].linkId = "inflight-operations.let-conversion-completed"
+* item[2].item[3].text = "SRAG Lineal Energy (y) to LET Spectra Correction Completed"
 * item[2].item[3].type = #boolean
-* item[2].item[3].required = true
 
-* item[2].item[4].linkId = "exposure-assessment.limits-detail"
-* item[2].item[4].text = "Limits Exceeded Details"
-* item[2].item[4].type = #text
-* item[2].item[4].enableWhen.question = "exposure-assessment.limits-exceeded"
-* item[2].item[4].enableWhen.operator = #=
-* item[2].item[4].enableWhen.answerBoolean = true
+* item[2].item[4].linkId = "inflight-operations.contingency-alarm"
+* item[2].item[4].text = "Onboard Contingency Radiation Alarm Triggered"
+* item[2].item[4].type = #boolean
+* item[2].item[4].required = true
 
-// GROUP 4: MEDICAL ASSESSMENT
-* item[3].linkId = "medical-assessment"
-* item[3].text = "Medical Assessment"
+* item[3].linkId = "data-delivery"
+* item[3].text = "Data Delivery & SRAG Archive"
 * item[3].type = #group
 
-* item[3].item[0].linkId = "medical-assessment.symptoms-reported"
-* item[3].item[0].text = "Symptoms Reported"
-* item[3].item[0].type = #boolean
+* item[3].item[0].linkId = "data-delivery.archive"
+* item[3].item[0].text = "Archive System"
+* item[3].item[0].type = #choice
+* item[3].item[0].initial.valueCoding = -archive#areas "Astronaut Radiation Exposure Assessment System"
+* item[3].item[0].answerOption[0].valueCoding = -archive#areas "Astronaut Radiation Exposure Assessment System"
 
-* item[3].item[1].linkId = "medical-assessment.symptoms"
-* item[3].item[1].text = "Symptoms"
-* item[3].item[1].type = #choice
-* item[3].item[1].repeats = true
-* item[3].item[1].enableWhen.question = "medical-assessment.symptoms-reported"
-* item[3].item[1].enableWhen.operator = #=
-* item[3].item[1].enableWhen.answerBoolean = true
-* item[3].item[1].answerOption[0].valueString = "Nausea"
-* item[3].item[1].answerOption[1].valueString = "Fatigue"
-* item[3].item[1].answerOption[2].valueString = "Skin erythema"
-* item[3].item[1].answerOption[3].valueString = "Headache"
-* item[3].item[1].answerOption[4].valueString = "Other"
-
-* item[3].item[2].linkId = "medical-assessment.medical-consult"
-* item[3].item[2].text = "Ground Medical Consultation"
-* item[3].item[2].type = #boolean
-* item[3].item[2].required = true
-
-* item[3].item[3].linkId = "medical-assessment.consult-recommendations"
-* item[3].item[3].text = "Consultation Recommendations"
-* item[3].item[3].type = #text
-
-* item[3].item[4].linkId = "medical-assessment.follow-up-required"
-* item[3].item[4].text = "Follow-up Assessment Required"
-* item[3].item[4].type = #boolean
-
-// GROUP 5: CORRECTIVE ACTIONS
-* item[4].linkId = "corrective-actions"
-* item[4].text = "Corrective Actions"
-* item[4].type = #group
-
-* item[4].item[0].linkId = "corrective-actions.immediate"
-* item[4].item[0].text = "Immediate Actions Taken"
-* item[4].item[0].type = #text
-
-* item[4].item[1].linkId = "corrective-actions.root-cause"
-* item[4].item[1].text = "Root Cause (if determined)"
-* item[4].item[1].type = #text
-
-* item[4].item[2].linkId = "corrective-actions.preventive-measures"
-* item[4].item[2].text = "Preventive Measures Implemented"
-* item[4].item[2].type = #text
-
-* item[4].item[3].linkId = "corrective-actions.report-filed"
-* item[4].item[3].text = "Incident Report Filed"
-* item[4].item[3].type = #boolean
-* item[4].item[3].required = true
-
-// GROUP 6: DATA DELIVERY
-* item[5].linkId = "data-delivery"
-* item[5].text = "Data Delivery"
-* item[5].type = #group
-
-* item[5].item[0].linkId = "data-delivery.archive"
-* item[5].item[0].text = "Data Archive System"
-* item[5].item[0].type = #choice
-* item[5].item[0].answerOption[0].valueCoding = $nasa-archive#areas "Astronaut Radiation Exposure Assessment System"
-* item[5].item[0].initial.valueCoding = $nasa-archive#areas "Astronaut Radiation Exposure Assessment System"
+* item[3].item[1].linkId = "data-delivery.rho-report-delivered"
+* item[3].item[1].text = "Post-Expedition Comprehensive Report Delivered to RHO"
+* item[3].item[1].type = #boolean

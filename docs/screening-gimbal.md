@@ -1,4 +1,4 @@
-# Gimbal Training - Aerospace Medicine Implementation Guide v0.8.1
+# Gimbal Training - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * **Gimbal Training**

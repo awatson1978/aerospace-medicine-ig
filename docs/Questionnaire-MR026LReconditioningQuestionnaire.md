@@ -1,15 +1,15 @@
-# MR026L Reconditioning Assessment - Aerospace Medicine Implementation Guide v0.8.1
+# MR026L Postflight Reconditioning - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **MR026L Reconditioning Assessment**
+* **MR026L Postflight Reconditioning**
 
-## Questionnaire: MR026L Reconditioning Assessment 
+## Questionnaire: MR026L Postflight Reconditioning 
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr026l-reconditioning | *Version*:0.8.1 |
-| Active as of 2017-06-05 | *Computable Name*:MR026LReconditioning |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr026l-reconditioning | *Version*:0.8.2 |
+| Active as of 2018-10-01 | *Computable Name*:MR026LReconditioning |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
  
@@ -27,9 +27,30 @@ To document and track crew reconditioning progress after long-duration spaceflig
   "resourceType" : "Questionnaire",
   "id" : "MR026LReconditioningQuestionnaire",
   "meta" : {
-    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12"
+    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12",
+    "profile" : [
+      "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-questionnaire"
+    ]
   },
   "extension" : [
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-sponsor",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs",
+        "code" : "medical-operations"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-discipline",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-discipline-cs",
+        "code" : "reconditioning"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-document-number",
+      "valueString" : "MR026L"
+    },
     {
       "extension" : [
         {
@@ -52,11 +73,11 @@ To document and track crew reconditioning progress after long-duration spaceflig
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/mr026l-reconditioning",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "MR026LReconditioning",
-  "title" : "MR026L Reconditioning Assessment",
+  "title" : "MR026L Postflight Reconditioning",
   "status" : "active",
-  "date" : "2017-06-05",
+  "date" : "2018-10-01",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -108,8 +129,8 @@ To document and track crew reconditioning progress after long-duration spaceflig
             {
               "valueCoding" : {
                 "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs",
-                "code" : "ascr",
-                "display" : "Astronaut Strength Conditioning and Rehabilitation"
+                "code" : "medical-operations",
+                "display" : "Medical Operations"
               }
             }
           ],
@@ -117,8 +138,8 @@ To document and track crew reconditioning progress after long-duration spaceflig
             {
               "valueCoding" : {
                 "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs",
-                "code" : "ascr",
-                "display" : "Astronaut Strength Conditioning and Rehabilitation"
+                "code" : "medical-operations",
+                "display" : "Medical Operations"
               }
             }
           ]

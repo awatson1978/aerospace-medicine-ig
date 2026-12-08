@@ -107,7 +107,7 @@ St-Martin et al. (2025) identified 14 astronaut occupational tasks evaluated acr
 | [Astronaut](StructureDefinition-astronaut.html) | Subject (`Patient`) for longitudinal pre-, in-, and post-flight readiness |
 | [MissionContext](StructureDefinition-mission-context.html), [MissionPhase](StructureDefinition-mission-phase.html), [GravityContext](StructureDefinition-gravity-context.html), [FlightDay](StructureDefinition-flight-day.html) | Links task trials and lab baselines to mission phase, flight day, and gravity environment (`1g`, `lunar-gravity`, `martian-gravity`, `microgravity`) |
 | [SpaceExerciseActivityMeasure](StructureDefinition-space-exercise-activity-measure.html) | Routine in-flight aerobic and resistive performance telemetry (power, HR, simulated BW) |
-| [MEDB 5.1 Aerobic Fitness](Questionnaire-MEDB51AerobicFitnessQuestionnaire.html) & [MEDB 5.2 Strength Assessment](Questionnaire-MEDB52StrengthAssessmentQuestionnaire.html) | NASA operational fitness-assessment questionnaires |
+| [MEDB 5.1 Functional Fitness](Questionnaire-MEDB51FunctionalFitnessQuestionnaire.html), [MEDB 5.2 On-Orbit Strength & Conditioning](Questionnaire-MEDB52OnOrbitStrengthConditioningQuestionnaire.html), & [MEDB 5.3 Isokinetic Testing](Questionnaire-MEDB53IsokineticTestingQuestionnaire.html) | NASA operational fitness-assessment questionnaires |
 | [VestibularAssessment](StructureDefinition-vestibular-assessment.html) & [SpaceMotionSicknessCondition](StructureDefinition-space-motion-sickness-condition.html) | Re-entry/landing spatial disorientation and vestibular performance context |
 
 #### Proposed Artifacts (not yet defined in FSH)
@@ -204,7 +204,7 @@ GET [base]/Observation?subject=Patient/ExampleAstronaut&category=exam&date=ge202
 
 This page bridges Flight Readiness screening with operational performance monitoring across:
 - [Astronaut Training](screening-astronaut.html) — medical selection vs. task-based physical employment standards
-- [NASA Medical Requirements](nasa-medical-requirements.html) — `MEDB 5.1` (Aerobic Fitness) and `MEDB 5.2` (Muscle Strength)
+- [NASA Medical Requirements](nasa-medical-requirements.html) — `MEDB 5.1` (Functional Fitness), `MEDB 5.2` (On-Orbit Strength & Conditioning), and `MEDB 5.3` (Isokinetic Testing)
 - [Exercise & Fitness](fitness.html) — in-flight countermeasures (`ARED`, `T2`, `CEVIS`, `E4D`) that preserve the 80% capacity floor
 - [EVA Systems](eva-systems.html) — spacesuit mass and mobility penalties on occupational performance
 - [Motion Sickness](motion-sickness.html) and [Neurocognitive Monitoring](neurocognitive-monitoring.html) — re-entry Coriolis disorientation (`AFTE`) and sensorimotor recovery

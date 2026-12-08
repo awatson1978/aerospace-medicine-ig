@@ -1,4 +1,4 @@
-# Areographic Coordinates - Aerospace Medicine Implementation Guide v0.8.1
+# Areographic Coordinates - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/areographic-coordinates | *Version*:0.8.1 |
-| Active as of 2026-12-07 | *Computable Name*:AreographicCoordinates |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/areographic-coordinates | *Version*:0.8.2 |
+| Active as of 2026-12-08 | *Computable Name*:AreographicCoordinates |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
 Mars latitude and longitude for surface locations. Latitude is planetocentric. Longitude is planetocentric and east-positive, 0 <= longitude < 360 (the IAU convention used for modern Mars mapping). Software that uses formulas published with west-positive longitude, such as NASA's Mars24 local solar time equations, converts with longitudeWest = (360 - longitudeEast) mod 360.
@@ -43,11 +43,11 @@ Other representations of profile: [CSV](StructureDefinition-areographic-coordina
   "resourceType" : "StructureDefinition",
   "id" : "areographic-coordinates",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/areographic-coordinates",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "AreographicCoordinates",
   "title" : "Areographic Coordinates",
   "status" : "active",
-  "date" : "2026-12-07T22:15:53-07:00",
+  "date" : "2026-12-08T08:07:57-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

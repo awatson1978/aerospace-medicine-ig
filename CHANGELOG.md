@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.8.2 (2026-12-07) — NASA JSC 28913 MEDB/MR Reconciliation & Profile Conformance
+
+Reconciles all 29 MEDB and MR `Questionnaire` resources and `nasa-medical-requirements.md` against the primary NASA JSC 28913 MRID PDFs in `research/`, fixes hallucinated/swapped LOINC codes, and brings 29/29 instances into full `MRIDQuestionnaire` profile conformance.
+
+### Changed
+
+- **Profile & Terminology** (`MRIDQuestionnaireProfile.fsh`, `NASAMRIDCodeSystems.fsh`):
+  - Replaced redundant custom `MRIDLaunchContext` extension/CS/VS with standard SDC `sdc-questionnaire-launchContext` slicing on `MRIDQuestionnaire`; added `MRIDMetadata` RuleSet.
+  - Switched all 29 MEDB/MR questionnaires from base `Questionnaire` to `InstanceOf: MRIDQuestionnaire` with `MRIDSponsor`, `MRIDDiscipline`, and `MRIDDocumentNumber` populated; eliminated all 32 CodeSystem display mismatches.
+  - Added 6 NASA hardware codes (`#csa-cp`, `#gsc`, `#rad-detector`, `#isokinetic-dynamometer`, `#winscat`, `#ehs-water-kit`) to `NASAMedicalHardwareCS`.
+- **MEDB / MR Primary-Source Reconciliation** (`input/fsh/questionnaires/*.fsh`, `sushi-config.yaml`):
+  - `MEDB 1.14` → `MEDB 1.13 Body Mass Measurement` (`MEDB113BodyMassQuestionnaire`); fixed 14 pure-tone audiometry LOINCs (`MEDB 1.8`), 6 ophthalmology VA/IOP LOINCs (`MEDB 1.10`), and 5 DXA BMD/body-composition LOINCs (`MEDB 1.11`).
+  - Swapped `MEDB 2.2` (*H. Pylori Testing*) and `MEDB 2.4` (*MRSA Nasal Screen and Suppression*).
+  - Rewrote `MEDB 5.1` (*Functional Fitness Assessments*), `MEDB 5.2` (*On-Orbit Strength & Conditioning Monitoring*), and `MEDB 5.3` (*Isokinetic Testing*) with verified grip-strength LOINCs (`83174-3`, `83176-8`).
+  - Removed wrong LOINC codes (`73536-5` on `MEDB 3.1`, `44249-1` on `MEDB 7.1`); rewrote `MEDB 7.4` (*Cognitive Assessment / WinSCAT*), `MEDB 7.5` (*Behavioral Observation of Training*), `MR008L` (*CSA-CP*), `MR022S` (*Shuttle Environmental Microbiology*), `MR032L` (*ISS Private Family Conferences*), `MR036L` (*Grab Sample Container*), `MR050L` (*Surface Sampler Kit*), `MR051L` (*ISS Water Microbiology*), `MR054L` (*ISS Potable Water Quality Monitoring*), `MR092L` (*Rad Detector*), and `MR093L` (*IV-TEPC*).
+- **Narrative & NDJSONs** (`nasa-medical-requirements.md`, `occupational-physical-requirements.md`, `NASA.*.ndjson`):
+  - Refactored `nasa-medical-requirements.md` with a 4-layer data-model-first overview, RFC-2119 rules, accurate JSC 28913 titles/schedules, and updated links; regenerated `NASA.Questionnaires.ndjson`, `NASA.CodeSystems.ndjson`, and `NASA.ValueSets.ndjson`.
+
 ## 0.8.1 (2026-12-07) — Occupational Physical Requirements & Timekeeping Polish
 
 Adds the first data-model-first Flight Readiness page derived from St-Martin et al. (2025), stashes the source PDF in `input/references/`, and polishes `timekeeping.md` and IG artifact grouping.

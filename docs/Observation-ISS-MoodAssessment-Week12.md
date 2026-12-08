@@ -1,4 +1,4 @@
-# ISS Mood Assessment - Mission Week 12 - Aerospace Medicine Implementation Guide v0.8.1
+# ISS Mood Assessment - Mission Week 12 - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

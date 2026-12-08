@@ -1,15 +1,15 @@
-# MEDB 1.11 Body Composition/DEXA - Aerospace Medicine Implementation Guide v0.8.1
+# MEDB 1.11 Bone Densitometry - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
-* **MEDB 1.11 Body Composition/DEXA**
+* **MEDB 1.11 Bone Densitometry**
 
-## Questionnaire: MEDB 1.11 Body Composition/DEXA 
+## Questionnaire: MEDB 1.11 Bone Densitometry 
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-11-body-composition | *Version*:0.8.1 |
-| Active as of 2017-06-05 | *Computable Name*:MEDB111BodyComposition |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-11-body-composition | *Version*:0.8.2 |
+| Active as of 1969-12-31 | *Computable Name*:MEDB111BodyComposition |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
  
@@ -27,9 +27,30 @@ To assess body composition including bone mineral density, lean mass, and fat ma
   "resourceType" : "Questionnaire",
   "id" : "MEDB111BodyCompositionQuestionnaire",
   "meta" : {
-    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12"
+    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12",
+    "profile" : [
+      "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-questionnaire"
+    ]
   },
   "extension" : [
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-sponsor",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs",
+        "code" : "medical-operations"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-discipline",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-discipline-cs",
+        "code" : "bone-muscle-exercise"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-document-number",
+      "valueString" : "MEDB 1.11"
+    },
     {
       "extension" : [
         {
@@ -48,11 +69,11 @@ To assess body composition including bone mineral density, lean mass, and fat ma
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-11-body-composition",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "MEDB111BodyComposition",
-  "title" : "MEDB 1.11 Body Composition/DEXA",
+  "title" : "MEDB 1.11 Bone Densitometry",
   "status" : "active",
-  "date" : "2017-06-05",
+  "date" : "2012",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -104,7 +125,7 @@ To assess body composition including bone mineral density, lean mass, and fat ma
               "valueCoding" : {
                 "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs",
                 "code" : "exercise-physiology",
-                "display" : "Exercise Physiology"
+                "display" : "Exercise Physiology and Countermeasures"
               }
             }
           ],
@@ -113,7 +134,7 @@ To assess body composition including bone mineral density, lean mass, and fat ma
               "valueCoding" : {
                 "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs",
                 "code" : "exercise-physiology",
-                "display" : "Exercise Physiology"
+                "display" : "Exercise Physiology and Countermeasures"
               }
             }
           ]
@@ -128,7 +149,7 @@ To assess body composition including bone mineral density, lean mass, and fat ma
               "valueCoding" : {
                 "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-discipline-cs",
                 "code" : "bone-muscle-exercise",
-                "display" : "Bone/Muscle/Exercise"
+                "display" : "Bone, Muscle & Exercise"
               }
             }
           ],
@@ -137,7 +158,7 @@ To assess body composition including bone mineral density, lean mass, and fat ma
               "valueCoding" : {
                 "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-discipline-cs",
                 "code" : "bone-muscle-exercise",
-                "display" : "Bone/Muscle/Exercise"
+                "display" : "Bone, Muscle & Exercise"
               }
             }
           ]
@@ -181,8 +202,8 @@ To assess body composition including bone mineral density, lean mass, and fat ma
           "code" : [
             {
               "system" : "http://loinc.org",
-              "code" : "38263-0",
-              "display" : "DXA Bone density"
+              "code" : "46383-6",
+              "display" : "DXA Bone [Mass/Area] Bone density"
             }
           ],
           "text" : "Total Body BMD (g/cm²)",
@@ -193,8 +214,8 @@ To assess body composition including bone mineral density, lean mass, and fat ma
           "code" : [
             {
               "system" : "http://loinc.org",
-              "code" : "38264-8",
-              "display" : "DXA Bone density Lumbar spine"
+              "code" : "24966-4",
+              "display" : "DXA Lumbar spine [Mass/Area] Bone density"
             }
           ],
           "text" : "Lumbar Spine BMD (g/cm²)",
@@ -205,8 +226,8 @@ To assess body composition including bone mineral density, lean mass, and fat ma
           "code" : [
             {
               "system" : "http://loinc.org",
-              "code" : "38265-5",
-              "display" : "DXA Bone density Femur"
+              "code" : "24701-5",
+              "display" : "DXA Femur [Mass/Area] Bone density"
             }
           ],
           "text" : "Total Hip BMD (g/cm²)",
@@ -214,13 +235,6 @@ To assess body composition including bone mineral density, lean mass, and fat ma
         },
         {
           "linkId" : "preflight-dexa-results.total-lean-mass",
-          "code" : [
-            {
-              "system" : "http://loinc.org",
-              "code" : "73708-0",
-              "display" : "Lean body mass"
-            }
-          ],
           "text" : "Total Lean Mass (kg)",
           "type" : "decimal"
         },
@@ -229,8 +243,8 @@ To assess body composition including bone mineral density, lean mass, and fat ma
           "code" : [
             {
               "system" : "http://loinc.org",
-              "code" : "73709-8",
-              "display" : "Fat mass"
+              "code" : "73708-0",
+              "display" : "Body fat [Mass] Calculated"
             }
           ],
           "text" : "Total Fat Mass (kg)",
@@ -242,7 +256,7 @@ To assess body composition including bone mineral density, lean mass, and fat ma
             {
               "system" : "http://loinc.org",
               "code" : "41982-0",
-              "display" : "Percentage body fat"
+              "display" : "Percentage of body fat Measured"
             }
           ],
           "text" : "Body Fat Percentage (%)",

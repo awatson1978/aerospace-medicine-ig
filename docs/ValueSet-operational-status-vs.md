@@ -1,4 +1,4 @@
-# Operational Status Value Set - Aerospace Medicine Implementation Guide v0.8.1
+# Operational Status Value Set - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/operational-status-vs | *Version*:0.8.1 |
-| Active as of 2026-12-07 | *Computable Name*:OperationalStatusVS |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/operational-status-vs | *Version*:0.8.2 |
+| Active as of 2026-12-08 | *Computable Name*:OperationalStatusVS |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
  
@@ -48,12 +48,12 @@ Operational status codes for facilities and vehicles
   "resourceType" : "ValueSet",
   "id" : "operational-status-vs",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/operational-status-vs",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "OperationalStatusVS",
   "title" : "Operational Status Value Set",
   "status" : "active",
   "experimental" : true,
-  "date" : "2026-12-07T22:15:53-07:00",
+  "date" : "2026-12-08T08:07:57-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

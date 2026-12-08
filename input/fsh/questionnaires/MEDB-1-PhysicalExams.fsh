@@ -26,10 +26,11 @@ Alias: $ucum = http://unitsofmeasure.org
 // ============================================================================
 
 Instance: MEDB16RestingECGQuestionnaire
-InstanceOf: Questionnaire
+InstanceOf: MRIDQuestionnaire
 Title: "MEDB 1.6 Resting ECG"
 Description: "NASA Medical Requirements Integration Document for resting 12-lead ECG assessment. Captures pre- and postflight ECG recordings for cardiovascular evaluation of long-duration flight crew members."
 Usage: #definition
+* insert MRIDMetadata("MEDB 1.6", medical-operations, cardiovascular)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
 * url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-6-resting-ecg"
@@ -231,7 +232,7 @@ Usage: #definition
 * item[3].item[1].text = "PR Interval (ms)"
 * item[3].item[1].type = #integer
 * item[3].item[1].required = false
-* item[3].item[1].code = $loinc#8625-6 "PR interval"
+* item[3].item[1].code = $loinc#8625-6 "P-R Interval"
 
 * item[3].item[2].linkId = "preflight-ecg-results.qrs-duration"
 * item[3].item[2].text = "QRS Duration (ms)"
@@ -243,13 +244,13 @@ Usage: #definition
 * item[3].item[3].text = "QT Interval (ms)"
 * item[3].item[3].type = #integer
 * item[3].item[3].required = false
-* item[3].item[3].code = $loinc#8634-8 "QT interval"
+* item[3].item[3].code = $loinc#8634-8 "Q-T interval"
 
 * item[3].item[4].linkId = "preflight-ecg-results.qtc-interval"
 * item[3].item[4].text = "QTc Interval (ms)"
 * item[3].item[4].type = #integer
 * item[3].item[4].required = false
-* item[3].item[4].code = $loinc#8636-3 "QT interval corrected"
+* item[3].item[4].code = $loinc#8636-3 "Q-T interval corrected"
 
 * item[3].item[5].linkId = "preflight-ecg-results.axis"
 * item[3].item[5].text = "QRS Axis (degrees)"
@@ -260,7 +261,7 @@ Usage: #definition
 * item[3].item[6].text = "Rhythm"
 * item[3].item[6].type = #choice
 * item[3].item[6].required = false
-* item[3].item[6].answerOption[0].valueCoding = $sct#426783006 "Sinus rhythm"
+* item[3].item[6].answerOption[0].valueCoding = $sct#426783006 "ECG: sinus rhythm"
 * item[3].item[6].answerOption[1].valueCoding = $sct#49710005 "Sinus bradycardia"
 * item[3].item[6].answerOption[2].valueCoding = $sct#11092001 "Sinus tachycardia"
 * item[3].item[6].answerOption[3].valueCoding = $sct#49436004 "Atrial fibrillation"
@@ -273,7 +274,7 @@ Usage: #definition
 * item[3].item[7].code = $loinc#11524-6 "EKG study"
 * item[3].item[7].answerOption[0].valueCoding = $sct#17621005 "Normal"
 * item[3].item[7].answerOption[1].valueCoding = $sct#263654008 "Abnormal"
-* item[3].item[7].answerOption[2].valueCoding = $sct#442564008 "Evaluation not done"
+* item[3].item[7].answerOption[2].valueCoding = $sct#385660001 "Not done"
 
 * item[3].item[8].linkId = "preflight-ecg-results.findings"
 * item[3].item[8].text = "ECG Findings/Notes"
@@ -376,7 +377,7 @@ Usage: #definition
 * item[6].item[1].text = "PR Interval (ms)"
 * item[6].item[1].type = #integer
 * item[6].item[1].required = false
-* item[6].item[1].code = $loinc#8625-6 "PR interval"
+* item[6].item[1].code = $loinc#8625-6 "P-R Interval"
 
 * item[6].item[2].linkId = "postflight-ecg-results.qrs-duration"
 * item[6].item[2].text = "QRS Duration (ms)"
@@ -388,13 +389,13 @@ Usage: #definition
 * item[6].item[3].text = "QT Interval (ms)"
 * item[6].item[3].type = #integer
 * item[6].item[3].required = false
-* item[6].item[3].code = $loinc#8634-8 "QT interval"
+* item[6].item[3].code = $loinc#8634-8 "Q-T interval"
 
 * item[6].item[4].linkId = "postflight-ecg-results.qtc-interval"
 * item[6].item[4].text = "QTc Interval (ms)"
 * item[6].item[4].type = #integer
 * item[6].item[4].required = false
-* item[6].item[4].code = $loinc#8636-3 "QT interval corrected"
+* item[6].item[4].code = $loinc#8636-3 "Q-T interval corrected"
 
 * item[6].item[5].linkId = "postflight-ecg-results.axis"
 * item[6].item[5].text = "QRS Axis (degrees)"
@@ -405,7 +406,7 @@ Usage: #definition
 * item[6].item[6].text = "Rhythm"
 * item[6].item[6].type = #choice
 * item[6].item[6].required = false
-* item[6].item[6].answerOption[0].valueCoding = $sct#426783006 "Sinus rhythm"
+* item[6].item[6].answerOption[0].valueCoding = $sct#426783006 "ECG: sinus rhythm"
 * item[6].item[6].answerOption[1].valueCoding = $sct#49710005 "Sinus bradycardia"
 * item[6].item[6].answerOption[2].valueCoding = $sct#11092001 "Sinus tachycardia"
 * item[6].item[6].answerOption[3].valueCoding = $sct#49436004 "Atrial fibrillation"
@@ -418,7 +419,7 @@ Usage: #definition
 * item[6].item[7].code = $loinc#11524-6 "EKG study"
 * item[6].item[7].answerOption[0].valueCoding = $sct#17621005 "Normal"
 * item[6].item[7].answerOption[1].valueCoding = $sct#263654008 "Abnormal"
-* item[6].item[7].answerOption[2].valueCoding = $sct#442564008 "Evaluation not done"
+* item[6].item[7].answerOption[2].valueCoding = $sct#385660001 "Not done"
 
 * item[6].item[8].linkId = "postflight-ecg-results.findings"
 * item[6].item[8].text = "ECG Findings/Notes"
@@ -492,17 +493,18 @@ Usage: #definition
 // ============================================================================
 
 Instance: MEDB18AudiometryQuestionnaire
-InstanceOf: Questionnaire
-Title: "MEDB 1.8 Audiometry"
+InstanceOf: MRIDQuestionnaire
+Title: "MEDB 1.8 Hearing Assessment"
 Description: "NASA Medical Requirements Integration Document for audiometric assessment. Captures pre- and postflight hearing threshold data to monitor crew hearing status."
 Usage: #definition
+* insert MRIDMetadata("MEDB 1.8", medical-operations, audiology)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
 * url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-8-audiometry"
 * version = "1.0.0"
 * name = "MEDB18Audiometry"
 * status = #active
-* date = "2017-06-05"
+* date = "2021-02-08"
 * publisher = "NASA Medical Operations"
 * contact.name = "Medical Operations"
 
@@ -631,17 +633,17 @@ Usage: #definition
 * item[3].item[0].item[0].linkId = "preflight-audiometry-results.right-ear.500hz"
 * item[3].item[0].item[0].text = "500 Hz Threshold (dB HL)"
 * item[3].item[0].item[0].type = #integer
-* item[3].item[0].item[0].code = $loinc#89024-4 "Hearing threshold Ear - right --500 Hz"
+* item[3].item[0].item[0].code = $loinc#89025-1 "Hearing threshold Ear - right --500 Hz"
 
 * item[3].item[0].item[1].linkId = "preflight-audiometry-results.right-ear.1000hz"
 * item[3].item[0].item[1].text = "1000 Hz Threshold (dB HL)"
 * item[3].item[0].item[1].type = #integer
-* item[3].item[0].item[1].code = $loinc#89023-6 "Hearing threshold Ear - right --1000 Hz"
+* item[3].item[0].item[1].code = $loinc#89017-8 "Hearing threshold Ear - right --1000 Hz"
 
 * item[3].item[0].item[2].linkId = "preflight-audiometry-results.right-ear.2000hz"
 * item[3].item[0].item[2].text = "2000 Hz Threshold (dB HL)"
 * item[3].item[0].item[2].type = #integer
-* item[3].item[0].item[2].code = $loinc#89022-8 "Hearing threshold Ear - right --2000 Hz"
+* item[3].item[0].item[2].code = $loinc#89019-4 "Hearing threshold Ear - right --2000 Hz"
 
 * item[3].item[0].item[3].linkId = "preflight-audiometry-results.right-ear.3000hz"
 * item[3].item[0].item[3].text = "3000 Hz Threshold (dB HL)"
@@ -651,17 +653,17 @@ Usage: #definition
 * item[3].item[0].item[4].linkId = "preflight-audiometry-results.right-ear.4000hz"
 * item[3].item[0].item[4].text = "4000 Hz Threshold (dB HL)"
 * item[3].item[0].item[4].type = #integer
-* item[3].item[0].item[4].code = $loinc#89020-2 "Hearing threshold Ear - right --4000 Hz"
+* item[3].item[0].item[4].code = $loinc#89023-6 "Hearing threshold Ear - right --4000 Hz"
 
 * item[3].item[0].item[5].linkId = "preflight-audiometry-results.right-ear.6000hz"
 * item[3].item[0].item[5].text = "6000 Hz Threshold (dB HL)"
 * item[3].item[0].item[5].type = #integer
-* item[3].item[0].item[5].code = $loinc#89019-4 "Hearing threshold Ear - right --6000 Hz"
+* item[3].item[0].item[5].code = $loinc#89027-7 "Hearing threshold Ear - right --6000 Hz"
 
 * item[3].item[0].item[6].linkId = "preflight-audiometry-results.right-ear.8000hz"
 * item[3].item[0].item[6].text = "8000 Hz Threshold (dB HL)"
 * item[3].item[0].item[6].type = #integer
-* item[3].item[0].item[6].code = $loinc#89018-6 "Hearing threshold Ear - right --8000 Hz"
+* item[3].item[0].item[6].code = $loinc#89029-3 "Hearing threshold Ear - right --8000 Hz"
 
 * item[3].item[1].linkId = "preflight-audiometry-results.left-ear"
 * item[3].item[1].text = "Left Ear Thresholds"
@@ -670,7 +672,7 @@ Usage: #definition
 * item[3].item[1].item[0].linkId = "preflight-audiometry-results.left-ear.500hz"
 * item[3].item[1].item[0].text = "500 Hz Threshold (dB HL)"
 * item[3].item[1].item[0].type = #integer
-* item[3].item[1].item[0].code = $loinc#89017-8 "Hearing threshold Ear - left --500 Hz"
+* item[3].item[1].item[0].code = $loinc#89024-4 "Hearing threshold Ear - left --500 Hz"
 
 * item[3].item[1].item[1].linkId = "preflight-audiometry-results.left-ear.1000hz"
 * item[3].item[1].item[1].text = "1000 Hz Threshold (dB HL)"
@@ -680,27 +682,27 @@ Usage: #definition
 * item[3].item[1].item[2].linkId = "preflight-audiometry-results.left-ear.2000hz"
 * item[3].item[1].item[2].text = "2000 Hz Threshold (dB HL)"
 * item[3].item[1].item[2].type = #integer
-* item[3].item[1].item[2].code = $loinc#89015-2 "Hearing threshold Ear - left --2000 Hz"
+* item[3].item[1].item[2].code = $loinc#89018-6 "Hearing threshold Ear - left --2000 Hz"
 
 * item[3].item[1].item[3].linkId = "preflight-audiometry-results.left-ear.3000hz"
 * item[3].item[1].item[3].text = "3000 Hz Threshold (dB HL)"
 * item[3].item[1].item[3].type = #integer
-* item[3].item[1].item[3].code = $loinc#89014-5 "Hearing threshold Ear - left --3000 Hz"
+* item[3].item[1].item[3].code = $loinc#89020-2 "Hearing threshold Ear - left --3000 Hz"
 
 * item[3].item[1].item[4].linkId = "preflight-audiometry-results.left-ear.4000hz"
 * item[3].item[1].item[4].text = "4000 Hz Threshold (dB HL)"
 * item[3].item[1].item[4].type = #integer
-* item[3].item[1].item[4].code = $loinc#89013-7 "Hearing threshold Ear - left --4000 Hz"
+* item[3].item[1].item[4].code = $loinc#89022-8 "Hearing threshold Ear - left --4000 Hz"
 
 * item[3].item[1].item[5].linkId = "preflight-audiometry-results.left-ear.6000hz"
 * item[3].item[1].item[5].text = "6000 Hz Threshold (dB HL)"
 * item[3].item[1].item[5].type = #integer
-* item[3].item[1].item[5].code = $loinc#89012-9 "Hearing threshold Ear - left --6000 Hz"
+* item[3].item[1].item[5].code = $loinc#89026-9 "Hearing threshold Ear - left --6000 Hz"
 
 * item[3].item[1].item[6].linkId = "preflight-audiometry-results.left-ear.8000hz"
 * item[3].item[1].item[6].text = "8000 Hz Threshold (dB HL)"
 * item[3].item[1].item[6].type = #integer
-* item[3].item[1].item[6].code = $loinc#89011-1 "Hearing threshold Ear - left --8000 Hz"
+* item[3].item[1].item[6].code = $loinc#89028-5 "Hearing threshold Ear - left --8000 Hz"
 
 * item[3].item[2].linkId = "preflight-audiometry-results.interpretation"
 * item[3].item[2].text = "Audiometric Interpretation"
@@ -753,25 +755,30 @@ Usage: #definition
 * item[6].item[0].item[0].linkId = "postflight-audiometry-results.right-ear.500hz"
 * item[6].item[0].item[0].text = "500 Hz Threshold (dB HL)"
 * item[6].item[0].item[0].type = #integer
-* item[6].item[0].item[0].code = $loinc#89024-4 "Hearing threshold Ear - right --500 Hz"
+* item[6].item[0].item[0].code = $loinc#89025-1 "Hearing threshold Ear - right --500 Hz"
 
 * item[6].item[0].item[1].linkId = "postflight-audiometry-results.right-ear.1000hz"
+* item[6].item[0].item[1].code = $loinc#89017-8 "Hearing threshold Ear - right --1000 Hz"
 * item[6].item[0].item[1].text = "1000 Hz Threshold (dB HL)"
 * item[6].item[0].item[1].type = #integer
 
 * item[6].item[0].item[2].linkId = "postflight-audiometry-results.right-ear.2000hz"
+* item[6].item[0].item[2].code = $loinc#89019-4 "Hearing threshold Ear - right --2000 Hz"
 * item[6].item[0].item[2].text = "2000 Hz Threshold (dB HL)"
 * item[6].item[0].item[2].type = #integer
 
 * item[6].item[0].item[3].linkId = "postflight-audiometry-results.right-ear.4000hz"
+* item[6].item[0].item[3].code = $loinc#89023-6 "Hearing threshold Ear - right --4000 Hz"
 * item[6].item[0].item[3].text = "4000 Hz Threshold (dB HL)"
 * item[6].item[0].item[3].type = #integer
 
 * item[6].item[0].item[4].linkId = "postflight-audiometry-results.right-ear.6000hz"
+* item[6].item[0].item[4].code = $loinc#89027-7 "Hearing threshold Ear - right --6000 Hz"
 * item[6].item[0].item[4].text = "6000 Hz Threshold (dB HL)"
 * item[6].item[0].item[4].type = #integer
 
 * item[6].item[0].item[5].linkId = "postflight-audiometry-results.right-ear.8000hz"
+* item[6].item[0].item[5].code = $loinc#89029-3 "Hearing threshold Ear - right --8000 Hz"
 * item[6].item[0].item[5].text = "8000 Hz Threshold (dB HL)"
 * item[6].item[0].item[5].type = #integer
 
@@ -780,26 +787,32 @@ Usage: #definition
 * item[6].item[1].type = #group
 
 * item[6].item[1].item[0].linkId = "postflight-audiometry-results.left-ear.500hz"
+* item[6].item[1].item[0].code = $loinc#89024-4 "Hearing threshold Ear - left --500 Hz"
 * item[6].item[1].item[0].text = "500 Hz Threshold (dB HL)"
 * item[6].item[1].item[0].type = #integer
 
 * item[6].item[1].item[1].linkId = "postflight-audiometry-results.left-ear.1000hz"
+* item[6].item[1].item[1].code = $loinc#89016-0 "Hearing threshold Ear - left --1000 Hz"
 * item[6].item[1].item[1].text = "1000 Hz Threshold (dB HL)"
 * item[6].item[1].item[1].type = #integer
 
 * item[6].item[1].item[2].linkId = "postflight-audiometry-results.left-ear.2000hz"
+* item[6].item[1].item[2].code = $loinc#89018-6 "Hearing threshold Ear - left --2000 Hz"
 * item[6].item[1].item[2].text = "2000 Hz Threshold (dB HL)"
 * item[6].item[1].item[2].type = #integer
 
 * item[6].item[1].item[3].linkId = "postflight-audiometry-results.left-ear.4000hz"
+* item[6].item[1].item[3].code = $loinc#89022-8 "Hearing threshold Ear - left --4000 Hz"
 * item[6].item[1].item[3].text = "4000 Hz Threshold (dB HL)"
 * item[6].item[1].item[3].type = #integer
 
 * item[6].item[1].item[4].linkId = "postflight-audiometry-results.left-ear.6000hz"
+* item[6].item[1].item[4].code = $loinc#89026-9 "Hearing threshold Ear - left --6000 Hz"
 * item[6].item[1].item[4].text = "6000 Hz Threshold (dB HL)"
 * item[6].item[1].item[4].type = #integer
 
 * item[6].item[1].item[5].linkId = "postflight-audiometry-results.left-ear.8000hz"
+* item[6].item[1].item[5].code = $loinc#89028-5 "Hearing threshold Ear - left --8000 Hz"
 * item[6].item[1].item[5].text = "8000 Hz Threshold (dB HL)"
 * item[6].item[1].item[5].type = #integer
 
@@ -846,17 +859,18 @@ Usage: #definition
 // ============================================================================
 
 Instance: MEDB110OphthalmologicExamQuestionnaire
-InstanceOf: Questionnaire
-Title: "MEDB 1.10 Ophthalmologic Examination"
+InstanceOf: MRIDQuestionnaire
+Title: "MEDB 1.10 Eye Examinations"
 Description: "NASA Medical Requirements Integration Document for ophthalmologic examination. Captures comprehensive eye examination data for monitoring Spaceflight Associated Neuro-ocular Syndrome (SANS)."
 Usage: #definition
+* insert MRIDMetadata("MEDB 1.10", medical-operations, ophthalmology)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
 * url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-10-ophthalmologic-exam"
 * version = "1.0.0"
 * name = "MEDB110OphthalmologicExam"
 * status = #active
-* date = "2017-06-05"
+* date = "2017-12-11"
 * publisher = "NASA Medical Operations"
 * contact.name = "Medical Operations"
 
@@ -977,22 +991,22 @@ Usage: #definition
 * item[3].item[0].item[0].linkId = "preflight-ophth-results.visual-acuity.right-uncorrected"
 * item[3].item[0].item[0].text = "Right Eye Uncorrected"
 * item[3].item[0].item[0].type = #string
-* item[3].item[0].item[0].code = $loinc#79880-1 "Visual acuity uncorrected Right eye"
+* item[3].item[0].item[0].code = $loinc#79882-7 "Visual acuity uncorrected Right eye by Snellen eye chart"
 
 * item[3].item[0].item[1].linkId = "preflight-ophth-results.visual-acuity.right-corrected"
 * item[3].item[0].item[1].text = "Right Eye Best Corrected"
 * item[3].item[0].item[1].type = #string
-* item[3].item[0].item[1].code = $loinc#79881-9 "Visual acuity best corrected Right eye"
+* item[3].item[0].item[1].code = $loinc#79880-1 "Visual acuity best corrected Right eye by Snellen eye chart"
 
 * item[3].item[0].item[2].linkId = "preflight-ophth-results.visual-acuity.left-uncorrected"
 * item[3].item[0].item[2].text = "Left Eye Uncorrected"
 * item[3].item[0].item[2].type = #string
-* item[3].item[0].item[2].code = $loinc#79882-7 "Visual acuity uncorrected Left eye"
+* item[3].item[0].item[2].code = $loinc#79883-5 "Visual acuity uncorrected Left eye by Snellen eye chart"
 
 * item[3].item[0].item[3].linkId = "preflight-ophth-results.visual-acuity.left-corrected"
 * item[3].item[0].item[3].text = "Left Eye Best Corrected"
 * item[3].item[0].item[3].type = #string
-* item[3].item[0].item[3].code = $loinc#79883-5 "Visual acuity best corrected Left eye"
+* item[3].item[0].item[3].code = $loinc#79881-9 "Visual acuity best corrected Left eye by Snellen eye chart"
 
 * item[3].item[1].linkId = "preflight-ophth-results.refraction"
 * item[3].item[1].text = "Refraction"
@@ -1029,12 +1043,12 @@ Usage: #definition
 * item[3].item[2].item[0].linkId = "preflight-ophth-results.iop.right"
 * item[3].item[2].item[0].text = "Right Eye IOP (mmHg)"
 * item[3].item[2].item[0].type = #integer
-* item[3].item[2].item[0].code = $loinc#79893-4 "Intraocular pressure of Eye - right"
+* item[3].item[2].item[0].code = $loinc#79892-6 "Right eye Intraocular pressure"
 
 * item[3].item[2].item[1].linkId = "preflight-ophth-results.iop.left"
 * item[3].item[2].item[1].text = "Left Eye IOP (mmHg)"
 * item[3].item[2].item[1].type = #integer
-* item[3].item[2].item[1].code = $loinc#79892-6 "Intraocular pressure of Eye - left"
+* item[3].item[2].item[1].code = $loinc#79893-4 "Left eye Intraocular pressure"
 
 * item[3].item[3].linkId = "preflight-ophth-results.fundoscopy"
 * item[3].item[3].text = "Fundoscopy Findings"
@@ -1233,17 +1247,18 @@ Usage: #definition
 // ============================================================================
 
 Instance: MEDB19DentalExamQuestionnaire
-InstanceOf: Questionnaire
+InstanceOf: MRIDQuestionnaire
 Title: "MEDB 1.9 Dental Examination"
 Description: "NASA Medical Requirements Integration Document for dental examination. Captures comprehensive dental assessment data for spaceflight crew members."
 Usage: #definition
+* insert MRIDMetadata("MEDB 1.9", medical-operations, dental)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
 * url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-9-dental-exam"
 * version = "1.0.0"
 * name = "MEDB19DentalExam"
 * status = #active
-* date = "2017-06-05"
+* date = "2015-02-26"
 * publisher = "NASA Medical Operations"
 
 * jurisdiction = urn:iso:std:iso:3166#US "United States of America"
@@ -1357,17 +1372,18 @@ Usage: #definition
 // ============================================================================
 
 Instance: MEDB111BodyCompositionQuestionnaire
-InstanceOf: Questionnaire
-Title: "MEDB 1.11 Body Composition/DEXA"
+InstanceOf: MRIDQuestionnaire
+Title: "MEDB 1.11 Bone Densitometry"
 Description: "NASA Medical Requirements Integration Document for body composition assessment using DEXA."
 Usage: #definition
+* insert MRIDMetadata("MEDB 1.11", medical-operations, bone-muscle-exercise)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
 * url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-11-body-composition"
 * version = "1.0.0"
 * name = "MEDB111BodyComposition"
 * status = #active
-* date = "2017-06-05"
+* date = "2012"
 * publisher = "NASA Exercise Physiology"
 
 * jurisdiction = urn:iso:std:iso:3166#US "United States of America"
@@ -1394,15 +1410,15 @@ Usage: #definition
 * item[0].item[1].text = "Sponsor"
 * item[0].item[1].type = #choice
 * item[0].item[1].readOnly = true
-* item[0].item[1].initial.valueCoding = $nasa-sponsor#exercise-physiology "Exercise Physiology"
-* item[0].item[1].answerOption[0].valueCoding = $nasa-sponsor#exercise-physiology "Exercise Physiology"
+* item[0].item[1].initial.valueCoding = $nasa-sponsor#exercise-physiology "Exercise Physiology and Countermeasures"
+* item[0].item[1].answerOption[0].valueCoding = $nasa-sponsor#exercise-physiology "Exercise Physiology and Countermeasures"
 
 * item[0].item[2].linkId = "overview.discipline"
 * item[0].item[2].text = "Discipline"
 * item[0].item[2].type = #choice
 * item[0].item[2].readOnly = true
-* item[0].item[2].initial.valueCoding = $nasa-discipline#bone-muscle-exercise "Bone/Muscle/Exercise"
-* item[0].item[2].answerOption[0].valueCoding = $nasa-discipline#bone-muscle-exercise "Bone/Muscle/Exercise"
+* item[0].item[2].initial.valueCoding = $nasa-discipline#bone-muscle-exercise "Bone, Muscle & Exercise"
+* item[0].item[2].answerOption[0].valueCoding = $nasa-discipline#bone-muscle-exercise "Bone, Muscle & Exercise"
 
 * item[1].linkId = "preflight-activities"
 * item[1].text = "Preflight Activities"
@@ -1428,32 +1444,31 @@ Usage: #definition
 * item[2].item[0].linkId = "preflight-dexa-results.total-bmd"
 * item[2].item[0].text = "Total Body BMD (g/cm²)"
 * item[2].item[0].type = #decimal
-* item[2].item[0].code = $loinc#38263-0 "DXA Bone density"
+* item[2].item[0].code = $loinc#46383-6 "DXA Bone [Mass/Area] Bone density"
 
 * item[2].item[1].linkId = "preflight-dexa-results.spine-bmd"
 * item[2].item[1].text = "Lumbar Spine BMD (g/cm²)"
 * item[2].item[1].type = #decimal
-* item[2].item[1].code = $loinc#38264-8 "DXA Bone density Lumbar spine"
+* item[2].item[1].code = $loinc#24966-4 "DXA Lumbar spine [Mass/Area] Bone density"
 
 * item[2].item[2].linkId = "preflight-dexa-results.hip-bmd"
 * item[2].item[2].text = "Total Hip BMD (g/cm²)"
 * item[2].item[2].type = #decimal
-* item[2].item[2].code = $loinc#38265-5 "DXA Bone density Femur"
+* item[2].item[2].code = $loinc#24701-5 "DXA Femur [Mass/Area] Bone density"
 
 * item[2].item[3].linkId = "preflight-dexa-results.total-lean-mass"
 * item[2].item[3].text = "Total Lean Mass (kg)"
 * item[2].item[3].type = #decimal
-* item[2].item[3].code = $loinc#73708-0 "Lean body mass"
 
 * item[2].item[4].linkId = "preflight-dexa-results.total-fat-mass"
 * item[2].item[4].text = "Total Fat Mass (kg)"
 * item[2].item[4].type = #decimal
-* item[2].item[4].code = $loinc#73709-8 "Fat mass"
+* item[2].item[4].code = $loinc#73708-0 "Body fat [Mass] Calculated"
 
 * item[2].item[5].linkId = "preflight-dexa-results.body-fat-percentage"
 * item[2].item[5].text = "Body Fat Percentage (%)"
 * item[2].item[5].type = #decimal
-* item[2].item[5].code = $loinc#41982-0 "Percentage body fat"
+* item[2].item[5].code = $loinc#41982-0 "Percentage of body fat Measured"
 
 * item[3].linkId = "postflight-activities"
 * item[3].text = "Postflight Activities"
@@ -1506,21 +1521,22 @@ Usage: #definition
 
 
 // ============================================================================
-// MEDB 1.14 Body Mass Measurement Questionnaire
+// MEDB 1.13 Body Mass Measurement Questionnaire
 // ============================================================================
 
-Instance: MEDB114BodyMassQuestionnaire
-InstanceOf: Questionnaire
-Title: "MEDB 1.14 Body Mass Measurement"
+Instance: MEDB113BodyMassQuestionnaire
+InstanceOf: MRIDQuestionnaire
+Title: "MEDB 1.13 Body Mass Measurement"
 Description: "NASA Medical Requirements Integration Document for body mass measurement tracking."
 Usage: #definition
+* insert MRIDMetadata("MEDB 1.13", medical-operations, physical-examination)
 * insert PublicRecord("https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12")
 
-* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-14-body-mass"
+* url = "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-13-body-mass"
 * version = "1.0.0"
-* name = "MEDB114BodyMass"
+* name = "MEDB113BodyMass"
 * status = #active
-* date = "2017-06-05"
+* date = "2012-11-08"
 * publisher = "NASA Medical Operations"
 
 * jurisdiction = urn:iso:std:iso:3166#US "United States of America"
@@ -1541,7 +1557,7 @@ Usage: #definition
 * item[0].item[0].text = "MRID Number"
 * item[0].item[0].type = #string
 * item[0].item[0].readOnly = true
-* item[0].item[0].initial.valueString = "MEDB 1.14 Body Mass Measurement"
+* item[0].item[0].initial.valueString = "MEDB 1.13 Body Mass Measurement"
 
 * item[1].linkId = "preflight-measurements"
 * item[1].text = "Preflight Measurements"
@@ -1564,7 +1580,7 @@ Usage: #definition
 * item[1].item[3].linkId = "preflight-measurements.bmi"
 * item[1].item[3].text = "BMI (kg/m²)"
 * item[1].item[3].type = #decimal
-* item[1].item[3].code = $loinc#39156-5 "Body mass index (BMI)"
+* item[1].item[3].code = $loinc#39156-5 "Body mass index (BMI) [Ratio]"
 
 * item[2].linkId = "inflight-measurements"
 * item[2].text = "In-Flight Measurements"

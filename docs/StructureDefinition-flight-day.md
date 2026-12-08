@@ -1,4 +1,4 @@
-# Flight Day - Aerospace Medicine Implementation Guide v0.8.1
+# Flight Day - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day | *Version*:0.8.1 |
-| Active as of 2026-12-07 | *Computable Name*:FlightDay |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day | *Version*:0.8.2 |
+| Active as of 2026-12-08 | *Computable Name*:FlightDay |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
 Flight day number relative to launch. Negative values indicate pre-flight countdown days (L-N), 0 indicates launch day, and positive values indicate in-flight days (FD+N). Pair with MissionPhase for post-flight recovery intervals (R+N).
@@ -44,11 +44,11 @@ Other representations of profile: [CSV](StructureDefinition-flight-day.csv), [Ex
   "resourceType" : "StructureDefinition",
   "id" : "flight-day",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/flight-day",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "FlightDay",
   "title" : "Flight Day",
   "status" : "active",
-  "date" : "2026-12-07T22:15:53-07:00",
+  "date" : "2026-12-08T08:07:57-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

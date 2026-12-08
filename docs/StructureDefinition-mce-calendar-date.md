@@ -1,4 +1,4 @@
-# Martian Common Era Calendar Date - Aerospace Medicine Implementation Guide v0.8.1
+# Martian Common Era Calendar Date - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mce-calendar-date | *Version*:0.8.1 |
-| Active as of 2026-12-07 | *Computable Name*:MCECalendarDate |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mce-calendar-date | *Version*:0.8.2 |
+| Active as of 2026-12-08 | *Computable Name*:MCECalendarDate |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
 Martian Common Era (MCE) civil date of the sol, at the Mars prime meridian, that contains the instant recorded in the FHIR dateTime or instant carrying this extension. A calendar projection for people: MCE is unofficial, the date names a sol and not an instant, and the native FHIR value and the Mars Time Coordinate establish the instant.
@@ -45,11 +45,11 @@ Other representations of profile: [CSV](StructureDefinition-mce-calendar-date.cs
   "resourceType" : "StructureDefinition",
   "id" : "mce-calendar-date",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mce-calendar-date",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "MCECalendarDate",
   "title" : "Martian Common Era Calendar Date",
   "status" : "active",
-  "date" : "2026-12-07T22:15:53-07:00",
+  "date" : "2026-12-08T08:07:57-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

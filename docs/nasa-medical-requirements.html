@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>NASA Medical Requirements - Aerospace Medicine Implementation Guide v0.8.1</title>
+    <title>NASA Medical Requirements - Aerospace Medicine Implementation Guide v0.8.2</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.8.1 - ci-build
+            <span style="display:inline-block;">0.8.2 - ci-build
 
 
             </span>
@@ -248,7 +248,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.8.1) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.8.2) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>NASA Medical Requirements</h2>
   
 
@@ -266,30 +266,75 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <p><!-- white space is critical inside of capture --></p>
 <div class="markdown-toc">
 <ul id="markdown-toc">
-  <li><a href="#introduction" id="markdown-toc-introduction">Introduction</a></li>
+  <li><a href="#overview" id="markdown-toc-overview">Overview</a></li>
   <li><a href="#medb-1---physical-examinations" id="markdown-toc-medb-1---physical-examinations">MEDB 1 - Physical Examinations</a></li>
   <li><a href="#medb-2---laboratory" id="markdown-toc-medb-2---laboratory">MEDB 2 - Laboratory</a></li>
   <li><a href="#medb-3---radiation" id="markdown-toc-medb-3---radiation">MEDB 3 - Radiation</a></li>
-  <li><a href="#medb-5---fitness" id="markdown-toc-medb-5---fitness">MEDB 5 - Fitness</a></li>
+  <li><a href="#medb-5---fitness-and-exercise" id="markdown-toc-medb-5---fitness-and-exercise">MEDB 5 - Fitness and Exercise</a></li>
   <li><a href="#medb-6---extravehicular-activity-eva" id="markdown-toc-medb-6---extravehicular-activity-eva">MEDB 6 - Extravehicular Activity (EVA)</a></li>
-  <li><a href="#medb-7---behavioral-health" id="markdown-toc-medb-7---behavioral-health">MEDB 7 - Behavioral Health</a></li>
-  <li><a href="#mr---eva-support" id="markdown-toc-mr---eva-support">MR - EVA Support</a></li>
-  <li><a href="#mr---environmental-health" id="markdown-toc-mr---environmental-health">MR - Environmental Health</a></li>
-  <li><a href="#mr---equipment-and-operations" id="markdown-toc-mr---equipment-and-operations">MR - Equipment and Operations</a></li>
+  <li><a href="#medb-7---behavioral-health-and-performance" id="markdown-toc-medb-7---behavioral-health-and-performance">MEDB 7 - Behavioral Health and Performance</a></li>
+  <li><a href="#mr---radiation--eva-support" id="markdown-toc-mr---radiation--eva-support">MR - Radiation &amp; EVA Support</a></li>
+  <li><a href="#mr---environmental-health-microbiology--toxicology" id="markdown-toc-mr---environmental-health-microbiology--toxicology">MR - Environmental Health (Microbiology &amp; Toxicology)</a></li>
+  <li><a href="#mr---crew-support--postflight-reconditioning" id="markdown-toc-mr---crew-support--postflight-reconditioning">MR - Crew Support &amp; Postflight Reconditioning</a></li>
   <li><a href="#terminology-and-related-clinical-pages" id="markdown-toc-terminology-and-related-clinical-pages">Terminology and Related Clinical Pages</a></li>
   <li><a href="#references" id="markdown-toc-references">References</a></li>
 </ul>
 
 </div>
-<h3 id="introduction">Introduction</h3>
+<h3 id="overview">Overview</h3>
 
-<p>NASA's Medical Requirements Integration Documents (MRIDs) define the standardized data collection requirements for crew health assessment across all phases of spaceflight. Maintained under the JSC28913 baseline by NASA's Medical Operations division at Johnson Space Center, the MRID system ensures consistent, traceable health monitoring from preflight certification through postflight reconditioning.</p>
+<p>NASA's Medical Requirements Integration Documents (MRIDs) define the standardized data collection requirements for crew health assessment across all phases of spaceflight. Maintained under the <strong>JSC 28913</strong> baseline by NASA's Medical Operations division at Johnson Space Center, the MRID system ensures consistent, traceable health monitoring from preflight certification through postflight reconditioning.</p>
 
-<p>Each MRID specifies what data must be collected, who it applies to, when it is required, and how the data is archived. The documents are organized into major categories: the <strong>Medical Evaluation Documents, Volume B (MEDB)</strong> series covers clinical assessments performed directly on crew members, while the <strong>Medical Requirements (MR)</strong> series covers environmental monitoring, equipment management, and operational medical support. The tables below cover a curated subset of the JSC 28913 MRID baseline.</p>
+<p>Each MRID specifies what data must be collected, who it applies to, when it is required, and how the data is archived. The documents are organized into two major series:</p>
+<ul>
+  <li><strong>MEDB (Medical Evaluation Documents, Volume B)</strong> — clinical assessments performed directly on crew members (<code class="language-plaintext highlighter-rouge">SSP 50667</code>).</li>
+  <li><strong>MR (Medical Requirements)</strong> — environmental toxicology/microbiology, radiation detectors, EVA prebreathe, private family conferences, and postflight reconditioning (<code class="language-plaintext highlighter-rouge">SSP 50260</code>).</li>
+</ul>
 
-<p>The original MRID documentation is maintained in the <a href="https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&amp;from=1&amp;pagesize=100&amp;filters=project_name.keyword%7Ceq%7CMRID&amp;template=12">MRID document library</a> of NASA's Life Sciences Data Archive (LSDA), hosted on the NASA Life Sciences Portal (NLSP). The portal does not expose stable links to individual documents, so the tables below name each MRID in plain text and link instead to this guide's FHIR Questionnaire representation of it. Each questionnaire records its provenance in <code class="language-plaintext highlighter-rouge">meta.source</code>, which points back to the NLSP MRID library. The instances currently use base FHIR <code class="language-plaintext highlighter-rouge">Questionnaire</code> with a shared overview metadata group (MRID number, sponsor, discipline, purpose, deliverables), alongside the target <a href="StructureDefinition-mrid-questionnaire.html">MRID Questionnaire</a> profile.</p>
+<p>To keep regulatory requirement definitions separate from clinical measurements, this guide models MRIDs in four distinct layers:</p>
 
-<p>In the tables, <strong>L-</strong> dates count down to launch and <strong>R+</strong> dates count from return; for example, L-60 days means 60 days before launch and R+3 days means three days after landing.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Layer</th>
+      <th>Example</th>
+      <th>Carried by</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Requirement specification</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">MEDB 1.6 Resting ECG</code>, <code class="language-plaintext highlighter-rouge">MR051L Water Microbiology</code></td>
+      <td><a href="StructureDefinition-mrid-questionnaire.html">MRID Questionnaire</a> (<code class="language-plaintext highlighter-rouge">Questionnaire</code> with <code class="language-plaintext highlighter-rouge">MRIDSponsor</code>, <code class="language-plaintext highlighter-rouge">MRIDDiscipline</code>, <code class="language-plaintext highlighter-rouge">MRIDDocumentNumber</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>Mission schedule offset</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">L-90/30 d</code>, <code class="language-plaintext highlighter-rouge">L-9/6 m</code>, <code class="language-plaintext highlighter-rouge">R+0/3 d</code>, <code class="language-plaintext highlighter-rouge">R+0 – R+45</code></td>
+      <td><code class="language-plaintext highlighter-rouge">NASAScheduleOffsetCS</code>, <code class="language-plaintext highlighter-rouge">NASAMissionPhaseCS</code>, and <a href="ConceptMap-MissionPhaseToNASAMissionPhase.html">MissionPhaseToNASAMissionPhase</a></td>
+    </tr>
+    <tr>
+      <td><strong>Completed assessment capture</strong></td>
+      <td>Signed preflight/postflight MRID form</td>
+      <td><code class="language-plaintext highlighter-rouge">QuestionnaireResponse</code> linked to <a href="StructureDefinition-astronaut.html">Astronaut</a></td>
+    </tr>
+    <tr>
+      <td><strong>Longitudinal clinical / telemetry record</strong></td>
+      <td>Resting ECG intervals, BMD (<code class="language-plaintext highlighter-rouge">g/cm²</code>), audiometry thresholds</td>
+      <td>Extracted FHIR <code class="language-plaintext highlighter-rouge">Observation</code> resources (via verified LOINC / local codes)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="implementation-rules">Implementation Rules</h4>
+
+<ol>
+  <li>Every MRID questionnaire in this guide <strong>SHALL</strong> conform to <a href="StructureDefinition-mrid-questionnaire.html">MRID Questionnaire</a> and populate <code class="language-plaintext highlighter-rouge">MRIDSponsor</code>, <code class="language-plaintext highlighter-rouge">MRIDDiscipline</code>, and <code class="language-plaintext highlighter-rouge">MRIDDocumentNumber</code>.</li>
+  <li>MRID document numbers and titles <strong>SHALL</strong> match the authoritative NASA JSC 28913 baseline (<code class="language-plaintext highlighter-rouge">-L</code> denotes long-duration ISS <code class="language-plaintext highlighter-rouge">≥ 30 days</code>; <code class="language-plaintext highlighter-rouge">-S</code> denotes legacy Space Shuttle <code class="language-plaintext highlighter-rouge">&lt; 30 days</code>).</li>
+  <li>Questionnaire items carrying external terminology (<code class="language-plaintext highlighter-rouge">item.code</code>) <strong>SHALL</strong> bind only to verified LOINC/SNOMED CT codes matching the exact clinical quantity and laterality; unmapped aerospace parameters <strong>SHALL</strong> use local IG CodeSystems or remain uncoded rather than approximating a clinical code.</li>
+  <li>Schedule offsets (<strong>L-</strong> countdown to launch, <strong>R+</strong> count from return) <strong>SHALL</strong> preserve NASA's window notation (e.g., <code class="language-plaintext highlighter-rouge">L-90/30 d</code> means between 90 and 30 days before launch).</li>
+</ol>
+
+<p>The original MRID documentation is maintained in the <a href="https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&amp;from=1&amp;pagesize=100&amp;filters=project_name.keyword%7Ceq%7CMRID&amp;template=12">MRID document library</a> of NASA's Life Sciences Data Archive (LSDA), hosted on the NASA Life Sciences Portal (NLSP). Each questionnaire records its provenance in <code class="language-plaintext highlighter-rouge">meta.source</code>.</p>
 
 <blockquote class="stu-note">
   <p>We welcome feedback on how these questionnaires are modeled in FHIR. Please share suggestions or report problems by filing an <a href="https://github.com/awatson1978/aerospace-medicine-ig/issues">issue on GitHub</a>.</p>
@@ -297,7 +342,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
 <h3 id="medb-1---physical-examinations">MEDB 1 - Physical Examinations</h3>
 
-<p>Physical examination requirements establish baseline health data and monitor for conditions that could compromise crew safety during spaceflight. These assessments are part of the annual astronaut medical examination and are required for flight certification.</p>
+<p>Physical examination requirements establish baseline health data and monitor for conditions that could compromise crew safety during spaceflight.</p>
 
 <table>
   <thead>
@@ -313,51 +358,51 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <tr>
       <td>MEDB 1.6</td>
       <td><a href="Questionnaire-MEDB16RestingECGQuestionnaire.html">Resting ECG</a></td>
-      <td>All crew</td>
-      <td>Annual exam / flight certification</td>
-      <td>Annual; preflight</td>
+      <td>Long-duration crew (≥30 days)</td>
+      <td>Preflight/postflight cardiac baseline</td>
+      <td>AME L-9/6 m to L-10 d; R+0/3 d</td>
     </tr>
     <tr>
       <td>MEDB 1.8</td>
-      <td><a href="Questionnaire-MEDB18AudiometryQuestionnaire.html">Audiometry</a></td>
-      <td>All crew</td>
-      <td>Annual exam / flight certification</td>
-      <td>Annual; preflight</td>
+      <td><a href="Questionnaire-MEDB18AudiometryQuestionnaire.html">Hearing Assessment (Audiometry)</a></td>
+      <td>Long-duration crew (≥30 days)</td>
+      <td>Auditory baseline &amp; acoustic monitoring</td>
+      <td>NLT L-30 m / L-20/5 m; in-flight OOHA; postflight</td>
     </tr>
     <tr>
       <td>MEDB 1.9</td>
       <td><a href="Questionnaire-MEDB19DentalExamQuestionnaire.html">Dental Examination</a></td>
-      <td>All crew</td>
-      <td>Annual exam / flight certification</td>
-      <td>Annual; preflight</td>
+      <td>Long-duration crew (≥30 days)</td>
+      <td>Oral health clearance</td>
+      <td>L-90/30 d (may substitute for annual exam)</td>
     </tr>
     <tr>
       <td>MEDB 1.10</td>
-      <td><a href="Questionnaire-MEDB110OphthalmologicExamQuestionnaire.html">Ophthalmologic Examination</a></td>
-      <td>All crew</td>
-      <td>Annual exam / flight certification</td>
-      <td>Annual; preflight</td>
+      <td><a href="Questionnaire-MEDB110OphthalmologicExamQuestionnaire.html">Eye Examinations (1.10 &amp; 1.10.1)</a></td>
+      <td>Long-duration crew (≥30 days)</td>
+      <td>Visual acuity, IOP, and SANS monitoring</td>
+      <td>L-21/18 m, L-9/6 m, L-90/30 d; in-flight; postflight</td>
     </tr>
     <tr>
       <td>MEDB 1.11</td>
-      <td><a href="Questionnaire-MEDB111BodyCompositionQuestionnaire.html">Body Composition/DEXA</a></td>
-      <td>All crew</td>
-      <td>Annual exam / flight certification</td>
-      <td>Annual; preflight</td>
+      <td><a href="Questionnaire-MEDB111BodyCompositionQuestionnaire.html">Bone Densitometry (DEXA)</a></td>
+      <td>Long-duration crew (≥30 days)</td>
+      <td>Skeletal health &amp; BMD tracking</td>
+      <td>AME L-21/18 m, L-180/30 d; R+5/30 d</td>
     </tr>
     <tr>
-      <td>MEDB 1.14</td>
-      <td><a href="Questionnaire-MEDB114BodyMassQuestionnaire.html">Body Mass Measurement</a></td>
-      <td>All crew</td>
-      <td>Annual exam / flight certification</td>
-      <td>Annual; preflight</td>
+      <td>MEDB 1.13</td>
+      <td><a href="Questionnaire-MEDB113BodyMassQuestionnaire.html">Body Mass Measurement</a></td>
+      <td>Long-duration crew (≥30 days)</td>
+      <td>In-flight mass monitoring (Russian MMD)</td>
+      <td>First-week baseline, then monthly in-flight</td>
     </tr>
   </tbody>
 </table>
 
 <h3 id="medb-2---laboratory">MEDB 2 - Laboratory</h3>
 
-<p>Laboratory requirements ensure crew members are screened for infectious diseases and have baseline clinical values documented before flight. Several of these requirements apply specifically to long-duration missions (30 days or more), where the closed spacecraft environment increases infection risk and limits medical intervention options.</p>
+<p>Laboratory requirements screen crew members for infectious diseases and establish baseline clinical chemistry and hematology values for long-duration missions (<code class="language-plaintext highlighter-rouge">≥ 30 days</code>).</p>
 
 <table>
   <thead>
@@ -372,38 +417,38 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <tbody>
     <tr>
       <td>MEDB 2.1</td>
-      <td><a href="Questionnaire-MEDB21RoutineLabPanelQuestionnaire.html">Routine Laboratory Panel</a></td>
-      <td>All crew (≥30 day flights)</td>
-      <td>Flight readiness - preflight baseline</td>
-      <td>L-9/6 months, L-60 to L-10 days; R+0 to R+3 days</td>
+      <td><a href="Questionnaire-MEDB21RoutineLabPanelQuestionnaire.html">Laboratory Testing</a></td>
+      <td>Long-duration crew (≥30 days)</td>
+      <td>Preflight/postflight clinical lab baseline</td>
+      <td>L-90/30 d, L-20/10 d; R+0/1 d, R+3/7 d, R+14/30 d</td>
     </tr>
     <tr>
       <td>MEDB 2.2</td>
-      <td><a href="Questionnaire-MEDB22MRSAScreeningQuestionnaire.html">MRSA Screening</a></td>
-      <td>All flight crew</td>
-      <td>All flights - infection prevention</td>
-      <td>L-60 to L-30 days; retest L-10 if positive</td>
+      <td><a href="Questionnaire-MEDB22HpyloriScreeningQuestionnaire.html">H. Pylori Testing</a></td>
+      <td>Long-duration crew (≥30 days)</td>
+      <td>GI infection detection &amp; eradication (IgG/IgA + UBT)</td>
+      <td>L-21/18 m; AME L-9/6 m (if needed)</td>
     </tr>
     <tr>
       <td>MEDB 2.3</td>
-      <td><a href="Questionnaire-MEDB23TBTestingQuestionnaire.html">Tuberculosis Testing</a></td>
-      <td>All flight crew</td>
-      <td>All flights - annual screening</td>
-      <td>Annual examination</td>
+      <td><a href="Questionnaire-MEDB23TBTestingQuestionnaire.html">Tuberculosis</a></td>
+      <td>Long-duration crew (≥30 days)</td>
+      <td>Infectious disease screening</td>
+      <td>AME L-21/18 m; AME L-9/6 m</td>
     </tr>
     <tr>
       <td>MEDB 2.4</td>
-      <td><a href="Questionnaire-MEDB24HpyloriScreeningQuestionnaire.html">H. pylori Screening</a></td>
-      <td>Long-duration crew (≥30 days)</td>
-      <td>Long-duration missions - GI health</td>
-      <td>L-180 to L-90 days</td>
+      <td><a href="Questionnaire-MEDB24MRSAScreeningQuestionnaire.html">MRSA Nasal Screen and Suppression</a></td>
+      <td>Primary &amp; backup ISS crew (≥30 days)</td>
+      <td>Infection prevention &amp; cabin microbiology complement</td>
+      <td>L-9/6 m; R+0 d (or R+3 d / R+1 d direct return)</td>
     </tr>
   </tbody>
 </table>
 
 <h3 id="medb-3---radiation">MEDB 3 - Radiation</h3>
 
-<p>Radiation monitoring is a continuous occupational health requirement for all ISS crew members. NASA maintains crew radiation exposures "as low as reasonably achievable" (ALARA) and documents exposure for lifetime risk assessment. The Space Radiation Analysis Group (SRAG) manages radiation monitoring data through the AREAS (Astronaut Radiation Exposure Assessment System) archive.</p>
+<p>Radiation monitoring is a continuous occupational health requirement for ISS crew members. The Space Radiation Analysis Group (SRAG) manages radiation monitoring data and archives mission exposure records in AREAS (Astronaut Radiation Exposure Assessment System).</p>
 
 <table>
   <thead>
@@ -420,15 +465,15 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>MEDB 3.1</td>
       <td><a href="Questionnaire-MEDB31RadiationMonitoringQuestionnaire.html">Radiation Monitoring / Crew Personal Dosimetry</a></td>
       <td>ISS crew (primary and backup)</td>
-      <td>Every ISS increment - occupational monitoring</td>
-      <td>Training L-19 months; preflight hardware processing; in-flight continuous; R+0 postflight</td>
+      <td>Every ISS increment - personal dosimetry (CPD)</td>
+      <td>Training L-19 m; in-flight continuous; R+0 return; RHO report R+60 d</td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="medb-5---fitness">MEDB 5 - Fitness</h3>
+<h3 id="medb-5---fitness-and-exercise">MEDB 5 - Fitness and Exercise</h3>
 
-<p>Exercise physiology requirements track cardiovascular and musculoskeletal fitness to monitor for spaceflight-related deconditioning. Preflight testing establishes baselines; postflight testing documents recovery. In-flight exercise prescriptions serve as the primary countermeasure against bone and muscle loss during long-duration missions.</p>
+<p>Exercise physiology requirements track pre- and postflight functional fitness, isokinetic torque/endurance, and in-flight exercise countermeasure adherence across <code class="language-plaintext highlighter-rouge">T2</code>, <code class="language-plaintext highlighter-rouge">CEVIS</code>, and <code class="language-plaintext highlighter-rouge">ARED</code>.</p>
 
 <table>
   <thead>
@@ -443,31 +488,31 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <tbody>
     <tr>
       <td>MEDB 5.1</td>
-      <td><a href="Questionnaire-MEDB51AerobicFitnessQuestionnaire.html">Aerobic Fitness Assessment</a></td>
+      <td><a href="Questionnaire-MEDB51FunctionalFitnessQuestionnaire.html">Functional Fitness Assessments</a></td>
       <td>Long-duration crew (≥30 days)</td>
-      <td>Flight readiness - cardiovascular baseline</td>
-      <td>L-180 to L-60 days; R+5 to R+7, R+30 days</td>
+      <td>Strength, endurance, flexibility, agility, balance &amp; grip</td>
+      <td>Twice preflight (L-9/6 m, L-90/30 d); twice postflight</td>
     </tr>
     <tr>
       <td>MEDB 5.2</td>
-      <td><a href="Questionnaire-MEDB52StrengthAssessmentQuestionnaire.html">Strength Assessment</a></td>
+      <td><a href="Questionnaire-MEDB52OnOrbitStrengthConditioningQuestionnaire.html">On-Orbit Strength &amp; Conditioning Monitoring</a></td>
       <td>Long-duration crew (≥30 days)</td>
-      <td>Flight readiness - musculoskeletal baseline</td>
-      <td>L-180 to L-60 days; R+5 to R+7, R+30 days</td>
+      <td>In-flight T2/CEVIS/ARED prescription &amp; adherence</td>
+      <td>In-flight continuous; biweekly crew surgeon reports</td>
     </tr>
     <tr>
       <td>MEDB 5.3</td>
-      <td><a href="Questionnaire-MEDB53ExercisePrescriptionQuestionnaire.html">Exercise Prescription</a></td>
-      <td>Long-duration crew</td>
-      <td>In-flight countermeasure - fitness maintenance</td>
-      <td>In-flight continuous; weekly adherence tracking</td>
+      <td><a href="Questionnaire-MEDB53IsokineticTestingQuestionnaire.html">Isokinetic Testing</a></td>
+      <td>Long-duration crew (≥30 days)</td>
+      <td>Knee, ankle &amp; trunk peak torque and total work</td>
+      <td>L-9/6 m familiarization; L-90/30 d MAT; R+5/7 &amp; R+30 d</td>
     </tr>
   </tbody>
 </table>
 
 <h3 id="medb-6---extravehicular-activity-eva">MEDB 6 - Extravehicular Activity (EVA)</h3>
 
-<p>EVA medical requirements ensure crew members are medically cleared to perform spacewalks. These assessments are mission-critical: EVA crew must be certified well in advance and cleared again immediately before each EVA. The prebreathe protocol prevents decompression sickness (DCS) during the transition from cabin pressure to suit pressure.</p>
+<p>EVA medical requirements ensure crew members are medically cleared and physiologically monitored for spacewalks.</p>
 
 <table>
   <thead>
@@ -481,18 +526,18 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   </thead>
   <tbody>
     <tr>
-      <td>MEDB 6.1</td>
-      <td><a href="Questionnaire-MEDB61EVAMedicalRequirementsQuestionnaire.html">EVA Medical Requirements</a></td>
-      <td>EVA crew members only</td>
-      <td>EVA approval - certification and pre-EVA clearance</td>
-      <td>Certification at L-12 months; pre-EVA clearance before each EVA</td>
+      <td>MEDB 6.1 / 6.2</td>
+      <td><a href="Questionnaire-MEDB61EVAMedicalRequirementsQuestionnaire.html">EVA Medical Monitoring</a></td>
+      <td>EVA crew members (≥30 days)</td>
+      <td>EVA certification and pre-/in-EVA medical monitoring</td>
+      <td>L-15/12 m, L-11 m, L-6 m; pre-/in-EVA</td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="medb-7---behavioral-health">MEDB 7 - Behavioral Health</h3>
+<h3 id="medb-7---behavioral-health-and-performance">MEDB 7 - Behavioral Health and Performance</h3>
 
-<p>Behavioral health requirements assess psychological readiness for spaceflight, monitor crew dynamics during missions, and coordinate family support services. These assessments are managed by the Behavioral Health and Performance (BHP) group and are particularly important for long-duration missions where isolation and confinement stress accumulate over time.</p>
+<p>Behavioral health requirements assess psychological readiness, cognitive baseline/contingency function (<code class="language-plaintext highlighter-rouge">WinSCAT</code>), and behavioral dynamics during preflight training.</p>
 
 <table>
   <thead>
@@ -509,29 +554,29 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
       <td>MEDB 7.1</td>
       <td><a href="Questionnaire-MEDB71PsychStatusQuestionnaire.html">Preflight Psychiatric/Psychological Status Check</a></td>
       <td>Long-duration crew (≥30 days)</td>
-      <td>Flight readiness - behavioral clearance</td>
-      <td>L-12 months / L-240 to L-180 days; L-90 to L-30 days</td>
+      <td>Flight readiness - behavioral &amp; neurocognitive baseline</td>
+      <td>L-12 m, L-240/180 d, L-90/30 d</td>
     </tr>
     <tr>
       <td>MEDB 7.4</td>
-      <td><a href="Questionnaire-MEDB74CrewDynamicsQuestionnaire.html">Crew Dynamics Assessment</a></td>
-      <td>All crew (≥30 days)</td>
-      <td>Crew team assessment - continuous monitoring</td>
-      <td>L-180 to L-90 days; in-flight monthly; R+30 to R+60 days</td>
+      <td><a href="Questionnaire-MEDB74CognitiveAssessmentQuestionnaire.html">Cognitive Assessment (WinSCAT)</a></td>
+      <td>ISS crew (≥30 days)</td>
+      <td>In-flight baseline &amp; contingency cognitive assessment</td>
+      <td>Training L-390, L-330, L-270 d; regular in-flight &amp; contingency</td>
     </tr>
     <tr>
       <td>MEDB 7.5</td>
-      <td><a href="Questionnaire-MEDB75FamilySupportQuestionnaire.html">Family Support Evaluation</a></td>
-      <td>Long-duration crew</td>
-      <td>Long-duration missions - family services</td>
-      <td>L-180 to L-90 days; in-flight monthly; R+0 to R+90 days</td>
+      <td><a href="Questionnaire-MEDB75BehavioralObservationQuestionnaire.html">Behavioral Observation of Training</a></td>
+      <td>Long-duration crew (≥30 days)</td>
+      <td>Preflight team consultation &amp; in-flight support baseline</td>
+      <td>At least 2 training events between assignment &amp; launch</td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="mr---eva-support">MR - EVA Support</h3>
+<h3 id="mr---radiation--eva-support">MR - Radiation &amp; EVA Support</h3>
 
-<p>Medical Requirements supporting EVA operations include prebreathe protocols and radiation contingency procedures. These are event-driven requirements triggered by specific mission activities or emergency conditions.</p>
+<p>Active intravehicular radiation detectors (<code class="language-plaintext highlighter-rouge">MR092L</code>, <code class="language-plaintext highlighter-rouge">MR093L</code>) provide real-time flux, lineal energy spectra, and contingency alarms aboard ISS; <code class="language-plaintext highlighter-rouge">MR087S</code> documents the legacy Space Shuttle EVA exercise prebreathe protocol.</p>
 
 <table>
   <thead>
@@ -546,31 +591,31 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <tbody>
     <tr>
       <td>MR087S</td>
-      <td><a href="Questionnaire-MR087SEVAPrebreathQuestionnaire.html">EVA Prebreathe Protocol</a></td>
-      <td>EVA crew</td>
-      <td>EVA approval - DCS prevention</td>
-      <td>Pre-EVA (before each EVA)</td>
+      <td><a href="Questionnaire-MR087SEVAPrebreathQuestionnaire.html">EVA Exercise Prebreathe Protocol (Shuttle)</a></td>
+      <td>Shuttle EVA crew (&lt;30 days, legacy)</td>
+      <td>DCS prevention - submax cycle testing &amp; prebreathe</td>
+      <td>L-240 d to L-28 d preflight; pre-EVA</td>
     </tr>
     <tr>
       <td>MR092L</td>
-      <td><a href="Questionnaire-MR092LSPEProtocolQuestionnaire.html">Solar Particle Event Protocol</a></td>
-      <td>All ISS crew during SPE events</td>
-      <td>Emergency response - radiation protection</td>
-      <td>Event-driven (in-flight only)</td>
+      <td><a href="Questionnaire-MR092LRadDetectorQuestionnaire.html">In-flight Radiation Monitoring with Rad Detector</a></td>
+      <td>ISS designated operators (≥30 days)</td>
+      <td>Charged-particle/neutron flux &amp; contingency alarm</td>
+      <td>Training NLT L-19 m; continuous in-flight; monthly relocate</td>
     </tr>
     <tr>
       <td>MR093L</td>
-      <td><a href="Questionnaire-MR093LRadiationContingencyQuestionnaire.html">Radiation Contingency</a></td>
-      <td>Crew affected by contingency</td>
-      <td>Emergency response - incident documentation</td>
-      <td>Event-driven (contingency)</td>
+      <td><a href="Questionnaire-MR093LIVTEPCQuestionnaire.html">In-flight Radiation Monitoring with IV-TEPC</a></td>
+      <td>ISS designated operators (≥30 days)</td>
+      <td>Tissue-cell lineal energy (y) spectra &amp; absorbed dose</td>
+      <td>Training NLT L-19 m; continuous in-flight</td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="mr---environmental-health">MR - Environmental Health</h3>
+<h3 id="mr---environmental-health-microbiology--toxicology">MR - Environmental Health (Microbiology &amp; Toxicology)</h3>
 
-<p>Environmental health monitoring ensures the spacecraft atmosphere, water supply, and surfaces remain safe for crew habitation. These requirements run continuously throughout ISS operations and are managed by the Environmental Health System group.</p>
+<p>Environmental Health System (EHS) requirements monitor ISS potable water microbiology and chemistry, interior surface microbiology, combustion products, and cabin volatile organic compounds (VOCs), alongside legacy Shuttle environmental microbiology (<code class="language-plaintext highlighter-rouge">MR022S</code>).</p>
 
 <table>
   <thead>
@@ -584,32 +629,51 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   </thead>
   <tbody>
     <tr>
-      <td>MR051L</td>
-      <td><a href="Questionnaire-MR051LWaterQualityQuestionnaire.html">Water Quality Assessment</a></td>
-      <td>ISS operations - all crew</td>
-      <td>Environmental monitoring - water safety</td>
-      <td>Weekly (microbial), monthly (chemical)</td>
+      <td>MR008L</td>
+      <td><a href="Questionnaire-MR008LCSACPQuestionnaire.html">Toxicological Assessment Using CSA-CP</a></td>
+      <td>ISS EHS crew (≥30 days)</td>
+      <td>Post-pyrolysis CO, HCl, HCN quantification &amp; PPE guidance</td>
+      <td>Training 90 min; event-driven (pyrolysis / decontamination)</td>
     </tr>
     <tr>
       <td>MR022S</td>
-      <td><a href="Questionnaire-MR022SAirQualityQuestionnaire.html">Air Quality Monitoring</a></td>
-      <td>All spacecraft (ISS)</td>
-      <td>Environmental monitoring - atmospheric safety</td>
-      <td>Continuous (major constituents); weekly/monthly sampling</td>
+      <td><a href="Questionnaire-MR022SShuttleMicrobiologyQuestionnaire.html">Shuttle Environmental Microbiology</a></td>
+      <td>Space Shuttle Orbiter (&lt;30 days, legacy)</td>
+      <td>Air, surface, water &amp; food bacteria/fungi (no crew time)</td>
+      <td>Preflight L-15 to L-10 d; postflight</td>
+    </tr>
+    <tr>
+      <td>MR036L</td>
+      <td><a href="Questionnaire-MR036LGrabSampleContainerQuestionnaire.html">Toxicological Assessment Using Grab Sample Container (GSC)</a></td>
+      <td>ISS EHS crew (≥30 days)</td>
+      <td>Preflight off-gas &amp; in-flight archive VOC air sampling</td>
+      <td>Training 90 min; preflight closeout &amp; in-flight archive</td>
+    </tr>
+    <tr>
+      <td>MR050L</td>
+      <td><a href="Questionnaire-MR050LSurfaceSamplerKitQuestionnaire.html">Microbial Analysis of ISS Surfaces (Surface Sampler Kit)</a></td>
+      <td>USOS EHS crew (≥30 days)</td>
+      <td>Interior USOS surface bacterial/fungal monitoring</td>
+      <td>Training 60/90 min; preflight, in-flight &amp; postflight archive</td>
+    </tr>
+    <tr>
+      <td>MR051L</td>
+      <td><a href="Questionnaire-MR051LWaterMicrobiologyQuestionnaire.html">Microbial Analysis of ISS Water (EHS Water Kit)</a></td>
+      <td>USOS EHS crew (≥30 days)</td>
+      <td>Potable water coliform detection &amp; microbial enumeration</td>
+      <td>Training L-18/15, L-12/9, L-9/6 m; pre-, in-, postflight</td>
     </tr>
     <tr>
       <td>MR054L</td>
-      <td><a href="Questionnaire-MR054LMicrobialMonitoringQuestionnaire.html">Microbial Monitoring</a></td>
-      <td>ISS operations - all crew</td>
-      <td>Environmental monitoring - infection prevention</td>
-      <td>Air weekly; surfaces monthly</td>
+      <td><a href="Questionnaire-MR054LPotableWaterQualityQuestionnaire.html">ISS Potable Water Quality Monitoring</a></td>
+      <td>USOS EHS crew (≥30 days)</td>
+      <td>Potable water chemical contaminants &amp; water chemistry</td>
+      <td>Training L-18/15, L-12/9, L-9/6 m; pre-, in-, postflight</td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="mr---equipment-and-operations">MR - Equipment and Operations</h3>
-
-<p>Operational medical requirements cover the logistics of maintaining medical capability aboard the ISS: equipment maintenance, pharmaceutical management, telemedicine infrastructure, and postflight crew reconditioning.</p>
+<h3 id="mr---crew-support--postflight-reconditioning">MR - Crew Support &amp; Postflight Reconditioning</h3>
 
 <table>
   <thead>
@@ -623,39 +687,18 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   </thead>
   <tbody>
     <tr>
-      <td>MR036L</td>
-      <td><a href="Questionnaire-MR036LMedicalKitInventoryQuestionnaire.html">Medical Kit Inventory</a></td>
-      <td>ISS operations</td>
-      <td>Resource management - supply tracking</td>
-      <td>Regular in-flight inventory checks</td>
-    </tr>
-    <tr>
       <td>MR026L</td>
-      <td><a href="Questionnaire-MR026LReconditioningQuestionnaire.html">Reconditioning Assessment</a></td>
-      <td>All returning long-duration crew</td>
-      <td>Postflight recovery - return to duty</td>
-      <td>R+0 to R+3 initial; weekly progress; final varies</td>
-    </tr>
-    <tr>
-      <td>MR050L</td>
-      <td><a href="Questionnaire-MR050LPharmaceuticalManagementQuestionnaire.html">Pharmaceutical Management</a></td>
-      <td>ISS operations - all crew</td>
-      <td>Resource management - medication safety</td>
-      <td>In-flight continuous</td>
+      <td><a href="Questionnaire-MR026LReconditioningQuestionnaire.html">Postflight Reconditioning</a></td>
+      <td>Returning long-duration crew (≥30 days)</td>
+      <td>Structured postflight physical rehabilitation</td>
+      <td>R+0 to R+45 days (2 hours per duty day)</td>
     </tr>
     <tr>
       <td>MR032L</td>
-      <td><a href="Questionnaire-MR032LTelemedicineSetupQuestionnaire.html">Telemedicine Setup</a></td>
-      <td>All ISS crew</td>
-      <td>Mission support - remote medical capability</td>
-      <td>Preflight training; in-flight verification</td>
-    </tr>
-    <tr>
-      <td>MR008L</td>
-      <td><a href="Questionnaire-MR008LMedicalHardwareMaintenanceQuestionnaire.html">Medical Hardware Maintenance</a></td>
-      <td>All on-orbit and ground medical equipment</td>
-      <td>Equipment management - calibration and maintenance</td>
-      <td>Continuous maintenance scheduling</td>
+      <td><a href="Questionnaire-MR032LPrivateFamilyConferenceQuestionnaire.html">ISS Private Family Conferences (PFCs)</a></td>
+      <td>All ISS crew (≥30 days)</td>
+      <td>Behavioral health - unmonitored 2-way voice/video with family</td>
+      <td>Weekly during flight (≥15 min) plus holidays/special events</td>
     </tr>
   </tbody>
 </table>
@@ -665,13 +708,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 <ul>
   <li><strong>Phase Mapping:</strong> <a href="ConceptMap-MissionPhaseToNASAMissionPhase.html">MissionPhaseToNASAMissionPhase</a> maps the granular clinical phases in <code class="language-plaintext highlighter-rouge">MissionPhaseCS</code> to the coarser NASA MRID timing phases (<code class="language-plaintext highlighter-rouge">NASAMissionPhaseCS</code>).</li>
   <li><strong>Terminology Downloads:</strong> <a href="NASA.CodeSystems.ndjson">NASA.CodeSystems.ndjson</a> and <a href="NASA.ValueSets.ndjson">NASA.ValueSets.ndjson</a> package the NASA MRID sponsors, disciplines, hardware, and timing code systems/value sets.</li>
-  <li><strong>Related Clinical Pages:</strong> <a href="radiation-tracking.html">Radiation Tracking</a> (MEDB 3.1, MR092L, MR093L), <a href="fitness.html">Exercise &amp; Fitness</a> (MEDB 5.1–5.3), <a href="eva-systems.html">EVA Systems</a> (MEDB 6.1, MR087S), <a href="mentalhealth.html">Mental Health</a> (MEDB 7.1, 7.4, 7.5), <a href="eclss.html">Life Support Systems (ECLSS)</a> (MR022S, MR051L, MR054L), and <a href="space-telemedicine.html">Space Telemedicine</a> (MR032L).</li>
+  <li><strong>Related Clinical Pages:</strong> <a href="radiation-tracking.html">Radiation Tracking</a> (MEDB 3.1, MR092L, MR093L), <a href="fitness.html">Exercise &amp; Fitness</a> (MEDB 5.1–5.3), <a href="occupational-physical-requirements.html">Occupational Physical Requirements</a> (MEDB 5.1–5.3), <a href="eva-systems.html">EVA Systems</a> (MEDB 6.1, MR087S), <a href="mentalhealth.html">Mental Health</a> (MEDB 7.1, 7.4, 7.5, MR032L), <a href="neurocognitive-monitoring.html">Neurocognitive Monitoring</a> (MEDB 7.4 WinSCAT), and <a href="eclss.html">Life Support Systems (ECLSS)</a> (MR008L, MR036L, MR050L, MR051L, MR054L).</li>
 </ul>
 
 <h3 id="references">References</h3>
 
 <ul>
-  <li>NASA Life Sciences Data Archive. MRID document library (Medical Requirements Integration Documents), NASA Life Sciences Portal. https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&amp;from=1&amp;pagesize=100&amp;filters=project_name.keyword%7Ceq%7CMRID&amp;template=12</li>
+  <li>NASA Life Sciences Data Archive. MRID document library (Medical Requirements Integration Documents), NASA Life Sciences Portal. <a href="https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&amp;from=1&amp;pagesize=100&amp;filters=project_name.keyword%7Ceq%7CMRID&amp;template=12">https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&amp;from=1&amp;pagesize=100&amp;filters=project_name.keyword%7Ceq%7CMRID&amp;template=12</a></li>
   <li>NASA Johnson Space Center. JSC 28913, Medical Requirements Integration Document (MRID) baseline. (Document number and title as cited in the MRID library; no public URL.)</li>
   <li>NASA/International Space Station Program. SSP 50260, ISS Medical Operations Requirements Document (MORD). (No public URL.)</li>
   <li>NASA/International Space Station Program. SSP 50667, Medical Evaluation Documents, Volume B. (No public URL.)</li>
@@ -697,7 +740,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.8.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 22:15-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.8.2 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Tue, Dec 8, 2026 08:07-0700">2026-12-08</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

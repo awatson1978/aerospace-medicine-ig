@@ -60,7 +60,7 @@ The profile supports SDC-compatible extensions for:
     MRIDSponsor named sponsor 1..1 MS and
     MRIDDiscipline named discipline 1..1 MS and
     MRIDDocumentNumber named documentNumber 1..1 MS and
-    MRIDLaunchContext named launchContext 0..1 MS
+    http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext named launchContext 0..* MS
 
 * extension[sponsor] ^short = "NASA organizational sponsor for this medical requirement"
 * extension[discipline] ^short = "Medical discipline category"
@@ -134,67 +134,18 @@ Description: "How often this medical requirement applies (e.g., 'Every ISS Incre
 * ^context[0].expression = "Questionnaire"
 * value[x] only string
 
-Extension: MRIDLaunchContext
-Id: mrid-launch-context
-Title: "MRID Launch Context"
-Description: "Context for pre-populating the questionnaire with astronaut/patient reference. Compatible with SDC launchContext pattern."
-* ^status = #active
-* ^context[0].type = #element
-* ^context[0].expression = "Questionnaire"
-* extension contains
-    name 1..1 MS and
-    type 1..1 MS and
-    description 0..1 MS
-* extension[name].value[x] only code
-* extension[name].valueCode from MRIDLaunchContextNameVS (required)
-* extension[type].value[x] only code
-* extension[type].valueCode from MRIDLaunchContextTypeVS (required)
-* extension[description].value[x] only string
-
-
 // ============================================================================
-// Launch Context Value Sets
+// MRID Profile Metadata RuleSet
 // ============================================================================
+// Populates the three required MRIDQuestionnaire profile extensions.
 
-ValueSet: MRIDLaunchContextNameVS
-Id: mrid-launch-context-name-vs
-Title: "MRID Launch Context Name"
-Description: "Names for launch context variables in MRID questionnaires"
-* ^status = #active
-* include codes from system MRIDLaunchContextNameCS
-
-ValueSet: MRIDLaunchContextTypeVS
-Id: mrid-launch-context-type-vs
-Title: "MRID Launch Context Type"
-Description: "FHIR resource types for launch context in MRID questionnaires"
-* ^status = #active
-* include codes from system MRIDLaunchContextTypeCS
-
-CodeSystem: MRIDLaunchContextNameCS
-Id: mrid-launch-context-name-cs
-Title: "MRID Launch Context Name CodeSystem"
-Description: "Names for launch context variables"
-* ^count = 3
-* ^experimental = true
-* ^status = #active
-* ^caseSensitive = true
-* ^content = #complete
-* #patient "Patient" "The astronaut/crewmember subject"
-* #encounter "Encounter" "The mission or medical encounter"
-* #user "User" "The user completing the questionnaire"
-
-CodeSystem: MRIDLaunchContextTypeCS
-Id: mrid-launch-context-type-cs
-Title: "MRID Launch Context Type CodeSystem"
-Description: "FHIR resource types for launch context"
-* ^count = 3
-* ^experimental = true
-* ^status = #active
-* ^caseSensitive = true
-* ^content = #complete
-* #Patient "Patient" "Patient resource type"
-* #Encounter "Encounter" "Encounter resource type"
-* #Practitioner "Practitioner" "Practitioner resource type"
+RuleSet: MRIDMetadata(docNum, sponsorCode, disciplineCode)
+* extension[+].url = "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-sponsor"
+* extension[=].valueCoding = $nasa-sponsor#{sponsorCode}
+* extension[+].url = "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-discipline"
+* extension[=].valueCoding = $nasa-discipline#{disciplineCode}
+* extension[+].url = "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-document-number"
+* extension[=].valueString = {docNum}
 
 // ============================================================================
 // MRID Questionnaire Group Item Invariants

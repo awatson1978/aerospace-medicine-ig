@@ -1,4 +1,4 @@
-# MEDB 1.6 Resting ECG - Aerospace Medicine Implementation Guide v0.8.1
+# MEDB 1.6 Resting ECG - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-6-resting-ecg | *Version*:0.8.1 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-6-resting-ecg | *Version*:0.8.2 |
 | Active as of 2013-12-19 | *Computable Name*:MEDB16RestingECG |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -27,9 +27,30 @@ To assess pre- and postflight ECG recordings on long-duration flight crew member
   "resourceType" : "Questionnaire",
   "id" : "MEDB16RestingECGQuestionnaire",
   "meta" : {
-    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12"
+    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12",
+    "profile" : [
+      "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-questionnaire"
+    ]
   },
   "extension" : [
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-sponsor",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs",
+        "code" : "medical-operations"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-discipline",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-discipline-cs",
+        "code" : "cardiovascular"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-document-number",
+      "valueString" : "MEDB 1.6"
+    },
     {
       "extension" : [
         {
@@ -52,7 +73,7 @@ To assess pre- and postflight ECG recordings on long-duration flight crew member
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-6-resting-ecg",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "MEDB16RestingECG",
   "title" : "MEDB 1.6 Resting ECG",
   "status" : "active",
@@ -404,7 +425,7 @@ To assess pre- and postflight ECG recordings on long-duration flight crew member
             {
               "system" : "http://loinc.org",
               "code" : "8625-6",
-              "display" : "PR interval"
+              "display" : "P-R Interval"
             }
           ],
           "text" : "PR Interval (ms)",
@@ -430,7 +451,7 @@ To assess pre- and postflight ECG recordings on long-duration flight crew member
             {
               "system" : "http://loinc.org",
               "code" : "8634-8",
-              "display" : "QT interval"
+              "display" : "Q-T interval"
             }
           ],
           "text" : "QT Interval (ms)",
@@ -443,7 +464,7 @@ To assess pre- and postflight ECG recordings on long-duration flight crew member
             {
               "system" : "http://loinc.org",
               "code" : "8636-3",
-              "display" : "QT interval corrected"
+              "display" : "Q-T interval corrected"
             }
           ],
           "text" : "QTc Interval (ms)",
@@ -466,7 +487,7 @@ To assess pre- and postflight ECG recordings on long-duration flight crew member
               "valueCoding" : {
                 "system" : "http://snomed.info/sct",
                 "code" : "426783006",
-                "display" : "Sinus rhythm"
+                "display" : "ECG: sinus rhythm"
               }
             },
             {
@@ -529,8 +550,8 @@ To assess pre- and postflight ECG recordings on long-duration flight crew member
             {
               "valueCoding" : {
                 "system" : "http://snomed.info/sct",
-                "code" : "442564008",
-                "display" : "Evaluation not done"
+                "code" : "385660001",
+                "display" : "Not done"
               }
             }
           ]
@@ -711,7 +732,7 @@ To assess pre- and postflight ECG recordings on long-duration flight crew member
             {
               "system" : "http://loinc.org",
               "code" : "8625-6",
-              "display" : "PR interval"
+              "display" : "P-R Interval"
             }
           ],
           "text" : "PR Interval (ms)",
@@ -737,7 +758,7 @@ To assess pre- and postflight ECG recordings on long-duration flight crew member
             {
               "system" : "http://loinc.org",
               "code" : "8634-8",
-              "display" : "QT interval"
+              "display" : "Q-T interval"
             }
           ],
           "text" : "QT Interval (ms)",
@@ -750,7 +771,7 @@ To assess pre- and postflight ECG recordings on long-duration flight crew member
             {
               "system" : "http://loinc.org",
               "code" : "8636-3",
-              "display" : "QT interval corrected"
+              "display" : "Q-T interval corrected"
             }
           ],
           "text" : "QTc Interval (ms)",
@@ -773,7 +794,7 @@ To assess pre- and postflight ECG recordings on long-duration flight crew member
               "valueCoding" : {
                 "system" : "http://snomed.info/sct",
                 "code" : "426783006",
-                "display" : "Sinus rhythm"
+                "display" : "ECG: sinus rhythm"
               }
             },
             {
@@ -836,8 +857,8 @@ To assess pre- and postflight ECG recordings on long-duration flight crew member
             {
               "valueCoding" : {
                 "system" : "http://snomed.info/sct",
-                "code" : "442564008",
-                "display" : "Evaluation not done"
+                "code" : "385660001",
+                "display" : "Not done"
               }
             }
           ]

@@ -1,4 +1,4 @@
-# MEDB 7.1 Preflight Psychiatric/Psychological Status Check - Aerospace Medicine Implementation Guide v0.8.1
+# MEDB 7.1 Preflight Psychiatric/Psychological Status Check - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-7-1-psych-status | *Version*:0.8.1 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-7-1-psych-status | *Version*:0.8.2 |
 | Active as of 2012-05-31 | *Computable Name*:MEDB71PsychStatus |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -27,9 +27,30 @@ Psychiatric/Psychological assessment of behavioral readiness for flight. Review 
   "resourceType" : "Questionnaire",
   "id" : "MEDB71PsychStatusQuestionnaire",
   "meta" : {
-    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12"
+    "source" : "https://nlsp.nasa.gov/explore/jtable/lsda_document/lsda_document?q=all&from=1&pagesize=100&filters=project_name.keyword%7Ceq%7CMRID&template=12",
+    "profile" : [
+      "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-questionnaire"
+    ]
   },
   "extension" : [
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-sponsor",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-sponsor-cs",
+        "code" : "bhp"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-discipline",
+      "valueCoding" : {
+        "system" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/nasa-mrid-discipline-cs",
+        "code" : "behavioral"
+      }
+    },
+    {
+      "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mrid-document-number",
+      "valueString" : "MEDB 7.1"
+    },
     {
       "extension" : [
         {
@@ -52,7 +73,7 @@ Psychiatric/Psychological assessment of behavioral readiness for flight. Review 
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-7-1-psych-status",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "MEDB71PsychStatus",
   "title" : "MEDB 7.1 Preflight Psychiatric/Psychological Status Check",
   "status" : "active",
@@ -436,13 +457,6 @@ Psychiatric/Psychological assessment of behavioral readiness for flight. Review 
       "item" : [
         {
           "linkId" : "assessment-results.behavioral-readiness",
-          "code" : [
-            {
-              "system" : "http://loinc.org",
-              "code" : "44249-1",
-              "display" : "Mental status Narrative"
-            }
-          ],
           "text" : "Behavioral Readiness for Flight",
           "type" : "choice",
           "required" : true,

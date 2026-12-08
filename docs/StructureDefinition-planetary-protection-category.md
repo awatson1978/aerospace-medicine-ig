@@ -1,4 +1,4 @@
-# Planetary Protection Category - Aerospace Medicine Implementation Guide v0.8.1
+# Planetary Protection Category - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,8 +8,8 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/planetary-protection-category | *Version*:0.8.1 |
-| Active as of 2026-12-07 | *Computable Name*:PlanetaryProtectionCategory |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/planetary-protection-category | *Version*:0.8.2 |
+| Active as of 2026-12-08 | *Computable Name*:PlanetaryProtectionCategory |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
 COSPAR planetary protection category applicable to the procedure, device, or observation
@@ -46,11 +46,11 @@ Other representations of profile: [CSV](StructureDefinition-planetary-protection
   "resourceType" : "StructureDefinition",
   "id" : "planetary-protection-category",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/planetary-protection-category",
-  "version" : "0.8.1",
+  "version" : "0.8.2",
   "name" : "PlanetaryProtectionCategory",
   "title" : "Planetary Protection Category",
   "status" : "active",
-  "date" : "2026-12-07T22:15:53-07:00",
+  "date" : "2026-12-08T08:07:57-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

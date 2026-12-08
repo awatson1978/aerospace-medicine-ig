@@ -1,4 +1,4 @@
-# Space Motion Sickness Episode - Flight Day 2 - Aerospace Medicine Implementation Guide v0.8.1
+# Space Motion Sickness Episode - Flight Day 2 - Aerospace Medicine Implementation Guide v0.8.2
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
