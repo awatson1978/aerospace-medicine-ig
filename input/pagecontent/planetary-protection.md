@@ -1,8 +1,3 @@
----
-title: Planetary Protection
-layout: default
----
-
 ### Overview
 
 Planetary protection is the discipline of preventing forward contamination (Earth microbes carried to other celestial bodies) and backward contamination (extraterrestrial material returned to Earth). It is governed by the Committee on Space Research (COSPAR) Planetary Protection Policy and implemented through NASA Policy Directive NPD 8020.7, NASA Procedural Requirements NPR 8020.12D (transitioning to NID 8715.128 / NASA-STD-8719.27), and mission-specific requirements.

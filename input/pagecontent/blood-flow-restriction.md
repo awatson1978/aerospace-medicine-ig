@@ -1,8 +1,3 @@
----
-title: Blood Flow Restriction Training
-layout: default
----
-
 ### Overview
 
 Blood Flow Restriction Training (BFRT) applies controlled occlusion to limbs during low-load resistance exercise, inducing metabolic stress and muscle hypertrophy with significantly reduced mechanical load and equipment mass. In microgravity, where traditional high-load resistance exercise is constrained by vehicle mass and power limits, BFRT offers a promising countermeasure against muscle atrophy and bone loss.

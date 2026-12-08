@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.7.6 (2026-12-07) — Wave 3 editorial & natural English polish
+
+Third remediation wave following the diagnostic audit (see `.neon/diagnostic_audit_report.md` and `.neon/wave3_changelog.md`). Standardizes IG voice, removes repetitive/theatrical prose, clarifies clinical and environmental scope, and aligns formatting across all 31 narrative pages.
+
+### Changed
+
+- **Tone & natural English tightening**:
+  - Replaced dramatic/magazine-style openers and closing manifestos across `radiation-tracking.md`, `mentalhealth.md`, `fitness.md`, `nutrition.md` (Artemis II menu table untouched), `missions-artemis.md`, and `missions-marsdirect.md`.
+  - Framed the E4D / treadmill-replacement study groups (`NTRS 20240000929`), corrected LeBlanc (1995) muscle-loss figures, fixed `Olink` spelling, defined `L-`/`FD`/`R+` timepoints, and removed duplicate/pop-press references in `fitness.md`.
+  - Removed radiation-tracking template cloning and tempered Biosphere 2 caloric-deficit framing in `nutrition.md`.
+  - Fixed ISS latency vignette and third-quarter phenomenon framing in `mentalhealth.md`, and replaced `rad` with `mSv` / unified `Project Athena / Olympus` naming in the mission pages.
+- **Scope, clinical clarity & reference formatting**:
+  - Distinguished Earth-dome differential pressure (`pressure_diff_pa`) from pressurized spacecraft in `biomes.md`; named dexmedetomidine and clarified oral loading doses in `metabolic-hibernation.md`; fixed `"bone stress"` → `"skeletal unloading"` and bare reference URLs in `hyperbaric-medicine.md`; fixed typos, duplicate links, and query params in `eclss.md`.
+- **Site-wide editorial hygiene**:
+  - Removed inconsistent Jekyll YAML frontmatter (`layout: default`) from 8 pages so all 31 pages rely uniformly on `sushi-config.yaml`.
+  - Standardized American English (`meters`, `penalizing`, `color`, `modeled`, `maneuvers`) across `input/pagecontent/`.
+  - Fixed punctuation and `"lunar habitation"` in `index.md`, italicized bacterial/fungal genera and labeled families in `space-agriculture.md`, and removed 2 stray SOMA references in `space-telemedicine.md`.
+
 ## 0.7.4 (2026-12-07) — Wave 2 prose-vs-FSH & cross-page reconciliation
 
 Second remediation wave following the diagnostic audit (see `.neon/diagnostic_audit_report.md` and `.neon/wave2_changelog.md`). Reconciles prose-vs-FSH drift, mission timelines, shared extensions, and wires orphaned clinical profiles into their home domain pages.

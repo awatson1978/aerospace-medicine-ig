@@ -36,7 +36,7 @@ This guide includes scenario-specific implementations of FHIR resources such as 
 
 - Actuarial analysis of risk factors for the insurance industry.
 
-Ultimately, this implementation guide is not only a tool for simulating patients in space - it is a statement about the convergence of aerospace and clinical medicine, and a call to design our next-generation health systems with both Earth and space in mind. As we prepare for commercial space tourism, lunar occupations, and human Mars missions, the infrastructure we build must be informed by the highest standards of safety, interoperability, and resilience.
+Ultimately, this implementation guide is not only a tool for simulating patients in space — it bridges aerospace and clinical medicine to support next-generation health systems for both Earth and space. As commercial spaceflight, lunar habitation, and human Mars missions expand, this infrastructure provides a shared foundation for safety, interoperability, and resilience.
 
 ### Use-Case Scenarios
 
@@ -93,7 +93,7 @@ Copyright 2022-2026 The MITRE Corporation and Abigail Watson. This Implementatio
 
 The author acknowledges valuable discussions, domain insights, and informal technical feedback from collaborators and stakeholders across the aerospace medicine, clinical research, and space health communities. General domain awareness, conceptual framing, and use-case exploration reflected in this Implementation Guide have benefited from professional interactions with teams from Space ISAC and other NASA-affiliated researchers.
 
-The [TrialX](https://trialx.com/) team has provided collaborative feedback and is among the first organizations to implement content from this IG. Their work on the **HERMES** health data management platform, funded by the **Translational Research Institute for Space Health (TRISH)**, and in collaboration and stewardship of the **EXPAND** program — includes an ongoing effort to adopt FHIR-based interoperability standards in the HERMES platform. This independent adoption reflects a broader movement toward open, standards-based health data systems in human spaceflight.
+The [TrialX](https://trialx.com/) team has provided collaborative feedback and is among the first organizations to implement content from this IG. Their work on the **HERMES** health data management platform, funded by the **Translational Research Institute for Space Health (TRISH)** in collaboration with the **EXPAND** program, includes an ongoing effort to adopt FHIR-based interoperability standards in the HERMES platform. This independent adoption reflects a broader movement toward open, standards-based health data systems in human spaceflight.
 
 This Implementation Guide builds on a tradition of federally funded research and development in aerospace systems. MITRE's involvement in aerospace dates to the Apollo program and continues through its management of the CMS Alliance for Modernized Healthcare (AMH) and the Center for Advanced Aviation System Development (CAASD), where foundational work on clinical interoperability and aviation safety standards informs this guide's approach.
 

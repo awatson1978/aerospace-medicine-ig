@@ -20,7 +20,7 @@ The candidate agents are all FDA-approved drugs used for other indications, chos
 
 | Drug | Route | Dose | Half-life | Approved Use |
 |---|---|---|---|---|
-| Dexmedetomidine | IV | 1.0 µg/kg | 2 hrs | Sedative |
+| Dexmedetomidine | IV (loading bolus) | 1.0 µg/kg | 2 hrs | Sedative |
 | Dexmedetomidine | Nasal | 1.0 µg/kg | 2 hrs | Sedative |
 | Dexmedetomidine | Oral | 4.0 µg/kg | 2 hrs | Sedative |
 | Tizanidine | Oral | 8-16 mg | 1.2-2 hrs | Muscle Relaxant |
@@ -68,11 +68,11 @@ Prospective laboratory study in healthy humans with:
 - No sleep, medical, or psychiatric disorders
 - VO₂max within the 20th-90th percentile
 
-**Protocol (5 days)**
-- Subcutaneous infusion
-- Oral loading dose: 2 µg/kg
+**Protocol (5-day dexmedetomidine study; Flickinger et al. 2025)**
+- Agent & route: Dexmedetomidine via subcutaneous infusion
+- Oral loading dose: 2 µg/kg (lower than the 4.0 µg/kg standalone oral dose in the table above because it precedes continuous infusion)
 - Continuous infusion: 1 µg/kg/hour for 18 hours/day
-- 6 hours off/day
+- Daily off-period: 6 hours off/day
 
 ### Metabolic Measurement Methods
 

@@ -1,10 +1,8 @@
 ### Overview
 
-When astronaut Scott Kelly returned to Earth after his historic 340-day mission aboard the International Space Station, one of the first questions researchers wanted to answer was: how much radiation had his body absorbed during his time in space? This seemingly simple question reveals the complex challenge at the heart of space medicine—tracking and managing radiation exposure in an environment where cosmic rays constantly bombard the human body with ionizing radiation levels hundreds of times higher than what we experience on Earth's surface.
+Radiation exposure tracking is a core requirement of aerospace medicine. Unlike terrestrial healthcare—where ionizing exposure is primarily diagnostic or occupational—spaceflight crews are continuously exposed to galactic cosmic rays (GCR), episodic solar particle events (SPE), and trapped radiation in the Van Allen belts.
 
-Radiation exposure tracking is a critical component of aerospace medicine, as astronauts face significantly higher levels of ionizing radiation compared to Earth-based populations. Unlike terrestrial medical settings where radiation exposure is primarily from diagnostic procedures, space radiation exposure comes from galactic cosmic rays (GCR), solar particle events (SPE), and trapped radiation in the Van Allen belts.
-
-This implementation guide provides comprehensive FHIR profiles for radiation dosimetry tracking throughout an astronaut's career, from pre-flight baseline measurements through long-duration missions to post-flight monitoring.
+This section defines FHIR profiles for longitudinal radiation dosimetry across an astronaut's career, from pre-flight baseline records through in-flight monitoring to post-flight dose reconstruction and surveillance.
 
 ### FHIR Implementation Architecture
 
@@ -31,9 +29,7 @@ The radiation exposure data model captures multiple dimensions of dose informati
 
 ### Space Radiation Environment
 
-Imagine leaving Earth's protective magnetic field and atmosphere behind—suddenly, you're exposed to a constant barrage of high-energy particles that have traveled across the galaxy for millions of years. This is the reality for astronauts venturing beyond low Earth orbit, where the very fabric of space itself becomes a health hazard. Unlike the predictable radiation exposures in hospitals or nuclear facilities, space radiation is dynamic, unpredictable, and fundamentally different from anything humans encounter on Earth.
-
-Space radiation presents unique challenges that differ fundamentally from terrestrial radiation exposure:
+Beyond Earth's atmosphere and magnetosphere, crews encounter dynamic ionizing radiation environments that differ fundamentally from terrestrial occupational or clinical exposures:
 
 #### Galactic Cosmic Radiation (GCR)
 - **Source**: High-energy particles from outside the solar system
@@ -58,7 +54,7 @@ Space radiation presents unique challenges that differ fundamentally from terres
 
 ### Radiation Monitoring Strategy
 
-Picture an astronaut's spacesuit as a sophisticated medical monitoring station—embedded within the fabric and equipment are multiple radiation detectors, each serving as a sentinel against an invisible threat. From passive dosimeters that silently accumulate dose information to active monitors that provide real-time alerts, these devices form a comprehensive network of protection. Mission Control watches these readings as closely as they monitor life support systems, because in space, radiation exposure management is literally a matter of life and death—both immediate survival and long-term health.
+Operational radiation protection combines passive personal dosimeters (which integrate cumulative mission dose) with active electronic dosimeters and spacecraft area monitors (which provide real-time dose-rate alerts for flight control and crew decision-making).
 
 #### Personal Dosimetry Implementation
 
@@ -128,9 +124,7 @@ Source: NASA-STD-3001 Volume 1 Revision C (see References).
 
 ### Data Model Architecture
 
-Behind every radiation measurement lies a complex story of risk management, career planning, and medical decision-making that spans decades. When NASA physicians review an astronaut's radiation exposure data, they're not just looking at numbers—they're piecing together a comprehensive narrative that includes mission contexts, equipment performance, environmental conditions, and individual health factors. This data becomes part of a lifelong medical record that influences everything from future mission assignments to retirement planning and long-term health surveillance.
-
-The radiation exposure tracking profiles extend the base FHIR resources to accommodate space-specific requirements:
+The radiation exposure tracking profiles extend base FHIR resources to link dosimetry measurements, detector metadata, shielding context, and cumulative career dose summaries:
 
 #### Core Resources and Extensions
 
@@ -240,7 +234,7 @@ The instance below is a trimmed JSON rendering of the [daily exposure example](O
 
 ### Use Cases
 
-Consider the solar particle event of August 1972, which erupted between the Apollo 16 (April 1972) and Apollo 17 (December 1972) missions while no crew was in flight. Had astronauts been conducting a lunar EVA at that moment, they could have received dangerous, possibly lethal, doses within hours. This near-miss illustrates why radiation tracking isn't just about record-keeping—it's about enabling split-second decisions that can save lives. Modern space missions use sophisticated radiation monitoring systems to provide early warning, guide operational decisions, and ensure that every astronaut returns home safely within acceptable health risk parameters.
+The August 1972 solar particle event—which erupted between Apollo 16 (April 1972) and Apollo 17 (December 1972) while no crew was in flight—demonstrated how rapidly unshielded lunar-EVA doses can reach acute thresholds. Operational dosimetry therefore supports both real-time operational decisions and longitudinal career surveillance:
 
 #### 1. Pre-Flight Baseline Assessment
 Establish baseline radiation exposure from terrestrial sources using the `SpaceRadiationExposure` profile with baseline mission context. This includes:
@@ -286,7 +280,7 @@ Aggregate data for research on space radiation health effects and countermeasure
 
 ### Enhanced Data Collection
 
-Every radiation measurement tells a story, but the most important stories are often in the details that traditional dosimetry might miss. A whole-body dose figure says nothing about which tissues absorbed it, yet the lens of the eye, the blood-forming marrow, and the central nervous system each respond differently and each has its own exposure limit. Organ-specific dose tracking therefore does not stop at total body dose but carefully monitors exposure to those critical organs. These detailed measurements help space medicine practitioners understand not just how much radiation astronauts receive, but where it goes and what it might do.
+Because effective dose averages across tissues while critical organs (blood-forming organs, eye lens, skin, central nervous system) carry distinct short-term and career limits, `SpaceRadiationExposure` supports organ-specific components alongside linear energy transfer (LET) and shielding metadata.
 
 #### Organ-Specific Dose Tracking
 
@@ -318,9 +312,7 @@ Each radiation measurement includes contextual information:
 
 ### Integration with Existing Systems
 
-Space radiation tracking doesn't exist in isolation—it's woven into the fabric of every space mission, from pre-launch planning to post-flight medical surveillance. When Mission Control makes the decision to delay an EVA due to solar activity, that decision flows from real-time radiation monitoring systems integrated with spacecraft environmental controls, flight rules databases, and crew health management systems. This interconnected approach ensures that radiation protection isn't an afterthought, but a fundamental consideration in every operational decision, creating a seamless safety net that spans Earth-based mission control, spacecraft systems, and long-term medical care.
-
-This radiation tracking system integrates with multiple aerospace medicine systems:
+Radiation tracking integrates across vehicle telemetry, flight rules, and longitudinal epidemiology systems:
 
 #### Environmental Control and Life Support Systems (ECLSS)
 Real-time environmental radiation data from spacecraft ECLSS feeds into the radiation tracking system through standardized interfaces, providing:
@@ -432,9 +424,7 @@ Source note: the values in this HERA section are taken from NASA Human Research 
 
 ### Implementation Examples
 
-The true power of standardized radiation tracking becomes apparent when you see it in action across diverse scenarios—from routine ISS operations where radiation exposure is carefully monitored and managed within established limits, to emergency situations where real-time dose tracking enables critical decisions about crew safety. These implementation examples showcase how abstract data models translate into practical tools that protect astronaut health, whether documenting a routine measurement from an electronic personal dosimeter or generating comprehensive career dose summaries that guide mission planning and medical surveillance for decades to come.
-
-All four examples describe the same synthetic ISS increment (Expedition 75, June-November 2025) for the guide's example astronaut, so they can be read together as one dosimetry record.
+All four examples below describe the same synthetic ISS increment (Expedition 75, June–November 2025) for the guide's example astronaut, so they can be read together as one dosimetry record.
 
 #### Individual Dose Measurement Example
 
@@ -467,9 +457,7 @@ The [Radiation Exposure Summary, ISS Expedition 75](DiagnosticReport-space-radia
 
 ### Regulatory and Standards Compliance
 
-Behind every radiation measurement and dose limit lies decades of scientific research, international collaboration, and hard-learned lessons from both space exploration and terrestrial radiation medicine. When NASA sets career dose limits for astronauts, those numbers represent the collective wisdom of radiation biologists, space medicine physicians, and international standards organizations working together to balance exploration goals with crew safety. These standards aren't just bureaucratic requirements—they're lifelines that ensure today's space explorers can pursue their missions while preserving their health for life after spaceflight.
-
-The implementation aligns with established radiation protection standards:
+This module aligns with established space and occupational radiation protection standards:
 
 #### NASA Standards
 - **NASA-STD-3001**: NASA Space Flight Human-System Standard for crew health (Volume 1 Revision C sets the 600 mSv career limit)
@@ -482,15 +470,12 @@ The implementation aligns with established radiation protection standards:
 - **ANSI Standards**: Personnel dosimetry performance criteria
 
 #### Regulatory Frameworks
-- **21 CFR Part 1040**: FDA performance standards for electronic products
 - **10 CFR Part 20**: NRC standards for protection against radiation
 - **International Guidelines**: ESA, Roscosmos, and other space agency standards
 
 ### Future Considerations
 
-As humanity prepares for missions to Mars and beyond, radiation protection faces unprecedented challenges that will reshape how we think about space medicine. A round-trip Mars mission could expose astronauts to radiation doses approaching current career limits, while deep space exploration will venture into radiation environments we've never directly experienced. The radiation tracking systems we develop today must evolve to support missions measured not in months but in years, where autonomous medical decision-making and advanced countermeasures will be essential for crew survival. These future considerations aren't just technical challenges—they represent the evolution of space medicine from Earth-supported operations to truly autonomous healthcare in the cosmos.
-
-As commercial spaceflight expands and missions extend to Mars and beyond, the radiation tracking system must evolve to accommodate:
+As commercial spaceflight expands and exploration missions extend to the Moon and Mars, radiation tracking profiles must support multi-year dose budgets, autonomous decision-making under communication delay, and surface shielding characterization:
 
 #### Extended Mission Durations
 Multi-year missions requiring enhanced dose management:

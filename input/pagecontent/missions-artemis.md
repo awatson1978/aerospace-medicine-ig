@@ -1,10 +1,10 @@
 ### Overview
 
-On November 16, 2022, at 1:47 AM EST, the Space Launch System rocket lit up the night sky over Kennedy Space Center. Riding atop this most powerful rocket ever built was Orion—an uncrewed capsule bound for lunar orbit. Artemis I had begun. For 25.5 days, Orion flew farther from Earth than any spacecraft designed for humans had ever gone, testing heat shields, life support systems, and navigation in deep space. It splashed down in the Pacific Ocean on December 11, 2022, proving that the hardware worked. **But hardware is only half the story.** The Artemis program is not about sending machines to the Moon—it's about sending people. And people are fragile.
+Artemis I (November 16 – December 11, 2022) demonstrated the uncrewed Orion spacecraft and Space Launch System over a 25.5-day cislunar flight. Subsequent crewed Artemis missions shift the operational focus from vehicle qualification to sustained human health management beyond low-Earth orbit (LEO).
 
-Artemis II (scheduled for 2026) is the first crewed lunar flyby since Apollo 17 in 1972. Artemis III (planned for 2027) is a crewed low-Earth orbit test flight preparing systems for future lunar landings. Artemis IV (planned for 2028) is the first crewed lunar landing, at the south pole, and Artemis IV and V will also establish the Lunar Gateway space station and begin constructing an Artemis Base Camp on the surface, enabling sustained human presence beyond low-Earth orbit for the first time. These missions will test technologies, countermeasures, and medical protocols for eventual Mars missions—2-3 year journeys where there is no quick abort, no resupply, and no evacuation option.
+Artemis II (scheduled for 2026) is the first crewed lunar flyby since Apollo 17 in 1972. Artemis III (planned for 2027) is a crewed low-Earth orbit test flight preparing systems for future lunar landings. Artemis IV (planned for 2028) is the first crewed lunar landing, at the south pole, and Artemis IV and V will also establish the Lunar Gateway space station and begin constructing an Artemis Base Camp on the surface, enabling sustained human presence beyond low-Earth orbit for the first time. These missions test technologies, countermeasures, and medical protocols for eventual 2–3 year Mars missions with no quick abort, resupply, or evacuation option.
 
-The question that keeps mission planners awake at night is not whether the rockets will work or the habitats will seal. It's whether the crew will remain healthy—physically and psychologically—in an environment that evolution never prepared us for. **Artemis astronauts will face radiation exposure far exceeding ISS levels, bone and muscle loss in 1/6th gravity, circadian disruption from extreme lunar day-night cycles, isolation in cramped habitats, and the constant risk of equipment failure with no immediate rescue.** Every heartbeat, every milligram of cortisol, every hour of sleep, every rad of radiation dose must be tracked, correlated, and analyzed to ensure crew safety and mission success.
+Crewed lunar operations introduce medical monitoring requirements that exceed ISS baselines: deep-space radiation exposure above LEO levels, musculoskeletal deconditioning in 1/6th gravity, circadian disruption from extreme lunar lighting cycles, confinement in smaller habitats, and limited abort options. This section defines FHIR profiles, extensions, and terminology for tracking physiological, behavioral, radiation, and environmental data across Artemis mission phases.
 
 ### Mission Timeline and Data Architecture
 
@@ -60,7 +60,7 @@ All measurements link to the [MissionContext](StructureDefinition-mission-contex
 
 ### Physiologic and Environmental Considerations
 
-The challenges of Artemis missions are not incremental improvements over ISS operations—they are categorically different. Picture the Artemis IV crew: they have just landed at Malapert Massif, a rugged highland near the lunar south pole. Outside, the temperature in the nearby permanently shadowed craters is as low as -230 °C. The Sun hangs low on the horizon, never rising more than a few degrees—providing near-continuous daylight for solar power but casting deep, permanent shadows where no sunlight has touched the surface in billions of years. The regolith is electrostatically charged, clinging to every surface. There is no atmosphere, no magnetosphere, no protection from cosmic radiation. The crew will spend 6.5 days here, conducting two EVAs, collecting samples, and testing technologies for future Mars missions. **Every breath they take, every step they make, every moment of sleep is monitored because there is no margin for error.**
+Lunar south-pole operations—such as a ~6.5-day Artemis IV surface stay near Malapert Massif—combine extreme thermal gradients (down to -230 °C in nearby permanently shadowed craters), low-angle solar illumination, abrasive electrostatically charged regolith, 1/6th gravity, and continuous exposure beyond Earth's magnetosphere.
 
 #### Beyond the Magnetosphere
 
@@ -165,7 +165,7 @@ The Artemis data model maps the full scope of deep-space mission operations onto
 
 ### Examples
 
-The following synthetic instances walk through the modelled Artemis IV landing: a mission Encounter, the landing site and Gateway module Locations, the suit and lander Devices, two surface EVAs, a translunar cumulative dose and an EVA dose-rate measurement, and the mission plan. All dates and values are invented for demonstration.
+The following synthetic instances walk through the modeled Artemis IV landing: a mission Encounter, the landing site and Gateway module Locations, the suit and lander Devices, two surface EVAs, a translunar cumulative dose and an EVA dose-rate measurement, and the mission plan. All dates and values are invented for demonstration.
 
 - [Artemis IV Mission Encounter](Encounter-Artemis-IV-Mission.html) — the whole mission from launch to splashdown
 - [Artemis IV Mission Plan](PlanDefinition-Artemis-IV-Mission-Plan.html) — MissionPlan with launch, translunar cruise, descent, surface EVAs, ascent, and return phases
@@ -324,17 +324,13 @@ The AVATAR investigation uses microphysiological systems (organ-on-chip devices)
 - Commercial lunar landers (Blue Moon, Starship-HLS) must integrate with NASA medical systems
 - Global space medicine research network—data sharing, protocol harmonization, joint countermeasure development
 
----
-
-**The Artemis program is not just about returning to the Moon—it's about learning to live and work in deep space.** Every data point captured, every health metric trended, every environmental threshold monitored brings us closer to understanding whether humans can survive the journey to Mars. The FHIR-based architectures defined in this Implementation Guide ensure that the lessons learned from Artemis—written in the physiology and psychology of the crews who venture beyond Earth's protective embrace—will be preserved, analyzed, and applied to the next giant leap for humanity.
-
 ### Standardized Terminologies
 
 The Artemis module defines code systems for missions, landing regions, and hardware, plus three small code systems that the Artemis profiles use for radiation context and location typing. Each code system has a matching value set.
 
 - [ArtemisMissionCS](CodeSystem-artemis-mission-cs.html) / [ArtemisMissionVS](ValueSet-artemis-mission-vs.html): Mission codes (ARTEMIS-I through ARTEMIS-XXX) with properties for target destination, launch date, and status
 - [ArtemisLandingRegionCS](CodeSystem-artemis-landing-region-cs.html) / [ArtemisLandingRegionVS](ValueSet-artemis-landing-region-vs.html): The 13 candidate south pole landing regions NASA announced in 2022 for the first landing (Faustini Rim A, Peak Near Shackleton, Malapert Massif, Nobile Rim, Haworth, and others) with approximate coordinates
-- [ArtemisCertifiedDevicesCS](CodeSystem-artemis-certified-devices-cs.html) / [ArtemisCertifiedDevicesVS](ValueSet-artemis-certified-devices-vs.html): Flight-qualified hardware (Orion, SLS, xEMU suit and PLSS, Starship HLS, CLPS landers, LTV, VIPER, Gateway HALO and PPE, Base Camp habitat, LunaNet, medical kit, RTG and RHU power units)
+- [ArtemisCertifiedDevicesCS](CodeSystem-artemis-certified-devices-cs.html) / [ArtemisCertifiedDevicesVS](ValueSet-artemis-certified-devices-vs.html): Program-baseline and flight-qualified Artemis hardware (Orion, SLS, xEMU suit and PLSS, Starship HLS, CLPS landers, LTV, VIPER, Gateway HALO and PPE, Base Camp habitat, LunaNet, medical kit, RTG and RHU power units)
 - [ArtemisPrototypeDevicesCS](CodeSystem-artemis-prototype-devices-cs.html) / [ArtemisPrototypeDevicesVS](ValueSet-artemis-prototype-devices-vs.html): Developmental and test hardware (xEMU demo unit, next-generation PLSS, BioMonitor wearable, autonomous medical unit, habitat test modules, pressurized rover, rover generations, communication and navigation nodes, ISRU plant, surface power units)
 - [ArtemisAllDevicesVS](ValueSet-artemis-all-devices-vs.html): Value set combining certified and prototype devices
 - [ShieldingConditionCS](CodeSystem-shielding-condition-cs.html) / [ShieldingConditionVS](ValueSet-shielding-condition-vs.html): Qualitative shielding at the time of a radiation measurement (unshielded, minimal, nominal, enhanced, storm shelter)
@@ -358,7 +354,7 @@ Integration with existing terminologies:
 - [Artemis Programs: NASA Should Document Plans (GAO Report)](https://www.gao.gov/products/gao-24-106878)
 - [NASA's Return To Moon Top Priority For Acting Administrator](https://aviationweek.com/space/space-exploration/nasas-return-moon-top-priority-acting-administrator)
 - ['We're really on a different trajectory': How NASA's Artemis moon missions aim to prepare us for Mars](https://www.space.com/space-exploration/artemis/were-really-on-a-different-trajectory-how-nasas-artemis-moon-missions-can-help-prepare-us-for-mars)
-- [NASA safety panel recommends review of Artemis plans](https://spacenews.com/nasa-safety-panel-recommends-review-of-artemis-plans/?utm_source=linkedin&utm_medium=jetpack_social)
+- [NASA safety panel recommends review of Artemis plans](https://spacenews.com/nasa-safety-panel-recommends-review-of-artemis-plans/)
 - [NASA's Artemis II crewed mission to the Moon shows how US space strategy has changed since Apollo – and contrasts with China's closed program](https://theconversation.com/nasas-artemis-ii-crewed-mission-to-the-moon-shows-how-us-space-strategy-has-changed-since-apollo-and-contrasts-with-chinas-closed-program-270245)
 
 #### Gateway Lunar Space Station

@@ -1,8 +1,8 @@
 ### Overview
 
-In 1961, Soviet cosmonaut Yuri Gagarin became the first human in space—his mission lasted just 108 minutes. Today, astronauts routinely spend six months or more aboard the International Space Station, and future Mars missions will require crews to endure **two to three years** in deep space, isolated from Earth, confined in small habitats, and facing communication delays of up to 20 minutes each way. The question that haunts mission planners is not whether the crew can survive physically, but whether they can remain psychologically intact. History provides sobering lessons: reviews of polar expeditions report depressed mood, sleep disruption, irritability and interpersonal tension, and measurable cognitive decline among Antarctic winter-over crews (Palinkas & Suedfeld 2008). Submarine crews report similar patterns. In space, where there is no escape, no privacy, and no easy rescue, a behavioral health crisis could doom an entire mission.
+Long-duration spaceflight exposes crews to sustained isolation, confinement, circadian disruption, and limited communication with Earth—conditions that will intensify on two- to three-year Mars missions with up to 22-minute one-way communication delays. Reviews of polar winter-over expeditions and submarine deployments document depressed mood, sleep disruption, irritability, interpersonal friction, and cognitive decrements in isolated, confined environments (Palinkas & Suedfeld 2008).
 
-Unlike radiation exposure or bone loss—which accumulate predictably and can be measured with instruments—**psychological stress is invisible, cumulative, and deeply personal**. An astronaut might report feeling fine while their cortisol levels climb, their sleep fragments, and their reaction times slow. Crew members trained to be stoic and high-performing often suppress emotional distress until it erupts in critical moments. This module recognizes that mental health in space requires the same systematic, data-driven approach as physical health: **continuous monitoring, evidence-based countermeasures, and longitudinal tracking across missions**—treating psychological wellbeing not as a soft skill, but as a mission-critical physiological system.
+Because behavioral stress is cumulative and often underreported by high-performing crews, this module applies the same structured, longitudinal FHIR approach used for radiation and physiological tracking: pairing self-reported psychological states with objective biomarkers (cortisol, HRV, sleep, reaction time) and documented countermeasures.
 
 
 ### FHIR Implementation Architecture
@@ -59,14 +59,14 @@ Integration with existing terminologies:
 
 ### Physiologic and Environmental Considerations
 
-The psychological challenges of spaceflight are not abstract stressors—they are **concrete, measurable physiologic responses** to an environment fundamentally hostile to human psychology. Picture an astronaut three months into a six-month mission: they wake in a sleeping bag attached to a wall, work shoulder-to-shoulder with the same five people they'll see every day for three more months, hear the constant hum of life support systems, smell the same recycled air, and look out the window to see the same view of Earth rotating below. There is no weather, no seasons, no spontaneity, no privacy. Every conversation with family on Earth has a multi-second delay. This is not adventure—this is sensory deprivation with interpersonal pressure, and the human brain was not designed for it.
+Spaceflight behavioral health stressors produce measurable physiologic and cognitive responses across several overlapping domains:
 
 #### Isolation and Confinement
 
-- **ICE syndrome** (Isolated, Confined Environment) documented in Antarctic, submarine, and simulation studies
-- Symptoms include: depression, anxiety, irritability, social withdrawal, sleep disturbance, cognitive decline
-- **Third-quarter phenomenon**: predictable mid-mission psychological nadir when novelty has worn off but end is not yet in sight
-- Reduced personal space (ISS: ~cubicle-sized sleeping quarters) eliminates solitude and privacy
+- **ICE syndrome** (Isolated, Confined Environment) documented in Antarctic, submarine, and analog simulation studies
+- Symptoms include depression, anxiety, irritability, social withdrawal, sleep disturbance, and cognitive decline
+- **Third-quarter phenomenon**: a proposed dip in mood and morale during the third quarter of a mission after novelty fades and before return feels imminent (empirical evidence across spaceflight and polar cohorts is mixed, making individualized longitudinal tracking preferable to assuming a fixed curve)
+- Reduced personal space (ISS crew quarters are roughly closet-sized) limits solitude and privacy
 
 #### Circadian Disruption
 
@@ -84,7 +84,7 @@ The psychological challenges of spaceflight are not abstract stressors—they ar
 
 #### Communication Latency
 
-- Earth-Mars communication: **3-20 minutes one-way delay** depending on planetary positions
+- Earth-Mars communication: **3–22 minutes one-way delay** depending on planetary positions (versus near-real-time ~0.25–0.5 s in LEO and ~1.3 s to the Moon)
 - Makes real-time counseling impossible; crew must be more autonomous
 - Families and loved ones feel distant and disconnected
 - News from Earth arrives stale and out of context

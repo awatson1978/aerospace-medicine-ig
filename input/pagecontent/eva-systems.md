@@ -1,8 +1,3 @@
----
-title: EVA Systems Expansion
-layout: default
----
-
 ### Overview
 
 Extravehicular Activity (EVA) systems are among the most complex and mission-critical elements of human spaceflight. The NASA Exploration Extravehicular Activity Services (xEVAS) program is procuring the next-generation spacesuits for Artemis lunar surface operations and future Mars missions from commercial providers. These suits must support extended EVAs, provide redundancy for crew safety, and integrate with lunar habitats and rovers.

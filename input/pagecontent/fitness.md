@@ -1,44 +1,18 @@
 ### Overview
 
-When astronaut Scott Kelly completed his 340-day mission aboard the International Space Station, he spent an average of **2.5 hours every single day** on the exercise protocol—running on a treadmill with a harness pulling him down to simulate Earth's gravity, lifting weights on the Advanced Resistive Exercise Device (ARED), and cycling on the stationary bike. Despite this heroic effort, he still lost significant bone density and muscle mass. That is the standard ISS prescription: roughly two and a half hours a day, six days a week, once setup, changeover and stowage are counted alongside the exercise itself (NASA, *Astronaut Exercise*). This stark reality reveals the fundamental challenge of human spaceflight: in microgravity, the human body begins to atrophy almost immediately, and exercise becomes not just fitness training, but a **medical countermeasure critical to mission success and crew survival**.
+In microgravity, skeletal muscle and weight-bearing bone begin to decondition rapidly, making exercise a primary medical countermeasure rather than general fitness training. The standard International Space Station (ISS) exercise prescription allocates roughly **2.5 hours per day, six days per week** (including hardware setup, changeover, and stowage; NASA, *Astronaut Exercise*) across three core devices: the **Advanced Resistive Exercise Device (ARED)** (vacuum-cylinder resistance up to ~600 lb equivalent for squats and deadlifts), the vibration-isolated **T2 treadmill** (speeds up to ~12 mph under a bungee/harness load), and the **Cycle Ergometer with Vibration Isolation and Stabilization (CEVIS)**.
 
-On the ISS, astronauts face a paradox: they must exercise more intensely than Olympic athletes, yet they're doing it in an environment where even simple movements require conscious effort. The ARED system can simulate loads on the order of 600 pounds, making it possible to perform squats and deadlifts in space, and the T2 treadmill — vibration-isolated so that running does not shake the entire station — supports running speeds up to about 12 mph while a harness pulls the astronaut downward with a calibrated force (NASA ISS countermeasures hardware documentation; see References). Every workout session generates data: heart rate, simulated body weight, power output, exercise duration, and recovery metrics—all critical for physicians on the ground to assess whether the crew's fitness program is preventing the inexorable physiologic decline of spaceflight.
+Each session produces structured telemetry—heart rate, simulated body weight, power output, resistance load, duration, and recovery metrics—used by flight surgeons and exercise physiologists to evaluate countermeasure effectiveness.
 
-### Exploration Constraints
+### Exploration Constraints and Countermeasure Studies
 
-Artemis-class vehicles impose severe mass, power, and volume limits. Future exercise systems must:
-- Use smaller footprints
-- Be lightweight
-- Consume fewer resources
+Artemis-class and Mars transit vehicles impose strict mass, power, and habitable-volume limits that preclude flying full-size ISS hardware such as T2 and ARED. NASA's exploration exercise countermeasure studies (for example, evaluating treadmill replacement and compact multifunction devices such as the **European Enhanced Exploration Exercise Device [E4D]**; NTRS 20240000929) compare three representative protocol arms:
 
-Future lunar and Mars EVAs will involve heavier suits, longer durations, higher cognitive and physical workloads, and increased injury risk.
+- **Control Group (Nominal ISS):** T2 treadmill + CEVIS cycling + ARED resistive exercise
+- **Active Group 1 (No Treadmill):** ARED + CEVIS only
+- **Active Group 2 (Compact Exploration):** E4D multifunction system (resistive exercise, cycle ergometry, rowing, and rope pulling)
 
-### Study Design Groups
-
-**Control Group**
-Nominal ISS exercise protocol:
-- T2 treadmill
-- CEVIS cycling
-- ARED resistance exercise
-
-**Active Group 1**
-ARED + CEVIS only (treadmill removed)
-
-**Active Group 2**
-E4D multifunction exercise system:
-- Resistive exercise
-- Cycle ergometry
-- Rowing
-- Rope pulling
-
-### Physical Performance Assessments
-
-Key metrics evaluated across all groups:
-- VO₂peak
-- Isokinetic strength and endurance
-- Bench press strength and endurance
-- Leg press strength and endurance
-- IMTP (Isometric Mid-Thigh Pull)
+Across study arms, physical performance is evaluated with VO₂peak, isokinetic strength and endurance, bench press and leg press strength/endurance, and the Isometric Mid-Thigh Pull (IMTP). Future lunar and Mars EVAs will add suit mass, longer durations, and higher physical and cognitive workloads.
 
 ### FHIR Implementation Architecture
 
@@ -104,21 +78,21 @@ Venous flow and coagulation codes (IJV flow velocity, flow stasis, thrombin gene
 
 ### Physiologic and Environmental Considerations
 
-Exercise in microgravity is fundamentally different from Earth-based training—it's not about athletic performance enhancement, but about **preventing catastrophic physiologic deterioration**. Picture an astronaut six months into a mission: without countermeasures their weight-bearing bones would be losing about 1-1.5% of their mineral density every month, their antigravity muscles would already have shed a large fraction of their mass in the first days of flight, and their cardiovascular system would have adapted to the point where standing up after landing could cause them to faint. Exercise is the primary countermeasure against this collapse.
+In microgravity, exercise countermeasures target three coupled deconditioning processes:
 
 #### Muscle Atrophy
 
-- Antigravity muscles (legs, back) atrophy fastest and earliest: short-duration flights before modern countermeasures showed losses of roughly **20% of antigravity muscle mass within 5-11 days** (LeBlanc et al. 1995)
-- Type I slow-twitch fibers convert to Type II fast-twitch, reducing endurance capacity
-- ARED resistive training provides loads on the order of **600 lb equivalent** to maintain muscle stimulus (NASA ISS countermeasures hardware documentation)
-- Eccentric loading (muscle lengthening under tension) is critical but difficult to achieve in microgravity
+- Antigravity muscles (calves, quadriceps, back extensors) atrophy rapidly: even short-duration Shuttle flights (~8 days) without modern resistive countermeasures produced measurable regional calf and quadriceps volume losses (~5–8%; LeBlanc et al. 1995), with larger losses over longer increments
+- Type I slow-twitch fibers shift toward Type II fast-twitch characteristics, reducing endurance capacity
+- ARED resistive training provides loads up to ~600 lb equivalent to preserve mechanical stimulus (NASA ISS countermeasures hardware documentation)
+- Eccentric loading (muscle lengthening under tension) is critical but harder to replicate in weightlessness
 
 #### Bone Loss
 
-- Weight-bearing bones lose about **1-1.5% of bone mineral density per month** in microgravity (LeBlanc, Spector, Evans & Sibonga 2007)
-- The hip and spine are most affected, increasing fracture risk post-landing
-- Ground reaction forces during treadmill running provide the mechanical loading; the harness is typically set to deliver on the order of **70-80% of body weight**, below the 1 g equivalent that crew tolerance and harness comfort allow (NASA OCHMO Exercise Overview technical brief)
-- Resistance exercises with high loads stimulate osteoblast activity
+- Weight-bearing bones lose roughly **1–1.5% of bone mineral density per month** in microgravity without countermeasures (LeBlanc, Spector, Evans & Sibonga 2007)
+- The hip and lumbar spine are most affected, elevating post-landing fracture risk
+- Treadmill harness loading is typically set to **70–80% of body weight** (the upper end of harness comfort and crew tolerance, still below a 1 g ground-reaction load; NASA OCHMO-TB-031)
+- High-load resistive exercises stimulate osteoblast activity and help attenuate bone resorption
 
 #### Cardiovascular Deconditioning
 
@@ -145,7 +119,7 @@ Exercise in microgravity is fundamentally different from Earth-based training—
 
 ### Monitoring Strategy
 
-Analogous to radiation dosimetry's multi-layered approach, exercise monitoring integrates real-time telemetry, physiologic measurements, and long-term trend analysis. Every exercise session becomes a data-rich event that physicians analyze for signs of adequate countermeasure effectiveness or early indicators of deconditioning.
+Exercise monitoring combines per-session device telemetry, weekly activity summaries, and periodic clinical strength/aerobic assessments to track countermeasure effectiveness and detect early deconditioning.
 
 #### Real-Time Session Monitoring
 
@@ -289,13 +263,14 @@ Thrombus formation stages and biomarkers:
 
 #### Target-Agnostic Plasma Biomarkers
 
-O-Link proximity extension assay platform measures ~5,400 plasma proteins simultaneously for biomarker discovery related to flow stasis and thrombosis progression.
+The Olink proximity extension assay platform measures ~5,400 plasma proteins simultaneously for biomarker discovery related to flow stasis and thrombosis progression.
 
 #### Mission Timeline Sampling
 
+Representative sampling windows (where `L-` = days before launch, `FD` = flight day, and `R+` = days after return):
 - **Preflight:** L-270, L-180, L-90/50
 - **Inflight:** FD7, FD45, FD90, FD150
-- **Postflight:** R-1/4, R+1/2, R+5/7, R+14/21
+- **Postflight:** R+1/2, R+5/7, R+14/21
 
 ### Integration with Existing Systems
 
@@ -508,11 +483,7 @@ NASA Cardiovascular & Vision Laboratory, UTHealth Houston McGovern Medical Schoo
 
 #### Exercise Equipment and Protocols
 
-- [Astronaut Exercise - NASA](https://www.nasa.gov/missions/station/iss-research/astronaut-exercise/)
-- [Exercise Overview Technical Brief (NASA-STD-3001)](https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-031-exercise-overview.pdf)
 - [Exercise Countermeasures Lab - NASA Glenn](https://www1.grc.nasa.gov/space/human-research-program/advanced-exercise-concepts/exercise-countermeasures-lab/)
-- [Astronaut workout regimen on ISS](https://www.inverse.com/science/inside-the-extreme-workout-regimen-of-an-astronaut-stuck-at-the-international-space-station)
-- [Countermeasures (ARED, CEVIS, T2) Critical Readiness Review (NASA NTRS)](https://ntrs.nasa.gov/citations/20100008451)
 
 #### Research on Exercise Countermeasures
 

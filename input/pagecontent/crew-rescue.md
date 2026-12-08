@@ -1,8 +1,3 @@
----
-title: Crew Evacuation and Emergency Response
-layout: default
----
-
 ### Overview
 
 Crew evacuation and emergency response procedures are the final layer of defense when onboard systems or crew health fail. NASA procedures for the International Space Station (ISS), commercial vehicles (Dragon, Soyuz), and Artemis lunar operations emphasize rapid, standardized actions to protect the crew and enable return to Earth or movement to a safe haven.

@@ -4,7 +4,7 @@ Multi-axis gimbal training exposes trainees to the disorienting effects of rotat
 
 ### G-SHOCK Centrifugal Trainer (Illustrative)
 
-In this scenario, the G-SHOCK Centrifugal Trainer is a multi-axis gimbal that provides controlled exposure to varying degrees of rotation across several axes simultaneously. Rides of this kind challenge the vestibular system and develop the trainee's ability to maintain spatial awareness during complex manoeuvres. Real-world counterparts include the multi-axis trainers used in early astronaut programs and the spatial-disorientation devices used in aviation physiology training [1][2].
+In this scenario, the G-SHOCK Centrifugal Trainer is a multi-axis gimbal that provides controlled exposure to varying degrees of rotation across several axes simultaneously. Rides of this kind challenge the vestibular system and develop the trainee's ability to maintain spatial awareness during complex maneuvers. Real-world counterparts include the multi-axis trainers used in early astronaut programs and the spatial-disorientation devices used in aviation physiology training [1][2].
 
 ### Example Medical Screening Criteria
 

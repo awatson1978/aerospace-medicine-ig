@@ -1,8 +1,3 @@
----
-title: Space Omics
-layout: default
----
-
 ### Overview
 
 The **Space Omics and Medical Atlas (SOMA)** and international astronaut biobank represent a landmark open-science resource for aerospace medicine. Published in *Nature* in June 2024, SOMA integrates clinical, cellular, and multi-omic data from diverse missions—including the NASA Twins Study, JAXA Cell-Free Epigenome (CFE) study, SpaceX Inspiration4 (I4), Axiom, and Polaris—creating a more than ten-fold increase in publicly available human space omics data.
