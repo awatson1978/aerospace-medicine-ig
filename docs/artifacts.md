@@ -1,4 +1,4 @@
-# Artifacts Summary - Aerospace Medicine Implementation Guide v0.8.0
+# Artifacts Summary - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * **Artifacts Summary**
@@ -551,43 +551,22 @@ Telemedicine encounters/consults, crew evacuation/emergency response, austere su
 | [Telemedicine Modality Code System](CodeSystem-telemedicine-modality-cs.md) | Telemedicine modalities for spaceflight medical operations |
 | [Telemedicine Modality Value Set](ValueSet-telemedicine-modality-vs.md) | Telemedicine modalities |
 
-### Behavior: Search Parameters 
+### Off-Earth Timekeeping 
 
-These define the properties by which a RESTful server can be searched. They can also be used for sorting and including related resources.
-
-| | |
-| :--- | :--- |
-| [Mars Sol Date search parameter](SearchParameter-mars-msd.md) | Search by the Mars Sol Date carried in the Mars Time Coordinate extension on the resource's clinical time (the start, for a period). Ordered comparisons select a range of sols, for example mars-msd=ge59612&mars-msd=lt59613. |
-| [Mission Sol search parameter](SearchParameter-mission-sol.md) | Search by the mission sol number carried in the Mission Sol extension. Sol numbers are only comparable within one mission, so combine this parameter with a mission or patient filter. |
-
-### Structures: Extension Definitions 
-
-These define constraints on FHIR data types for systems conforming to this implementation guide.
+Extensions, terminology, and search parameters for Mars Sol Date (MSD), Martian Common Era (MCE) calendar projections, and mission-relative sols.
 
 | | |
 | :--- | :--- |
-| [Mars Time Coordinate](StructureDefinition-mars-time-coordinate.md) | The Mars Sol Date of the instant recorded in the FHIR dateTime or instant that carries this extension, with an optional clock readout. An alternate representation of the same physical instant; it never replaces the native FHIR value. Clock readouts are derived from marsSolDate and are for display only. |
-| [Martian Common Era Calendar Date](StructureDefinition-mce-calendar-date.md) | Martian Common Era (MCE) civil date of the sol, at the Mars prime meridian, that contains the instant recorded in the FHIR dateTime or instant carrying this extension. A calendar projection for people: MCE is unofficial, the date names a sol and not an instant, and the native FHIR value and the Mars Time Coordinate establish the instant. |
-| [Mission Sol](StructureDefinition-mission-sol.md) | Ordinal Mars sol relative to a mission-defined epoch, such as landing. Sol 0 is the sol containing the anchor instant and the count increases at each local mean solar midnight at the mission site, unless the definition states another convention. Distinct from Flight Day (days since launch), from an MCE calendar date and from the Mars Sol Date. |
-
-### Terminology: Value Sets 
-
-These define sets of codes used by systems conforming to this implementation guide.
-
-| | |
-| :--- | :--- |
-| [MCE Weekday Value Set](ValueSet-mce-weekday-vs.md) | Days of the Martian Common Era week |
-| [Mars Calendar System Value Set](ValueSet-mars-calendar-system-vs.md) | Mars civil calendar systems |
-| [Mars Time Scale Value Set](ValueSet-mars-time-scale-vs.md) | Time-of-sol readouts in which a Mars time coordinate can be displayed |
-
-### Terminology: Code Systems 
-
-These define new code systems used by systems conforming to this implementation guide.
-
-| | |
-| :--- | :--- |
-| [MCE Weekday Code System](CodeSystem-mce-weekday-cs.md) | Days of the continuous seven-sol week of the Martian Common Era calendar. The cycle is not reset at year boundaries; 1/1/1 MCE is a Sunday. |
 | [Mars Calendar System Code System](CodeSystem-mars-calendar-system-cs.md) | Civil calendar systems proposed for Mars. No Mars calendar is official; this code system names the ones this guide can carry so that others can be added without changing clinical resources. |
+| [Mars Calendar System Value Set](ValueSet-mars-calendar-system-vs.md) | Mars civil calendar systems |
+| [Mars Sol Date search parameter](SearchParameter-mars-msd.md) | Search by the Mars Sol Date carried in the Mars Time Coordinate extension on the resource's clinical time (the start, for a period). Ordered comparisons select a range of sols, for example mars-msd=ge59612&mars-msd=lt59613. |
+| [Mars Time Coordinate](StructureDefinition-mars-time-coordinate.md) | The Mars Sol Date of the instant recorded in the FHIR dateTime or instant that carries this extension, with an optional clock readout. An alternate representation of the same physical instant; it never replaces the native FHIR value. Clock readouts are derived from marsSolDate and are for display only. |
+| [Mars Time Scale Value Set](ValueSet-mars-time-scale-vs.md) | Time-of-sol readouts in which a Mars time coordinate can be displayed |
+| [Martian Common Era Calendar Date](StructureDefinition-mce-calendar-date.md) | Martian Common Era (MCE) civil date of the sol, at the Mars prime meridian, that contains the instant recorded in the FHIR dateTime or instant carrying this extension. A calendar projection for people: MCE is unofficial, the date names a sol and not an instant, and the native FHIR value and the Mars Time Coordinate establish the instant. |
+| [MCE Weekday Code System](CodeSystem-mce-weekday-cs.md) | Days of the continuous seven-sol week of the Martian Common Era calendar. The cycle is not reset at year boundaries; 1/1/1 MCE is a Sunday. |
+| [MCE Weekday Value Set](ValueSet-mce-weekday-vs.md) | Days of the Martian Common Era week |
+| [Mission Sol](StructureDefinition-mission-sol.md) | Ordinal Mars sol relative to a mission-defined epoch, such as landing. Sol 0 is the sol containing the anchor instant and the count increases at each local mean solar midnight at the mission site, unless the definition states another convention. Distinct from Flight Day (days since launch), from an MCE calendar date and from the Mars Sol Date. |
+| [Mission Sol search parameter](SearchParameter-mission-sol.md) | Search by the mission sol number carried in the Mission Sol extension. Sol numbers are only comparable within one mission, so combine this parameter with a mission or patient filter. |
 | [Time Scale Code System](CodeSystem-time-scale-cs.md) | Time scales and clock readouts used in space operations. Shared across planetary bodies: the Mars scales are defined now, and lunar and further atomic scales are added as new codes. |
 
 ### Example: Example Instances 

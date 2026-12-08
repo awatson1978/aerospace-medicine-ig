@@ -6,11 +6,11 @@
     "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: SearchParameter mars-msd</b></p><a name=\"mars-msd\"> </a><a name=\"hcmars-msd\"> </a><h2>MarsMsd</h2><p>Parameter <code>mars-msd</code>:<code>number</code></p><div><p>Search by the Mars Sol Date carried in the Mars Time Coordinate extension on the resource's clinical time (the start, for a period). Ordered comparisons select a range of sols, for example mars-msd=ge59612&amp;mars-msd=lt59613.</p>\n</div><table class=\"grid\"><tr><td>Resources</td><td><a href=\"http://hl7.org/fhir/R4/observation.html\">Observation</a>, <a href=\"http://hl7.org/fhir/R4/procedure.html\">Procedure</a>, <a href=\"http://hl7.org/fhir/R4/encounter.html\">Encounter</a>, <a href=\"http://hl7.org/fhir/R4/medicationadministration.html\">MedicationAdministration</a></td></tr><tr><td>Expression</td><td><code>(Observation.effective | Observation.effective.start | Procedure.performed | Procedure.performed.start | Encounter.period.start | MedicationAdministration.effective | MedicationAdministration.effective.start).extension('https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mars-time-coordinate').extension('marsSolDate').value</code></td></tr><tr><td>Multiples</td><td><ul><li>multipleAnd: It's up to the server whether the parameter may repeat in order to specify multiple values that must all be true</li><li>multipleOr: It's up to the server whether the parameter can have multiple values (separated by comma) where at least one must be true</li></ul></td></tr><tr><td>Comparators</td><td>Allowed: eq, gt, lt, ge, le</td></tr></table></div>"
   },
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/SearchParameter/mars-msd",
-  "version" : "0.8.0",
+  "version" : "0.8.1",
   "name" : "MarsMsd",
   "status" : "active",
   "experimental" : true,
-  "date" : "2026-12-07T21:40:38-07:00",
+  "date" : "2026-12-07T22:15:53-07:00",
   "publisher" : "MITRE",
   "contact" : [{
     "name" : "MITRE",

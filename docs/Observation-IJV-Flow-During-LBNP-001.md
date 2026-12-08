@@ -1,4 +1,4 @@
-# IJV Flow During LBNP (FDI = 0.85) - Aerospace Medicine Implementation Guide v0.8.0
+# IJV Flow During LBNP (FDI = 0.85) - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

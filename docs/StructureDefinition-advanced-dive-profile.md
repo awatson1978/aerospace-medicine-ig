@@ -1,4 +1,4 @@
-# Advanced Dive Profile - Aerospace Medicine Implementation Guide v0.8.0
+# Advanced Dive Profile - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/advanced-dive-profile | *Version*:0.8.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/advanced-dive-profile | *Version*:0.8.1 |
 | Draft as of 2026-12-07 | *Computable Name*:AdvancedDiveProfile |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-advanced-dive-profil
   "resourceType" : "StructureDefinition",
   "id" : "advanced-dive-profile",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/advanced-dive-profile",
-  "version" : "0.8.0",
+  "version" : "0.8.1",
   "name" : "AdvancedDiveProfile",
   "title" : "Advanced Dive Profile",
   "status" : "draft",
-  "date" : "2026-12-07T21:40:38-07:00",
+  "date" : "2026-12-07T22:15:53-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

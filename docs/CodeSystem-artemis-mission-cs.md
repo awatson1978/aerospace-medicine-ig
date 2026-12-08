@@ -1,4 +1,4 @@
-# Artemis Missions - Aerospace Medicine Implementation Guide v0.8.0
+# Artemis Missions - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/artemis-mission-cs | *Version*:0.8.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/artemis-mission-cs | *Version*:0.8.1 |
 | Active as of 2026-12-07 | *Computable Name*:ArtemisMissionCS |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -28,12 +28,12 @@ Historical and planned Artemis program missions with target destinations, launch
   "resourceType" : "CodeSystem",
   "id" : "artemis-mission-cs",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/artemis-mission-cs",
-  "version" : "0.8.0",
+  "version" : "0.8.1",
   "name" : "ArtemisMissionCS",
   "title" : "Artemis Missions",
   "status" : "active",
   "experimental" : true,
-  "date" : "2026-12-07T21:40:38-07:00",
+  "date" : "2026-12-07T22:15:53-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

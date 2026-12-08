@@ -1,4 +1,4 @@
-# Space POCUS Type Value Set - Aerospace Medicine Implementation Guide v0.8.0
+# Space POCUS Type Value Set - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/space-pocus-type-vs | *Version*:0.8.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/space-pocus-type-vs | *Version*:0.8.1 |
 | Active as of 2026-12-07 | *Computable Name*:SpacePOCUSTypeVS |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -47,12 +47,12 @@ POCUS examination types
   "resourceType" : "ValueSet",
   "id" : "space-pocus-type-vs",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/ValueSet/space-pocus-type-vs",
-  "version" : "0.8.0",
+  "version" : "0.8.1",
   "name" : "SpacePOCUSTypeVS",
   "title" : "Space POCUS Type Value Set",
   "status" : "active",
   "experimental" : true,
-  "date" : "2026-12-07T21:40:38-07:00",
+  "date" : "2026-12-07T22:15:53-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

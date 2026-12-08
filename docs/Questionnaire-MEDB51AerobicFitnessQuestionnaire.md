@@ -1,4 +1,4 @@
-# MEDB 5.1 Aerobic Fitness Assessment - Aerospace Medicine Implementation Guide v0.8.0
+# MEDB 5.1 Aerobic Fitness Assessment - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-5-1-aerobic-fitness | *Version*:0.8.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-5-1-aerobic-fitness | *Version*:0.8.1 |
 | Active as of 2017-06-05 | *Computable Name*:MEDB51AerobicFitness |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To assess pre- and postflight aerobic capacity (VO2max) using graded exercise te
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-5-1-aerobic-fitness",
-  "version" : "0.8.0",
+  "version" : "0.8.1",
   "name" : "MEDB51AerobicFitness",
   "title" : "MEDB 5.1 Aerobic Fitness Assessment",
   "status" : "active",

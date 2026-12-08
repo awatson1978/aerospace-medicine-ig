@@ -1,4 +1,4 @@
-# Cardiovascular Countermeasures - Aerospace Medicine Implementation Guide v0.8.0
+# Cardiovascular Countermeasures - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * **Cardiovascular Countermeasures**

@@ -1,4 +1,4 @@
-# CGM Glucose Reading - Flight Day 15 - Aerospace Medicine Implementation Guide v0.8.0
+# CGM Glucose Reading - Flight Day 15 - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

@@ -1,4 +1,4 @@
-# Blood Flow Restriction Training - Aerospace Medicine Implementation Guide v0.8.0
+# Blood Flow Restriction Training - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * **Blood Flow Restriction Training**

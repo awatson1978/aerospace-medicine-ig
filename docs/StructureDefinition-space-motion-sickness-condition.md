@@ -1,4 +1,4 @@
-# Space Motion Sickness Condition - Aerospace Medicine Implementation Guide v0.8.0
+# Space Motion Sickness Condition - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-motion-sickness-condition | *Version*:0.8.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-motion-sickness-condition | *Version*:0.8.1 |
 | Active as of 2026-12-07 | *Computable Name*:SpaceMotionSicknessCondition |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -39,11 +39,11 @@ Other representations of profile: [CSV](StructureDefinition-space-motion-sicknes
   "resourceType" : "StructureDefinition",
   "id" : "space-motion-sickness-condition",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/space-motion-sickness-condition",
-  "version" : "0.8.0",
+  "version" : "0.8.1",
   "name" : "SpaceMotionSicknessCondition",
   "title" : "Space Motion Sickness Condition",
   "status" : "active",
-  "date" : "2026-12-07T21:40:38-07:00",
+  "date" : "2026-12-07T22:15:53-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

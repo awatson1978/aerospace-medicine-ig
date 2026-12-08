@@ -1,4 +1,4 @@
-# Hyperbaric Treatment - Aerospace Medicine Implementation Guide v0.8.0
+# Hyperbaric Treatment - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/hyperbaric-treatment | *Version*:0.8.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/hyperbaric-treatment | *Version*:0.8.1 |
 | Draft as of 2026-12-07 | *Computable Name*:HyperbaricTreatment |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -38,11 +38,11 @@ Other representations of profile: [CSV](StructureDefinition-hyperbaric-treatment
   "resourceType" : "StructureDefinition",
   "id" : "hyperbaric-treatment",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/hyperbaric-treatment",
-  "version" : "0.8.0",
+  "version" : "0.8.1",
   "name" : "HyperbaricTreatment",
   "title" : "Hyperbaric Treatment",
   "status" : "draft",
-  "date" : "2026-12-07T21:40:38-07:00",
+  "date" : "2026-12-07T22:15:53-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

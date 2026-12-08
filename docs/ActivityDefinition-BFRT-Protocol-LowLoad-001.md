@@ -1,4 +1,4 @@
-# Low-Load BFRT Protocol - Aerospace Medicine Implementation Guide v0.8.0
+# Low-Load BFRT Protocol - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ActivityDefinition/BFRT-Protocol-LowLoad-001 | *Version*:0.8.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ActivityDefinition/BFRT-Protocol-LowLoad-001 | *Version*:0.8.1 |
 | Active as of 2026-12-07 | *Computable Name*:LowLoadBFRTProtocol |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -18,9 +18,9 @@
 * **Code:**: **Id:**
   * **system:**[https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/bfrt-protocol-cs](CodeSystem-bfrt-protocol-cs.md)**code:**low-load-bfrt**display:**Low-Load BFRT (20-30% 1RM): BFRT-Protocol-LowLoad-001
 * **Code:**: **Version:**
-  * **system:**[https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/bfrt-protocol-cs](CodeSystem-bfrt-protocol-cs.md)**code:**low-load-bfrt**display:**Low-Load BFRT (20-30% 1RM): 0.8.0
+  * **system:**[https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/bfrt-protocol-cs](CodeSystem-bfrt-protocol-cs.md)**code:**low-load-bfrt**display:**Low-Load BFRT (20-30% 1RM): 0.8.1
 * **Code:**: **Date (date last changed):**
-  * **system:**[https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/bfrt-protocol-cs](CodeSystem-bfrt-protocol-cs.md)**code:**low-load-bfrt**display:**Low-Load BFRT (20-30% 1RM): 2026-12-07 21:40:38-0700
+  * **system:**[https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/bfrt-protocol-cs](CodeSystem-bfrt-protocol-cs.md)**code:**low-load-bfrt**display:**Low-Load BFRT (20-30% 1RM): 2026-12-07 22:15:53-0700
 * **Code:**: **Publisher (steward):**
   * **system:**[https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/bfrt-protocol-cs](CodeSystem-bfrt-protocol-cs.md)**code:**low-load-bfrt**display:**Low-Load BFRT (20-30% 1RM): MITRE
 * **Code:**: **Description:**
@@ -50,11 +50,11 @@
     ]
   },
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/ActivityDefinition/BFRT-Protocol-LowLoad-001",
-  "version" : "0.8.0",
+  "version" : "0.8.1",
   "name" : "LowLoadBFRTProtocol",
   "title" : "Low-Load BFRT Protocol for Lower Extremity",
   "status" : "active",
-  "date" : "2026-12-07T21:40:38-07:00",
+  "date" : "2026-12-07T22:15:53-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {

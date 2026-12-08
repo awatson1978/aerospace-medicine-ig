@@ -10,7 +10,7 @@ title: Aerospace Medicine Implementation Guide
 description: FHIR R4 profiles, terminology, questionnaires and examples for aerospace medicine, covering astronaut health monitoring, flight-readiness screening, NASA medical requirements, mission and device registries, and environmental health telemetry for spaceflight and analog missions.
 status: draft # draft | active | retired | unknown
 experimental: true
-version: 0.8.0
+version: 0.8.1
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 dependencies:
   hl7.fhir.us.core: 4.0.0
@@ -51,6 +51,8 @@ pages:
     title: Astronaut Training
   nasa-medical-requirements.md:
     title: NASA Medical Requirements
+  occupational-physical-requirements.md:
+    title: Occupational Physical Requirements
 
   radiation-tracking.md:
     title: Radiation Tracking
@@ -113,6 +115,7 @@ menu:
     Analog Missions: screening-analog.html
     SCUBA Training: scuba-training.html
     NASA Medical Requirements: nasa-medical-requirements.html
+    Occupational Physical Requirements: occupational-physical-requirements.html
   Astronaut Health:
     Hyperbaric Medicine: hyperbaric-medicine.html
     Radiation Tracking: radiation-tracking.html
@@ -765,3 +768,18 @@ groups:
       - ValueSet/space-transfusion-procedure-vs
       - ValueSet/telemedicine-equipment-vs
       - ValueSet/telemedicine-modality-vs
+  Timekeeping:
+    name: Off-Earth Timekeeping
+    description: Extensions, terminology, and search parameters for Mars Sol Date (MSD), Martian Common Era (MCE) calendar projections, and mission-relative sols.
+    resources:
+      - CodeSystem/mars-calendar-system-cs
+      - CodeSystem/mce-weekday-cs
+      - CodeSystem/time-scale-cs
+      - SearchParameter/mars-msd
+      - SearchParameter/mission-sol
+      - StructureDefinition/mars-time-coordinate
+      - StructureDefinition/mce-calendar-date
+      - StructureDefinition/mission-sol
+      - ValueSet/mars-calendar-system-vs
+      - ValueSet/mars-time-scale-vs
+      - ValueSet/mce-weekday-vs

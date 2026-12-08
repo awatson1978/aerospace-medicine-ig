@@ -1,0 +1,775 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Occupational Physical Requirements - Aerospace Medicine Implementation Guide v0.8.1</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/project.css" rel="stylesheet"/>
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+  	<link href="assets/css/cqf.css" rel="stylesheet" />
+    <!-- Placeholder for child template CSS declarations -->
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="apple-touch-icon-precomposed" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script src="assets/js/prism.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"11"}
+    h3,h4,h5,h6{--heading-prefix:"11"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        <!-- Placeholder for child template header declarations -->
+
+
+        <div id="ig-status">
+          <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">0.8.1 - ci-build
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <!-- menu.xml  -->
+
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Missions
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="missions-artemis.html">Artemis</a>
+      </li>
+      <li>
+        <a href="missions-marsdirect.html">Mars Direct</a>
+      </li>
+      <li>
+        <a href="timekeeping.html">Timekeeping</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Flight Readiness
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="flight-readiness-pilots.html">FAA Pilot Certification (Form 8500-8)</a>
+      </li>
+      <li>
+        <a href="screening-astronaut.html">Astronaut Training</a>
+      </li>
+      <li>
+        <a href="screening-gimbal.html">Gimbal Training</a>
+      </li>
+      <li>
+        <a href="screening-analog.html">Analog Missions</a>
+      </li>
+      <li>
+        <a href="scuba-training.html">SCUBA Training</a>
+      </li>
+      <li>
+        <a href="nasa-medical-requirements.html">NASA Medical Requirements</a>
+      </li>
+      <li>
+        <a href="occupational-physical-requirements.html">Occupational Physical Requirements</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Astronaut Health
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="hyperbaric-medicine.html">Hyperbaric Medicine</a>
+      </li>
+      <li>
+        <a href="radiation-tracking.html">Radiation Tracking</a>
+      </li>
+      <li>
+        <a href="motion-sickness.html">Motion Sickness</a>
+      </li>
+      <li>
+        <a href="nutrition.html">Nutrition</a>
+      </li>
+      <li>
+        <a href="fitness.html">Exercise &amp; Fitness</a>
+      </li>
+      <li>
+        <a href="space-omics.html">Space Omics</a>
+      </li>
+      <li>
+        <a href="mentalhealth.html">Mental Health</a>
+      </li>
+      <li>
+        <a href="neurocognitive-monitoring.html">Neurocognitive Monitoring</a>
+      </li>
+      <li>
+        <a href="metabolic-hibernation.html">Metabolic Hibernation</a>
+      </li>
+      <li>
+        <a href="space-telemedicine.html">Space Telemedicine</a>
+      </li>
+      <li>
+        <a href="crew-rescue.html">Crew Evacuation and Emergency Response</a>
+      </li>
+      <li>
+        <a href="cardiovascular-countermeasures.html">Cardiovascular Countermeasures</a>
+      </li>
+      <li>
+        <a href="blood-flow-restriction.html">Blood Flow Restriction Training</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">Environmental Monitoring
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="eclss.html">Life Support Systems (ECLSS)</a>
+      </li>
+      <li>
+        <a href="biomes.html">Biospheres</a>
+      </li>
+      <li>
+        <a href="space-agriculture.html">Space Agriculture</a>
+      </li>
+      <li>
+        <a href="planetary-protection.html">Planetary Protection</a>
+      </li>
+      <li>
+        <a href="biomanufacturing.html">Biomanufacturing</a>
+      </li>
+      <li>
+        <a href="eva-systems.html">EVA Systems</a>
+      </li>
+    </ul>
+  </li>
+  <li class="dropdown">
+    <a data-toggle="dropdown" href="#" class="dropdown-toggle">References
+      <b class="caret"></b>
+    </a>
+    <ul class="dropdown-menu">
+      <li>
+        <a href="references.html">Articles &amp; Whitepapers</a>
+      </li>
+      <li>
+        <a href="asma-2026-abstracts.html">AsMA 2026 Abstracts</a>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <a href="downloads.html">Downloads</a>
+  </li>
+  <li>
+    <a href="artifacts.html">Artifacts</a>
+  </li>
+</ul>
+            </div>  <!-- /.nav-collapse -->
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Occupational Physical Requirements</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.8.1) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Occupational Physical Requirements</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#overview" id="markdown-toc-overview">Overview</a></li>
+  <li><a href="#data-model-and-resource-graph" id="markdown-toc-data-model-and-resource-graph">Data Model and Resource Graph</a></li>
+  <li><a href="#implementation-rules" id="markdown-toc-implementation-rules">Implementation Rules</a></li>
+  <li><a href="#14-physiologically-assessed-occupational-tasks" id="markdown-toc-14-physiologically-assessed-occupational-tasks">14 Physiologically Assessed Occupational Tasks</a></li>
+  <li><a href="#quantitative-benchmarks-and-predictor-thresholds" id="markdown-toc-quantitative-benchmarks-and-predictor-thresholds">Quantitative Benchmarks and Predictor Thresholds</a></li>
+  <li><a href="#artifacts-and-terminology" id="markdown-toc-artifacts-and-terminology">Artifacts and Terminology</a></li>
+  <li><a href="#illustrative-example-and-search-patterns" id="markdown-toc-illustrative-example-and-search-patterns">Illustrative Example and Search Patterns</a></li>
+  <li><a href="#architectural-alignment" id="markdown-toc-architectural-alignment">Architectural Alignment</a></li>
+  <li><a href="#references" id="markdown-toc-references">References</a></li>
+</ul>
+
+</div>
+<h3 id="overview">Overview</h3>
+
+<p>Traditional astronaut fitness evaluations measure general health and countermeasure effectiveness using standardized laboratory tests (VO₂max, isokinetic strength, body composition). While those tests track physiological deconditioning, they do not reliably predict whether a deconditioned crewmember can complete mission-critical operational tasks such as an unaided Orion top-hatch egress, a 10 km suited lunar walk-back, or an incapacitated crewmember rescue drag.</p>
+
+<p>Drawing on the tactical-athlete paradigm (used by military, firefighting, and emergency-response organizations, such as the Canadian Armed Forces FORCE evaluation), <strong>Physical Employment Standards (PES)</strong> link measurable physiological predictors directly to the physical demands of specific occupational tasks, independent of age or sex. As documented in the systematic review by St-Martin et al. (2025; 10 primary studies, 1970–2023), <strong>no space agency has yet ratified formal task-specific PES for astronauts</strong>, though 14 occupational tasks and preliminary NASA aerobic and strength benchmarks have been characterized.</p>
+
+<blockquote>
+  <p><strong>Maturity Status:</strong> <em>Emerging / Pre-Standardization.</em> The task taxonomy and quantitative thresholds below reflect peer-reviewed literature and preliminary NASA criteria (NASA-STD-3001 / HRP-47052), not ratified agency certification pass/fail rules.</p>
+</blockquote>
+
+<p>The word <em>fitness</em> in flight readiness hides four distinct clinical concepts:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Concept</th>
+      <th>Example</th>
+      <th>Carried by</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Laboratory physiological capacity</strong></td>
+      <td>VO₂max <code class="language-plaintext highlighter-rouge">43.8 mL/(kg·min)</code>, IMTP <code class="language-plaintext highlighter-rouge">18.5 N/kg</code>, leg press <code class="language-plaintext highlighter-rouge">17.8 N/kg</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Observation</code> (see <a href="fitness.html">Fitness</a>, <code class="language-plaintext highlighter-rouge">MEDB 5.1</code>–<code class="language-plaintext highlighter-rouge">5.2</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>Occupational task performance</strong></td>
+      <td>Orion capsule egress <code class="language-plaintext highlighter-rouge">54.9 s</code>; hatch opening peak torque; postural settling time</td>
+      <td><code class="language-plaintext highlighter-rouge">Observation</code> / <code class="language-plaintext highlighter-rouge">Procedure</code> (proposed <code class="language-plaintext highlighter-rouge">OccupationalTaskPerformance</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>Physical Employment Standard (PES) threshold</strong></td>
+      <td>Preliminary NASA surface-EVA VO₂max floor <code class="language-plaintext highlighter-rouge">36.5 mL/(kg·min)</code>; deadlift <code class="language-plaintext highlighter-rouge">1.6× BW</code></td>
+      <td><code class="language-plaintext highlighter-rouge">Observation.referenceRange</code> / proposed <code class="language-plaintext highlighter-rouge">PESThresholdDefinition</code></td>
+    </tr>
+    <tr>
+      <td><strong>Operational readiness disposition</strong></td>
+      <td>Cleared / limited / deferred for planetary EVA or flight duty</td>
+      <td><code class="language-plaintext highlighter-rouge">DiagnosticReport</code> / <code class="language-plaintext highlighter-rouge">QuestionnaireResponse</code> (see <a href="screening-astronaut.html">Astronaut Training</a>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Separating these four layers lets flight surgeons preserve raw physiological measurements and task times even as agencies revise suit mass, mission gravity, or certification thresholds.</p>
+
+<hr />
+
+<h3 id="data-model-and-resource-graph">Data Model and Resource Graph</h3>
+
+<p>An occupational readiness evaluation links laboratory predictors, simulated task trials, suit/gravity context, and clearance decisions to the same <a href="StructureDefinition-astronaut.html">Astronaut</a> subject:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Astronaut (Patient)
+ ├── Mission / Analog Context (Encounter via MissionContext + MissionPhase + FlightDay)
+ ├── Laboratory Predictors (Observation: VO2max, Critical Speed/Power, LPMIF/BW, IMTP, BPW/BW)
+ │     └── Linked via Observation.derivedFrom
+ ├── Occupational Task Trial (Observation / Procedure: time-to-completion, torque, work, sway)
+ │     ├── GravityContext (1 g, underwater 1/6 g / 1/3 g, post-HDBR, post-flight)
+ │     └── Suit / Ballast Configuration (Device or extension: unsuited, weighted suit, pressurized suit)
+ └── Operational Fitness-for-Duty Summary (DiagnosticReport / QuestionnaireResponse)
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="implementation-rules">Implementation Rules</h3>
+
+<ol>
+  <li><strong>Body-mass vs. suited-mass denominators SHALL be explicit.</strong> Relative strength and power metrics (<code class="language-plaintext highlighter-rouge">N/kg</code>, <code class="language-plaintext highlighter-rouge">W/kg</code>, <code class="language-plaintext highlighter-rouge">J/kg</code>) change materially when spacesuit mass (e.g., 48 kg NDX-2 analog or 20–120% body weight) is added; records <strong>SHALL</strong> state whether normalization uses body mass alone or total suited mass.</li>
+  <li><strong>Laboratory capacity SHALL NOT be conflated with task pass/fail.</strong> Predictive lab measures (<code class="language-plaintext highlighter-rouge">VO₂max</code>, <code class="language-plaintext highlighter-rouge">critical speed</code>, <code class="language-plaintext highlighter-rouge">IMTP</code>, <code class="language-plaintext highlighter-rouge">bench press work</code>) and simulated task outcomes (<code class="language-plaintext highlighter-rouge">time-to-completion</code>, <code class="language-plaintext highlighter-rouge">peak torque</code>) <strong>SHALL</strong> be stored as distinct <code class="language-plaintext highlighter-rouge">Observation</code> resources and linked via <code class="language-plaintext highlighter-rouge">Observation.derivedFrom</code> when a threshold model is evaluated.</li>
+  <li><strong>Test environment and suit loading SHALL be recorded on every task trial.</strong> Each occupational assessment <strong>SHALL</strong> carry <code class="language-plaintext highlighter-rouge">GravityContext</code> (e.g., Earth 1 g, underwater lunar/Mars analog, post-HDBR, post-flight) and suit/ballast state, because pressurized spacesuits impose an independent metabolic penalty (~8.0 mL·kg⁻¹·min⁻¹, ~18% of VO₂peak) beyond suit mass alone.</li>
+  <li><strong>Preliminary benchmarks SHALL be marked non-normative.</strong> Literature-derived ROC cutoffs and preliminary NASA fitness criteria <strong>SHALL</strong> be distinguished from ratified agency PES thresholds in <code class="language-plaintext highlighter-rouge">referenceRange.type</code> or metadata until formally adopted.</li>
+  <li><strong>Post-flight evaluations SHOULD pair sensorimotor metrics with strength and aerobic capacity.</strong> Preserved VO₂max and muscular strength do not prevent post-flight impairment in ambulatory or egress tasks; balance and vestibular metrics (postural settling time, mean sway speed, dynamic posturography, tandem walk) <strong>SHOULD</strong> accompany post-mission functional trials.</li>
+  <li><strong>Familiarization trials SHOULD be documented.</strong> Because weighted suits and capsule mock-ups exhibit learning effects (studies reported 0–4 practice trials), trial number or familiarization status <strong>SHOULD</strong> be captured in <code class="language-plaintext highlighter-rouge">Observation.note</code> or protocol metadata.</li>
+</ol>
+
+<hr />
+
+<h3 id="14-physiologically-assessed-occupational-tasks">14 Physiologically Assessed Occupational Tasks</h3>
+
+<p>St-Martin et al. (2025) identified 14 astronaut occupational tasks evaluated across 10 peer-reviewed studies (Ade et al. 2014, 2015; Alexander et al. 2019; Cowings et al. 2018; Miller et al. 2018; Mulavara et al. 2018; Ryder et al. 2013, 2019; Taylor et al. 2018; Volkova et al. 2022):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Task</th>
+      <th>Primary Physiological Domains</th>
+      <th>Representative Protocol / Load</th>
+      <th>Primary Field Outcome Measures</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Ambulation on various terrains</strong></td>
+      <td>Cardiovascular / Metabolic</td>
+      <td>0.8–10 km walk-back (up to 48 kg or 80% BW suit; 0–8% grade)</td>
+      <td>Time-to-completion, VO₂, HR, pace (<code class="language-plaintext highlighter-rouge">min/km</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>Physical abilities field</strong></td>
+      <td>Cardiovascular + Neuromuscular</td>
+      <td>15-round circuit: 12-ft ladder, cones, 4.5 m stairs, wall climb, 4.5 &amp; 9 kg box lifts, 40 cm hurdles</td>
+      <td>Time-to-completion</td>
+    </tr>
+    <tr>
+      <td><strong>Capsule egress / Seat egress &amp; walk</strong></td>
+      <td>Neuromuscular + Sensorimotor</td>
+      <td>Top-hatch Orion egress (13.6 kg raft + 6.4 kg packs) or seated 5-point harness release + portal/slalom/ramp</td>
+      <td>Time-to-completion, split times, VO₂, HR</td>
+    </tr>
+    <tr>
+      <td><strong>Emergency crewmember drag</strong></td>
+      <td>Neuromuscular + Cardiovascular</td>
+      <td>Roll and drag 54–75 kg mannequin 13.5–50 m (up to 80% BW suit)</td>
+      <td>Time-to-completion</td>
+    </tr>
+    <tr>
+      <td><strong>Material transfer / Object translation</strong></td>
+      <td>Neuromuscular + Sensorimotor</td>
+      <td>10–30 crew transfer bags (<code class="language-plaintext highlighter-rouge">2.7–10.9 kg</code>) over <code class="language-plaintext highlighter-rouge">0.38–54 m</code> (up to 120% BW suit)</td>
+      <td>Time-to-completion</td>
+    </tr>
+    <tr>
+      <td><strong>Device operations / Activity board</strong></td>
+      <td>Neuromuscular + Fine Motor</td>
+      <td>Valve/bolt/hose/electrical connectors + 18 m sled drag</td>
+      <td>Time-to-completion</td>
+    </tr>
+    <tr>
+      <td><strong>Hatch opening</strong></td>
+      <td>Upper-Body Neuromuscular</td>
+      <td>Counterclockwise wheel turn (~22.9 cm radius); isometric (3–4 s) &amp; isotonic (10 N·m, 15 kJ)</td>
+      <td>Peak force/torque (<code class="language-plaintext highlighter-rouge">N</code>, <code class="language-plaintext highlighter-rouge">N·m</code>), total work (<code class="language-plaintext highlighter-rouge">kJ</code>), RER</td>
+    </tr>
+    <tr>
+      <td><strong>Construction wrenching</strong></td>
+      <td>Upper-Body Neuromuscular</td>
+      <td>Isometric (3 s) &amp; isotonic endurance (<code class="language-plaintext highlighter-rouge">40 N·m</code> to <code class="language-plaintext highlighter-rouge">20 kJ</code>) in 48 kg suit</td>
+      <td>Peak torque, total work, HR, VO₂, RER</td>
+    </tr>
+    <tr>
+      <td><strong>Hand drilling</strong></td>
+      <td>Upper-Body Neuromuscular</td>
+      <td>Isometric (3 s) &amp; isotonic (<code class="language-plaintext highlighter-rouge">2 N·m</code> × 100 reps) in 48 kg suit</td>
+      <td>Peak torque, total work, HR, VO₂, RER</td>
+    </tr>
+    <tr>
+      <td><strong>Ladder climb</strong></td>
+      <td>Lower-Body + Sensorimotor</td>
+      <td>40 rungs on passive treadmill ladder (up to 120% BW suit, max 150 kg)</td>
+      <td>Time-to-completion</td>
+    </tr>
+    <tr>
+      <td><strong>Recovery from fall / stand</strong></td>
+      <td>Sensorimotor + Cardiovascular</td>
+      <td>Prone to standing for 3.5 min (up to 120% BW suit)</td>
+      <td>Postural settling time (<code class="language-plaintext highlighter-rouge">s</code>), mean sway speed, center of pressure</td>
+    </tr>
+    <tr>
+      <td><strong>Jump down</strong></td>
+      <td>Sensorimotor</td>
+      <td>Two-footed hop from 30 cm platform</td>
+      <td>Postural settling time (<code class="language-plaintext highlighter-rouge">s</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>Re-entry and landing</strong></td>
+      <td>Sensorimotor / Vestibular</td>
+      <td>Rotating chair (<code class="language-plaintext highlighter-rouge">2.094 rad/s</code> Coriolis) + manual dexterity/arithmetic</td>
+      <td>Chair duration, motion-sickness symptom score, HR, BP, cardiac output</td>
+    </tr>
+    <tr>
+      <td><strong>Upper-limb weighted tasks</strong></td>
+      <td>Upper-Body Endurance (Partial Gravity)</td>
+      <td>Static/dynamic/repetitive arm tasks (<code class="language-plaintext highlighter-rouge">0.5–9 kg</code> ballast) in 1 g and underwater 1/6 g &amp; 1/3 g</td>
+      <td>Endurance time (<code class="language-plaintext highlighter-rouge">s</code>), MVC, mental workload</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h3 id="quantitative-benchmarks-and-predictor-thresholds">Quantitative Benchmarks and Predictor Thresholds</h3>
+
+<h4 id="1-preliminary-nasa-fitness-criteria-nasa-std-3001--hrp-47052">1. Preliminary NASA Fitness Criteria (NASA-STD-3001 / HRP-47052)</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Microgravity EVA Missions</th>
+      <th>Planetary Surface EVA Missions</th>
+      <th>In-Mission Maintenance Floor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Pre-mission VO₂max</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">≥ 38.7 mL/(kg·min)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">≥ 43.8 mL/(kg·min)</code></td>
+      <td>Retain <code class="language-plaintext highlighter-rouge">≥ 80%</code> of pre-mission baseline</td>
+    </tr>
+    <tr>
+      <td><strong>In-mission VO₂max floor</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">≥ 32.9 mL/(kg·min)</code></td>
+      <td><code class="language-plaintext highlighter-rouge">≥ 36.5 mL/(kg·min)</code></td>
+      <td>Covers mean peak EVA VO₂ (<code class="language-plaintext highlighter-rouge">19.4</code>) and top-10 EVA peak (<code class="language-plaintext highlighter-rouge">32.3 mL/(kg·min)</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>Deadlift strength</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">≥ 1.0× BW</code></td>
+      <td><code class="language-plaintext highlighter-rouge">≥ 1.6× BW</code> <em>(suggested)</em></td>
+      <td>Retain <code class="language-plaintext highlighter-rouge">≥ 80%</code> of pre-mission baseline</td>
+    </tr>
+    <tr>
+      <td><strong>Bench press strength</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">≥ 0.7× BW</code></td>
+      <td><code class="language-plaintext highlighter-rouge">≥ 1.0× BW</code> <em>(suggested)</em></td>
+      <td>Retain <code class="language-plaintext highlighter-rouge">≥ 80%</code> of pre-mission baseline</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>Note: NASA cautions that EVA suit design may require adjusting these preliminary criteria; historical spaceflight VO₂max declines are 15–25%.</em></p>
+
+<h4 id="2-literature-derived-task-predictor-thresholds-research-benchmarks">2. Literature-Derived Task Predictor Thresholds (Research Benchmarks)</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Physiological Domain</th>
+      <th>Predictor Metric</th>
+      <th>Reported Threshold / Finding</th>
+      <th>Target Task(s) &amp; Source</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Cardiovascular / Metabolic</strong></td>
+      <td>Running critical speed</td>
+      <td>Best predictor of 10 km walk-back (<code class="language-plaintext highlighter-rouge">r = -0.88</code> M, <code class="language-plaintext highlighter-rouge">-0.82</code> W) and field circuit (<code class="language-plaintext highlighter-rouge">r = -0.82</code> M, <code class="language-plaintext highlighter-rouge">-0.78</code> W)</td>
+      <td>10 km walk-back, physical abilities field (Ade et al. 2014)</td>
+    </tr>
+    <tr>
+      <td><strong>Cardiovascular / Metabolic</strong></td>
+      <td>Arm-cranking critical power</td>
+      <td><code class="language-plaintext highlighter-rouge">≤ 39.8 W</code> flags high risk for slowest quartile (<code class="language-plaintext highlighter-rouge">r = -0.66</code> to <code class="language-plaintext highlighter-rouge">-0.70</code>)</td>
+      <td>Material transport, device operations (Ade et al. 2015)</td>
+    </tr>
+    <tr>
+      <td><strong>Cardiovascular / Metabolic</strong></td>
+      <td>Aerobic capacity (VO₂peak)</td>
+      <td><code class="language-plaintext highlighter-rouge">27.4–27.57 mL/(kg·min)</code> ROC threshold (<code class="language-plaintext highlighter-rouge">AUC = 0.88–0.92</code>); inclined 48 kg suited walk peaked at <code class="language-plaintext highlighter-rouge">32.28 mL/(kg·min)</code></td>
+      <td>Planetary EVA battery (Ryder et al. 2019; Taylor et al. 2018)</td>
+    </tr>
+    <tr>
+      <td><strong>Lower-Body Neuromuscular</strong></td>
+      <td>Leg press max isometric force / BW (<code class="language-plaintext highlighter-rouge">LPMIF/BW</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">17.8 N/kg</code> (short-duration <code class="language-plaintext highlighter-rouge">&lt;50 s</code> upright seat egress; <code class="language-plaintext highlighter-rouge">R² = 0.60</code>); <code class="language-plaintext highlighter-rouge">17.3–17.65 N/kg</code> longer tasks</td>
+      <td>Seat egress &amp; walk, object carry, ladder, fall recovery (Ryder et al. 2013, 2019)</td>
+    </tr>
+    <tr>
+      <td><strong>Lower-Body Neuromuscular</strong></td>
+      <td>Leg press power / BW &amp; work / BW</td>
+      <td><code class="language-plaintext highlighter-rouge">17.6 W/kg</code> (<code class="language-plaintext highlighter-rouge">20%</code>/<code class="language-plaintext highlighter-rouge">40%</code> below adds <code class="language-plaintext highlighter-rouge">+2.8 s</code>/<code class="language-plaintext highlighter-rouge">+6.7 s</code> to egress); <code class="language-plaintext highlighter-rouge">78.8 J/kg</code></td>
+      <td>Upright seat egress &amp; walk (Ryder et al. 2013)</td>
+    </tr>
+    <tr>
+      <td><strong>Lower-Body Neuromuscular</strong></td>
+      <td>Isometric mid-thigh pull (<code class="language-plaintext highlighter-rouge">IMTP/BW</code>) &amp; isokinetic knee extension</td>
+      <td><code class="language-plaintext highlighter-rouge">18.3–18.53 N/kg</code> (<code class="language-plaintext highlighter-rouge">IMTP</code>); <code class="language-plaintext highlighter-rouge">1.83–1.9 N·m/kg</code> &amp; <code class="language-plaintext highlighter-rouge">22.84–23.34 J/kg</code> (knee extension)</td>
+      <td>Egress, supply transfer, rescue drag, hill climb (Ryder et al. 2013, 2019)</td>
+    </tr>
+    <tr>
+      <td><strong>Upper-Body Neuromuscular</strong></td>
+      <td>Bench press work / BW (<code class="language-plaintext highlighter-rouge">BPW/BW</code>) &amp; force / BW (<code class="language-plaintext highlighter-rouge">BPMIF/BW</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">46 J/kg</code> &amp; <code class="language-plaintext highlighter-rouge">13 N/kg</code> (hatch opening; <code class="language-plaintext highlighter-rouge">R² = 0.74</code>); <code class="language-plaintext highlighter-rouge">25.08–26.50 J/kg</code> (rescue drag; <code class="language-plaintext highlighter-rouge">R² = 0.90</code>)</td>
+      <td>Hatch opening, crewmember rescue drag (Ryder et al. 2013, 2019)</td>
+    </tr>
+    <tr>
+      <td><strong>Sensorimotor / Post-Flight</strong></td>
+      <td>Post-flight deconditioning delta</td>
+      <td>Fall recovery <code class="language-plaintext highlighter-rouge">+66%</code> time, seat egress <code class="language-plaintext highlighter-rouge">+31%</code>, object translation <code class="language-plaintext highlighter-rouge">+58%</code>, jump down <code class="language-plaintext highlighter-rouge">+58%</code> after ~159 d ISS missions; hatch opening &amp; activity board unaffected</td>
+      <td>Post-flight functional task battery (Miller et al. 2018; Mulavara et al. 2018)</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h3 id="artifacts-and-terminology">Artifacts and Terminology</h3>
+
+<h4 id="existing-ig-artifacts-reused">Existing IG Artifacts Reused</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Artifact</th>
+      <th>Role in Occupational Readiness</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="StructureDefinition-astronaut.html">Astronaut</a></td>
+      <td>Subject (<code class="language-plaintext highlighter-rouge">Patient</code>) for longitudinal pre-, in-, and post-flight readiness</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-mission-context.html">MissionContext</a>, <a href="StructureDefinition-mission-phase.html">MissionPhase</a>, <a href="StructureDefinition-gravity-context.html">GravityContext</a>, <a href="StructureDefinition-flight-day.html">FlightDay</a></td>
+      <td>Links task trials and lab baselines to mission phase, flight day, and gravity environment (<code class="language-plaintext highlighter-rouge">1g</code>, <code class="language-plaintext highlighter-rouge">lunar-gravity</code>, <code class="language-plaintext highlighter-rouge">martian-gravity</code>, <code class="language-plaintext highlighter-rouge">microgravity</code>)</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-space-exercise-activity-measure.html">SpaceExerciseActivityMeasure</a></td>
+      <td>Routine in-flight aerobic and resistive performance telemetry (power, HR, simulated BW)</td>
+    </tr>
+    <tr>
+      <td><a href="Questionnaire-MEDB51AerobicFitnessQuestionnaire.html">MEDB 5.1 Aerobic Fitness</a> &amp; <a href="Questionnaire-MEDB52StrengthAssessmentQuestionnaire.html">MEDB 5.2 Strength Assessment</a></td>
+      <td>NASA operational fitness-assessment questionnaires</td>
+    </tr>
+    <tr>
+      <td><a href="StructureDefinition-vestibular-assessment.html">VestibularAssessment</a> &amp; <a href="StructureDefinition-space-motion-sickness-condition.html">SpaceMotionSicknessCondition</a></td>
+      <td>Re-entry/landing spatial disorientation and vestibular performance context</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="proposed-artifacts-not-yet-defined-in-fsh">Proposed Artifacts (not yet defined in FSH)</h4>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">OccupationalTaskPerformance</code></strong> (<code class="language-plaintext highlighter-rouge">Observation</code> profile) — Structured record of a single simulated occupational task trial carrying task code, completion time (<code class="language-plaintext highlighter-rouge">s</code>), peak force/torque (<code class="language-plaintext highlighter-rouge">N</code>, <code class="language-plaintext highlighter-rouge">N·m</code>), total work (<code class="language-plaintext highlighter-rouge">kJ</code>), metabolic cost (<code class="language-plaintext highlighter-rouge">mL/(kg·min)</code>, <code class="language-plaintext highlighter-rouge">RER</code>), suit/ballast mass, and <code class="language-plaintext highlighter-rouge">derivedFrom</code> links to laboratory predictor observations.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">AstronautOccupationalTaskCS</code> / <code class="language-plaintext highlighter-rouge">VS</code></strong> — CodeSystem/ValueSet encoding the 14 occupational tasks above (<code class="language-plaintext highlighter-rouge">ambulation-walkback</code>, <code class="language-plaintext highlighter-rouge">physical-abilities-field</code>, <code class="language-plaintext highlighter-rouge">capsule-egress</code>, <code class="language-plaintext highlighter-rouge">seat-egress-walk</code>, <code class="language-plaintext highlighter-rouge">emergency-crewmember-drag</code>, <code class="language-plaintext highlighter-rouge">material-transfer</code>, <code class="language-plaintext highlighter-rouge">device-operations</code>, <code class="language-plaintext highlighter-rouge">hatch-opening</code>, <code class="language-plaintext highlighter-rouge">construction-wrenching</code>, <code class="language-plaintext highlighter-rouge">hand-drilling</code>, <code class="language-plaintext highlighter-rouge">ladder-climb</code>, <code class="language-plaintext highlighter-rouge">recovery-from-fall</code>, <code class="language-plaintext highlighter-rouge">jump-down</code>, <code class="language-plaintext highlighter-rouge">reentry-landing</code>, <code class="language-plaintext highlighter-rouge">upper-limb-weighted</code>).</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">SuitLoadConfiguration</code></strong> (extension) — Records simulated or operational suit loading (<code class="language-plaintext highlighter-rouge">unsuited</code>, <code class="language-plaintext highlighter-rouge">weighted-suit</code>, <code class="language-plaintext highlighter-rouge">pressurized-suit</code>) and added mass (<code class="language-plaintext highlighter-rouge">kg</code> or <code class="language-plaintext highlighter-rouge">% BW</code>).</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">PESThresholdDefinition</code></strong> (<code class="language-plaintext highlighter-rouge">ObservationDefinition</code> / <code class="language-plaintext highlighter-rouge">PlanDefinition</code>) — Machine-readable representation of agency-specific minimum task standards once ratified.</li>
+</ul>
+
+<hr />
+
+<h3 id="illustrative-example-and-search-patterns">Illustrative Example and Search Patterns</h3>
+
+<p>The illustrative FHIR R4 <code class="language-plaintext highlighter-rouge">Observation</code> below shows how an upright seat-egress occupational task trial links to a pre-flight laboratory predictor (<code class="language-plaintext highlighter-rouge">LPMIF/BW</code>) while preserving gravity and suit-load context:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"resourceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Observation"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"final"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"category"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"coding"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://terminology.hl7.org/CodeSystem/observation-category"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"exam"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Exam"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Simulated Astronaut Occupational Task - Upright Seat Egress and Walk"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"subject"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Patient/ExampleAstronaut"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"effectiveDateTime"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2028-08-10T14:00:00Z"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"extension"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/gravity-context"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"valueCodeableConcept"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"coding"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/gravity-context-cs"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"earth-1g"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Earth Gravity (1g)"</span><span class="w">
+          </span><span class="p">}</span><span class="w">
+        </span><span class="p">]</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://awatson1978.github.io/aerospace-medicine-ig/StructureDefinition/mission-phase"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"valueCodeableConcept"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"coding"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://awatson1978.github.io/aerospace-medicine-ig/CodeSystem/mission-phase-cs"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pre-flight"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Pre-flight"</span><span class="w">
+          </span><span class="p">}</span><span class="w">
+        </span><span class="p">]</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"valueQuantity"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">48.2</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"s"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"system"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://unitsofmeasure.org"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"s"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"derivedFrom"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"display"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Leg press maximal isometric force per body weight (LPMIF/BW = 18.4 N/kg; preliminary threshold &gt;= 17.8 N/kg)"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"note"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Weighted suit load: 48 kg (NDX-2 distribution); familiarization trial 2 completed prior to timed run."</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="searching">Searching</h4>
+
+<p>Retrieve pre-flight vs. post-flight occupational trials for one crewmember:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET [base]/Observation?subject=Patient/ExampleAstronaut&amp;category=exam&amp;date=ge2028-08-01
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="architectural-alignment">Architectural Alignment</h3>
+
+<p>This page bridges Flight Readiness screening with operational performance monitoring across:</p>
+<ul>
+  <li><a href="screening-astronaut.html">Astronaut Training</a> — medical selection vs. task-based physical employment standards</li>
+  <li><a href="nasa-medical-requirements.html">NASA Medical Requirements</a> — <code class="language-plaintext highlighter-rouge">MEDB 5.1</code> (Aerobic Fitness) and <code class="language-plaintext highlighter-rouge">MEDB 5.2</code> (Muscle Strength)</li>
+  <li><a href="fitness.html">Exercise &amp; Fitness</a> — in-flight countermeasures (<code class="language-plaintext highlighter-rouge">ARED</code>, <code class="language-plaintext highlighter-rouge">T2</code>, <code class="language-plaintext highlighter-rouge">CEVIS</code>, <code class="language-plaintext highlighter-rouge">E4D</code>) that preserve the 80% capacity floor</li>
+  <li><a href="eva-systems.html">EVA Systems</a> — spacesuit mass and mobility penalties on occupational performance</li>
+  <li><a href="motion-sickness.html">Motion Sickness</a> and <a href="neurocognitive-monitoring.html">Neurocognitive Monitoring</a> — re-entry Coriolis disorientation (<code class="language-plaintext highlighter-rouge">AFTE</code>) and sensorimotor recovery</li>
+</ul>
+
+<hr />
+
+<h3 id="references">References</h3>
+
+<ul>
+  <li><a href="https://doi.org/10.3357/AMHP.6560.2025">St-Martin P, Lalonde F, Bouchard-Lévesque F, Dionne IJ. Occupational physical requirements for astronauts. <em>Aerospace Medicine and Human Performance</em> 96(3):234–250, 2025</a></li>
+  <li><a href="https://www.nasa.gov/wp-content/uploads/2024/03/nasa-std-3001-vol-1-rev-c.pdf">NASA. <em>NASA Space Flight Human-System Standard, Volume 1: Crew Health</em> (NASA-STD-3001 Vol. 1)</a></li>
+  <li><a href="https://www.nasa.gov/wp-content/uploads/2018/07/human_research_program_requirements_document_rev_g.pdf">NASA. <em>Human Research Program Requirements Document, Revision G</em> (HRP-47052), 2015</a></li>
+  <li><a href="https://www.lpi.usra.edu/lunar/artemis/NorcrossEtAl_NASA-TP-2009-214796_EVA%20Walkback%20Test.pdf">Norcross JR, et al. <em>Feasibility of Performing a Suited 10-km Ambulation on the Moon: Final Report of the EVA Walkback Test (EWT).</em> NASA/TP-2009-214796, 2009</a></li>
+  <li>Ade CJ, et al. Relationship between simulated extravehicular activity tasks and measurements of physical performance. <em>Respir Physiol Neurobiol</em> 203:19–27, 2014; and Standardized exercise tests and simulated terrestrial mission task performance. <em>Aerosp Med Hum Perform</em> 86(11):982–989, 2015.</li>
+  <li>Alexander AM, et al. Prediction of emergency capsule egress performance. <em>Aerosp Med Hum Perform</em> 90(9):782–787, 2019.</li>
+  <li>Cowings PS, et al. Psychophysiological assessment and correction of spatial disorientation during simulated Orion spacecraft re-entry. <em>Int J Psychophysiol</em> 131:102–112, 2018.</li>
+  <li>Miller CA, et al. Functional task and balance performance in bed rest subjects and astronauts. <em>Aerosp Med Hum Perform</em> 89(9):805–815, 2018.</li>
+  <li>Mulavara AP, et al. Physiological and functional alterations after spaceflight and bed rest. <em>Med Sci Sports Exerc</em> 50(9):1961–1980, 2018.</li>
+  <li>Ryder JW, et al. Influence of muscle strength to weight ratio on functional task performance. <em>Eur J Appl Physiol</em> 113(4):911–921, 2013; and A novel approach for establishing fitness standards for occupational task performance. <em>Eur J Appl Physiol</em> 119(7):1633–1648, 2019.</li>
+  <li>Taylor A, et al. Occupational-specific strength predicts astronaut-related task performance in a weighted suit. <em>Aerosp Med Hum Perform</em> 89(1):58–62, 2018.</li>
+  <li>Volkova T, Nicollier C, Gass V. An empirical and subjective model of upper extremity fatigue under hypogravity. <em>Front Physiol</em> 13:832214, 2022.</li>
+</ul>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.8.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 22:15-0700">2026-12-07</span>
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

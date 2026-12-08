@@ -1,4 +1,4 @@
-# MEDB 1.6 Resting ECG - Aerospace Medicine Implementation Guide v0.8.0
+# MEDB 1.6 Resting ECG - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-6-resting-ecg | *Version*:0.8.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-6-resting-ecg | *Version*:0.8.1 |
 | Active as of 2013-12-19 | *Computable Name*:MEDB16RestingECG |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To assess pre- and postflight ECG recordings on long-duration flight crew member
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-1-6-resting-ecg",
-  "version" : "0.8.0",
+  "version" : "0.8.1",
   "name" : "MEDB16RestingECG",
   "title" : "MEDB 1.6 Resting ECG",
   "status" : "active",

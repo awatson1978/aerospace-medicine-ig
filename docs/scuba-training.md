@@ -1,4 +1,4 @@
-# SCUBA Training and Dive Operations - Aerospace Medicine Implementation Guide v0.8.0
+# SCUBA Training and Dive Operations - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * **SCUBA Training and Dive Operations**

@@ -2,7 +2,7 @@
 
 A clinical record is a timeline. On Earth the timeline is easy to take for granted: every system agrees on UTC, a day is 86,400 SI seconds, and a calendar date has twelve months. Away from Earth none of that holds. A Mars sol is about 39 minutes 35 seconds longer than a day, local clocks depend on longitude, and no Mars calendar is official. Clocks on the Moon run at a different rate from clocks on Earth.
 
-This page defines how this guide carries off-Earth time in FHIR. Mars time is modelled now. Lunar time, clock synchronisation and lunar calendars are planned and have placeholder sections below.
+This page defines how this guide carries off-Earth time in FHIR. Mars time is modeled now. Lunar time, clock synchronization and lunar calendars are planned and have placeholder sections below.
 
 The word *time* hides at least four different things:
 
@@ -32,7 +32,7 @@ The clinical fact stays fixed even when its human representation changes, and a 
 
 #### Mars Sol Date and clock readouts
 
-The **Mars Sol Date (MSD)** is a continuous count of mean solar sols, the Mars analogue of a Julian Date. Its fractional part is the fraction of the sol elapsed since mean solar midnight at the prime meridian (the crater Airy-0). MSD is the one value the [Mars Time Coordinate](StructureDefinition-mars-time-coordinate.html) extension requires. Every clock readout is derived from it, so two readouts of the same instant cannot drift apart.
+The **Mars Sol Date (MSD)** is a continuous count of mean solar sols, the Mars analog of a Julian Date. Its fractional part is the fraction of the sol elapsed since mean solar midnight at the prime meridian (the crater Airy-0). MSD is the one value the [Mars Time Coordinate](StructureDefinition-mars-time-coordinate.html) extension requires. Every clock readout is derived from it, so two readouts of the same instant cannot drift apart.
 
 | Scale | Meaning | Needs a location |
 |---|---|---|
@@ -59,7 +59,7 @@ Confusing the two directions at 135°E displaces a local clock by nine hours.
 
 #### The Martian Common Era calendar
 
-The Martian Common Era (MCE) calendar was created by Hal E. Fulton in 2008. It is one of dozens of proposed Mars calendars and is recognised by no space agency or government. This guide carries it as an optional human-readable projection through the [MCE Calendar Date](StructureDefinition-mce-calendar-date.html) extension, and names it with a code from [MarsCalendarSystemCS](CodeSystem-mars-calendar-system-cs.html) so that another calendar can be added later without changing clinical resources.
+The Martian Common Era (MCE) calendar was created by Hal E. Fulton in 2008. It is one of dozens of proposed Mars calendars and is recognized by no space agency or government. This guide carries it as an optional human-readable projection through the [MCE Calendar Date](StructureDefinition-mce-calendar-date.html) extension, and names it with a code from [MarsCalendarSystemCS](CodeSystem-mars-calendar-system-cs.html) so that another calendar can be added later without changing clinical resources.
 
 - **24 months.** Terrestrial month names alternate with zodiac names: M-January, Gemini, M-February, Cancer, M-March, Leo, M-April, Virgo, M-May, Libra, M-June, Scorpio, M-July, Sagittarius, M-August, Capricorn, M-September, Aquarius, M-October, Pisces, M-November, Aries, M-December, Taurus.
 - **Month length.** Months 1 to 23 have 28 sols. Month 24 (Taurus) has 24 sols in a short year and 25 in a long year.
@@ -194,7 +194,7 @@ Two implementations should compute the same Mars values and reject the same inva
 |---|---|---|
 | `2000-01-06T00:00:00Z` | MSD 44795.99976; MTC 23:59:39; Ls 277.19° | NASA Mars24 worked example |
 | `2010-01-01T00:00:00Z` | Sunday, M-February 9, 1069 MCE; MTC 09:28:45; MXT 09:44:24 | MarsDate |
-| `2026-08-12T00:25:08Z` | MSD 54251.08514 | MarsDate test suite |
+| `2026-08-12T00:25:08Z` | MSD 54251.08514 | Wikipedia (quoted in MarsDate test suite) |
 
 MSD values are given to five decimal places (about one second). The underlying solar-longitude model does not justify finer agreement.
 
@@ -223,19 +223,19 @@ The extensions enforce the calendar and location rules as invariants (`mce-1` to
 
 Lunar time is a different problem from Mars time, which is why it will get its own extensions next to the Mars ones and not a shared abstraction.
 
-- **Clock rate.** A clock on the lunar surface runs faster than one on Earth by roughly 56 to 59 microseconds per Earth day, with smaller periodic variations. The effect is negligible for a clinical record and decisive for navigation and network synchronisation.
+- **Clock rate.** A clock on the lunar surface runs faster than one on Earth by roughly 56 to 59 microseconds per Earth day, with smaller periodic variations. The effect is negligible for a clinical record and decisive for navigation and network synchronization.
 - **Coordinated Lunar Time (LTC).** In April 2024 the White House Office of Science and Technology Policy directed NASA to work with other agencies and international partners on a lunar time standard, and in August 2024 the International Astronomical Union adopted resolutions on a lunar reference system and Lunar Coordinate Time. The standard is not yet final.
 - **Solar day.** A lunar solar day lasts about 29.5 Earth days, so local solar time is an illumination and thermal parameter, not a civil clock. Crews are expected to keep a 24-hour schedule tied to a coordinated scale.
 
 `TimeScaleCS` is shared so that lunar scales can be added as codes when they are defined. See the [Artemis](missions-artemis.html) page for the mission context.
 
-### Clock Synchronisation and Calendars
+### Clock Synchronization and Calendars
 
-*Planned.* Future sections will cover network time distribution (NTP and its delay-tolerant successors), atomic clocks and time transfer for cislunar and deep-space assets, the provenance of a device clock (which scale it kept and when it was last synchronised), and lunar calendars.
+*Planned.* Future sections will cover network time distribution (NTP and its delay-tolerant successors), atomic clocks and time transfer for cislunar and deep-space assets, the provenance of a device clock (which scale it kept and when it was last synchronized), and lunar calendars.
 
 ### References
 
-- [Allison M, McEwen M. A post-Pathfinder evaluation of areocentric solar coordinates with improved timing recipes for Mars seasonal/diurnal climate studies. Planetary and Space Science 48:215-235, 2000](https://doi.org/10.1016/S0032-0633(99)00092-6)
+- [Allison M, McEwen M. A post-Pathfinder evaluation of areocentric solar coordinates with improved timing recipes for Mars seasonal/diurnal climate studies. Planetary and Space Science 48:215-235, 2000](https://doi.org/10.1016/S0032-0633%2899%2900092-6)
 - [NASA GISS. Mars24 Sunclock: Algorithm and Worked Examples](https://www.giss.nasa.gov/tools/mars24/help/algorithm.html)
 - [Fulton HE. The Martian Common Era calendar (marscalendar.org)](https://marscalendar.org/)
 - [MarsDate: a date-time library for a Martian calendar (GitHub)](https://github.com/Hal9000/MarsDate)

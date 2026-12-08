@@ -3,7 +3,7 @@
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en">
   <head>
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
-    <title>Artifacts Summary - Aerospace Medicine Implementation Guide v0.8.0</title>
+    <title>Artifacts Summary - Aerospace Medicine Implementation Guide v0.8.1</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta name="author" content="http://hl7.org/fhir"/>
@@ -41,8 +41,8 @@
 	  <script src="assets/js/prism.js"></script>
     <script type="text/javascript" src="assets/js/mermaid.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"33"}
-    h3,h4,h5,h6{--heading-prefix:"33.0"}</style>
+    <style type="text/css">h2{--heading-prefix:"34"}
+    h3,h4,h5,h6{--heading-prefix:"34.0"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
 
@@ -52,7 +52,7 @@
         <div id="ig-status">
           <p><span style="font-size:12pt;font-weight:bold">Aerospace Medicine Implementation Guide</span>
             <br/>
-            <span style="display:inline-block;">0.8.0 - ci-build
+            <span style="display:inline-block;">0.8.1 - ci-build
 
 
             </span>
@@ -120,6 +120,9 @@
       </li>
       <li>
         <a href="nasa-medical-requirements.html">NASA Medical Requirements</a>
+      </li>
+      <li>
+        <a href="occupational-physical-requirements.html">Occupational Physical Requirements</a>
       </li>
     </ul>
   </li>
@@ -245,7 +248,7 @@ h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) ".
 h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
 </style>
 <div class="col-12">
-  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.8.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <!--ReleaseHeader--><p id="publish-box">Aerospace Medicine Implementation Guide - Local Development build (v0.8.1) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://awatson1978.github.io/aerospace-medicine-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
   <h2>Artifacts Summary</h2>
   
   
@@ -290,22 +293,13 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
          <a href="#11">Space Telemedicine, Crew Rescue, Austere Care &amp; Space Omics</a>
       </li>
       <li>
-         <a href="#12">Behavior: Search Parameters</a>
+         <a href="#12">Off-Earth Timekeeping</a>
       </li>
       <li>
-         <a href="#13">Structures: Extension Definitions</a>
+         <a href="#13">Example: Example Instances</a>
       </li>
       <li>
-         <a href="#14">Terminology: Value Sets</a>
-      </li>
-      <li>
-         <a href="#15">Terminology: Code Systems</a>
-      </li>
-      <li>
-         <a href="#16">Example: Example Instances</a>
-      </li>
-      <li>
-         <a href="#17">Other</a>
+         <a href="#14">Other</a>
       </li>
    </ul>
 </div>
@@ -4524,77 +4518,18 @@ Questionnaire resources for structured data capture.</p>
       </tbody>
    </table>
    <a name="12"> </a>
-   <h3>Behavior: Search Parameters </h3>
-    <p>These define the properties by which a RESTful server can be searched.  They can also be used for sorting and including related resources.</p>
+   <h3>Off-Earth Timekeeping </h3>
+    <p>Extensions, terminology, and search parameters for Mars Sol Date (MSD), Martian Common Era (MCE) calendar projections, and mission-relative sols.</p>
 <table class="grid">
       <col style="width:20%"/>
       <tbody>
          <tr>
             <td style="column-width:30%">
-               <a href="SearchParameter-mars-msd.html" title="SearchParameter/mars-msd">Mars Sol Date search parameter</a>
+               <a href="CodeSystem-mars-calendar-system-cs.html"
+                  title="CodeSystem/mars-calendar-system-cs">Mars Calendar System Code System</a>
             </td>
             <td>
-<p>Search by the Mars Sol Date carried in the Mars Time Coordinate extension on the resource's clinical time (the start, for a period). Ordered comparisons select a range of sols, for example mars-msd=ge59612&amp;mars-msd=lt59613.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="SearchParameter-mission-sol.html"
-                  title="SearchParameter/mission-sol">Mission Sol search parameter</a>
-            </td>
-            <td>
-<p>Search by the mission sol number carried in the Mission Sol extension. Sol numbers are only comparable within one mission, so combine this parameter with a mission or patient filter.</p>
-</td>
-         </tr>
-      </tbody>
-   </table>
-   <a name="13"> </a>
-   <h3>Structures: Extension Definitions </h3>
-    <p>These define constraints on FHIR data types for systems conforming to this implementation guide.</p>
-<table class="grid">
-      <col style="width:20%"/>
-      <tbody>
-         <tr>
-            <td style="column-width:30%">
-               <a href="StructureDefinition-mars-time-coordinate.html"
-                  title="StructureDefinition/mars-time-coordinate">Mars Time Coordinate</a>
-            </td>
-            <td>
-<p>The Mars Sol Date of the instant recorded in the FHIR dateTime or instant that carries this extension, with an optional clock readout. An alternate representation of the same physical instant; it never replaces the native FHIR value. Clock readouts are derived from marsSolDate and are for display only.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="StructureDefinition-mce-calendar-date.html"
-                  title="StructureDefinition/mce-calendar-date">Martian Common Era Calendar Date</a>
-            </td>
-            <td>
-<p>Martian Common Era (MCE) civil date of the sol, at the Mars prime meridian, that contains the instant recorded in the FHIR dateTime or instant carrying this extension. A calendar projection for people: MCE is unofficial, the date names a sol and not an instant, and the native FHIR value and the Mars Time Coordinate establish the instant.</p>
-</td>
-         </tr>
-         <tr>
-            <td style="column-width:30%">
-               <a href="StructureDefinition-mission-sol.html"
-                  title="StructureDefinition/mission-sol">Mission Sol</a>
-            </td>
-            <td>
-<p>Ordinal Mars sol relative to a mission-defined epoch, such as landing. Sol 0 is the sol containing the anchor instant and the count increases at each local mean solar midnight at the mission site, unless the definition states another convention. Distinct from Flight Day (days since launch), from an MCE calendar date and from the Mars Sol Date.</p>
-</td>
-         </tr>
-      </tbody>
-   </table>
-   <a name="14"> </a>
-   <h3>Terminology: Value Sets </h3>
-    <p>These define sets of codes used by systems conforming to this implementation guide.</p>
-<table class="grid">
-      <col style="width:20%"/>
-      <tbody>
-         <tr>
-            <td style="column-width:30%">
-               <a href="ValueSet-mce-weekday-vs.html" title="ValueSet/mce-weekday-vs">MCE Weekday Value Set</a>
-            </td>
-            <td>
-<p>Days of the Martian Common Era week</p>
+<p>Civil calendar systems proposed for Mars. No Mars calendar is official; this code system names the ones this guide can carry so that others can be added without changing clinical resources.</p>
 </td>
          </tr>
          <tr>
@@ -4608,6 +4543,23 @@ Questionnaire resources for structured data capture.</p>
          </tr>
          <tr>
             <td style="column-width:30%">
+               <a href="SearchParameter-mars-msd.html" title="SearchParameter/mars-msd">Mars Sol Date search parameter</a>
+            </td>
+            <td>
+<p>Search by the Mars Sol Date carried in the Mars Time Coordinate extension on the resource's clinical time (the start, for a period). Ordered comparisons select a range of sols, for example mars-msd=ge59612&amp;mars-msd=lt59613.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mars-time-coordinate.html"
+                  title="StructureDefinition/mars-time-coordinate">Mars Time Coordinate</a>
+            </td>
+            <td>
+<p>The Mars Sol Date of the instant recorded in the FHIR dateTime or instant that carries this extension, with an optional clock readout. An alternate representation of the same physical instant; it never replaces the native FHIR value. Clock readouts are derived from marsSolDate and are for display only.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
                <a href="ValueSet-mars-time-scale-vs.html"
                   title="ValueSet/mars-time-scale-vs">Mars Time Scale Value Set</a>
             </td>
@@ -4615,14 +4567,15 @@ Questionnaire resources for structured data capture.</p>
 <p>Time-of-sol readouts in which a Mars time coordinate can be displayed</p>
 </td>
          </tr>
-      </tbody>
-   </table>
-   <a name="15"> </a>
-   <h3>Terminology: Code Systems </h3>
-    <p>These define new code systems used by systems conforming to this implementation guide.</p>
-<table class="grid">
-      <col style="width:20%"/>
-      <tbody>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mce-calendar-date.html"
+                  title="StructureDefinition/mce-calendar-date">Martian Common Era Calendar Date</a>
+            </td>
+            <td>
+<p>Martian Common Era (MCE) civil date of the sol, at the Mars prime meridian, that contains the instant recorded in the FHIR dateTime or instant carrying this extension. A calendar projection for people: MCE is unofficial, the date names a sol and not an instant, and the native FHIR value and the Mars Time Coordinate establish the instant.</p>
+</td>
+         </tr>
          <tr>
             <td style="column-width:30%">
                <a href="CodeSystem-mce-weekday-cs.html" title="CodeSystem/mce-weekday-cs">MCE Weekday Code System</a>
@@ -4633,11 +4586,28 @@ Questionnaire resources for structured data capture.</p>
          </tr>
          <tr>
             <td style="column-width:30%">
-               <a href="CodeSystem-mars-calendar-system-cs.html"
-                  title="CodeSystem/mars-calendar-system-cs">Mars Calendar System Code System</a>
+               <a href="ValueSet-mce-weekday-vs.html" title="ValueSet/mce-weekday-vs">MCE Weekday Value Set</a>
             </td>
             <td>
-<p>Civil calendar systems proposed for Mars. No Mars calendar is official; this code system names the ones this guide can carry so that others can be added without changing clinical resources.</p>
+<p>Days of the Martian Common Era week</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="StructureDefinition-mission-sol.html"
+                  title="StructureDefinition/mission-sol">Mission Sol</a>
+            </td>
+            <td>
+<p>Ordinal Mars sol relative to a mission-defined epoch, such as landing. Sol 0 is the sol containing the anchor instant and the count increases at each local mean solar midnight at the mission site, unless the definition states another convention. Distinct from Flight Day (days since launch), from an MCE calendar date and from the Mars Sol Date.</p>
+</td>
+         </tr>
+         <tr>
+            <td style="column-width:30%">
+               <a href="SearchParameter-mission-sol.html"
+                  title="SearchParameter/mission-sol">Mission Sol search parameter</a>
+            </td>
+            <td>
+<p>Search by the mission sol number carried in the Mission Sol extension. Sol numbers are only comparable within one mission, so combine this parameter with a mission or patient filter.</p>
 </td>
          </tr>
          <tr>
@@ -4650,7 +4620,7 @@ Questionnaire resources for structured data capture.</p>
          </tr>
       </tbody>
    </table>
-   <a name="16"> </a>
+   <a name="13"> </a>
    <h3>Example: Example Instances </h3>
     <p>These are example instances that show what data produced and consumed by systems conforming with this implementation guide might look like.</p>
 <table class="grid">
@@ -7042,7 +7012,7 @@ Questionnaire resources for structured data capture.</p>
          </tr>
       </tbody>
    </table>
-   <a name="17"> </a>
+   <a name="14"> </a>
    <h3>Other </h3>
     <p>These are resources that are used within this implementation guide that do not fit into one of the other categories.</p>
 <table class="grid">
@@ -7077,7 +7047,7 @@ Questionnaire resources for structured data capture.</p>
 
       <div class="inner-wrapper">
         <p>
-          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.8.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 21:40-0700">2026-12-07</span>
+          IG &#169; 2022+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.mitre.org/">MITRE</a>.  Package mitre.fhir.spacehealth#0.8.1 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>. Generated <span title="Mon, Dec 7, 2026 22:15-0700">2026-12-07</span>
           <br/>
           <span style="color: var(--footer-highlight-text-color)">
                       Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |

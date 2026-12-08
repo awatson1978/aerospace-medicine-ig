@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.8.1 (2026-12-07) — Occupational Physical Requirements & Timekeeping Polish
+
+Adds the first data-model-first Flight Readiness page derived from St-Martin et al. (2025), stashes the source PDF in `input/references/`, and polishes `timekeeping.md` and IG artifact grouping.
+
+### Added
+
+- **Page** `occupational-physical-requirements.md` (`Flight Readiness > Occupational Physical Requirements`): separates laboratory physiological capacity, occupational task performance, Physical Employment Standard (PES) thresholds, and readiness disposition; defines 6 RFC-2119 rules, all 14 physiologically assessed astronaut tasks, preliminary NASA-STD-3001 / HRP-47052 criteria, literature ROC predictor thresholds, reused vs. proposed FHIR artifacts, and an illustrative JSON example.
+- **Reference PDF**: `input/references/Occupational Physical Requirements for Astronauts.pdf` (St-Martin et al., *Aerosp Med Hum Perform* 2025; 96(3):234–250).
+- **Artifact Group**: Added `Timekeeping` group (`Off-Earth Timekeeping`, 11 conformance/terminology/search-parameter resources) to `sushi-config.yaml`.
+
+### Changed
+
+- **`timekeeping.md`**: Standardized American English spelling (`modeled`, `analog`, `recognized`, `synchronization`, `synchronized`), aligned the `2026-08-12` MSD test-vector attribution, and percent-encoded parentheses in the Allison & McEwen (2000) DOI link.
+- **Terminology NDJSONs**: Regenerated `SpaceHealth.CodeSystems.ndjson` and `SpaceHealth.ValueSets.ndjson` to include the new Timekeeping terminology.
+
 ## 0.8.0 (2026-12-07) — Timekeeping and Mars time
 
 Adds a Timekeeping page (Missions > Timekeeping) and the first off-Earth time artifacts. The native FHIR timestamp stays the clinical timeline; Mars time is carried as typed alternate representations on the timestamp.

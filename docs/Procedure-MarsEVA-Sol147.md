@@ -1,4 +1,4 @@
-# Mars EVA - Sol 147 - Aerospace Medicine Implementation Guide v0.8.0
+# Mars EVA - Sol 147 - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

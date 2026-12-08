@@ -1,4 +1,4 @@
-# AsMA 2026 Abstracts - Aerospace Medicine Implementation Guide v0.8.0
+# AsMA 2026 Abstracts - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * **AsMA 2026 Abstracts**

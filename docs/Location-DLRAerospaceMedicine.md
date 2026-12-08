@@ -1,4 +1,4 @@
-# DLR Institute of Aerospace Medicine - Aerospace Medicine Implementation Guide v0.8.0
+# DLR Institute of Aerospace Medicine - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

@@ -1,4 +1,4 @@
-# ISS Cumulative Stress Burden - Mission Day 180 (End of Mission) - Aerospace Medicine Implementation Guide v0.8.0
+# ISS Cumulative Stress Burden - Mission Day 180 (End of Mission) - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)

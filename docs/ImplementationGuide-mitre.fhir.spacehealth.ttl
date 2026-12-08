@@ -17,12 +17,12 @@
      fhir:v "https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth"^^xsd:anyURI ;
      fhir:l <https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth>
   ] ; # 
-  fhir:version [ fhir:v "0.8.0"] ; # 
+  fhir:version [ fhir:v "0.8.1"] ; # 
   fhir:name [ fhir:v "AerospaceMedicineIG"] ; # 
   fhir:title [ fhir:v "Aerospace Medicine Implementation Guide"] ; # 
   fhir:status [ fhir:v "draft"] ; # 
   fhir:experimental [ fhir:v true] ; # 
-  fhir:date [ fhir:v "2026-12-07T21:40:38-07:00"^^xsd:dateTime] ; # 
+  fhir:date [ fhir:v "2026-12-07T22:15:53-07:00"^^xsd:dateTime] ; # 
   fhir:publisher [ fhir:v "MITRE"] ; # 
   fhir:contact ( [
      fhir:name [ fhir:v "MITRE" ] ;
@@ -1350,6 +1350,10 @@
        fhir:id [ fhir:v "AcuteOmics" ] ;
        fhir:name [ fhir:v "Space Telemedicine, Crew Rescue, Austere Care & Space Omics" ] ;
        fhir:description [ fhir:v "Telemedicine encounters/consults, crew evacuation/emergency response, austere surgery/POCUS, transfusion medicine, and multi-omics profiles." ]
+     ] [
+       fhir:id [ fhir:v "Timekeeping" ] ;
+       fhir:name [ fhir:v "Off-Earth Timekeeping" ] ;
+       fhir:description [ fhir:v "Extensions, terminology, and search parameters for Mars Sol Date (MSD), Martian Common Era (MCE) calendar projections, and mission-relative sols." ]
      ] ) ;
      fhir:resource ( [
        fhir:extension ( [
@@ -9971,7 +9975,8 @@
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
-       ]
+       ] ;
+       fhir:groupingId [ fhir:v "Timekeeping" ]
      ] [
        fhir:extension ( [
          fhir:url [
@@ -9992,7 +9997,8 @@
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
-       ]
+       ] ;
+       fhir:groupingId [ fhir:v "Timekeeping" ]
      ] [
        fhir:extension ( [
          fhir:url [
@@ -10386,7 +10392,8 @@
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
-       ]
+       ] ;
+       fhir:groupingId [ fhir:v "Timekeeping" ]
      ] [
        fhir:extension ( [
          fhir:url [
@@ -10428,7 +10435,8 @@
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
-       ]
+       ] ;
+       fhir:groupingId [ fhir:v "Timekeeping" ]
      ] [
        fhir:extension ( [
          fhir:url [
@@ -10449,7 +10457,8 @@
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
-       ]
+       ] ;
+       fhir:groupingId [ fhir:v "Timekeeping" ]
      ] [
        fhir:extension ( [
          fhir:url [
@@ -10492,7 +10501,8 @@
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
-       ]
+       ] ;
+       fhir:groupingId [ fhir:v "Timekeeping" ]
      ] [
        fhir:extension ( [
          fhir:url [
@@ -10600,7 +10610,8 @@
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
-       ]
+       ] ;
+       fhir:groupingId [ fhir:v "Timekeeping" ]
      ] [
        fhir:extension ( [
          fhir:url [
@@ -10621,7 +10632,8 @@
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
-       ]
+       ] ;
+       fhir:groupingId [ fhir:v "Timekeeping" ]
      ] [
        fhir:extension ( [
          fhir:url [
@@ -11434,7 +11446,8 @@
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
-       ]
+       ] ;
+       fhir:groupingId [ fhir:v "Timekeeping" ]
      ] [
        fhir:extension ( [
          fhir:url [
@@ -11455,7 +11468,8 @@
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
-       ]
+       ] ;
+       fhir:groupingId [ fhir:v "Timekeeping" ]
      ] [
        fhir:extension ( [
          fhir:url [
@@ -17232,7 +17246,8 @@
        fhir:example [
          a fhir:Boolean ;
          fhir:v false
-       ]
+       ] ;
+       fhir:groupingId [ fhir:v "Timekeeping" ]
      ] [
        fhir:extension ( [
          fhir:url [
@@ -18201,6 +18216,25 @@
            fhir:l fhir:nasa-medical-requirements.html
          ] ;
          fhir:title [ fhir:v "NASA Medical Requirements" ] ;
+         fhir:generation [ fhir:v "markdown" ]
+       ] [
+         fhir:extension ( [
+           fhir:url [
+             fhir:v "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name"^^xsd:anyURI ;
+             fhir:l <http://hl7.org/fhir/tools/StructureDefinition/ig-page-name>
+           ] ;
+           fhir:value [
+             a fhir:Url ;
+             fhir:v "occupational-physical-requirements.html"^^xsd:anyURI ;
+             fhir:l fhir:occupational-physical-requirements.html
+           ]
+         ] ) ;
+         fhir:name [
+           a fhir:Url ;
+           fhir:v "occupational-physical-requirements.html"^^xsd:anyURI ;
+           fhir:l fhir:occupational-physical-requirements.html
+         ] ;
+         fhir:title [ fhir:v "Occupational Physical Requirements" ] ;
          fhir:generation [ fhir:v "markdown" ]
        ] [
          fhir:extension ( [

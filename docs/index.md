@@ -1,4 +1,4 @@
-# Aerospace Medicine Implementation Guide - Aerospace Medicine Implementation Guide v0.8.0
+# Aerospace Medicine Implementation Guide - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * **Aerospace Medicine Implementation Guide**
@@ -7,7 +7,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth | *Version*:0.8.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth | *Version*:0.8.1 |
 | Draft as of 2026-12-07 | *Computable Name*:AerospaceMedicineIG |
 | **Copyright/Legal**: Copyright 2022-2026 The MITRE Corporation and Abigail Watson. Licensed under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Approved for Public Release; Distribution Unlimited. Public Release Case Number 25-1124. | |
 
@@ -139,12 +139,12 @@ Significant portions of this Implementation Guide were developed with the assist
   "resourceType" : "ImplementationGuide",
   "id" : "mitre.fhir.spacehealth",
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/ImplementationGuide/mitre.fhir.spacehealth",
-  "version" : "0.8.0",
+  "version" : "0.8.1",
   "name" : "AerospaceMedicineIG",
   "title" : "Aerospace Medicine Implementation Guide",
   "status" : "draft",
   "experimental" : true,
-  "date" : "2026-12-07T21:40:38-07:00",
+  "date" : "2026-12-07T22:15:53-07:00",
   "publisher" : "MITRE",
   "contact" : [
     {
@@ -921,6 +921,11 @@ Significant portions of this Implementation Guide were developed with the assist
         "id" : "AcuteOmics",
         "name" : "Space Telemedicine, Crew Rescue, Austere Care & Space Omics",
         "description" : "Telemedicine encounters/consults, crew evacuation/emergency response, austere surgery/POCUS, transfusion medicine, and multi-omics profiles."
+      },
+      {
+        "id" : "Timekeeping",
+        "name" : "Off-Earth Timekeeping",
+        "description" : "Extensions, terminology, and search parameters for Mars Sol Date (MSD), Martian Common Era (MCE) calendar projections, and mission-relative sols."
       }
     ],
     "resource" : [
@@ -6568,7 +6573,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mars Calendar System Code System",
         "description" : "Civil calendar systems proposed for Mars. No Mars calendar is official; this code system names the ones this guide can carry so that others can be added without changing clinical resources.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Timekeeping"
       },
       {
         "extension" : [
@@ -6582,7 +6588,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mars Calendar System Value Set",
         "description" : "Mars civil calendar systems",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Timekeeping"
       },
       {
         "extension" : [
@@ -6845,7 +6852,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mars Sol Date search parameter",
         "description" : "Search by the Mars Sol Date carried in the Mars Time Coordinate extension on the resource's clinical time (the start, for a period). Ordered comparisons select a range of sols, for example mars-msd=ge59612&mars-msd=lt59613.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Timekeeping"
       },
       {
         "extension" : [
@@ -6873,7 +6881,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mars Time Coordinate",
         "description" : "The Mars Sol Date of the instant recorded in the FHIR dateTime or instant that carries this extension, with an optional clock readout. An alternate representation of the same physical instant; it never replaces the native FHIR value. Clock readouts are derived from marsSolDate and are for display only.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Timekeeping"
       },
       {
         "extension" : [
@@ -6887,7 +6896,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mars Time Scale Value Set",
         "description" : "Time-of-sol readouts in which a Mars time coordinate can be displayed",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Timekeeping"
       },
       {
         "extension" : [
@@ -6915,7 +6925,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Martian Common Era Calendar Date",
         "description" : "Martian Common Era (MCE) civil date of the sol, at the Mars prime meridian, that contains the instant recorded in the FHIR dateTime or instant carrying this extension. A calendar projection for people: MCE is unofficial, the date names a sol and not an instant, and the native FHIR value and the Mars Time Coordinate establish the instant.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Timekeeping"
       },
       {
         "extension" : [
@@ -6988,7 +6999,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MCE Weekday Code System",
         "description" : "Days of the continuous seven-sol week of the Martian Common Era calendar. The cycle is not reset at year boundaries; 1/1/1 MCE is a Sunday.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Timekeeping"
       },
       {
         "extension" : [
@@ -7002,7 +7014,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "MCE Weekday Value Set",
         "description" : "Days of the Martian Common Era week",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Timekeeping"
       },
       {
         "extension" : [
@@ -7555,7 +7568,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mission Sol",
         "description" : "Ordinal Mars sol relative to a mission-defined epoch, such as landing. Sol 0 is the sol containing the anchor instant and the count increases at each local mean solar midnight at the mission site, unless the definition states another convention. Distinct from Flight Day (days since launch), from an MCE calendar date and from the Mars Sol Date.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Timekeeping"
       },
       {
         "extension" : [
@@ -7569,7 +7583,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Mission Sol search parameter",
         "description" : "Search by the mission sol number carried in the Mission Sol extension. Sol numbers are only comparable within one mission, so combine this parameter with a mission or patient filter.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Timekeeping"
       },
       {
         "extension" : [
@@ -11436,7 +11451,8 @@ Significant portions of this Implementation Guide were developed with the assist
         },
         "name" : "Time Scale Code System",
         "description" : "Time scales and clock readouts used in space operations. Shared across planetary bodies: the Mars scales are defined now, and lunar and further atomic scales are added as new codes.",
-        "exampleBoolean" : false
+        "exampleBoolean" : false,
+        "groupingId" : "Timekeeping"
       },
       {
         "extension" : [
@@ -12053,6 +12069,17 @@ Significant portions of this Implementation Guide were developed with the assist
           ],
           "nameUrl" : "nasa-medical-requirements.html",
           "title" : "NASA Medical Requirements",
+          "generation" : "markdown"
+        },
+        {
+          "extension" : [
+            {
+              "url" : "http://hl7.org/fhir/tools/StructureDefinition/ig-page-name",
+              "valueUrl" : "occupational-physical-requirements.html"
+            }
+          ],
+          "nameUrl" : "occupational-physical-requirements.html",
+          "title" : "Occupational Physical Requirements",
           "generation" : "markdown"
         },
         {

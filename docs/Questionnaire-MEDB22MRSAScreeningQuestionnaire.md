@@ -1,4 +1,4 @@
-# MEDB 2.2 MRSA Screening - Aerospace Medicine Implementation Guide v0.8.0
+# MEDB 2.2 MRSA Screening - Aerospace Medicine Implementation Guide v0.8.1
 
 * [**Table of Contents**](toc.md)
 * [**Artifacts Summary**](artifacts.md)
@@ -8,7 +8,7 @@
 
 | | |
 | :--- | :--- |
-| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-2-mrsa-screening | *Version*:0.8.0 |
+| *Official URL*:https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-2-mrsa-screening | *Version*:0.8.1 |
 | Active as of 2017-06-05 | *Computable Name*:MEDB22MRSAScreening |
 | **Copyright/Legal**: NASA Johnson Space Center - Medical Requirements Integration Documents (MRIDs) JSC28913 | |
 
@@ -52,7 +52,7 @@ To screen crew members for MRSA colonization prior to spaceflight to prevent tra
     }
   ],
   "url" : "https://awatson1978.github.io/aerospace-medicine-ig/Questionnaire/medb-2-2-mrsa-screening",
-  "version" : "0.8.0",
+  "version" : "0.8.1",
   "name" : "MEDB22MRSAScreening",
   "title" : "MEDB 2.2 MRSA Screening",
   "status" : "active",
